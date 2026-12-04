@@ -17,6 +17,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+      - name: Module audit
+        run: node scripts/audit.ts
+      - name: Upload audit artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: module-audit
+          path: audit/
       - run: pnpm build
       - run: pnpm typecheck
       - run: pnpm check:codegen
