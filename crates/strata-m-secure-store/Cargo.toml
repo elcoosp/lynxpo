@@ -1,0 +1,18 @@
+[package]
+name = "strata-m-secure-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable AES-256-GCM envelope for the Strata secure-store core."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+aes-gcm = { version = "0.10", features = ["std"] }
