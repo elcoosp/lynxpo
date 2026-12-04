@@ -1,0 +1,101 @@
+{
+  "$comment": "M0/T0.4 pinned external dependencies + engine alignment. Verified via npm registry on 2026-12-04 unless marked unverified.",
+  "verifiedAt": "2026-12-04T20:06:00Z",
+  "engine": {
+    "lynx": "4.2.0",
+    "lynxBase": "4.2.0",
+    "lynxServiceAPI": "4.2.0",
+    "primjs": "4.2.1",
+    "primjsSubspecs": ["quickjs", "napi"],
+    "alignmentRule": "Explorer / pods / Maven must share minor 4.2.x",
+    "source": "packages/playground/src/host/Podfile:32-38"
+  },
+  "lynxTooling": {
+    "@lynx-js/autolink-codegen": "0.6.0",
+    "@lynx-js/weak-node-api": "0.1.0",
+    "weakNodeApiRepository": "git+https://github.com/lynx-family/primjs.git",
+    "@lynx-js/rspeedy": "0.19.0",
+    "@lynx-js/types": "4.4.2",
+    "supportsNapiAddons": true,
+    "napiDeclarationFile": "types/napi-native-module.d.ts",
+    "platformDeclarationFile": "types/platform-native-module.d.ts"
+  },
+  "nitro": {
+    "react-native-nitro-modules": "0.37.2",
+    "nitrogen": "0.37.2",
+    "source": "npm registry dist-tag latest; time.modified 2026-11-27",
+    "minimumRequirements": {
+      "reactNative": ">=0.75",
+      "xcode": ">=16.4",
+      "swift": ">=5.9",
+      "androidCompileSdk": ">=34",
+      "androidNdk": ">=27"
+    },
+    "generatedArtifactDir": "nitrogen/generated/",
+    "hardConstraint": "Nitro's binding layer is generated C++ (unavoidable); never edited (C4)"
+  },
+  "nitroUi": {
+    "nitro-ui-renderer": "0.3.0",
+    "nitro-ui-cli": "0.3.0",
+    "nitro-ui-core": "0.3.0",
+    "nitro-ui-layout": "0.3.0",
+    "nitro-ui-layout-starlight": "0.3.0",
+    "nitro-ui-layout-yoga": "0.3.0",
+    "nitro-ui-bundler": "0.3.0",
+    "nitro-ui-runtime": "0.3.0",
+    "nitro-ui-harness": "0.3.0",
+    "nitro-ui-navigation": "0.3.0",
+    "nitro-hermes": "0.3.0",
+    "runtime": "Hermes (Static Hermes pre-compiled core)",
+    "bundler": "Rolldown",
+    "defaultLayoutEngine": "Lynx Starlight",
+    "warning": "The npm package named 'nitro-ui' (0.0.1) is a different repo (github.com/nitroUI/nitro); do NOT depend on it."
+  },
+  "npmScope": {
+    "@strata": "available (404 on probes, unpublished)",
+    "@stratajs": "available (404 on probes, unpublished)",
+    "@getstrata": "TAKEN (@getstrata/core@3.8.0)",
+    "decision": "[D-0] target @strata, fallback @stratajs"
+  },
+  "toolchain": {
+    "node": ">=20.19 (local 24.22.2)",
+    "pnpm": "12.16.1",
+    "typescript": "^6.0.3",
+    "biome": "2.6.8",
+    "rust": "1.99.1 (edition 2024)",
+    "java": "21",
+    "iosDeploymentTarget": "12.0"
+  },
+  "unverified": [
+    {
+      "id": "Q-N3",
+      "item": "margelo/nitro issue #1045 SPM state + CocoaPods trunk sunset (Dec 2 2026)",
+      "followUp": "Open github.com/margelo/nitro/issues/1045 and the official CocoaPods trunk announcement",
+      "blocks": "D-5 (M5), not M1"
+    },
+    {
+      "id": "Q-U3",
+      "item": "NitroUI remote/QR bundle loading for a prebuilt host",
+      "followUp": "Read nitro-ui-cli bundle command + example host",
+      "blocks": "M7 Go shell, not M1"
+    },
+    {
+      "id": "Q-U4",
+      "item": "Vendored Starlight commit in nitro-ui-layout-starlight@0.3.0 vs Lynx 4.2.0",
+      "followUp": "Inspect the package's vendored starlight submodule/commit",
+      "blocks": "R7 decision"
+    },
+    {
+      "id": "Q-L2",
+      "item": "napi-rs emitted symbols (napi4+) resolve against weak-node-api on iOS+Android at 4.2.0",
+      "followUp": "M1 spike S1; fallback F1 (C-ABI + generated ObjC/Java wrappers)",
+      "blocks": "only the NAPI-direct path"
+    },
+    {
+      "id": "Q-L3",
+      "item": "Exact thread of Lynx module manager per platform in engine 4.2.0 source",
+      "followUp": "Read LynxModuleManager / JSBridge dispatcher at the 4.2.0 tag",
+      "blocks": "nothing (we generate explicit @thread hops + counters)"
+    }
+  ]
+}
