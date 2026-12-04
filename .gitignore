@@ -10,6 +10,12 @@ proposals
 
 # Local dev-environment notes (port map, agent conventions) — not product source
 AGENTS.md
+# ...except the repo-wide agent contract introduced by RFC-STRATA-002 §9
+!AGENTS.md
+
+# Rust build output
+target
+
 
 # Generated source dump for external review (see scripts/dump-files.sh)
 dump.txt
