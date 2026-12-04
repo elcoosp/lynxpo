@@ -70,3 +70,25 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `lynx-autolink-codegen` (TS + iOS ObjC + Android Java) and `nitrogen@0.37.2`
   (shared C++ + Swift + Kotlin), both exit 0.
 
+## [D-4] F1 C-ABI native proof — RECORDED (M1)
+
+- **Question:** does the F1 path (Rust core → C-ABI → generated shims) actually
+  link and run on both native target families?
+- **Evidence (local macOS, 2026-12-04):**
+  - Toolchain: Xcode 26.4 / iOS 26.4 simulator, CocoaPods 1.17.0,
+    `cocoapods-lynx-library` 4.2.0, NDK 27.1.12297006, Java 21, Android
+    `sdk_gphone64_arm64` emulator.
+  - `cargo build -p strata-m-secure-store --release` succeeds for
+    `aarch64-apple-ios-sim` and `aarch64-linux-android`.
+  - A plain C harness linked against `libstrata_m_secure_store.a` and run via
+    `xcrun simctl spawn` on iOS 26.4 and `adb shell` on the arm64 emulator both
+    print `ALL PASS` (self-test, seal/open roundtrip, wrong-key rejection).
+  - `pnpm check:native:android` → `BUILD SUCCESSFUL`;
+    `pod install` (72 deps) + `pnpm check:native:ios` → `** BUILD SUCCEEDED **`
+    and `verify-ios-build: LynxpoHost.app OK`.
+- **Decision:** F1 is confirmed on both native families; the same C-ABI is what
+  the generated ObjC/Java shims plus the nitrogen Swift/Kotlin wrappers call.
+  Local native gates are reproducible on this Mac (no CI-only blocker remains
+  for M1 evidence).
+
+
