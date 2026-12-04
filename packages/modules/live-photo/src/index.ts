@@ -42,7 +42,10 @@ export const getSaveLivePhotoAsync = (
   video: string,
   photo: string,
 ): Promise<boolean> =>
-  NativeModules.LivePhoto?.saveLivePhotoAsync?.(video, photo) as Promise<boolean>;
+  NativeModules.LivePhoto?.saveLivePhotoAsync?.(
+    video,
+    photo,
+  ) as Promise<boolean>;
 
 export const useSaveLivePhotoAsync = (video: string, photo: string) => {
   const [value, setValue] = useState<boolean>();
