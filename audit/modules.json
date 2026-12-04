@@ -1,0 +1,4926 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-04T20:12:08.689Z",
+    "moduleCount": 66,
+    "totalMethods": 284,
+    "asyncMethods": 116,
+    "byClass": {
+      "B": 53,
+      "A": 13
+    },
+    "iosOnlyCandidates": [
+      "apple-authentication",
+      "live-photo"
+    ],
+    "viewModuleNames": [],
+    "allViewTags": [
+      "linear-gradient",
+      "lynxpo-blur",
+      "lynxpo-camera",
+      "lynxpo-checkbox",
+      "lynxpo-dom",
+      "lynxpo-gl",
+      "lynxpo-glass-effect",
+      "lynxpo-image",
+      "lynxpo-mesh-gradient",
+      "lynxpo-symbols",
+      "lynxpo-ui-button",
+      "lynxpo-video",
+      "lynxpo-widget-card"
+    ],
+    "hostViews": {
+      "dir": "packages/playground/src/host",
+      "tags": [
+        "linear-gradient",
+        "lynxpo-blur",
+        "lynxpo-camera",
+        "lynxpo-checkbox",
+        "lynxpo-dom",
+        "lynxpo-gl",
+        "lynxpo-glass-effect",
+        "lynxpo-image",
+        "lynxpo-mesh-gradient",
+        "lynxpo-symbols",
+        "lynxpo-ui-button",
+        "lynxpo-video",
+        "lynxpo-widget-card"
+      ],
+      "fileCount": 19,
+      "loc": {
+        "objc": 1408
+      }
+    },
+    "javaModules": [
+      "app-integrity",
+      "appearance",
+      "apple-authentication",
+      "application",
+      "asset",
+      "audio",
+      "auth-session",
+      "background-fetch",
+      "background-task",
+      "battery",
+      "blob",
+      "brightness",
+      "calendar",
+      "camera",
+      "cellular",
+      "clipboard",
+      "constants",
+      "contacts",
+      "crypto",
+      "device",
+      "document-picker",
+      "env-info",
+      "file-system",
+      "font",
+      "haptics",
+      "health",
+      "image",
+      "image-manipulator",
+      "image-picker",
+      "intent-launcher",
+      "keep-awake",
+      "link-preview",
+      "linking",
+      "live-photo",
+      "local-authentication",
+      "localization",
+      "location",
+      "mail-composer",
+      "media-library",
+      "music-library",
+      "navigation-bar",
+      "network",
+      "network-addons",
+      "notifications",
+      "print",
+      "quick-actions",
+      "receive-sharing",
+      "screen-capture",
+      "screen-orientation",
+      "secure-store",
+      "sensors",
+      "sharing",
+      "sms",
+      "speech",
+      "splash-screen",
+      "sqlite",
+      "standard-web-crypto",
+      "status-bar",
+      "store-review",
+      "system-ui",
+      "task-manager",
+      "tracking-transparency",
+      "updates",
+      "video",
+      "video-thumbnails",
+      "web-browser"
+    ],
+    "kotlinModules": [
+      "appearance",
+      "application",
+      "asset",
+      "audio",
+      "auth-session",
+      "background-fetch",
+      "background-task",
+      "battery",
+      "brightness",
+      "calendar",
+      "camera",
+      "cellular",
+      "clipboard",
+      "contacts",
+      "device",
+      "document-picker",
+      "env-info",
+      "font",
+      "haptics",
+      "health",
+      "image",
+      "image-manipulator",
+      "image-picker",
+      "intent-launcher",
+      "keep-awake",
+      "link-preview",
+      "linking",
+      "live-photo",
+      "localization",
+      "location",
+      "mail-composer",
+      "media-library",
+      "music-library",
+      "navigation-bar",
+      "network",
+      "network-addons",
+      "notifications",
+      "print",
+      "quick-actions",
+      "receive-sharing",
+      "screen-capture",
+      "screen-orientation",
+      "sharing",
+      "sms",
+      "splash-screen",
+      "sqlite",
+      "standard-web-crypto",
+      "status-bar",
+      "store-review",
+      "system-ui",
+      "task-manager",
+      "tracking-transparency",
+      "updates",
+      "video",
+      "video-thumbnails",
+      "web-browser"
+    ],
+    "permissions": [],
+    "hostPermissions": [
+      "NSAppleMusicUsageDescription",
+      "NSBluetoothAlwaysUsageDescription",
+      "NSBluetoothPeripheralUsageDescription",
+      "NSCalendarsUsageDescription",
+      "NSCameraUsageDescription",
+      "NSContactsUsageDescription",
+      "NSFaceIDUsageDescription",
+      "NSHealthShareUsageDescription",
+      "NSHealthUpdateUsageDescription",
+      "NSLocalNetworkUsageDescription",
+      "NSLocationAlwaysAndWhenInUseUsageDescription",
+      "NSLocationWhenInUseUsageDescription",
+      "NSMicrophoneUsageDescription",
+      "NSMotionUsageDescription",
+      "NSPhotoLibraryAddUsageDescription",
+      "NSPhotoLibraryUsageDescription",
+      "NSRemindersUsageDescription",
+      "NSSpeechRecognitionUsageDescription",
+      "NSUserTrackingUsageDescription",
+      "android.permission.ACCESS_BLOBS_ACROSS_USERS"
+    ]
+  },
+  "modules": [
+    {
+      "name": "app-integrity",
+      "packageName": "@lynxpo/mods-app-integrity",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "codeHashAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 134,
+        "ts": 194,
+        "objc": 95
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/appintegrity/AppIntegrity.java",
+        "android/src/main/java/com/lynxpo/appintegrity/generated/AppIntegritySpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/AppIntegrity.h",
+        "ios/src/AppIntegrity.m",
+        "ios/src/generated/AppIntegritySpec.h",
+        "ios/src/generated/AppIntegritySpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "appearance",
+      "packageName": "@lynxpo/mods-appearance",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getColorScheme",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "setColorScheme",
+          "params": "scheme: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 58,
+        "ts": 182,
+        "objc": 78
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/appearance/Appearance.java",
+        "android/src/main/java/com/lynxpo/appearance/generated/AppearanceSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Appearance.kt"
+      ],
+      "iosFiles": [
+        "ios/src/appearance.h",
+        "ios/src/appearance.m",
+        "ios/src/generated/AppearanceSpec.h",
+        "ios/src/generated/AppearanceSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "apple-authentication",
+      "packageName": "@lynxpo/mods-apple-authentication",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        }
+      ],
+      "methodCount": 1,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 74,
+        "ts": 205,
+        "objc": 137
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/appleauthentication/AppleAuthentication.java",
+        "android/src/main/java/com/lynxpo/appleauthentication/generated/AppleAuthenticationSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/AppleAuthentication.h",
+        "ios/src/AppleAuthentication.m",
+        "ios/src/generated/AppleAuthenticationSpec.h",
+        "ios/src/generated/AppleAuthenticationSpec.m"
+      ],
+      "androidStub": true,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "application",
+      "packageName": "@lynxpo/mods-application",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "applicationName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "applicationId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "nativeApplicationVersion",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "nativeBuildVersion",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "androidId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "getInstallationTime",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getLastUpdateTime",
+          "params": "",
+          "returns": "number",
+          "async": false
+        }
+      ],
+      "methodCount": 7,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 53,
+        "java": 141,
+        "ts": 282,
+        "objc": 121
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/application/ApplicationModule.java",
+        "android/src/main/java/com/lynxpo/application/generated/ApplicationModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ApplicationModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ApplicationModule.h",
+        "ios/src/ApplicationModule.m",
+        "ios/src/generated/ApplicationModuleSpec.h",
+        "ios/src/generated/ApplicationModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "asset",
+      "packageName": "@lynxpo/mods-asset",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "assetInfoAsync",
+          "params": "uri: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "localUriAsync",
+          "params": "uri: string",
+          "returns": "string",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 66,
+        "java": 121,
+        "ts": 199,
+        "objc": 97
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/asset/Asset.java",
+        "android/src/main/java/com/lynxpo/asset/generated/AssetSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Asset.kt"
+      ],
+      "iosFiles": [
+        "ios/src/Asset.h",
+        "ios/src/Asset.m",
+        "ios/src/generated/AssetSpec.h",
+        "ios/src/generated/AssetSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "audio",
+      "packageName": "@lynxpo/mods-audio",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getStatus",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "play",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "pause",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setVolume",
+          "params": "volume: number",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setIsLooping",
+          "params": "looping: boolean",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 44,
+        "java": 86,
+        "ts": 239,
+        "objc": 92
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/audio/Audio.java",
+        "android/src/main/java/com/lynxpo/audio/generated/AudioSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Audio.kt"
+      ],
+      "iosFiles": [
+        "ios/src/audio.h",
+        "ios/src/audio.m",
+        "ios/src/generated/AudioSpec.h",
+        "ios/src/generated/AudioSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "auth-session",
+      "packageName": "@lynxpo/mods-auth-session",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "redirectUriAsync",
+          "params": "",
+          "returns": "string",
+          "async": true
+        },
+        {
+          "name": "providerInfoAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 50,
+        "java": 100,
+        "ts": 200,
+        "objc": 84
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/authsession/AuthSession.java",
+        "android/src/main/java/com/lynxpo/authsession/generated/AuthSessionSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/AuthSession.kt"
+      ],
+      "iosFiles": [
+        "ios/src/AuthSession.h",
+        "ios/src/AuthSession.m",
+        "ios/src/generated/AuthSessionSpec.h",
+        "ios/src/generated/AuthSessionSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "background-fetch",
+      "packageName": "@lynxpo/mods-background-fetch",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getStatus",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "registerTaskAsync",
+          "params": "taskName: string",
+          "returns": "void",
+          "async": true
+        },
+        {
+          "name": "unregisterTaskAsync",
+          "params": "taskName: string",
+          "returns": "void",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 67,
+        "ts": 200,
+        "objc": 75
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/backgroundfetch/BackgroundFetch.java",
+        "android/src/main/java/com/lynxpo/backgroundfetch/generated/BackgroundFetchSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/BackgroundFetch.kt"
+      ],
+      "iosFiles": [
+        "ios/src/BackgroundFetch.h",
+        "ios/src/BackgroundFetch.m",
+        "ios/src/generated/BackgroundFetchSpec.h",
+        "ios/src/generated/BackgroundFetchSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "background-task",
+      "packageName": "@lynxpo/mods-background-task",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "registerTaskAsync",
+          "params": "taskName: string, options: string",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "unregisterTaskAsync",
+          "params": "taskName: string",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "getStatus",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 36,
+        "java": 76,
+        "ts": 223,
+        "objc": 73
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/backgroundtask/BackgroundTask.java",
+        "android/src/main/java/com/lynxpo/backgroundtask/generated/BackgroundTaskSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/BackgroundTask.kt"
+      ],
+      "iosFiles": [
+        "ios/src/BackgroundTask.h",
+        "ios/src/BackgroundTask.m",
+        "ios/src/generated/BackgroundTaskSpec.h",
+        "ios/src/generated/BackgroundTaskSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "battery",
+      "packageName": "@lynxpo/mods-battery",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getBatteryLevel",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getBatteryState",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "isLowPowerModeEnabled",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "isBatteryOptimizationEnabled",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 61,
+        "java": 116,
+        "ts": 219,
+        "objc": 92
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/battery/BatteryModule.java",
+        "android/src/main/java/com/lynxpo/battery/generated/BatteryModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/BatteryModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/BatteryModule.h",
+        "ios/src/BatteryModule.m",
+        "ios/src/generated/BatteryModuleSpec.h",
+        "ios/src/generated/BatteryModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "blob",
+      "packageName": "@lynxpo/mods-blob",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "6 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "create",
+          "params": "payload: string, type: string",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "size",
+          "params": "blobId: string",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "type",
+          "params": "blobId: string",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "bytes",
+          "params": "blobId: string",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "text",
+          "params": "blobId: string",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "arrayBuffer",
+          "params": "blobId: string",
+          "returns": "string | null",
+          "async": false
+        }
+      ],
+      "methodCount": 6,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 158,
+        "ts": 394,
+        "objc": 172
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/blob/BlobModule.java",
+        "android/src/main/java/com/lynxpo/blob/generated/BlobModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/BlobModule.h",
+        "ios/src/BlobModule.m",
+        "ios/src/generated/BlobModuleSpec.h",
+        "ios/src/generated/BlobModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "brightness",
+      "packageName": "@lynxpo/mods-brightness",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getBrightness",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getSystemBrightness",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "isUsingSystemBrightness",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getSystemBrightnessMode",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getBrightnessAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "setBrightnessAsync",
+          "params": "value: number",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getSystemBrightnessAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "isUsingSystemBrightnessAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getSystemBrightnessModeAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 11,
+      "asyncCount": 5,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 52,
+        "java": 209,
+        "ts": 456,
+        "objc": 127
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/brightness/BrightnessModule.java",
+        "android/src/main/java/com/lynxpo/brightness/generated/BrightnessModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/BrightnessModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/BrightnessModule.h",
+        "ios/src/BrightnessModule.m",
+        "ios/src/generated/BrightnessModuleSpec.h",
+        "ios/src/generated/BrightnessModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "calendar",
+      "packageName": "@lynxpo/mods-calendar",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "5 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getCalendars",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getEvents",
+          "params": "startDate: string, endDate: string",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "requestPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "createEvent",
+          "params": "title: string, startDate: string, endDate: string",
+          "returns": "string",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 44,
+        "java": 92,
+        "ts": 252,
+        "objc": 104
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/calendar/Calendar.java",
+        "android/src/main/java/com/lynxpo/calendar/generated/CalendarSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Calendar.kt"
+      ],
+      "iosFiles": [
+        "ios/src/calendar.h",
+        "ios/src/calendar.m",
+        "ios/src/generated/CalendarSpec.h",
+        "ios/src/generated/CalendarSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "camera",
+      "packageName": "@lynxpo/mods-camera",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "cameraPermissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestCameraPermission",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "microphonePermissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "availableCameraTypes",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "availableVideoCodecs",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "startCamera",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "stopCamera",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "flipCamera",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setTorch",
+          "params": "enabled: boolean",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "isTorchAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "captureFrame",
+          "params": "",
+          "returns": "string",
+          "async": false
+        }
+      ],
+      "methodCount": 11,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 73,
+        "java": 393,
+        "ts": 364,
+        "objc": 237
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/camera/CameraModule.java",
+        "android/src/main/java/com/lynxpo/camera/generated/CameraModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/CameraModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/CameraModule.h",
+        "ios/src/CameraModule.m",
+        "ios/src/generated/CameraModuleSpec.h",
+        "ios/src/generated/CameraModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "cellular",
+      "packageName": "@lynxpo/mods-cellular",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getCellularGeneration",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getIsoCountryCode",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getCarrierName",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getMobileCountryCode",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getMobileNetworkCode",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getCellularGenerationAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getIsoCountryCodeAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getCarrierNameAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getMobileCountryCodeAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getMobileNetworkCodeAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 10,
+      "asyncCount": 5,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 53,
+        "java": 171,
+        "ts": 452,
+        "objc": 127
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/cellular/CellularModule.java",
+        "android/src/main/java/com/lynxpo/cellular/generated/CellularModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/CellularModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/CellularModule.h",
+        "ios/src/CellularModule.m",
+        "ios/src/generated/CellularModuleSpec.h",
+        "ios/src/generated/CellularModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "clipboard",
+      "packageName": "@lynxpo/mods-clipboard",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getString",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "hasString",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getStringAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "setStringAsync",
+          "params": "text: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "hasStringAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 110,
+        "ts": 286,
+        "objc": 93
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/clipboard/ClipboardModule.java",
+        "android/src/main/java/com/lynxpo/clipboard/generated/ClipboardModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ClipboardModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ClipboardModule.h",
+        "ios/src/ClipboardModule.m",
+        "ios/src/generated/ClipboardModuleSpec.h",
+        "ios/src/generated/ClipboardModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "constants",
+      "packageName": "@lynxpo/mods-constants",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "appOwnership",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "platform",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "executionEnvironment",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "sessionId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "installationId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "isHeadless",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "systemFonts",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "version",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 8,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 143,
+        "ts": 299,
+        "objc": 116
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/constants/ConstantsModule.java",
+        "android/src/main/java/com/lynxpo/constants/generated/ConstantsModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/ConstantsModule.h",
+        "ios/src/ConstantsModule.m",
+        "ios/src/generated/ConstantsModuleSpec.h",
+        "ios/src/generated/ConstantsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "contacts",
+      "packageName": "@lynxpo/mods-contacts",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "4 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermission",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "contactCount",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "containerCount",
+          "params": "",
+          "returns": "number",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 35,
+        "java": 134,
+        "ts": 219,
+        "objc": 103
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/contacts/ContactsModule.java",
+        "android/src/main/java/com/lynxpo/contacts/generated/ContactsModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ContactsModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ContactsModule.h",
+        "ios/src/ContactsModule.m",
+        "ios/src/generated/ContactsModuleSpec.h",
+        "ios/src/generated/ContactsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "crypto",
+      "packageName": "@lynxpo/mods-crypto",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "4 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getRandomBytes",
+          "params": "byteCount: number",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "randomUUID",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getRandomBytesAsync",
+          "params": "byteCount: number",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "digestStringAsync",
+          "params": "algorithm: string, data: string, encoding: string",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 139,
+        "ts": 303,
+        "objc": 165
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/crypto/CryptoModule.java",
+        "android/src/main/java/com/lynxpo/crypto/generated/CryptoModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/CryptoModule.h",
+        "ios/src/CryptoModule.m",
+        "ios/src/generated/CryptoModuleSpec.h",
+        "ios/src/generated/CryptoModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "device",
+      "packageName": "@lynxpo/mods-device",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isDevice",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "brand",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "manufacturer",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "modelName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "designName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "productName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "deviceYearClass",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "totalMemory",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "deviceType",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "osName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "osVersion",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "osBuildId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "osInternalBuildId",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "osBuildFingerprint",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "platformApiLevel",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "deviceName",
+          "params": "",
+          "returns": "string",
+          "async": false
+        }
+      ],
+      "methodCount": 16,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 161,
+        "java": 62,
+        "ts": 296,
+        "objc": 178
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/device/generated/DeviceModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/lynxpo/device/DeviceModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/DeviceModule.h",
+        "ios/src/DeviceModule.m",
+        "ios/src/generated/DeviceModuleSpec.h",
+        "ios/src/generated/DeviceModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "document-picker",
+      "packageName": "@lynxpo/mods-document-picker",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "documentAsync",
+          "params": "options: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 60,
+        "ts": 179,
+        "objc": 59
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/documentpicker/DocumentPicker.java",
+        "android/src/main/java/com/lynxpo/documentpicker/generated/DocumentPickerSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/DocumentPicker.kt"
+      ],
+      "iosFiles": [
+        "ios/src/DocumentPicker.h",
+        "ios/src/DocumentPicker.m",
+        "ios/src/generated/DocumentPickerSpec.h",
+        "ios/src/generated/DocumentPickerSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "env-info",
+      "packageName": "@lynxpo/mods-env-info",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isRunningOnDevice",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "installTime",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "envInfo",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 72,
+        "java": 23,
+        "ts": 199,
+        "objc": 110
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/envinfo/generated/EnvInfoModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/lynxpo/envinfo/EnvInfoModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/EnvInfoModule.h",
+        "ios/src/EnvInfoModule.m",
+        "ios/src/generated/EnvInfoModuleSpec.h",
+        "ios/src/generated/EnvInfoModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "file-system",
+      "packageName": "@lynxpo/mods-file-system",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "5 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "writeAsStringAsync",
+          "params": "path: string, contents: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "readAsStringAsync",
+          "params": "path: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getInfoAsync",
+          "params": "path: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "makeDirectoryAsync",
+          "params": "path: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "deleteAsync",
+          "params": "path: string",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 5,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 178,
+        "ts": 174,
+        "objc": 218
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/filesystem/FileSystemModule.java",
+        "android/src/main/java/com/lynxpo/filesystem/generated/FileSystemModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/FileSystemModule.h",
+        "ios/src/FileSystemModule.m",
+        "ios/src/generated/FileSystemModuleSpec.h",
+        "ios/src/generated/FileSystemModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "font",
+      "packageName": "@lynxpo/mods-font",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isLoaded",
+          "params": "fontFamily: string",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "loadedFonts",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "processFontFamily",
+          "params": "fontFamily: string",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "loadAsync",
+          "params": "fontFamily: string",
+          "returns": "void",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 34,
+        "java": 87,
+        "ts": 220,
+        "objc": 96
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/font/FontModule.java",
+        "android/src/main/java/com/lynxpo/font/generated/FontModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/FontModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/FontModule.h",
+        "ios/src/FontModule.m",
+        "ios/src/generated/FontModuleSpec.h",
+        "ios/src/generated/FontModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "haptics",
+      "packageName": "@lynxpo/mods-haptics",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "impactAsync",
+          "params": "style: number",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "notificationAsync",
+          "params": "type: number",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "selectionAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 22,
+        "java": 176,
+        "ts": 212,
+        "objc": 100
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/haptics/HapticsModule.java",
+        "android/src/main/java/com/lynxpo/haptics/generated/HapticsModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/HapticsModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/HapticsModule.h",
+        "ios/src/HapticsModule.m",
+        "ios/src/generated/HapticsModuleSpec.h",
+        "ios/src/generated/HapticsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "health",
+      "packageName": "@lynxpo/mods-health",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "5 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "permissions: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "recordsAsync",
+          "params": "options: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "writeRecordsAsync",
+          "params": "records: string",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 5,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 41,
+        "java": 93,
+        "ts": 251,
+        "objc": 82
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/health/Health.java",
+        "android/src/main/java/com/lynxpo/health/generated/HealthSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Health.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/HealthSpec.h",
+        "ios/src/generated/HealthSpec.m",
+        "ios/src/health.h",
+        "ios/src/health.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "image",
+      "packageName": "@lynxpo/mods-image",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "5 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getCacheSize",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "clearCache",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "prefetch",
+          "params": "url: string",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "isImageLoading",
+          "params": "uri: string",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "cancelLoading",
+          "params": "uri: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 44,
+        "java": 81,
+        "ts": 240,
+        "objc": 90
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/image/Image.java",
+        "android/src/main/java/com/lynxpo/image/generated/ImageSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Image.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/ImageSpec.h",
+        "ios/src/generated/ImageSpec.m",
+        "ios/src/image.h",
+        "ios/src/image.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "image-manipulator",
+      "packageName": "@lynxpo/mods-image-manipulator",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "1 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "uri: string",
+          "returns": "boolean",
+          "async": true
+        }
+      ],
+      "methodCount": 1,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 57,
+        "ts": 183,
+        "objc": 53
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/imagemanipulator/ImageManipulator.java",
+        "android/src/main/java/com/lynxpo/imagemanipulator/generated/ImageManipulatorSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ImageManipulator.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ImageManipulator.h",
+        "ios/src/ImageManipulator.m",
+        "ios/src/generated/ImageManipulatorSpec.h",
+        "ios/src/generated/ImageManipulatorSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "image-picker",
+      "packageName": "@lynxpo/mods-image-picker",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getCameraPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getMediaLibraryPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 33,
+        "java": 339,
+        "ts": 361,
+        "objc": 243
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/imagepicker/ImagePickerModule.java",
+        "android/src/main/java/com/lynxpo/imagepicker/ImagePickerProxyActivity.java",
+        "android/src/main/java/com/lynxpo/imagepicker/generated/ImagePickerModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ImagePickerModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ImagePickerModule.h",
+        "ios/src/ImagePickerModule.m",
+        "ios/src/generated/ImagePickerModuleSpec.h",
+        "ios/src/generated/ImagePickerModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "intent-launcher",
+      "packageName": "@lynxpo/mods-intent-launcher",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "startActivity",
+          "params": "activity: string, data: string",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "startActivityAsync",
+          "params": "options: string",
+          "returns": "string",
+          "async": true
+        },
+        {
+          "name": "canOpenURL",
+          "params": "url: string",
+          "returns": "boolean",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 31,
+        "java": 65,
+        "ts": 202,
+        "objc": 68
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/intentlauncher/IntentLauncher.java",
+        "android/src/main/java/com/lynxpo/intentlauncher/generated/IntentLauncherSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/IntentLauncher.kt"
+      ],
+      "iosFiles": [
+        "ios/src/IntentLauncher.h",
+        "ios/src/IntentLauncher.m",
+        "ios/src/generated/IntentLauncherSpec.h",
+        "ios/src/generated/IntentLauncherSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "keep-awake",
+      "packageName": "@lynxpo/mods-keep-awake",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isActivated",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "activateAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "deactivateAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "isActivatedAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 27,
+        "java": 114,
+        "ts": 249,
+        "objc": 91
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/keepawake/KeepAwakeModule.java",
+        "android/src/main/java/com/lynxpo/keepawake/generated/KeepAwakeModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/KeepAwakeModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/KeepAwakeModule.h",
+        "ios/src/KeepAwakeModule.m",
+        "ios/src/generated/KeepAwakeModuleSpec.h",
+        "ios/src/generated/KeepAwakeModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "link-preview",
+      "packageName": "@lynxpo/mods-link-preview",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "generateLinkPreviewAsync",
+          "params": "url: string",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 1,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 16,
+        "java": 49,
+        "ts": 171,
+        "objc": 60
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/linkpreview/LinkPreviewModule.java",
+        "android/src/main/java/com/lynxpo/linkpreview/generated/LinkPreviewModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/LinkPreviewModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/LinkPreviewModule.h",
+        "ios/src/LinkPreviewModule.m",
+        "ios/src/generated/LinkPreviewModuleSpec.h",
+        "ios/src/generated/LinkPreviewModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "linking",
+      "packageName": "@lynxpo/mods-linking",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getInitialURL",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "canOpenURL",
+          "params": "url: string",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "openURL",
+          "params": "url: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 66,
+        "ts": 199,
+        "objc": 76
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/linking/Linking.java",
+        "android/src/main/java/com/lynxpo/linking/generated/LinkingSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Linking.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/LinkingSpec.h",
+        "ios/src/generated/LinkingSpec.m",
+        "ios/src/linking.h",
+        "ios/src/linking.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "live-photo",
+      "packageName": "@lynxpo/mods-live-photo",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "isLivePhotoAsync",
+          "params": "path: string",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "saveLivePhotoAsync",
+          "params": "video: string, photo: string",
+          "returns": "Promise<boolean>",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 66,
+        "ts": 203,
+        "objc": 78
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/livephoto/LivePhoto.java",
+        "android/src/main/java/com/lynxpo/livephoto/generated/LivePhotoSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/LivePhoto.kt"
+      ],
+      "iosFiles": [
+        "ios/src/LivePhoto.h",
+        "ios/src/LivePhoto.m",
+        "ios/src/generated/LivePhotoSpec.h",
+        "ios/src/generated/LivePhotoSpec.m"
+      ],
+      "androidStub": true,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "local-authentication",
+      "packageName": "@lynxpo/mods-local-authentication",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "hasHardware",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "isEnrolled",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getEnrolledLevel",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "supportedAuthenticationTypes",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "hasHardwareAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "isEnrolledAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getEnrolledLevelAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "supportedAuthenticationTypesAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 8,
+      "asyncCount": 4,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 200,
+        "ts": 439,
+        "objc": 195
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/localauthentication/LocalAuthenticationModule.java",
+        "android/src/main/java/com/lynxpo/localauthentication/generated/LocalAuthenticationModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/LocalAuthenticationModule.h",
+        "ios/src/LocalAuthenticationModule.m",
+        "ios/src/generated/LocalAuthenticationModuleSpec.h",
+        "ios/src/generated/LocalAuthenticationModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "localization",
+      "packageName": "@lynxpo/mods-localization",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getLocales",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getCalendars",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 134,
+        "java": 228,
+        "ts": 179,
+        "objc": 164
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/localization/LocalizationModule.java",
+        "android/src/main/java/com/lynxpo/localization/generated/LocalizationModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/LocalizationModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/LocalizationModule.h",
+        "ios/src/LocalizationModule.m",
+        "ios/src/generated/LocalizationModuleSpec.h",
+        "ios/src/generated/LocalizationModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "location",
+      "packageName": "@lynxpo/mods-location",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "providerStatus",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermission",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "currentPositionAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 36,
+        "java": 131,
+        "ts": 221,
+        "objc": 118
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/location/LocationModule.java",
+        "android/src/main/java/com/lynxpo/location/generated/LocationModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/LocationModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/LocationModule.h",
+        "ios/src/LocationModule.m",
+        "ios/src/generated/LocationModuleSpec.h",
+        "ios/src/generated/LocationModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "mail-composer",
+      "packageName": "@lynxpo/mods-mail-composer",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getClients",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getClientsAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 118,
+        "ts": 291,
+        "objc": 101
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/mailcomposer/MailComposerModule.java",
+        "android/src/main/java/com/lynxpo/mailcomposer/generated/MailComposerModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/MailComposerModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/MailComposerModule.h",
+        "ios/src/MailComposerModule.m",
+        "ios/src/generated/MailComposerModuleSpec.h",
+        "ios/src/generated/MailComposerModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "media-library",
+      "packageName": "@lynxpo/mods-media-library",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "4 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermission",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "albumsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "assetsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 35,
+        "java": 158,
+        "ts": 221,
+        "objc": 100
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/medialibrary/MediaLibraryModule.java",
+        "android/src/main/java/com/lynxpo/medialibrary/generated/MediaLibraryModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/MediaLibraryModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/MediaLibraryModule.h",
+        "ios/src/MediaLibraryModule.m",
+        "ios/src/generated/MediaLibraryModuleSpec.h",
+        "ios/src/generated/MediaLibraryModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "music-library",
+      "packageName": "@lynxpo/mods-music-library",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "4 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getAlbums",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getSongs",
+          "params": "albumId: string",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "requestPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getPermissions",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 38,
+        "java": 97,
+        "ts": 225,
+        "objc": 83
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/musiclibrary/MusicLibrary.java",
+        "android/src/main/java/com/lynxpo/musiclibrary/generated/MusicLibrarySpec.java"
+      ],
+      "kotlinFiles": [
+        "android/MusicLibrary.kt"
+      ],
+      "iosFiles": [
+        "ios/src/MusicLibrary.h",
+        "ios/src/MusicLibrary.m",
+        "ios/src/generated/MusicLibrarySpec.h",
+        "ios/src/generated/MusicLibrarySpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "navigation-bar",
+      "packageName": "@lynxpo/mods-navigation-bar",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "setBackgroundColor",
+          "params": "color: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setButtonStyle",
+          "params": "style: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setVisibility",
+          "params": "visible: boolean",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "getVisibility",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 38,
+        "java": 74,
+        "ts": 221,
+        "objc": 82
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/navigationbar/NavigationBar.java",
+        "android/src/main/java/com/lynxpo/navigationbar/generated/NavigationBarSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/NavigationBar.kt"
+      ],
+      "iosFiles": [
+        "ios/src/NavigationBar.h",
+        "ios/src/NavigationBar.m",
+        "ios/src/generated/NavigationBarSpec.h",
+        "ios/src/generated/NavigationBarSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "network",
+      "packageName": "@lynxpo/mods-network",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getIpAddress",
+          "params": "",
+          "returns": "string | null",
+          "async": false
+        },
+        {
+          "name": "getNetworkState",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getIpAddressAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "getNetworkStateAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 6,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 33,
+        "java": 174,
+        "ts": 305,
+        "objc": 131
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/network/NetworkModule.java",
+        "android/src/main/java/com/lynxpo/network/generated/NetworkModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/NetworkModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/NetworkModule.h",
+        "ios/src/NetworkModule.m",
+        "ios/src/generated/NetworkModuleSpec.h",
+        "ios/src/generated/NetworkModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "network-addons",
+      "packageName": "@lynxpo/mods-network-addons",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "certificateInfoAsync",
+          "params": "host: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "addInterceptorAsync",
+          "params": "name: string",
+          "returns": "boolean",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 58,
+        "java": 116,
+        "ts": 200,
+        "objc": 81
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/networkaddons/NetworkAddons.java",
+        "android/src/main/java/com/lynxpo/networkaddons/generated/NetworkAddonsSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/NetworkAddons.kt"
+      ],
+      "iosFiles": [
+        "ios/src/NetworkAddons.h",
+        "ios/src/NetworkAddons.m",
+        "ios/src/generated/NetworkAddonsSpec.h",
+        "ios/src/generated/NetworkAddonsSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "notifications",
+      "packageName": "@lynxpo/mods-notifications",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermission",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "isDeviceRegisteredForRemoteMessages",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "badgeCountAsync",
+          "params": "",
+          "returns": "number",
+          "async": true
+        },
+        {
+          "name": "devicePushTokenAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 40,
+        "java": 113,
+        "ts": 242,
+        "objc": 128
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/notifications/NotificationsModule.java",
+        "android/src/main/java/com/lynxpo/notifications/generated/NotificationsModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/NotificationsModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/NotificationsModule.h",
+        "ios/src/NotificationsModule.m",
+        "ios/src/generated/NotificationsModuleSpec.h",
+        "ios/src/generated/NotificationsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "print",
+      "packageName": "@lynxpo/mods-print",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "printAsync",
+          "params": "uri: string",
+          "returns": "void",
+          "async": true
+        },
+        {
+          "name": "selectPrinter",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 69,
+        "ts": 199,
+        "objc": 75
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/print/Print.java",
+        "android/src/main/java/com/lynxpo/print/generated/PrintSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Print.kt"
+      ],
+      "iosFiles": [
+        "ios/src/Print.h",
+        "ios/src/Print.m",
+        "ios/src/generated/PrintSpec.h",
+        "ios/src/generated/PrintSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "quick-actions",
+      "packageName": "@lynxpo/mods-quick-actions",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getShortcutItemsAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "setShortcutItemsAsync",
+          "params": "items: any",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "clearShortcutItemsAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "initialActionAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 4,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 25,
+        "java": 135,
+        "ts": 256,
+        "objc": 84
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/quickactions/QuickActionsModule.java",
+        "android/src/main/java/com/lynxpo/quickactions/generated/QuickActionsModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/QuickActionsModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/QuickActionsModule.h",
+        "ios/src/QuickActionsModule.m",
+        "ios/src/generated/QuickActionsModuleSpec.h",
+        "ios/src/generated/QuickActionsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "receive-sharing",
+      "packageName": "@lynxpo/mods-receive-sharing",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getInitialIntentAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "hasIntentAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "event: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 22,
+        "java": 87,
+        "ts": 222,
+        "objc": 62
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/receivesharing/ReceiveSharingModule.java",
+        "android/src/main/java/com/lynxpo/receivesharing/generated/ReceiveSharingModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ReceiveSharingModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ReceiveSharingModule.h",
+        "ios/src/ReceiveSharingModule.m",
+        "ios/src/generated/ReceiveSharingModuleSpec.h",
+        "ios/src/generated/ReceiveSharingModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "screen-capture",
+      "packageName": "@lynxpo/mods-screen-capture",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "preventScreenCapture",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "allowScreenCapture",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "permissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 44,
+        "java": 103,
+        "ts": 242,
+        "objc": 84
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/screencapture/ScreenCapture.java",
+        "android/src/main/java/com/lynxpo/screencapture/generated/ScreenCaptureSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ScreenCapture.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ScreenCapture.h",
+        "ios/src/ScreenCapture.m",
+        "ios/src/generated/ScreenCaptureSpec.h",
+        "ios/src/generated/ScreenCaptureSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "screen-orientation",
+      "packageName": "@lynxpo/mods-screen-orientation",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getOrientation",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "getOrientationLock",
+          "params": "",
+          "returns": "number",
+          "async": false
+        },
+        {
+          "name": "supportsOrientationLock",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getOrientationAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "getOrientationLockAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "lockAsync",
+          "params": "orientation: number",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "unlockAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "lockPlatformAsync",
+          "params": "orientation: number",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "supportsOrientationLockAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 11,
+      "asyncCount": 6,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 49,
+        "java": 240,
+        "ts": 443,
+        "objc": 174
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/screenorientation/ScreenOrientationModule.java",
+        "android/src/main/java/com/lynxpo/screenorientation/generated/ScreenOrientationModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/ScreenOrientationModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/ScreenOrientationModule.h",
+        "ios/src/ScreenOrientationModule.m",
+        "ios/src/generated/ScreenOrientationModuleSpec.h",
+        "ios/src/generated/ScreenOrientationModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "secure-store",
+      "packageName": "@lynxpo/mods-secure-store",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "5 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "setItemAsync",
+          "params": "key: string, value: string",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "getItemAsync",
+          "params": "key: string",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "deleteItemAsync",
+          "params": "key: string",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 4,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 174,
+        "ts": 180,
+        "objc": 160
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/securestore/SecureStoreModule.java",
+        "android/src/main/java/com/lynxpo/securestore/generated/SecureStoreModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/SecureStoreModule.h",
+        "ios/src/SecureStoreModule.m",
+        "ios/src/generated/SecureStoreModuleSpec.h",
+        "ios/src/generated/SecureStoreModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "sensors",
+      "packageName": "@lynxpo/mods-sensors",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getAccelerometer",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getGyroscope",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getAccelerometerAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "getGyroscopeAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        }
+      ],
+      "methodCount": 6,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 169,
+        "ts": 328,
+        "objc": 164
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/sensors/SensorsModule.java",
+        "android/src/main/java/com/lynxpo/sensors/generated/SensorsModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/SensorsModule.h",
+        "ios/src/SensorsModule.m",
+        "ios/src/generated/SensorsModuleSpec.h",
+        "ios/src/generated/SensorsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "sharing",
+      "packageName": "@lynxpo/mods-sharing",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "shareAsync",
+          "params": "url: string",
+          "returns": "void",
+          "async": true
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 58,
+        "ts": 178,
+        "objc": 68
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/sharing/Sharing.java",
+        "android/src/main/java/com/lynxpo/sharing/generated/SharingSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Sharing.kt"
+      ],
+      "iosFiles": [
+        "ios/src/Sharing.h",
+        "ios/src/Sharing.m",
+        "ios/src/generated/SharingSpec.h",
+        "ios/src/generated/SharingSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "sms",
+      "packageName": "@lynxpo/mods-sms",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "sendSMS",
+          "params": "addresses: string[], message: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 59,
+        "ts": 178,
+        "objc": 69
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/sms/Sms.java",
+        "android/src/main/java/com/lynxpo/sms/generated/SmsSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Sms.kt"
+      ],
+      "iosFiles": [
+        "ios/src/Sms.h",
+        "ios/src/Sms.m",
+        "ios/src/generated/SmsSpec.h",
+        "ios/src/generated/SmsSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "speech",
+      "packageName": "@lynxpo/mods-speech",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isSpeaking",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "supported",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "voices",
+          "params": "",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "java": 77,
+        "ts": 197,
+        "objc": 87
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/speech/SpeechModule.java",
+        "android/src/main/java/com/lynxpo/speech/generated/SpeechModuleSpec.java"
+      ],
+      "kotlinFiles": [],
+      "iosFiles": [
+        "ios/src/SpeechModule.h",
+        "ios/src/SpeechModule.m",
+        "ios/src/generated/SpeechModuleSpec.h",
+        "ios/src/generated/SpeechModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "splash-screen",
+      "packageName": "@lynxpo/mods-splash-screen",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "hideAsync",
+          "params": "",
+          "returns": "string",
+          "async": true
+        },
+        {
+          "name": "preventAutoHideAsync",
+          "params": "",
+          "returns": "string | null",
+          "async": true
+        },
+        {
+          "name": "statusAsync",
+          "params": "",
+          "returns": "string",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 28,
+        "java": 23,
+        "ts": 198,
+        "objc": 80
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/splashscreen/generated/SplashScreenModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/SplashScreenModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/SplashScreenModule.h",
+        "ios/src/SplashScreenModule.m",
+        "ios/src/generated/SplashScreenModuleSpec.h",
+        "ios/src/generated/SplashScreenModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "sqlite",
+      "packageName": "@lynxpo/mods-sqlite",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "3 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "openDatabase",
+          "params": "name: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "execSync",
+          "params": "query: string",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "getAllSync",
+          "params": "query: string",
+          "returns": "any",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 29,
+        "java": 129,
+        "ts": 199,
+        "objc": 90
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/sqlite/SqliteModule.java",
+        "android/src/main/java/com/lynxpo/sqlite/generated/SqliteModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/SqliteModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/SqliteModule.h",
+        "ios/src/SqliteModule.m",
+        "ios/src/generated/SqliteModuleSpec.h",
+        "ios/src/generated/SqliteModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "standard-web-crypto",
+      "packageName": "@lynxpo/mods-standard-web-crypto",
+      "classGuess": "A",
+      "classSignals": [
+        "name in portable-core candidate set",
+        "3 method(s) have Rust-portable shape"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "randomBytesAsync",
+          "params": "length: string",
+          "returns": "string",
+          "async": true
+        },
+        {
+          "name": "digestAsync",
+          "params": "algorithm: string, data: string",
+          "returns": "string",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 50,
+        "java": 112,
+        "ts": 200,
+        "objc": 112
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/standardwebcrypto/StandardWebCrypto.java",
+        "android/src/main/java/com/lynxpo/standardwebcrypto/generated/StandardWebCryptoSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/StandardWebCrypto.kt"
+      ],
+      "iosFiles": [
+        "ios/src/StandardWebCrypto.h",
+        "ios/src/StandardWebCrypto.m",
+        "ios/src/generated/StandardWebCryptoSpec.h",
+        "ios/src/generated/StandardWebCryptoSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "status-bar",
+      "packageName": "@lynxpo/mods-status-bar",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "setStyle",
+          "params": "style: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setHidden",
+          "params": "hidden: boolean",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setNetworkActivityIndicatorVisible",
+          "params": "visible: boolean",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setBackgroundColor",
+          "params": "color: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 38,
+        "java": 71,
+        "ts": 220,
+        "objc": 82
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/statusbar/StatusBar.java",
+        "android/src/main/java/com/lynxpo/statusbar/generated/StatusBarSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/StatusBar.kt"
+      ],
+      "iosFiles": [
+        "ios/src/StatusBar.h",
+        "ios/src/StatusBar.m",
+        "ios/src/generated/StatusBarSpec.h",
+        "ios/src/generated/StatusBarSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "store-review",
+      "packageName": "@lynxpo/mods-store-review",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "requestReviewAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 24,
+        "java": 99,
+        "ts": 224,
+        "objc": 86
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/storereview/StoreReviewModule.java",
+        "android/src/main/java/com/lynxpo/storereview/generated/StoreReviewModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/StoreReviewModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/StoreReviewModule.h",
+        "ios/src/StoreReviewModule.m",
+        "ios/src/generated/StoreReviewModuleSpec.h",
+        "ios/src/generated/StoreReviewModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "system-ui",
+      "packageName": "@lynxpo/mods-system-ui",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getBackgroundColor",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "setBackgroundColor",
+          "params": "color: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setStatusBarBackgroundColor",
+          "params": "color: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 65,
+        "ts": 200,
+        "objc": 75
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/systemui/SystemUi.java",
+        "android/src/main/java/com/lynxpo/systemui/generated/SystemUiSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/SystemUi.kt"
+      ],
+      "iosFiles": [
+        "ios/src/SystemUi.h",
+        "ios/src/SystemUi.m",
+        "ios/src/generated/SystemUiSpec.h",
+        "ios/src/generated/SystemUiSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "task-manager",
+      "packageName": "@lynxpo/mods-task-manager",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isTaskRegistered",
+          "params": "taskName: string",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getRegisteredTasks",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "unregisterTaskAsync",
+          "params": "taskName: string",
+          "returns": "void",
+          "async": true
+        }
+      ],
+      "methodCount": 3,
+      "asyncCount": 1,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 32,
+        "java": 66,
+        "ts": 200,
+        "objc": 76
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/taskmanager/TaskManager.java",
+        "android/src/main/java/com/lynxpo/taskmanager/generated/TaskManagerSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/TaskManager.kt"
+      ],
+      "iosFiles": [
+        "ios/src/TaskManager.h",
+        "ios/src/TaskManager.m",
+        "ios/src/generated/TaskManagerSpec.h",
+        "ios/src/generated/TaskManagerSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "tracking-transparency",
+      "packageName": "@lynxpo/mods-tracking-transparency",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getAuthorizationStatus",
+          "params": "",
+          "returns": "string",
+          "async": false
+        },
+        {
+          "name": "requestAuthorization",
+          "params": "",
+          "returns": "string",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 60,
+        "ts": 179,
+        "objc": 104
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/trackingtransparency/TrackingTransparency.java",
+        "android/src/main/java/com/lynxpo/trackingtransparency/generated/TrackingTransparencySpec.java"
+      ],
+      "kotlinFiles": [
+        "android/TrackingTransparency.kt"
+      ],
+      "iosFiles": [
+        "ios/src/TrackingTransparency.h",
+        "ios/src/TrackingTransparency.m",
+        "ios/src/generated/TrackingTransparencySpec.h",
+        "ios/src/generated/TrackingTransparencySpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "updates",
+      "packageName": "@lynxpo/mods-updates",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getNativeStateAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "checkForUpdateAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "fetchUpdateAsync",
+          "params": "",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "isUpdateAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        },
+        {
+          "name": "reloadAsync",
+          "params": "",
+          "returns": "void",
+          "async": true
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 5,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 27,
+        "java": 87,
+        "ts": 273,
+        "objc": 72
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/updates/UpdatesModule.java",
+        "android/src/main/java/com/lynxpo/updates/generated/UpdatesModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/UpdatesModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/UpdatesModule.h",
+        "ios/src/UpdatesModule.m",
+        "ios/src/generated/UpdatesModuleSpec.h",
+        "ios/src/generated/UpdatesModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "video",
+      "packageName": "@lynxpo/mods-video",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "getStatus",
+          "params": "",
+          "returns": "any",
+          "async": false
+        },
+        {
+          "name": "play",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "pause",
+          "params": "",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setVolume",
+          "params": "volume: number",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "setMuted",
+          "params": "muted: boolean",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 44,
+        "java": 85,
+        "ts": 239,
+        "objc": 87
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/video/Video.java",
+        "android/src/main/java/com/lynxpo/video/generated/VideoSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/Video.kt"
+      ],
+      "iosFiles": [
+        "ios/src/Video.h",
+        "ios/src/Video.m",
+        "ios/src/generated/VideoSpec.h",
+        "ios/src/generated/VideoSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "video-thumbnails",
+      "packageName": "@lynxpo/mods-video-thumbnails",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "thumbnailAsync",
+          "params": "source: string, options: string",
+          "returns": "any",
+          "async": true
+        },
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "boolean",
+          "async": true
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 2,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 26,
+        "java": 60,
+        "ts": 182,
+        "objc": 60
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/videothumbnails/VideoThumbnails.java",
+        "android/src/main/java/com/lynxpo/videothumbnails/generated/VideoThumbnailsSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/VideoThumbnails.kt"
+      ],
+      "iosFiles": [
+        "ios/src/VideoThumbnails.h",
+        "ios/src/VideoThumbnails.m",
+        "ios/src/generated/VideoThumbnailsSpec.h",
+        "ios/src/generated/VideoThumbnailsSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    },
+    {
+      "name": "web-browser",
+      "packageName": "@lynxpo/mods-web-browser",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "initialURL",
+          "params": "",
+          "returns": "string",
+          "async": false
+        }
+      ],
+      "methodCount": 2,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 24,
+        "java": 60,
+        "ts": 177,
+        "objc": 69
+      },
+      "javaFiles": [
+        "android/src/main/java/com/lynxpo/webbrowser/WebBrowserModule.java",
+        "android/src/main/java/com/lynxpo/webbrowser/generated/WebBrowserModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/WebBrowserModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/WebBrowserModule.h",
+        "ios/src/WebBrowserModule.m",
+        "ios/src/generated/WebBrowserModuleSpec.h",
+        "ios/src/generated/WebBrowserModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": false
+      }
+    }
+  ]
+}
