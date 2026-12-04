@@ -644,6 +644,7 @@ name = "strata-m-secure-store"
 version = "0.1.0"
 dependencies = [
  "aes-gcm",
+ "strata-ffi",
 ]
 
 [[package]]
