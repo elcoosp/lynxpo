@@ -67,6 +67,6 @@
     }
   ],
   "files": {
-    "includes": ["**", "!**/.changeset"]
+    "includes": ["**", "!**/.changeset", "!**/generated", "!**/dist", "!audit"]
   }
 }
