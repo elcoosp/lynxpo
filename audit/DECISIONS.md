@@ -29,9 +29,44 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   - Q-L5: answered — `tools.rspack` merges Rspack config incl. `resolve.conditionNames`.
   - Q-3: answered — Java is the Android runtime; `android/*.kt` are stale scaffolds.
 
-## [D-2] Rust binding path (NAPI vs F1) — DEFERRED to M1 (S1)
+## [D-2] Rust binding path (NAPI vs F1) — RECORDED (M1)
 
-- **Status:** pending.
-- **Pre-committed fallback:** F1 = Rust C-ABI + generated ObjC `@objc` Lynx module /
-  Kotlin wrapper. Repo evidence already proves this matches the current transport, so
-  M1 can proceed on either branch without stalling.
+- **Question:** does the Rust core bind via the Lynx NAPI addon path or the F1 C-ABI
+  + generated ObjC/Java shim path?
+- **Evidence (autolink-codegen 0.6.0):**
+  - The NAPI path (`types/napi-native-module.d.ts`) generates a **user-owned**
+    `shared/nativeModule/<ModuleName>.cc` whose callback bodies are intentionally
+    left for the library author → hand-written C++.
+  - The platform path (`types/platform-native-module.d.ts`, or legacy
+    `types/**/*.d.ts`) generates Swift/ObjC/Java + TS facades only.
+  - `@lynx-js/primjs` NAPI subspec is pinned in the Podfile, so NAPI is technically
+    available, but its ownership model conflicts with prime directive 2.
+- **Decision:** **F1 wins.** The Lynx engine route uses generated ObjC/Java platform
+  modules (`autolink-codegen`) whose implementations are generated shims onto the
+  Rust C-ABI (`strata-ffi`). The Nitro route uses `nitrogen`-generated
+  C++/Swift/Kotlin over the same Rust cores. The NAPI addon route is rejected for
+  M1; **Q-L2 is off the critical path**.
+- **Impact:** "zero hand-written C++/ObjC" stays enforceable on both engines.
+
+## [D-3] Codegen type subset — RECORDED (M1)
+
+- **Evidence (measured, not asserted):**
+  - `@lynx-js/autolink-codegen@0.6.0` rejects string-literal unions in both platform
+    and NAPI typings (`Unsupported type … supports N-API wrapped value types and
+    unions with null`). It accepts primitives, arrays, typed arrays, `Record`/`Map`,
+    `Promise<T>`, named object interfaces, and `T | null`.
+  - `nitrogen@0.37.2` rejects **inline** unions (`Inline union types … are not
+    supported`); a **named alias** (`export type X = 'a' | 'b'`) works and generates
+    Swift `typealias` + Kotlin `enum class` + C++ `enum class`.
+- **Decision:**
+  - Authoring specs may use string-literal unions (they carry validation intent).
+  - `strata-codegen` emits Lynx typings with literal unions **widened to `string`**
+    (preserving `| null`), and emits Nitro specs with literal unions **hoisted to
+    named aliases** (`<Module><Method><Param>`, e.g. `HapticsImpactStyle`).
+  - Codegen validates the restricted subset with spanned diagnostics (no panics):
+    no generics, no optional methods, static identifier keys, declared return
+    types, `@thread` present, `@sync`/`@async` consistent with `Promise<T>`.
+- **Verified end-to-end:** haptics + secure-store specs → `strata-codegen` →
+  `lynx-autolink-codegen` (TS + iOS ObjC + Android Java) and `nitrogen@0.37.2`
+  (shared C++ + Swift + Kotlin), both exit 0.
+
