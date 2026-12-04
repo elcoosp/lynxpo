@@ -16,3 +16,4 @@ workspace = true
 
 [dependencies]
 aes-gcm = { version = "0.10", features = ["std"] }
+strata-ffi = { path = "../strata-ffi" }
