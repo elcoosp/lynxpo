@@ -1,0 +1,24 @@
+[package]
+name = "strata-codegen"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Strata spec compiler: one spec -> Lynx inputs, Nitro specs, Rust/JS glue."
+
+[[bin]]
+name = "strata-codegen"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+oxc_allocator = "0.161.0"
+oxc_ast = "0.161.0"
+oxc_parser = "0.161.0"
+oxc_span = "0.161.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.149"
