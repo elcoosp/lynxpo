@@ -188,3 +188,24 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Deferred:** secure-store glue (Keychain/Keystore shim) and Nitro
   Swift/Kotlin implementations (nitrogen protocol exists; they need the T1.5
   host for pods/Gradle registration) — recorded, not faked.
+
+## [D-9] Nitro Swift/Kotlin haptics glue — RECORDED (M1)
+
+- **Supersedes** the "[D-8] Deferred" note for Nitro glue; secure-store glue is
+  still deferred.
+- **Emitter:** haptics now also emits:
+  - `glue/nitro/HybridHapticsModule.swift` — `final class ... :
+    HybridHapticsModuleSpec`; UIKit generators for the two union params;
+    `Promise.resolved(withResult: true)` for `supportsHaptics`.
+  - `glue/nitro/HybridHapticsModule.kt` — `HybridHapticsModuleSpec` subclass;
+    `Vibrator`/`VibrationEffect`; `Promise.resolved(true)`.
+- **Compile evidence** (`pnpm check:glue`, all four shims):
+  - Swift: build a `NitroModules` stub module (`HybridObject`, `Promise`), then
+    `swiftc -typecheck -target arm64-apple-ios15.0-simulator` the stub
+    protocol/enums + generated glue → OK.
+  - Kotlin: `kotlinc -cp android-37.1/android.jar` against stub
+    `HybridObject`/`Promise`/spec/enums + generated glue → OK (deprecation
+    warnings for pre-API-26 vibrate only).
+- **Honest limit:** stubs mirror nitrogen's generated shapes, so this proves the
+  glue implements the contracts and uses the right platform APIs. Real
+  linkage/registration (pods, Gradle, `NitroModules`) still lands with T1.5.
