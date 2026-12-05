@@ -1,0 +1,4 @@
+module StrataSecureStore {
+  header "strata_secure_store.h"
+  export *
+}
