@@ -128,6 +128,18 @@ pub unsafe extern "C" fn strata_secure_store_open(
     }))
 }
 
+/// Free a buffer returned by [`strata_secure_store_seal`] or
+/// [`strata_secure_store_open`].
+///
+/// # Safety
+/// `buffer` must be null or an owned allocation produced by this crate and not
+/// freed already.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn strata_secure_store_buffer_free(buffer: StrataBuffer) {
+    // SAFETY: upheld by the caller contract.
+    unsafe { strata_ffi::strata_buffer_free(buffer) };
+}
+
 /// Smoke-test the boundary without passing buffers.
 #[unsafe(no_mangle)]
 pub extern "C" fn strata_secure_store_self_test() -> i32 {
