@@ -117,3 +117,27 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   route) and nitrogen Swift/Kotlin (Nitro route). Keep native smoke harnesses
   under `crates/strata-m-secure-store/native/`; promote the script to a gate once
   CI runners expose simulators/emulators (M1 G3 partial locally).
+
+## [D-6] T1.2 facade dual-build + M1 integration target — RECORDED (M1)
+
+- **Question:** how does one spec produce engine-selected facades without
+  runtime branching, and where do generated artifacts live during M1?
+- **Implemented:** `strata-codegen` now emits, per spec:
+  - `facade/lynx.ts` — typed wrapper over `NativeModules.<Pascal>Module`
+    (`export const <camel>: <Pascal>`); literal unions widen to `string`
+    (Lynx codegen has no enums), `T | null` preserved.
+  - `facade/nitro.ts` — `NitroModules.createHybridObject<<Pascal>Module>(
+    '<Pascal>Module')` typed by the generated `*.nitro.ts`.
+  - `facade/exports.json` — `exports["."]` keyed only by `strata:lynx` /
+    `strata:nitro`; **no `default` condition**, so an unconfigured bundler fails
+    loudly instead of silently picking an engine (invariant 6).
+- **Evidence:** CLI emits all three for `haptics` + `secure-store`; a strict
+  `tsc --noEmit` run (`strict`, `moduleResolution: Bundler`) against a stub
+  `react-native-nitro-modules` declaration typechecks both modules' generated
+  facades and Nitro specs (`TYPECHECK OK`).
+- **Decision (integration target):** keep M1 generated facades as codegen
+  output / spike fixtures. Do **not** overwrite the legacy
+  `packages/modules/*/src/index.ts` surface (`setItemAsync`/`getItemAsync`/…)
+  yet — that rename belongs to the M3 codemod + 843-test adaptation so the
+  scoreboard stays green. M1 exit evidence uses the generated artifacts
+  directly.
