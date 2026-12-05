@@ -82,6 +82,52 @@ function checkIos() {
     path.join(base, 'ios/src/generated'),
     path.join(base, 'glue/ios/HapticsModule.m'),
   ]);
+
+  write(
+    'nitro/NitroModules.swift',
+    'public protocol HybridObject: AnyObject {}\n' +
+      'public final class Promise<T> {\n' +
+      '  public init() {}\n' +
+      '  public static func resolved(withResult result: T) -> Promise<T> { Promise() }\n' +
+      '  public static func rejected(withError error: Error) -> Promise<T> { Promise() }\n' +
+      '}\n',
+  );
+  write(
+    'nitro/NitroStubs.swift',
+    'import NitroModules\n\n' +
+      'public enum HapticsImpactStyle { case light, medium, heavy, rigid, soft }\n' +
+      'public enum HapticsNotificationKind { case success, warning, error }\n\n' +
+      'public protocol HybridHapticsModuleSpec: HybridObject {\n' +
+      '  func impact(style: HapticsImpactStyle) throws\n' +
+      '  func notification(kind: HapticsNotificationKind) throws\n' +
+      '  func selection() throws\n' +
+      '  func supportsHaptics() throws -> Promise<Bool>\n' +
+      '}\n',
+  );
+  const modulePath = path.join(base, 'nitro');
+  run('swiftc', [
+    '-emit-module',
+    '-module-name',
+    'NitroModules',
+    '-emit-module-path',
+    path.join(modulePath, 'NitroModules.swiftmodule'),
+    '-target',
+    'arm64-apple-ios15.0-simulator',
+    '-sdk',
+    sdk,
+    path.join(modulePath, 'NitroModules.swift'),
+  ]);
+  run('swiftc', [
+    '-typecheck',
+    '-target',
+    'arm64-apple-ios15.0-simulator',
+    '-sdk',
+    sdk,
+    '-I',
+    modulePath,
+    path.join(modulePath, 'NitroStubs.swift'),
+    path.join(base, 'glue/nitro/HybridHapticsModule.swift'),
+  ]);
 }
 
 function checkAndroid() {
@@ -143,6 +189,62 @@ function checkAndroid() {
       'android/src/main/java/com/strata/haptics/generated/HapticsSpec.java',
     ),
     path.join(base, 'glue/android/com/strata/haptics/HapticsModule.java'),
+  ]);
+
+  let kotlinc;
+  try {
+    kotlinc = execFileSync('which', ['kotlinc'], { encoding: 'utf8' }).trim();
+  } catch {
+    console.log('kotlinc not found; skipping Nitro Kotlin glue check');
+    return;
+  }
+  write(
+    'knitro/com/margelo/nitro/core/HybridObject.kt',
+    'package com.margelo.nitro.core\nopen class HybridObject\n',
+  );
+  write(
+    'knitro/com/margelo/nitro/core/Promise.kt',
+    'package com.margelo.nitro.core\n' +
+      'class Promise<T> private constructor() {\n' +
+      '  companion object {\n' +
+      '    fun <T> resolved(result: T): Promise<T> = Promise()\n' +
+      '  }\n' +
+      '}\n',
+  );
+  write(
+    'knitro/com/margelo/nitro/strata/haptics/HapticsImpactStyle.kt',
+    'package com.margelo.nitro.strata.haptics\n' +
+      'enum class HapticsImpactStyle { LIGHT, MEDIUM, HEAVY, RIGID, SOFT }\n',
+  );
+  write(
+    'knitro/com/margelo/nitro/strata/haptics/HapticsNotificationKind.kt',
+    'package com.margelo.nitro.strata.haptics\n' +
+      'enum class HapticsNotificationKind { SUCCESS, WARNING, ERROR }\n',
+  );
+  write(
+    'knitro/com/margelo/nitro/strata/haptics/HybridHapticsModuleSpec.kt',
+    'package com.margelo.nitro.strata.haptics\n\n' +
+      'import com.margelo.nitro.core.HybridObject\n' +
+      'import com.margelo.nitro.core.Promise\n\n' +
+      'abstract class HybridHapticsModuleSpec : HybridObject() {\n' +
+      '  abstract fun impact(style: HapticsImpactStyle)\n' +
+      '  abstract fun notification(kind: HapticsNotificationKind)\n' +
+      '  abstract fun selection()\n' +
+      '  abstract fun supportsHaptics(): Promise<Boolean>\n' +
+      '}\n',
+  );
+  const kotlinStubs = readdirSync(path.join(base, 'knitro'), {
+    recursive: true,
+  })
+    .filter((name) => String(name).endsWith('.kt'))
+    .map((name) => path.join(base, 'knitro', String(name)));
+  run(kotlinc, [
+    '-cp',
+    jar,
+    '-d',
+    path.join(base, 'kout'),
+    ...kotlinStubs,
+    path.join(base, 'glue/nitro/HybridHapticsModule.kt'),
   ]);
 }
 
