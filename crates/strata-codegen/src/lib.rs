@@ -20,6 +20,8 @@ use oxc_parser::Parser;
 use oxc_span::{SourceType, Span};
 use serde::{Deserialize, Serialize};
 
+mod glue_secure_store;
+
 /// The platform set a module supports.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
@@ -488,7 +490,7 @@ pub struct Emitted {
 }
 
 impl Emitted {
-    fn push(&mut self, path: impl Into<String>, contents: impl Into<String>) {
+    pub(crate) fn push(&mut self, path: impl Into<String>, contents: impl Into<String>) {
         self.files.push((path.into(), contents.into()));
     }
 }
@@ -511,6 +513,7 @@ pub fn emit(spec: &ModuleSpec) -> Emitted {
     out.push("facade/nitro.ts", render_nitro_facade(spec, &base));
     out.push("facade/exports.json", render_facade_exports(spec));
     emit_haptics_glue(&mut out, spec);
+    glue_secure_store::emit(&mut out, spec);
     out.push(
         "spec.ir.json",
         serde_json::to_string_pretty(spec).unwrap_or_else(|_| "{}".to_string()) + "\n",
@@ -1165,14 +1168,58 @@ mod tests {
     }
 
     #[test]
-    fn secure_store_has_no_glue_yet() {
+    fn emits_secure_store_glue() {
         let spec = compile(SECURE).unwrap();
+        let emitted = emit(&spec);
+
+        let header = emitted_file(&emitted, "glue/ios/SecureStoreModule.h");
+        assert!(header.contains("@LynxNativeModule(\"SecureStoreModule\")"));
+        assert!(header.contains("<SecureStoreSpec>"));
+
+        let implementation = emitted_file(&emitted, "glue/ios/SecureStoreModule.m");
+        assert!(implementation.contains("strata_secure_store_seal"));
+        assert!(implementation.contains("SecItemAdd"));
+        assert!(implementation.contains("kSecAttrAccessibleAfterFirstUnlock"));
+
+        let swift = emitted_file(&emitted, "glue/nitro/HybridSecureStoreModule.swift");
+        assert!(swift.contains("import StrataSecureStore"));
+        assert!(swift.contains("func setItem(key: String, value: String) throws -> Promise<Void>"));
+        assert!(swift.contains("Promise<Void>.resolved(withResult: ())"));
+
+        let bridge = emitted_file(
+            &emitted,
+            "glue/android/com/strata/securestore/SecureStoreBridge.java",
+        );
+        assert!(bridge.contains("System.loadLibrary(\"strata_m_secure_store\")"));
+        assert!(bridge.contains("native byte[] seal"));
+
+        let store = emitted_file(
+            &emitted,
+            "glue/android/com/strata/securestore/SecureStoreStore.java",
+        );
+        assert!(store.contains("AndroidKeyStore"));
+        assert!(store.contains("SecureStoreBridge.seal"));
+
+        let module = emitted_file(
+            &emitted,
+            "glue/android/com/strata/securestore/SecureStoreModule.java",
+        );
+        assert!(module.contains("extends SecureStoreSpec"));
+
+        let kotlin = emitted_file(&emitted, "glue/nitro/HybridSecureStoreModule.kt");
+        assert!(kotlin.contains(": HybridSecureStoreModuleSpec()"));
+        assert!(kotlin.contains("Variant_NullType_String.Second(value)"));
+    }
+
+    #[test]
+    fn haptics_does_not_get_secure_store_glue() {
+        let spec = compile(HAPTICS).unwrap();
         let emitted = emit(&spec);
         assert!(
             !emitted
                 .files
                 .iter()
-                .any(|(path, _)| path.starts_with("glue/"))
+                .any(|(path, _)| path.contains("SecureStore"))
         );
     }
 
