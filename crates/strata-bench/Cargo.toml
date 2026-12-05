@@ -1,0 +1,20 @@
+[package]
+name = "strata-bench"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "M1 baseline bench harness for the Rust C-ABI boundary (T1.7)."
+
+[[bin]]
+name = "strata-bench"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+strata-ffi = { path = "../strata-ffi" }
+strata-m-secure-store = { path = "../strata-m-secure-store" }
