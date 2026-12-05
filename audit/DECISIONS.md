@@ -160,3 +160,31 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Decision:** Rust-side baseline is the M1 reference; JS↔native numbers and
   the main-hop counter are added when T1.5 host lands, under the same schema
   (`schema: 1`).
+
+## [D-8] T1.2 generated haptics shims (Lynx route) — RECORDED (M1)
+
+- **Emitter:** `strata-codegen` now emits, for the haptics spec only (template
+  is per-module until M2 generalizes it):
+  - `glue/ios/HapticsModule.h` — `@LynxNativeModule("HapticsModule")`,
+    `@interface HapticsModule : NSObject <HapticsSpec>`.
+  - `glue/ios/HapticsModule.m` — `methodLookup` + UIKit
+    `UIImpactFeedbackGenerator` / `UINotificationFeedbackGenerator` /
+    `UISelectionFeedbackGenerator` mapping from the spec's string unions.
+  - `glue/android/com/strata/haptics/HapticsModule.java` — extends the official
+    generated `HapticsSpec`, implements all abstract methods with
+    `Vibrator`/`VibrationEffect`.
+  Emitter refuses to fire unless the spec still has all four haptics methods, so
+  a spec edit cannot silently leave a mismatched shim.
+- **Facade fix:** Lynx facades now wrap `@async` methods in `Promise.resolve(...)`
+  so the declared `Promise<T>` contract holds even though the Lynx codegen
+  surface is synchronous.
+- **Compile evidence:** `scripts/check-glue.mjs` (alias `pnpm check:glue`) runs
+  spec → `strata-codegen` → official `lynx-autolink-codegen`, then:
+  - `clang -fsyntax-only -fobjc-arc -target arm64-apple-ios15.0-simulator`
+    against the iOS SDK + minimal `Lynx/LynxModule.h` stub → OK.
+  - `javac -source 8 -target 8` against the generated `HapticsSpec.java`,
+    Android platform jar, and minimal `LynxContextModule`/`LynxContext` stubs →
+    OK (implements every abstract method).
+- **Deferred:** secure-store glue (Keychain/Keystore shim) and Nitro
+  Swift/Kotlin implementations (nitrogen protocol exists; they need the T1.5
+  host for pods/Gradle registration) — recorded, not faked.
