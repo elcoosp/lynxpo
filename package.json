@@ -26,7 +26,8 @@
     "check:native:android": "packages/core/core-kt/gradlew -p packages/core/core-kt :lib:build --no-daemon -Dorg.gradle.jvmargs=\"-Xmx4g -XX:MaxMetaspaceSize=2g\" && packages/core/core-kt/gradlew -p scripts/native-android-check :lib:assembleDebug --no-daemon -Dorg.gradle.jvmargs=\"-Xmx4g -XX:MaxMetaspaceSize=2g\"",
     "check:native:ios": "pnpm host:bundle:copy && cd packages/playground/src/host && xcodebuild -workspace LynxpoHost.xcworkspace -scheme LynxpoHost -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build && node ../../../../scripts/verify-ios-build.mjs",
     "bench:baseline": "cargo run -p strata-bench --release -- --out bench/baseline.json",
-    "check:native:rust": "node scripts/check-native-rust.mjs"
+    "check:native:rust": "node scripts/check-native-rust.mjs",
+    "check:glue": "node scripts/check-glue.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
