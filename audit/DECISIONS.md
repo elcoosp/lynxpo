@@ -141,3 +141,22 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   yet — that rename belongs to the M3 codemod + 843-test adaptation so the
   scoreboard stays green. M1 exit evidence uses the generated artifacts
   directly.
+
+## [D-7] T1.7 bench baseline (Rust/C-ABI slice) — RECORDED (M1)
+
+- **Harness:** `crates/strata-bench` (`cargo run -p strata-bench --release --
+  --out bench/baseline.json`, aliased as `pnpm bench:baseline`). Warm-up then
+  timed loop; `black_box` prevents elision. No `.unwrap()`/panics in the binary.
+- **Metrics:** `empty_call` (FFI free of empty buffer), `ffi_self_test`,
+  `string_1kb_{seal,open}`, `buffer_1mb_{seal,open}` (through the C-ABI, incl.
+  buffer alloc/free), `core_{string_1kb,buffer_1mb}_seal` (direct Rust).
+  `main_hop` is emitted as `null` until the JS/Nitro host exists (T1.5) — not
+  faked.
+- **Baseline:** committed `bench/baseline.json` (macOS arm64, router machine):
+  empty 0.3 ns/op, self-test ~5.0 us, 1 KiB seal ~9.5 us, 1 MiB seal ~7.3 ms.
+  Numbers are machine-specific; the golden is for **relative regression on the
+  same runner**, not absolute claims. Engine/build metadata (`os`, `arch`) is in
+  the file; no timestamp, so regeneration is diff-stable.
+- **Decision:** Rust-side baseline is the M1 reference; JS↔native numbers and
+  the main-hop counter are added when T1.5 host lands, under the same schema
+  (`schema: 1`).
