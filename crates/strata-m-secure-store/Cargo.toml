@@ -17,3 +17,6 @@ workspace = true
 [dependencies]
 aes-gcm = { version = "0.10", features = ["std"] }
 strata-ffi = { path = "../strata-ffi" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.21"
