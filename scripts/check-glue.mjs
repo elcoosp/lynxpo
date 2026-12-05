@@ -1,11 +1,12 @@
 #!/usr/bin/env node
-// Compile proof for generated haptics shims (M1 T1.2):
-// spec -> strata-codegen -> official lynx-autolink-codegen -> ObjC/Java syntax.
+// Compile proof for generated native shims (M1 T1.2):
+// spec -> strata-codegen -> official lynx-autolink-codegen -> ObjC/Swift/Java/Kotlin.
 //
-// The shims target Lynx headers that only exist inside a host app, so this
-// script generates minimal protocol/class stubs and compiles against the real
-// iOS SDK and Android platform jar. It proves the generated glue implements the
-// official spec interfaces; it does not link a host.
+// The shims target Lynx/Nitro/android headers that only exist inside a host
+// app, so this script generates minimal protocol/class stubs and compiles
+// against the real iOS SDK, Android platform jar and the Rust C-ABI headers.
+// It proves the generated glue implements the official spec interfaces; it does
+// not link a host.
 //
 // Usage: node scripts/check-glue.mjs [--ios|--android]
 
@@ -33,59 +34,72 @@ function write(relative, contents) {
   writeFileSync(file, contents);
 }
 
-const generated = () =>
-  run('cargo', [
-    'run',
-    '-q',
-    '-p',
-    'strata-codegen',
-    '--',
-    'packages/modules/haptics/spec/haptics.spec.ts',
-    '--out',
-    base,
-  ]);
-const autolink = () =>
+function generate(spec, out) {
+  run('cargo', ['run', '-q', '-p', 'strata-codegen', '--', spec, '--out', out]);
   run(path.join(root, 'node_modules/.bin/lynx-autolink-codegen'), [
     '--root',
-    base,
+    out,
   ]);
+}
+
+const haptics = path.join(base, 'haptics');
+const secureStore = path.join(base, 'secure-store');
+const secureInclude = path.join(root, 'crates/strata-m-secure-store/include');
 
 function checkIos() {
   if (process.platform !== 'darwin') {
     throw new Error('iOS glue check requires macOS');
   }
+  const sdk = execFileSync(
+    'xcrun',
+    ['--sdk', 'iphonesimulator', '--show-sdk-path'],
+    { encoding: 'utf8' },
+  ).trim();
+  const target = 'arm64-apple-ios15.0-simulator';
+
   write(
     'stubs/Lynx/LynxModule.h',
     '#import <Foundation/Foundation.h>\n' +
       '@protocol LynxModule <NSObject>\n@end\n' +
       '#define LynxNativeModule(module_name) class LynxNativeModuleMarker;\n',
   );
-  const sdk = execFileSync(
-    'xcrun',
-    ['--sdk', 'iphonesimulator', '--show-sdk-path'],
-    {
-      encoding: 'utf8',
-    },
-  ).trim();
   run('clang', [
     '-fsyntax-only',
     '-fobjc-arc',
     '-target',
-    'arm64-apple-ios15.0-simulator',
+    target,
     '-isysroot',
     sdk,
     '-I',
     path.join(base, 'stubs'),
     '-I',
-    path.join(base, 'glue/ios'),
+    path.join(haptics, 'glue/ios'),
     '-I',
-    path.join(base, 'ios/src/generated'),
-    path.join(base, 'glue/ios/HapticsModule.m'),
+    path.join(haptics, 'ios/src/generated'),
+    path.join(haptics, 'glue/ios/HapticsModule.m'),
+  ]);
+  run('clang', [
+    '-fsyntax-only',
+    '-fobjc-arc',
+    '-target',
+    target,
+    '-isysroot',
+    sdk,
+    '-I',
+    path.join(base, 'stubs'),
+    '-I',
+    path.join(secureStore, 'glue/ios'),
+    '-I',
+    path.join(secureStore, 'ios/src/generated'),
+    '-I',
+    secureInclude,
+    path.join(secureStore, 'glue/ios/SecureStoreModule.m'),
   ]);
 
   write(
     'nitro/NitroModules.swift',
     'public protocol HybridObject: AnyObject {}\n' +
+      'public enum NullType { case null }\n' +
       'public final class Promise<T> {\n' +
       '  public init() {}\n' +
       '  public static func resolved(withResult result: T) -> Promise<T> { Promise() }\n' +
@@ -93,7 +107,7 @@ function checkIos() {
       '}\n',
   );
   write(
-    'nitro/NitroStubs.swift',
+    'nitro/NitroStubsHaptics.swift',
     'import NitroModules\n\n' +
       'public enum HapticsImpactStyle { case light, medium, heavy, rigid, soft }\n' +
       'public enum HapticsNotificationKind { case success, warning, error }\n\n' +
@@ -104,6 +118,20 @@ function checkIos() {
       '  func supportsHaptics() throws -> Promise<Bool>\n' +
       '}\n',
   );
+  write(
+    'nitro/NitroStubsSecureStore.swift',
+    'import NitroModules\n\n' +
+      'public enum Variant_NullType_String {\n' +
+      '  case first(NullType)\n' +
+      '  case second(String)\n' +
+      '}\n\n' +
+      'public protocol HybridSecureStoreModuleSpec: HybridObject {\n' +
+      '  func setItem(key: String, value: String) throws -> Promise<Void>\n' +
+      '  func getItem(key: String) throws -> Promise<Variant_NullType_String>\n' +
+      '  func deleteItem(key: String) throws -> Promise<Void>\n' +
+      '  func isAvailable() throws -> Promise<Bool>\n' +
+      '}\n',
+  );
   const modulePath = path.join(base, 'nitro');
   run('swiftc', [
     '-emit-module',
@@ -112,7 +140,7 @@ function checkIos() {
     '-emit-module-path',
     path.join(modulePath, 'NitroModules.swiftmodule'),
     '-target',
-    'arm64-apple-ios15.0-simulator',
+    target,
     '-sdk',
     sdk,
     path.join(modulePath, 'NitroModules.swift'),
@@ -120,13 +148,17 @@ function checkIos() {
   run('swiftc', [
     '-typecheck',
     '-target',
-    'arm64-apple-ios15.0-simulator',
+    target,
     '-sdk',
     sdk,
     '-I',
     modulePath,
-    path.join(modulePath, 'NitroStubs.swift'),
-    path.join(base, 'glue/nitro/HybridHapticsModule.swift'),
+    '-I',
+    secureInclude,
+    path.join(modulePath, 'NitroStubsHaptics.swift'),
+    path.join(modulePath, 'NitroStubsSecureStore.swift'),
+    path.join(haptics, 'glue/nitro/HybridHapticsModule.swift'),
+    path.join(secureStore, 'glue/nitro/HybridSecureStoreModule.swift'),
   ]);
 }
 
@@ -150,8 +182,9 @@ function checkAndroid() {
   write(
     'jstubs/com/lynx/tasm/behavior/LynxContext.java',
     'package com.lynx.tasm.behavior;\n' +
-      'public class LynxContext {\n' +
-      '  public Object getSystemService(String name) { return null; }\n' +
+      'public class LynxContext extends android.content.ContextWrapper {\n' +
+      '  public LynxContext() { super(null); }\n' +
+      '  @Override public Object getSystemService(String name) { return null; }\n' +
       '}\n',
   );
   write(
@@ -185,10 +218,26 @@ function checkAndroid() {
     path.join(base, 'jout'),
     ...javaSources,
     path.join(
-      base,
+      haptics,
       'android/src/main/java/com/strata/haptics/generated/HapticsSpec.java',
     ),
-    path.join(base, 'glue/android/com/strata/haptics/HapticsModule.java'),
+    path.join(haptics, 'glue/android/com/strata/haptics/HapticsModule.java'),
+    path.join(
+      secureStore,
+      'android/src/main/java/com/strata/securestore/generated/SecureStoreSpec.java',
+    ),
+    path.join(
+      secureStore,
+      'glue/android/com/strata/securestore/SecureStoreBridge.java',
+    ),
+    path.join(
+      secureStore,
+      'glue/android/com/strata/securestore/SecureStoreStore.java',
+    ),
+    path.join(
+      secureStore,
+      'glue/android/com/strata/securestore/SecureStoreModule.java',
+    ),
   ]);
 
   let kotlinc;
@@ -203,11 +252,16 @@ function checkAndroid() {
     'package com.margelo.nitro.core\nopen class HybridObject\n',
   );
   write(
+    'knitro/com/margelo/nitro/core/NullType.kt',
+    'package com.margelo.nitro.core\nenum class NullType { NULL }\n',
+  );
+  write(
     'knitro/com/margelo/nitro/core/Promise.kt',
     'package com.margelo.nitro.core\n' +
       'class Promise<T> private constructor() {\n' +
       '  companion object {\n' +
       '    fun <T> resolved(result: T): Promise<T> = Promise()\n' +
+      '    fun <T> rejected(error: Throwable): Promise<T> = Promise()\n' +
       '  }\n' +
       '}\n',
   );
@@ -233,6 +287,23 @@ function checkAndroid() {
       '  abstract fun supportsHaptics(): Promise<Boolean>\n' +
       '}\n',
   );
+  write(
+    'knitro/com/margelo/nitro/strata/secure_store/HybridSecureStoreModuleSpec.kt',
+    'package com.margelo.nitro.strata.secure_store\n\n' +
+      'import com.margelo.nitro.core.HybridObject\n' +
+      'import com.margelo.nitro.core.NullType\n' +
+      'import com.margelo.nitro.core.Promise\n\n' +
+      'sealed class Variant_NullType_String {\n' +
+      '  class First(val value: NullType) : Variant_NullType_String()\n' +
+      '  class Second(val value: String) : Variant_NullType_String()\n' +
+      '}\n\n' +
+      'abstract class HybridSecureStoreModuleSpec : HybridObject() {\n' +
+      '  abstract fun setItem(key: String, value: String): Promise<Unit>\n' +
+      '  abstract fun getItem(key: String): Promise<Variant_NullType_String>\n' +
+      '  abstract fun deleteItem(key: String): Promise<Unit>\n' +
+      '  abstract fun isAvailable(): Promise<Boolean>\n' +
+      '}\n',
+  );
   const kotlinStubs = readdirSync(path.join(base, 'knitro'), {
     recursive: true,
   })
@@ -240,16 +311,20 @@ function checkAndroid() {
     .map((name) => path.join(base, 'knitro', String(name)));
   run(kotlinc, [
     '-cp',
-    jar,
+    `${jar}:${path.join(base, 'jout')}`,
     '-d',
     path.join(base, 'kout'),
     ...kotlinStubs,
-    path.join(base, 'glue/nitro/HybridHapticsModule.kt'),
+    path.join(haptics, 'glue/nitro/HybridHapticsModule.kt'),
+    path.join(secureStore, 'glue/nitro/HybridSecureStoreModule.kt'),
   ]);
 }
 
-generated();
-autolink();
+generate('packages/modules/haptics/spec/haptics.spec.ts', haptics);
+generate(
+  'packages/modules/secure-store/spec/secure-store.spec.ts',
+  secureStore,
+);
 if (only.length === 0 || only.includes('--ios')) checkIos();
 if (only.length === 0 || only.includes('--android')) checkAndroid();
 console.log('\nGLUE COMPILE OK');
