@@ -92,3 +92,28 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   for M1 evidence).
 
 
+
+## [D-5] F1 shim proof: JNI + cbindgen/Swift glue — RECORDED (M1)
+
+- **Question:** do generated/idiomatic native bindings over the C-ABI run, not
+  just a raw C harness? Specifically Android JNI and iOS Swift via the cbindgen
+  header/module map.
+- **Evidence (local macOS, 2026-12-05):**
+  - `src/jni_bridge.rs` (`cfg(target_os = "android")`) exports
+    `Java_com_strata_securestore_SecureStoreBridge_{seal,open,selfTest}`; verified
+    with `llvm-nm -D` on the `aarch64-linux-android` cdylib.
+  - Java `SecureStoreBridge` + `Driver` compiled with `javac -source 8`, `d8
+    --min-api 24`, run on the arm64 emulator via
+    `CLASSPATH=… app_process /system/bin …` → `ALL PASS (jni)` (self-test,
+    seal/open roundtrip, wrong-key rejection).
+  - cbindgen 0.29.4 emits `include/strata_secure_store.h` + `module.modulemap`
+    (`module StrataSecureStore`). A Swift harness `import StrataSecureStore`
+    links the iOS-sim staticlib and runs via `xcrun simctl spawn` →
+    `ALL PASS (swift)`.
+  - Reproducible gate: `node scripts/check-native-rust.mjs [--ios|--android]`
+    builds, compiles, boots (if needed), and runs both; `--ios`/`--android`
+    select one. `jni` is an Android-only dependency (not built for iOS).
+- **Decision:** the C-ABI is a stable seam for both generated ObjC/Java (Lynx
+  route) and nitrogen Swift/Kotlin (Nitro route). Keep native smoke harnesses
+  under `crates/strata-m-secure-store/native/`; promote the script to a gate once
+  CI runners expose simulators/emulators (M1 G3 partial locally).
