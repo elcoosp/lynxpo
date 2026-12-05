@@ -209,3 +209,38 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Honest limit:** stubs mirror nitrogen's generated shapes, so this proves the
   glue implements the contracts and uses the right platform APIs. Real
   linkage/registration (pods, Gradle, `NitroModules`) still lands with T1.5.
+
+## [D-10] T1.2 generated secure-store shims (Lynx + Nitro) — RECORDED (M1)
+
+- **Supersedes** the "[D-8]/[D-9] Deferred" note for secure-store glue.
+- **Boundary split:** the Rust core (`strata-m-secure-store`) owns the AES-GCM
+  envelope; generated OS shims own custody only. iOS uses the Keychain for both
+  the 32-byte master key and sealed items (AAD = item key). Android wraps the
+  master key with an Android Keystore AES-GCM key and stores sealed items in
+  private `SharedPreferences`. Both call the existing boundary: C-ABI
+  `strata_secure_store_{seal,open}` on iOS, JNI
+  `SecureStoreBridge.{seal,open}` on Android.
+- **Emitter:** `strata-codegen` now also emits, gated on all four secure-store
+  methods:
+  - `glue/ios/SecureStoreModule.h/.m`
+  - `glue/android/com/strata/securestore/SecureStoreBridge.java` (JNI decls)
+  - `glue/android/com/strata/securestore/SecureStoreStore.java` (Keystore +
+    prefs custody, shared by the Lynx and Nitro shims)
+  - `glue/android/com/strata/securestore/SecureStoreModule.java`
+  - `glue/nitro/HybridSecureStoreModule.swift/.kt`
+- **Compile evidence:** `pnpm check:glue` now generates both specs into separate
+  roots (they share `types/index.d.ts` names) and compiles:
+  - ObjC against the real cbindgen header/module map
+    (`crates/strata-m-secure-store/include`) plus Security.framework → OK.
+  - Swift `-typecheck` importing the real `StrataSecureStore` C module and a
+    Nitro stub with `Variant_NullType_String`/`NullType` → OK.
+  - `javac` the official `SecureStoreSpec` + all three generated Java shims →
+    OK; `kotlinc` the Nitro shim against the compiled Java classes + android.jar
+    → OK.
+- **Why shared Java custody class:** avoids duplicated Keystore logic between
+  the Lynx (`SecureStoreModule`) and Nitro (`HybridSecureStoreModule`) routes.
+  JNI symbols force the `com.strata.securestore.SecureStoreBridge` name, so
+  Kotlin delegates to the same package-private `SecureStoreStore`.
+- **Honest limit:** compile/type proof only. Real Keychain/Keystore runtime
+  linkage and host registration (pods/Gradle, T1.5) remain pending, as does an
+  on-device secure-store round-trip test.
