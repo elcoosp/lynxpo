@@ -15,6 +15,8 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 pub mod ffi;
+#[cfg(target_os = "android")]
+pub mod jni_bridge;
 
 use aes_gcm::aead::{Aead, AeadCore, OsRng};
 use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
