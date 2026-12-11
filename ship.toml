@@ -1,0 +1,52 @@
+# Strata milestone delivery record (see docs/STRATA_PLAN.md §10.3 template).
+# Gates were executed locally in this session; CI-only gates (device builds,
+# screenshot diffs, release artifacts) are listed as pending, not claimed.
+
+[milestone]
+id = "M8"
+title = "Expo-coverage expansion + 1.0 launch staging"
+status = "local-complete"
+
+[scoreboard]
+tests = 1653
+test_files = 159
+packages = 75
+golden_modules = 82
+engines = ["4.2.0", "nitro-0.37.2"]
+
+[gates]
+build = "pass (68 tasks)"
+typecheck = "pass (68 projects)"
+tests = "pass"
+codegen = "pass (75 spec modules up to date)"
+prebuild = "pass"
+routes = "pass"
+go = "pass"
+doctor = "pass (6/6)"
+types = "pass"
+glue = "pass"
+biome = "pass"
+coverage = "pass (90.1/92/87.5/89.7 vs 80/80/80/80 thresholds)"
+
+[decisions]
+range = "D-22..D-71"
+file = "audit/DECISIONS.md"
+
+[publish]
+train = "staged (.changeset/release-readiness-bindings.md)"
+executed = false
+note = "@strata/react returns npm 404 (no such package yet); scope ownership itself is unverified and publishing needs owner credentials — deliberately not executed here."
+
+[deferred]
+items = [
+  "native shim wiring + com.strata.* namespace cutover (all milestones)",
+  "host-view rendering templates for camera/gl/dom/video beyond skeletons (M4)",
+  "screenshot-diff parity gate (CI simulators)",
+  "strata.config.ts valibot layer + cargo-ndk CI orchestration (M5)",
+  "Strata Go full Xcode/Gradle projects, release artifacts, QR dev-server, in-app bench (M7)",
+  "Expo gaps not yet ported: Maps, Widgets, AppIntents (heavy native surfaces)",
+]
+
+[virality]
+narrative = "one spec -> Lynx + Nitro; zero hand-written C++; Rust cores; measured zero UI-thread cost"
+demo_zip = "pending Strata Go executable shell (M7 remainder)"

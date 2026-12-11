@@ -1,6 +1,12 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "globalPassThroughEnv": ["ANDROID_HOME", "ANDROID_SDK_ROOT", "STRATA_AVD"],
+  "globalPassThroughEnv": [
+    "ANDROID_HOME",
+    "ANDROID_SDK_ROOT",
+    "STRATA_AVD",
+    "STRATA_ANDROID_ABI",
+    "STRATA_IOS_SIMULATOR"
+  ],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],

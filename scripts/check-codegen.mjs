@@ -177,6 +177,29 @@ async function run() {
 await run();
 fs.rmSync(tmpRoot, { recursive: true, force: true });
 
+try {
+  await execFileAsync(
+    'cargo',
+    [
+      'run',
+      '-q',
+      '-p',
+      'strata-codegen',
+      '--',
+      'generate',
+      '--all',
+      '--out',
+      'crates/strata-codegen/tests/golden',
+      '--check',
+    ],
+    { cwd: root, maxBuffer: 10 * 1024 * 1024 },
+  );
+} catch (error) {
+  failures.push(
+    `strata-codegen v1 golden drift\n${error.stderr || error.message}`,
+  );
+}
+
 if (failures.length > 0) {
   console.error(
     `check-codegen: ${failures.length} issue(s) across ${modules.length} module(s)`,

@@ -56,7 +56,13 @@
       }
     },
     {
-      "includes": ["packages/modules/*/src/**", "packages/modules/*/types/**"],
+      "includes": [
+        "packages/modules/*/src/**",
+        "packages/modules/*/types/**",
+        "packages/modules/*/facade/**",
+        "packages/modules/*/contract/**",
+        "packages/modules/*/demo/**"
+      ],
       "linter": {
         "rules": {
           "suspicious": {
@@ -64,9 +70,79 @@
           }
         }
       }
+    },
+    {
+      "includes": [
+        "packages/modules/*/facade/**",
+        "packages/modules/*/contract/**",
+        "packages/modules/*/demo/**",
+        "packages/modules/*/nitro/**",
+        "packages/modules/*/docs/**",
+        "packages/modules/*/spec.ir.json",
+        "packages/modules/*/lynx.lib.json",
+        "packages/modules/*/nitro.json"
+      ],
+      "formatter": {
+        "enabled": false
+      },
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "packages/playground/views/*/facade/**",
+        "packages/playground/views/*/demo/**",
+        "packages/playground/views/*/nitro/**",
+        "packages/playground/views/*/types/**",
+        "packages/playground/views/*/spec.ir.json",
+        "packages/playground/views/*/lynx.lib.json",
+        "packages/playground/views/*/nitro.json",
+        "packages/playground/views/*/docs/**",
+        "packages/playground/views/*/view/**"
+      ],
+      "formatter": {
+        "enabled": false
+      },
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off",
+            "noEmptyInterface": "off"
+          },
+          "correctness": {
+            "noUnusedVariables": "off"
+          }
+        }
+      },
+      "assist": {
+        "actions": {
+          "source": {
+            "organizeImports": "off"
+          }
+        }
+      }
     }
   ],
   "files": {
-    "includes": ["**", "!**/.changeset", "!**/generated", "!**/dist", "!audit"]
+    "includes": [
+      "**",
+      "!**/.changeset",
+      "!**/generated",
+      "!**/dist",
+      "!crates/strata-codegen/tests/golden",
+      "!audit",
+      "!apps/nitro-host/ios",
+      "!apps/docs",
+      "!apps/nitro-host/android",
+      "!packages/strata-nitro-*/ios",
+      "!packages/strata-nitro-*/android",
+      "!packages/strata-nitro-*/nitro",
+      "!packages/strata-nitro-*/nitro.json"
+    ]
   }
 }

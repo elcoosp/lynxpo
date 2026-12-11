@@ -1,0 +1,5 @@
+{
+  "$comment": "strata-prebuild emission switches (consumed by crates/strata-prebuild). A future strata.config.ts (valibot-validated) compiles down to this JSON machine layer.",
+  "ios": true,
+  "android": true
+}

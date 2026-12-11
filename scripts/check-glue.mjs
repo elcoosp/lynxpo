@@ -126,10 +126,11 @@ function checkIos() {
       '  case second(String)\n' +
       '}\n\n' +
       'public protocol HybridSecureStoreModuleSpec: HybridObject {\n' +
-      '  func setItem(key: String, value: String) throws -> Promise<Void>\n' +
-      '  func getItem(key: String) throws -> Promise<Variant_NullType_String>\n' +
-      '  func deleteItem(key: String) throws -> Promise<Void>\n' +
-      '  func isAvailable() throws -> Promise<Bool>\n' +
+      '  func isAvailable() throws -> Bool\n' +
+      '  func setItemAsync(key: String, value: String) throws -> Promise<Void>\n' +
+      '  func getItemAsync(key: String) throws -> Promise<Variant_NullType_String>\n' +
+      '  func deleteItemAsync(key: String) throws -> Promise<Void>\n' +
+      '  func isAvailableAsync() throws -> Promise<Bool>\n' +
       '}\n',
   );
   const modulePath = path.join(base, 'nitro');
@@ -219,12 +220,12 @@ function checkAndroid() {
     ...javaSources,
     path.join(
       haptics,
-      'android/src/main/java/com/strata/haptics/generated/HapticsSpec.java',
+      'android/src/main/java/com/strata/haptics/generated/HapticsModuleSpec.java',
     ),
     path.join(haptics, 'glue/android/com/strata/haptics/HapticsModule.java'),
     path.join(
       secureStore,
-      'android/src/main/java/com/strata/securestore/generated/SecureStoreSpec.java',
+      'android/src/main/java/com/lynxpo/securestore/generated/SecureStoreModuleSpec.java',
     ),
     path.join(
       secureStore,
@@ -254,6 +255,12 @@ function checkAndroid() {
   write(
     'knitro/com/margelo/nitro/core/NullType.kt',
     'package com.margelo.nitro.core\nenum class NullType { NULL }\n',
+  );
+  write(
+    'knitro/com/margelo/nitro/NitroModules.kt',
+    'package com.margelo.nitro\n' +
+      'import android.content.Context\n' +
+      'object NitroModules { var applicationContext: Context? = null }\n',
   );
   write(
     'knitro/com/margelo/nitro/core/Promise.kt',
@@ -298,10 +305,11 @@ function checkAndroid() {
       '  class Second(val value: String) : Variant_NullType_String()\n' +
       '}\n\n' +
       'abstract class HybridSecureStoreModuleSpec : HybridObject() {\n' +
-      '  abstract fun setItem(key: String, value: String): Promise<Unit>\n' +
-      '  abstract fun getItem(key: String): Promise<Variant_NullType_String>\n' +
-      '  abstract fun deleteItem(key: String): Promise<Unit>\n' +
-      '  abstract fun isAvailable(): Promise<Boolean>\n' +
+      '  abstract fun isAvailable(): Boolean\n' +
+      '  abstract fun setItemAsync(key: String, value: String): Promise<Unit>\n' +
+      '  abstract fun getItemAsync(key: String): Promise<Variant_NullType_String>\n' +
+      '  abstract fun deleteItemAsync(key: String): Promise<Unit>\n' +
+      '  abstract fun isAvailableAsync(): Promise<Boolean>\n' +
       '}\n',
   );
   const kotlinStubs = readdirSync(path.join(base, 'knitro'), {
