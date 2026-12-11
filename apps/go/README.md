@@ -47,10 +47,11 @@ pnpm doctor
 
 ## Status / honesty
 
-This baseline is the M7 seed: generated configuration + inventory,
-drift-gated in `pnpm doctor`. Full Xcode/Gradle projects, release
-artifacts (CI-built iOS-sim `.app` / Android `.apk`), dev-server QR
-for both engines, in-app bench harness, and FFI panic telemetry are
-the M7 integration steps and are **not** claimed by this skeleton.
+Verified locally: `gradlew :app:assembleDebug` builds
+`app-debug.apk`; Swift sources pass `swiftc -typecheck` against the
+iOS 26.4 simulator SDK. Still deferred (not claimed): a full Xcode
+project (SPM-first per D-5; no simulator runtime in this
+environment to build against), CI release artifacts, dev-server QR
+for both engines, in-app bench harness, and FFI panic telemetry.
 Build the legacy shells today via `pnpm host:ios` (Lynx) and
 `pnpm host:nitro:ios` / `pnpm host:nitro:android` (Nitro).
