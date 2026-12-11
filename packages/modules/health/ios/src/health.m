@@ -8,9 +8,9 @@
 
 
 
-- (BOOL)isAvailableAsync {
+- (id)isAvailableAsync {
   // HealthKit is unavailable in the LynxPo simulator showcase.
-  return NO;
+  return @NO;
 }
 
 - (id)permissionsAsync {

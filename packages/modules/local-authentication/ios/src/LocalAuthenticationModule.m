@@ -105,7 +105,7 @@
   }
 }
 
-- (void)authenticateAsync:(NSString *)prompt cb:(id)cb {
+- (id)authenticateAsync:(NSString *)prompt {
   LAContext *context = [self freshContext];
   NSString *reason = (prompt.length > 0) ? prompt : @"Authenticate";
   [context evaluatePolicy:LAPolicyDeviceOwnerAuthenticationWithBiometrics
@@ -119,8 +119,9 @@
                           result[@"error"] = authError.localizedDescription ?: @"Authentication failed";
                           result[@"warning"] = @"";
                         }
-                        if (cb) ((LynxCallbackBlock)cb)(result);
+                        (void)result; // async reply cannot return synchronously (pending integration)
                       }];
+  return @{ @"success" : @NO, @"error" : @"Interactive authentication result delivery is asynchronous (pending native integration).", @"warning" : @"" };
 }
 
 
@@ -128,7 +129,7 @@
 
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
-    @"authenticateAsync" : NSStringFromSelector(@selector(authenticateAsync:cb:)),
+    @"authenticateAsync" : NSStringFromSelector(@selector(authenticateAsync:)),
     @"getEnrolledLevel" : NSStringFromSelector(@selector(getEnrolledLevel)),
     @"getEnrolledLevelAsync" : NSStringFromSelector(@selector(getEnrolledLevelAsync)),
     @"hasHardware" : NSStringFromSelector(@selector(hasHardware)),

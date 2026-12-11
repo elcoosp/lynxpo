@@ -11,8 +11,8 @@
   NSDictionary *i = [d objectForKey:@"lynxpo_share_intent"];
   return i ?: [NSNull null];
 }
-- (id)hasIntentAsync { return @NO; }
-- (void)addListener:(NSString *)event { /* registered; delivered via NSUserDefaults bridge */ }
+- (BOOL)hasIntentAsync { return NO; }
+- (id)addListener:(NSString *)event { (void)event; return nil; }
 
     #pragma mark - LynxModule protocol
 

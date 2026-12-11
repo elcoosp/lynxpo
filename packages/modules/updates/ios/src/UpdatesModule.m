@@ -18,7 +18,7 @@
   return @{ @"isNew": @NO, @"manifest": [NSNull null], @"error": [NSNull null] };
 }
 - (id)isUpdateAvailableAsync { return @NO; }
-- (void)reloadAsync { /* no-op: host reloads via its own mechanism */ }
+- (id)reloadAsync { return nil; } /* no-op: host reloads via its own mechanism */
 
     #pragma mark - LynxModule protocol
 

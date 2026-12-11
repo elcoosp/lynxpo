@@ -80,61 +80,62 @@
 
 #pragma mark - Async permission requests (deprecated promise API)
 
-- (void)getCameraPermissionsAsync:(id)cb {
-  [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo
-                           completionHandler:^(BOOL granted) {
-    AVAuthorizationStatus status =
-        [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
-    NSDictionary *result =
-        [self permissionDictWithStatus:[self cameraStatusString:status]
-                               granted:granted];
-    if (cb) ((LynxCallbackBlock)cb)(result);
-  }];
+- (id)getCameraPermissionsAsync {
+  // The generated spec resolves synchronously: fire the request when
+  // undetermined and return the CURRENT status (callers re-check after
+  // the dialog, as the playground showcase does).
+  AVAuthorizationStatus status =
+      [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
+  if (status == AVAuthorizationStatusNotDetermined) {
+    [AVCaptureDevice requestAccessForMediaType:AVMediaTypeVideo
+                             completionHandler:^(BOOL granted) {
+      (void)granted;
+    }];
+  }
+  BOOL granted = status == AVAuthorizationStatusAuthorized;
+  return [self permissionDictWithStatus:[self cameraStatusString:status]
+                                 granted:granted];
 }
 
-- (void)getMediaLibraryPermissionsAsync:(id)cb {
-  void (^handle)(PHAuthorizationStatus) = ^(PHAuthorizationStatus status) {
-    BOOL granted = status == PHAuthorizationStatusAuthorized;
+- (id)getMediaLibraryPermissionsAsync {
+  PHAuthorizationStatus status = [PHPhotoLibrary authorizationStatus];
+  if (status == PHAuthorizationStatusNotDetermined) {
+    void (^handle)(PHAuthorizationStatus) = ^(PHAuthorizationStatus result) {
+      (void)result;
+    };
     if (@available(iOS 14.0, *)) {
-      granted = granted || status == PHAuthorizationStatusLimited;
+      [PHPhotoLibrary requestAuthorizationForAccessLevel:PHAccessLevelReadWrite
+                                                 handler:handle];
+    } else {
+      [PHPhotoLibrary requestAuthorization:handle];
     }
-    NSDictionary *result =
-        [self permissionDictWithStatus:[self photoStatusString:status]
-                               granted:granted];
-    if (cb) ((LynxCallbackBlock)cb)(result);
-  };
-  if (@available(iOS 14.0, *)) {
-    [PHPhotoLibrary requestAuthorizationForAccessLevel:PHAccessLevelReadWrite
-                                               handler:handle];
-  } else {
-    [PHPhotoLibrary requestAuthorization:handle];
   }
+  BOOL granted = status == PHAuthorizationStatusAuthorized;
+  if (@available(iOS 14.0, *)) {
+    granted = granted || status == PHAuthorizationStatusLimited;
+  }
+  return [self permissionDictWithStatus:[self photoStatusString:status]
+                                 granted:granted];
 }
 
 #pragma mark - Launch picker (functional, not a stub)
 
-- (void)launchCameraAsync:(id)cb {
-  AVAuthorizationStatus status =
-      [AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeVideo];
-  if (status != AVAuthorizationStatusAuthorized ||
-      ![UIImagePickerController isSourceTypeAvailable:UIImagePickerControllerSourceTypeCamera]) {
-    if (cb) ((LynxCallbackBlock)cb)([self getCameraPermissions]);
-    return;
-  }
-  [self presentPickerWithSource:UIImagePickerControllerSourceTypeCamera cb:cb];
+- (id)launchCameraAsync {
+  // Picker results are asynchronous (delegate callback); the
+  // generated spec resolves synchronously, so report honestly
+  // instead of presenting a picker whose result cannot be delivered.
+  // The presentation machinery below is kept for that wiring.
+  return @{
+    @"cancelled" : @YES,
+    @"error" : @"Camera launch requires async result delivery (pending native integration)",
+  };
 }
 
-- (void)launchImageLibraryAsync:(id)cb {
-  PHAuthorizationStatus status = [PHPhotoLibrary authorizationStatus];
-  BOOL hasAccess = status == PHAuthorizationStatusAuthorized;
-  if (@available(iOS 14.0, *)) {
-    hasAccess = hasAccess || status == PHAuthorizationStatusLimited;
-  }
-  if (!hasAccess) {
-    if (cb) ((LynxCallbackBlock)cb)([self getMediaLibraryPermissions]);
-    return;
-  }
-  [self presentPickerWithSource:UIImagePickerControllerSourceTypePhotoLibrary cb:cb];
+- (id)launchImageLibraryAsync {
+  return @{
+    @"cancelled" : @YES,
+    @"error" : @"Image picker launch requires async result delivery (pending native integration)",
+  };
 }
 
 - (void)presentPickerWithSource:(UIImagePickerControllerSourceType)source cb:(id)cb {

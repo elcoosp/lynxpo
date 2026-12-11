@@ -7,42 +7,42 @@
 
 @implementation HapticsModule
 
-- (id)impactAsync:(double)style {
+- (void)impact:(NSString *)style {
   @try {
     UIImpactFeedbackStyle s = UIImpactFeedbackStyleLight;
-    if (style == 1) s = UIImpactFeedbackStyleMedium;
-    else if (style == 2) s = UIImpactFeedbackStyleHeavy;
-    else if (style == 3) s = UIImpactFeedbackStyleRigid;
-    else if (style == 4) s = UIImpactFeedbackStyleSoft;
+    if ([style isEqualToString:@"medium"]) s = UIImpactFeedbackStyleMedium;
+    else if ([style isEqualToString:@"heavy"]) s = UIImpactFeedbackStyleHeavy;
+    else if ([style isEqualToString:@"rigid"]) s = UIImpactFeedbackStyleRigid;
+    else if ([style isEqualToString:@"soft"]) s = UIImpactFeedbackStyleSoft;
     UIImpactFeedbackGenerator *gen = [[UIImpactFeedbackGenerator alloc] initWithStyle:s];
     [gen impactOccurred];
-    return nil;
   } @catch (NSException *e) {
-    return nil;
   }
 }
 
-- (id)notificationAsync:(double)type {
+- (void)notification:(NSString *)kind {
   @try {
     UINotificationFeedbackType t = UINotificationFeedbackTypeSuccess;
-    if (type == 1) t = UINotificationFeedbackTypeWarning;
-    else if (type == 2) t = UINotificationFeedbackTypeError;
+    if ([kind isEqualToString:@"warning"]) t = UINotificationFeedbackTypeWarning;
+    else if ([kind isEqualToString:@"error"]) t = UINotificationFeedbackTypeError;
     UINotificationFeedbackGenerator *gen = [[UINotificationFeedbackGenerator alloc] init];
     [gen notificationOccurred:t];
-    return nil;
   } @catch (NSException *e) {
-    return nil;
   }
 }
 
-- (id)selectionAsync {
+- (void)selection {
   @try {
     UISelectionFeedbackGenerator *gen = [[UISelectionFeedbackGenerator alloc] init];
     [gen selectionChanged];
-    return nil;
   } @catch (NSException *e) {
-    return nil;
   }
+}
+
+- (id)supportsHaptics {
+  // Feedback generators exist since iOS 10; the deployment target is
+  // iOS 12+, so haptics are always available where this module loads.
+  return @YES;
 }
 
 
@@ -50,9 +50,10 @@
 
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
-    @"impactAsync" : NSStringFromSelector(@selector(impactAsync)),
-    @"notificationAsync" : NSStringFromSelector(@selector(notificationAsync)),
-    @"selectionAsync" : NSStringFromSelector(@selector(selectionAsync)),
+    @"impact" : NSStringFromSelector(@selector(impact:)),
+    @"notification" : NSStringFromSelector(@selector(notification:)),
+    @"selection" : NSStringFromSelector(@selector(selection)),
+    @"supportsHaptics" : NSStringFromSelector(@selector(supportsHaptics)),
   };
 }
 @end

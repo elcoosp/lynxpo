@@ -9,8 +9,8 @@
 
 @implementation StandardWebCrypto
 
-- (BOOL)isAvailableAsync {
-  return YES;
+- (id)isAvailableAsync {
+  return @YES;
 }
 
 - (NSString *)randomBytesAsync:(NSString *)length {

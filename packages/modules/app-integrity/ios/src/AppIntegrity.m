@@ -16,30 +16,22 @@
   return available;
 }
 
-- (void)integrityTokenAsync:(NSString *)options cb:(id)cb {
-  if (@available(iOS 14.0, *)) {
-    if ([DCDevice.currentDevice isSupported]) {
-      [DCDevice.currentDevice generateTokenWithCompletionHandler:^(NSData * _Nullable token, NSError * _Nullable error) {
-        NSMutableDictionary *r = [NSMutableDictionary dictionary];
-        r[@"available"] = @(YES);
-        r[@"source"] = @"DeviceCheck";
-        if (error) {
-          r[@"token"] = @(NO);
-          r[@"error"] = error.localizedDescription;
-        } else {
-          NSString *b64 = [token base64EncodedStringWithOptions:0];
-          r[@"token"] = b64 ?: @"";
-        }
-        if (cb) ((LynxCallbackBlock)cb)(r);
-      }];
-      return;
-    }
-  }
+- (id)integrityTokenAsync:(NSString *)options {
+  // DeviceCheck token generation is asynchronous (completion handler);
+  // the generated spec returns synchronously, so report support
+  // honestly instead of pretending a token was minted.
   NSMutableDictionary *result = [NSMutableDictionary dictionary];
-  result[@"available"] = @(NO);
-  result[@"error"] = @"DeviceCheck is not supported on this device/iOS version.";
+  BOOL supported = NO;
+  if (@available(iOS 14.0, *)) {
+    supported = [DCDevice.currentDevice isSupported];
+  }
+  result[@"available"] = @(supported);
+  result[@"token"] = @(NO);
   result[@"source"] = @"DeviceCheck";
-  if (cb) ((LynxCallbackBlock)cb)(result);
+  result[@"error"] = supported
+      ? @"DeviceCheck token delivery is asynchronous (pending native integration)."
+      : @"DeviceCheck is not supported on this device/iOS version.";
+  return result;
 }
 
 - (id)codeHashAsync {
@@ -56,7 +48,7 @@
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
     @"codeHashAsync" : NSStringFromSelector(@selector(codeHashAsync)),
-    @"integrityTokenAsync" : NSStringFromSelector(@selector(integrityTokenAsync:cb:)),
+    @"integrityTokenAsync" : NSStringFromSelector(@selector(integrityTokenAsync:)),
     @"isAvailableAsync" : NSStringFromSelector(@selector(isAvailableAsync)),
   };
 }

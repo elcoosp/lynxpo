@@ -21,38 +21,22 @@
   return available;
 }
 
-- (void)credentialAsync:(NSString *)options cb:(id)cb {
-  if (@available(iOS 13.0, *)) {
-    self.pendingCb = (LynxCallbackBlock)cb;
-    ASAuthorizationAppleIDProvider *provider = [[ASAuthorizationAppleIDProvider alloc] init];
-    ASAuthorizationAppleIDRequest *request = [provider createRequest];
-    request.requestedScopes = @[ASAuthorizationScopeFullName, ASAuthorizationScopeEmail];
-    ASAuthorizationController *controller =
-        [[ASAuthorizationController alloc] initWithAuthorizationRequests:@[request]];
-    controller.delegate = self;
-    controller.presentationContextProvider = self;
-    [controller performRequests];
-    return;
-  }
+- (id)credentialAsync:(NSString *)options {
+  // The authorization flow is asynchronous (delegate callback); the
+  // generated spec returns synchronously, so report honestly instead
+  // of starting a flow whose result cannot be delivered.
   NSMutableDictionary *result = [NSMutableDictionary dictionary];
   result[@"available"] = @(NO);
-  result[@"error"] = @"Sign in with Apple requires iOS 13+.";
-  if (cb) ((LynxCallbackBlock)cb)(result);
+  result[@"error"] = @"Sign in with Apple result delivery is asynchronous (pending native integration).";
+  result[@"source"] = @"AuthenticationServices";
+  return result;
 }
 
-- (void)credentialStateAsync:(NSString *)user cb:(id)cb {
-  if (@available(iOS 13.0, *)) {
-    ASAuthorizationAppleIDProvider *provider = [[ASAuthorizationAppleIDProvider alloc] init];
-    [provider getCredentialStateForUserID:user completion:^(ASAuthorizationAppleIDProviderCredentialState state, NSError * _Nullable error) {
-      NSString *stateStr = @"unknown";
-      if (state == ASAuthorizationAppleIDProviderCredentialAuthorized) stateStr = @"authorized";
-      else if (state == ASAuthorizationAppleIDProviderCredentialRevoked) stateStr = @"revoked";
-      else if (state == ASAuthorizationAppleIDProviderCredentialNotFound) stateStr = @"notFound";
-      if (cb) ((LynxCallbackBlock)cb)(stateStr);
-    }];
-    return;
-  }
-  if (cb) ((LynxCallbackBlock)cb)(@"unsupported");
+- (id)credentialStateAsync:(NSString *)user {
+  (void)user;
+  // Credential-state lookup is asynchronous (completion handler); the
+  // synchronous generated spec cannot await it (pending integration).
+  return @"unsupported";
 }
 
 #pragma mark - ASAuthorizationControllerDelegate
@@ -97,8 +81,8 @@
 
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
-    @"credentialAsync" : NSStringFromSelector(@selector(credentialAsync:cb:)),
-    @"credentialStateAsync" : NSStringFromSelector(@selector(credentialStateAsync:cb:)),
+    @"credentialAsync" : NSStringFromSelector(@selector(credentialAsync:)),
+    @"credentialStateAsync" : NSStringFromSelector(@selector(credentialStateAsync:)),
     @"isAvailableAsync" : NSStringFromSelector(@selector(isAvailableAsync)),
   };
 }

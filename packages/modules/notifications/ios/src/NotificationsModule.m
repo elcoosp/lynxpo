@@ -57,8 +57,8 @@
   return YES;
 }
 
-- (double)badgeCountAsync {
-  return [UIApplication sharedApplication].applicationIconBadgeNumber;
+- (id)badgeCountAsync {
+  return @([UIApplication sharedApplication].applicationIconBadgeNumber);
 }
 
 - (id)devicePushTokenAsync {

@@ -6,9 +6,19 @@
 
 @implementation ImageManipulator
 
-- (BOOL)isAvailableAsync:(NSString *)uri {
+- (id)isAvailableAsync:(NSString *)uri {
   (void)uri;
-  return NO;
+  return @NO;
+}
+
+- (id)manipulateAsync:(NSString *)uri actions:(NSString *)actions saveOptions:(NSString *)saveOptions {
+  (void)uri;
+  (void)actions;
+  (void)saveOptions;
+  return @{
+    @"available" : @NO,
+    @"error" : @"Image manipulation requires native integration (pending).",
+  };
 }
 
 
@@ -16,7 +26,8 @@
 
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
-    @"isAvailableAsync" : NSStringFromSelector(@selector(isAvailableAsync)),
+    @"isAvailableAsync" : NSStringFromSelector(@selector(isAvailableAsync:)),
+    @"manipulateAsync" : NSStringFromSelector(@selector(manipulateAsync:actions:saveOptions:)),
   };
 }
 @end
