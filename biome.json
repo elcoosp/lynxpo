@@ -61,7 +61,8 @@
         "packages/modules/*/types/**",
         "packages/modules/*/facade/**",
         "packages/modules/*/contract/**",
-        "packages/modules/*/demo/**"
+        "packages/modules/*/demo/**",
+        "packages/modules/*/react/**"
       ],
       "linter": {
         "rules": {
@@ -76,6 +77,7 @@
         "packages/modules/*/facade/**",
         "packages/modules/*/contract/**",
         "packages/modules/*/demo/**",
+        "packages/modules/*/react/**",
         "packages/modules/*/nitro/**",
         "packages/modules/*/docs/**",
         "packages/modules/*/spec.ir.json",

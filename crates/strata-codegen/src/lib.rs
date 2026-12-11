@@ -1974,6 +1974,22 @@ mod tests {
     }
 
     #[test]
+    fn emits_react_hooks() {
+        let source = "/** @module widget @platforms ios,android @class B */\nexport interface WidgetSpec {\n  /** @thread js @sync */\n  getBrightness(): number;\n  /** @thread js @async */\n  setBrightnessAsync(value: number): Promise<void>;\n}\n";
+        let spec = compile(source).expect("widget spec should compile");
+        let emitted = emit(&spec);
+        let hooks = emitted_file(&emitted, "react/widget.ts");
+        assert!(hooks.contains("import { useResource } from '@strata/react';"));
+        assert!(hooks.contains("import { widget } from '@strata/widget';"));
+        assert!(hooks.contains("export function useGetBrightness()"));
+        assert!(hooks.contains("return useResource(() => widget.getBrightness(), []);"));
+        assert!(hooks.contains("export function useSetBrightnessAsync(value: number)"));
+        assert!(
+            hooks.contains("return useResource(() => widget.setBrightnessAsync(value), [value]);")
+        );
+    }
+
+    #[test]
     fn rejects_view_on_non_class_c() {
         let source = "/** @module gradient @platforms ios @class B @view StrataGradientView */\nexport interface GradientViewSpec {\n  colors: string[];\n}\n";
         let err = compile(source).unwrap_err();
