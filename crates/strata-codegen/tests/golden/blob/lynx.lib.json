@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.blob",
+  "name": "com.strata.blob",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.blob", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.blob", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

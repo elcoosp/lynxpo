@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.imagepicker",
+  "native_package": "com.strata.imagepicker",
   "methods": [
     {
       "name": "getCameraPermissions",

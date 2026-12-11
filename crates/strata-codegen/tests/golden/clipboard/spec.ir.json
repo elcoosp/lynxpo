@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.clipboard",
+  "native_package": "com.strata.clipboard",
   "methods": [
     {
       "name": "getString",

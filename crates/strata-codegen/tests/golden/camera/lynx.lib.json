@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.camera",
+  "name": "com.strata.camera",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.camera", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.camera", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

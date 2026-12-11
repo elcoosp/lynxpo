@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.appearance`
+- Native package: `com.strata.appearance`
 - Native module name: `Appearance`
 
 ## Methods

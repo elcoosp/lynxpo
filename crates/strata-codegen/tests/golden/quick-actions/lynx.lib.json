@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.quickactions",
+  "name": "com.strata.quickactions",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.quickactions", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.quickactions", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

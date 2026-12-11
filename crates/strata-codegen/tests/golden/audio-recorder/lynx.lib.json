@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.audiorecorder",
+  "name": "com.strata.audiorecorder",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.audiorecorder", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.audiorecorder", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

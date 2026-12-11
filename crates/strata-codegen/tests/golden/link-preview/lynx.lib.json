@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.linkpreview",
+  "name": "com.strata.linkpreview",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.linkpreview", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.linkpreview", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

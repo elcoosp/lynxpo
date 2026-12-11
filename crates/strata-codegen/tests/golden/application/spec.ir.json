@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.application",
+  "native_package": "com.strata.application",
   "methods": [
     {
       "name": "applicationName",

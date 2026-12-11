@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.navigationbar",
+  "name": "com.strata.navigationbar",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.navigationbar", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.navigationbar", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

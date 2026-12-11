@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.imagepicker",
+  "name": "com.strata.imagepicker",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.imagepicker", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.imagepicker", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

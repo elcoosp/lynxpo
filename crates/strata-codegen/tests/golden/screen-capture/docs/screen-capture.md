@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.screencapture`
+- Native package: `com.strata.screencapture`
 - Native module name: `ScreenCapture`
 
 ## Methods

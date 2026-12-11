@@ -521,7 +521,7 @@ package com.strata.securestore;
 
 import com.lynx.jsbridge.LynxNativeModule;
 import com.lynx.tasm.behavior.LynxContext;
-import com.lynxpo.securestore.generated.SecureStoreModuleSpec;
+import com.strata.securestore.generated.SecureStoreModuleSpec;
 
 @LynxNativeModule(name = "SecureStoreModule")
 public class SecureStoreModule extends SecureStoreModuleSpec {

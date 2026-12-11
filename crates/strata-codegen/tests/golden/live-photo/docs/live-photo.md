@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.livephoto`
+- Native package: `com.strata.livephoto`
 - Native module name: `LivePhoto`
 
 ## Methods

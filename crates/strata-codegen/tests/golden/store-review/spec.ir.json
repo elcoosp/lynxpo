@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.storereview",
+  "native_package": "com.strata.storereview",
   "methods": [
     {
       "name": "isAvailable",

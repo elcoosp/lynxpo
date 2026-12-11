@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.appearance",
+  "name": "com.strata.appearance",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.appearance", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.appearance", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

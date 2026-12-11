@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "DocumentPicker",
-  "native_package": "com.lynxpo.documentpicker",
+  "native_package": "com.strata.documentpicker",
   "methods": [
     {
       "name": "documentAsync",

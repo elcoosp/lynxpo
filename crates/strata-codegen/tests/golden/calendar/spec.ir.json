@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "Calendar",
-  "native_package": "com.lynxpo.calendar",
+  "native_package": "com.strata.calendar",
   "methods": [
     {
       "name": "getCalendars",

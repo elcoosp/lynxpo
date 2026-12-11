@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.screencapture",
+  "name": "com.strata.screencapture",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.screencapture", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.screencapture", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

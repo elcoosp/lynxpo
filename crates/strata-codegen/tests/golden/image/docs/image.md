@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.image`
+- Native package: `com.strata.image`
 - Native module name: `Image`
 
 ## Methods

@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "VideoThumbnails",
-  "native_package": "com.lynxpo.videothumbnails",
+  "native_package": "com.strata.videothumbnails",
   "methods": [
     {
       "name": "thumbnailAsync",

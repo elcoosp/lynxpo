@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.calendar`
+- Native package: `com.strata.calendar`
 - Native module name: `Calendar`
 
 ## Methods

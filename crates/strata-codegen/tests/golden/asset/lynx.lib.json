@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.asset",
+  "name": "com.strata.asset",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.asset", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.asset", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

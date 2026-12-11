@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "ScreenCapture",
-  "native_package": "com.lynxpo.screencapture",
+  "native_package": "com.strata.screencapture",
   "methods": [
     {
       "name": "isAvailableAsync",

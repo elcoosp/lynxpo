@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.screenorientation",
+  "name": "com.strata.screenorientation",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.screenorientation", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.screenorientation", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.musiclibrary",
+  "name": "com.strata.musiclibrary",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.musiclibrary", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.musiclibrary", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

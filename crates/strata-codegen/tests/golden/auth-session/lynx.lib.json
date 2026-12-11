@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.authsession",
+  "name": "com.strata.authsession",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.authsession", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.authsession", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

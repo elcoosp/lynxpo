@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.networkaddons",
+  "name": "com.strata.networkaddons",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.networkaddons", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.networkaddons", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

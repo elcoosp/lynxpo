@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.barometer",
+  "name": "com.strata.barometer",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.barometer", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.barometer", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

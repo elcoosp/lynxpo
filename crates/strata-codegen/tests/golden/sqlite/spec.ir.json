@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.sqlite",
+  "native_package": "com.strata.sqlite",
   "methods": [
     {
       "name": "openDatabase",

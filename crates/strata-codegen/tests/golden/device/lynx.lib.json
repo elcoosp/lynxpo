@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.device",
+  "name": "com.strata.device",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.device", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.device", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

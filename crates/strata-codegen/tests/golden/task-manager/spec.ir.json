@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "TaskManager",
-  "native_package": "com.lynxpo.taskmanager",
+  "native_package": "com.strata.taskmanager",
   "methods": [
     {
       "name": "isTaskRegistered",

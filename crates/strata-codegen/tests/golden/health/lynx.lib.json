@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.health",
+  "name": "com.strata.health",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.health", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.health", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

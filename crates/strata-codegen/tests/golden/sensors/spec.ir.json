@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.sensors",
+  "native_package": "com.strata.sensors",
   "methods": [
     {
       "name": "getAccelerometer",

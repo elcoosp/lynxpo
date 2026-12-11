@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "BackgroundTask",
-  "native_package": "com.lynxpo.backgroundtask",
+  "native_package": "com.strata.backgroundtask",
   "methods": [
     {
       "name": "isAvailableAsync",

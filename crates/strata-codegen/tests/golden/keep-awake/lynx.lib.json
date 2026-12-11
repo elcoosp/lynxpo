@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.keepawake",
+  "name": "com.strata.keepawake",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.keepawake", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.keepawake", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

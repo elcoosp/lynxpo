@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.medialibrary",
+  "native_package": "com.strata.medialibrary",
   "methods": [
     {
       "name": "permissionsAsync",

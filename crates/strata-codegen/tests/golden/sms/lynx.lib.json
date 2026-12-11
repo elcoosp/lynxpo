@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.sms",
+  "name": "com.strata.sms",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.sms", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.sms", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

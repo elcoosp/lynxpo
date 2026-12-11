@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "NavigationBar",
-  "native_package": "com.lynxpo.navigationbar",
+  "native_package": "com.strata.navigationbar",
   "methods": [
     {
       "name": "setBackgroundColor",

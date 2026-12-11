@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.securestore",
+  "name": "com.strata.securestore",
   "platforms": {
     "ios": { "sourceDir": "ios" },
-    "android": { "packageName": "com.lynxpo.securestore", "sourceDir": "android" }
+    "android": { "packageName": "com.strata.securestore", "sourceDir": "android" }
   }
 }

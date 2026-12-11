@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.livephoto",
+  "name": "com.strata.livephoto",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.livephoto", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.livephoto", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

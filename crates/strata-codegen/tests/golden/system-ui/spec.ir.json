@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "SystemUi",
-  "native_package": "com.lynxpo.systemui",
+  "native_package": "com.strata.systemui",
   "methods": [
     {
       "name": "getBackgroundColor",

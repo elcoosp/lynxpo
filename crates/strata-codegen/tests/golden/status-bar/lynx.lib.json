@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.statusbar",
+  "name": "com.strata.statusbar",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.statusbar", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.statusbar", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

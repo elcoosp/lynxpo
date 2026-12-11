@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.sqlite",
+  "name": "com.strata.sqlite",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.sqlite", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.sqlite", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

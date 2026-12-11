@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "Health",
-  "native_package": "com.lynxpo.health",
+  "native_package": "com.strata.health",
   "methods": [
     {
       "name": "isAvailableAsync",

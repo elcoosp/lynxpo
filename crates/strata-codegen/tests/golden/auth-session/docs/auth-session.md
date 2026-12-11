@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.authsession`
+- Native package: `com.strata.authsession`
 - Native module name: `AuthSession`
 
 ## Methods

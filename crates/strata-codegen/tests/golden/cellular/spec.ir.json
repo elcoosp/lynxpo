@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.cellular",
+  "native_package": "com.strata.cellular",
   "methods": [
     {
       "name": "getCellularGeneration",

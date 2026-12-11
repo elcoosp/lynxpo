@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.statusbar`
+- Native package: `com.strata.statusbar`
 - Native module name: `StatusBar`
 
 ## Methods

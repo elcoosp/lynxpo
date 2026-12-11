@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.envinfo",
+  "native_package": "com.strata.envinfo",
   "methods": [
     {
       "name": "isRunningOnDevice",

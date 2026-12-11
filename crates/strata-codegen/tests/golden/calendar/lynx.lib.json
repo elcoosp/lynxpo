@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.calendar",
+  "name": "com.strata.calendar",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.calendar", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.calendar", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

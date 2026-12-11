@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "StandardWebCrypto",
-  "native_package": "com.lynxpo.standardwebcrypto",
+  "native_package": "com.strata.standardwebcrypto",
   "methods": [
     {
       "name": "isAvailableAsync",

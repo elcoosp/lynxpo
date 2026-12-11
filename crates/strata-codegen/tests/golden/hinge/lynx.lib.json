@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.hinge",
+  "name": "com.strata.hinge",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.hinge", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.hinge", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

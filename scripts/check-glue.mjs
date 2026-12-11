@@ -225,7 +225,7 @@ function checkAndroid() {
     path.join(haptics, 'glue/android/com/strata/haptics/HapticsModule.java'),
     path.join(
       secureStore,
-      'android/src/main/java/com/lynxpo/securestore/generated/SecureStoreModuleSpec.java',
+      'android/src/main/java/com/strata/securestore/generated/SecureStoreModuleSpec.java',
     ),
     path.join(
       secureStore,

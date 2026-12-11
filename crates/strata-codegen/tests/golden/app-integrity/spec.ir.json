@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "AppIntegrity",
-  "native_package": "com.lynxpo.appintegrity",
+  "native_package": "com.strata.appintegrity",
   "methods": [
     {
       "name": "isAvailableAsync",

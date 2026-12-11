@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.mailcomposer",
+  "native_package": "com.strata.mailcomposer",
   "methods": [
     {
       "name": "isAvailable",

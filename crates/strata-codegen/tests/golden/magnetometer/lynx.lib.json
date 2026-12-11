@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.magnetometer",
+  "name": "com.strata.magnetometer",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.magnetometer", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.magnetometer", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

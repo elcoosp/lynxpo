@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.splashscreen",
+  "name": "com.strata.splashscreen",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.splashscreen", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.splashscreen", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

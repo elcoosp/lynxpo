@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "Appearance",
-  "native_package": "com.lynxpo.appearance",
+  "native_package": "com.strata.appearance",
   "methods": [
     {
       "name": "getColorScheme",

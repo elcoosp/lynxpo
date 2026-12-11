@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.localnotifications",
+  "native_package": "com.strata.localnotifications",
   "methods": [
     {
       "name": "scheduleNotificationAsync",

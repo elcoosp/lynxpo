@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.videothumbnails",
+  "name": "com.strata.videothumbnails",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.videothumbnails", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.videothumbnails", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

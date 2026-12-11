@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.magnetometer",
+  "native_package": "com.strata.magnetometer",
   "methods": [
     {
       "name": "isAvailableAsync",

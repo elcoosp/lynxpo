@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.localauthentication",
+  "name": "com.strata.localauthentication",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.localauthentication", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.localauthentication", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.filesystem`
+- Native package: `com.strata.filesystem`
 
 ## Methods
 

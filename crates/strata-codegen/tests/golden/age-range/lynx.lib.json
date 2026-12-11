@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.agerange",
+  "name": "com.strata.agerange",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.agerange", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.agerange", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.audiorecorder`
+- Native package: `com.strata.audiorecorder`
 
 ## Methods
 

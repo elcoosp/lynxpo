@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "AppleAuthentication",
-  "native_package": "com.lynxpo.appleauthentication",
+  "native_package": "com.strata.appleauthentication",
   "methods": [
     {
       "name": "isAvailableAsync",

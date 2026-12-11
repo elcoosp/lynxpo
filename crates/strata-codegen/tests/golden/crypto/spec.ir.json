@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.crypto",
+  "native_package": "com.strata.crypto",
   "methods": [
     {
       "name": "getRandomBytes",

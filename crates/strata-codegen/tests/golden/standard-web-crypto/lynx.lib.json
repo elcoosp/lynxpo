@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.standardwebcrypto",
+  "name": "com.strata.standardwebcrypto",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.standardwebcrypto", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.standardwebcrypto", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

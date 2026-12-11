@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "ImageManipulator",
-  "native_package": "com.lynxpo.imagemanipulator",
+  "native_package": "com.strata.imagemanipulator",
   "methods": [
     {
       "name": "manipulateAsync",
