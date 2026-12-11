@@ -1821,3 +1821,15 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `LynxGeneratedLibraryRegistry` NSClassFromString lookup.
 - **Gates:** `pnpm check:native:android` green (untouched Android
   side), full local suite green at recording time.
+
+## [D-84] Native-integration batch 3: document-picker/link-preview/sharing/sms Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC stub twins for
+  document-picker (empty-result stub until async picker delivery),
+  link-preview (best-effort sync summary as legacy), sharing and sms
+  (no-op stubs as legacy — presentation lands with integration).
+  Registration names preserved via `@objc`; all four typecheck
+  against protocol mirrors of the generated headers. Android twins
+  already matched generated specs and are unchanged.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
