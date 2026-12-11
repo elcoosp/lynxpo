@@ -1,4 +1,4 @@
-import StrataSecureStore
+import StrataSecureStoreCore
 
 func check(_ condition: Bool, _ name: String) -> Int {
   if condition {

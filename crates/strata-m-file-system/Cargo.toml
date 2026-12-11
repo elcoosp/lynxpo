@@ -1,0 +1,16 @@
+[package]
+name = "strata-m-file-system"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable sandbox file-system core (path resolution, UTF-8 IO) for the Strata file-system module."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+

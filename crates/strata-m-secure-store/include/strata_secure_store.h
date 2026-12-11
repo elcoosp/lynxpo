@@ -40,6 +40,10 @@ typedef struct StrataBuffer {
   uintptr_t capacity;
 } StrataBuffer;
 
+#ifdef __cplusplus
+extern "C" {
+#endif // __cplusplus
+
 /**
  * Seal `plaintext` under a 32-byte `key` with `aad`, writing
  * `nonce || ciphertext` into `out` (free it with [`strata_ffi::strata_buffer_free`]).
@@ -86,5 +90,9 @@ void strata_secure_store_buffer_free(struct StrataBuffer buffer);
  * Smoke-test the boundary without passing buffers.
  */
 int32_t strata_secure_store_self_test(void);
+
+#ifdef __cplusplus
+}  // extern "C"
+#endif  // __cplusplus
 
 #endif  /* STRATA_M_SECURE_STORE_H */

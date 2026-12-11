@@ -1,0 +1,22 @@
+[package]
+name = "strata-m-crypto"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable crypto core (RustCrypto digests, OS randomness) for the Strata crypto module."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+base64 = "0.22"
+md-5 = "0.10"
+rand = "0.8"
+sha1 = "0.10"
+sha2 = "0.10"

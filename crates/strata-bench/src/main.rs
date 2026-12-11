@@ -7,8 +7,10 @@
 //! - `*_open`: FFI open + free on a prebuilt envelope,
 //! - `core_*`: the same seal directly in Rust (no boundary).
 //!
-//! `main_hop` is present in the schema as `null`: it needs the JS/Nitro host
-//! (T1.5) and is intentionally not faked. Emit with `--out bench/baseline.json`.
+//! `main_hop` is the static count of main-thread dispatches in generated
+//! `@thread js` implementations, supplied by `apps/bench` via `--main-hop`.
+//! Without that flag it is emitted as `null`, never faked. Emit the full
+//! baseline with `pnpm bench:baseline` (or `--out bench/baseline.json`).
 
 use std::hint::black_box;
 use std::process::ExitCode;
@@ -107,15 +109,33 @@ fn bench_core(plaintext: &[u8], iterations: u64) -> f64 {
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
     let mut out_path: Option<String> = None;
+    let mut main_hop: Option<u64> = None;
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--out" => out_path = args.next(),
+            "--main-hop" => {
+                let Some(raw) = args.next() else {
+                    eprintln!("strata-bench: --main-hop requires a value");
+                    return ExitCode::FAILURE;
+                };
+                match raw.parse::<u64>() {
+                    Ok(value) => main_hop = Some(value),
+                    Err(_) => {
+                        eprintln!("strata-bench: invalid --main-hop value `{raw}`");
+                        return ExitCode::FAILURE;
+                    }
+                }
+            }
             other => {
                 eprintln!("strata-bench: unexpected argument `{other}`");
                 return ExitCode::FAILURE;
             }
         }
     }
+    let (main_hop_value, main_hop_kind) = match main_hop {
+        Some(value) => (value.to_string(), "static-scan"),
+        None => ("null".to_owned(), "unmeasured"),
+    };
 
     let string_1kb = vec![b's'; 1024];
     let buffer_1mb = vec![0xAB_u8; 1024 * 1024];
@@ -155,7 +175,7 @@ fn main() -> ExitCode {
             "    \"buffer_1mb_open\": {{ \"unit\": \"ns/op\", \"value\": {bo:.1} }},\n",
             "    \"core_string_1kb_seal\": {{ \"unit\": \"ns/op\", \"value\": {c1:.1} }},\n",
             "    \"core_buffer_1mb_seal\": {{ \"unit\": \"ns/op\", \"value\": {c2:.1} }},\n",
-            "    \"main_hop\": {{ \"unit\": \"hops\", \"value\": null }}\n",
+            "    \"main_hop\": {{ \"unit\": \"hops\", \"value\": {mh}, \"kind\": \"{mhk}\" }}\n",
             "  }}\n",
             "}}\n"
         ),
@@ -169,6 +189,8 @@ fn main() -> ExitCode {
         bo = buffer_open,
         c1 = core_1kb,
         c2 = core_1mb,
+        mh = main_hop_value,
+        mhk = main_hop_kind,
     );
 
     if let Some(path) = out_path {

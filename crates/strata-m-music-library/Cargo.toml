@@ -1,0 +1,18 @@
+[package]
+name = "strata-m-music-library"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable music-library core (album/song parsing, filtering, totals) for the Strata music-library module."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+strata-m-contacts = { path = "../strata-m-contacts" }

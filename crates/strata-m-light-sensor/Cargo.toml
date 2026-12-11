@@ -1,0 +1,18 @@
+[package]
+name = "strata-m-light-sensor"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable light-sensor core (lux normalization, brightness buckets) for the Strata light-sensor module."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+strata-m-contacts = { path = "../strata-m-contacts" }

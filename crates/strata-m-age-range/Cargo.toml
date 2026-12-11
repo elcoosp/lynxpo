@@ -1,0 +1,19 @@
+[package]
+name = "strata-m-age-range"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Portable age-range core (threshold validation, response normalization) for the Strata age-range module."
+
+[lib]
+crate-type = ["rlib", "staticlib", "cdylib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = "1"
+strata-m-contacts = { path = "../strata-m-contacts" }
