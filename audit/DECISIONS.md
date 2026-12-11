@@ -1924,3 +1924,23 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-91] Native-integration batch 10: auth-session/app-integrity/media-library/calendar/contacts/mail-composer/haptics Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  auth-session (reversed bundle-id redirect scheme, browser
+  discovery record), app-integrity (honest DeviceCheck
+  pending-integration record, code-hash explanation), media-library
+  (PHPhotoLibrary status/albums/assets; pre-iOS-14 status reads
+  undetermined because the access-level APIs are deprecated
+  upstream), calendar (EventKit listing, stub events/permissions),
+  contacts (CNContactStore status/counts), mail-composer (mailto
+  availability and compose URL — now registered, as the generated
+  spec requires), and haptics (pilot ObjC twin ported to Swift).
+  All match generated specs with `@objc` registration names
+  preserved. Verified via `swiftc -typecheck -warnings-as-errors`
+  against protocol mirrors; Android twins already conformed and
+  are unchanged. The iOS 26.4 platform download retry is still
+  in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.

@@ -765,3 +765,12 @@ No test was removed.
 | Shim verification                       | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                               | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 10 (auth-session, app-integrity, media-library, calendar, contacts, mail-composer, haptics)
+
+| Legacy coverage                         | Strata replacement                                                                                                                                                                                                                                                                           | Disposition |
+| --------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the seven modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming. Media-library pre-iOS-14 status reads undetermined (access-level APIs deprecated upstream); mail-composer compose is now registered per the generated spec | Replaced    |
+| Shim verification                       | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                                                                                                            | Verified    |
+
+No test was removed.
