@@ -684,3 +684,12 @@ No test was removed.
 | All 66 iOS twins (syntax-level) | `clang -fsyntax-only` sweep over every module `.m` against regenerated headers passes (66/66)                                                                                                                                         | Verified         |
 
 No test was removed; first golden capture lands with CI runtime availability.
+
+## Native integration — battery pilot (Swift/Kotlin shims)
+
+| Legacy coverage                | Strata replacement                                                                                                                                                                   | Disposition |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------- |
+| Legacy ObjC/Java battery twins | Authored Swift + Kotlin shims implementing the generated specs (`BatteryModule.swift`/`BatteryModule.kt`); legacy twin files deleted                                                 | Replaced    |
+| Shim verification              | Swift: `swiftc -typecheck` vs protocol mirror of generated header. Kotlin: aggregate `check:native:android` green. Full iOS host build remains CI-gated (runtime download in flight) | Verified    |
+
+No test was removed.

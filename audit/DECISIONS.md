@@ -1787,3 +1787,20 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   verification follows its completion/CI.
 - **Gates:** local suite green at time of recording, including the
   clang sweep and the screenshot guard exit path.
+
+## [D-82] Native-integration pilot: battery Swift/Kotlin shims — RECORDED (M3/M7)
+
+- **Implemented:** first module of the integration tranche. Battery's
+  legacy ObjC twin (`BatteryModule.h/.m`) and Java twin deleted;
+  authored `ios/src/BatteryModule.swift` (`@objc(BatteryModule)`,
+  conforms to generated `BatteryModuleSpec`, adds the previously
+  missing `isBatteryOptimizationEnabled` as `false`) and
+  `android/.../BatteryModule.kt` (same FQN as the Java twin)
+  implement the generated specs with the legacy logic ported 1:1.
+  Verified: Swift typechecks against a protocol mirror; aggregate
+  Android build (`check:native:android`) green with the Kotlin twin.
+  Full iOS host build remains CI-gated pending the simulator runtime
+  download. Remaining 74 modules follow this pattern tranche by
+  tranche (delete legacy twin, add shims, re-verify both builds).
+- **Gates:** `pnpm check:native:android` ✅ (new), plus the full
+  local suite at recording time.
