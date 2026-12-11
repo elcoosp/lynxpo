@@ -783,3 +783,12 @@ No test was removed.
 | Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                                       | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 12 (standard-web-crypto, notifications, apple-authentication, secure-store, sensors, crypto)
+
+| Legacy coverage                       | Strata replacement                                                                                                                                                                                                                                                    | Disposition |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the six modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming. Digests via CryptoKit (SHA1 under `Insecure`); secure-store keeps the legacy keychain service string so stored items stay reachable | Replaced    |
+| Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                                                                     | Verified    |
+
+No test was removed.

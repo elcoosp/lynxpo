@@ -1962,3 +1962,22 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   The iOS 26.4 platform download retry is still in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-93] Native-integration batch 12: standard-web-crypto/notifications/apple-authentication/secure-store/sensors/crypto Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  standard-web-crypto (tolerant algorithm selection, SecRandom hex
+  via CryptoKit), notifications (semaphore-bounded settings
+  readback, badge, empty push-token placeholder), apple-authentication
+  (honest async-pending records; dead delegate machinery dropped
+  since no flow is started), secure-store (Keychain generic
+  passwords; legacy `com.lynxpo.securestore` service string kept
+  deliberately so existing stored items remain reachable), sensors
+  (one-shot CoreMotion samples), and crypto (exact-name digests,
+  HEX/BASE64, bounded random bytes, UUIDs), matching generated
+  specs with `@objc` registration names preserved. Verified via
+  `swiftc -typecheck -warnings-as-errors` against protocol
+  mirrors; Android twins already conformed and are unchanged.
+  The iOS 26.4 platform download retry is still in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
