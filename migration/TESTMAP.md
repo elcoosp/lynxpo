@@ -756,3 +756,12 @@ No test was removed.
 | Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                          | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 9 (sqlite, keep-awake, quick-actions, clipboard, network-addons, screen-capture, font)
+
+| Legacy coverage                         | Strata replacement                                                                                                                                                                                              | Disposition |
+| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the seven modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming. Stateful twins keep their in-memory state (sqlite demo rows, font loaded set) | Replaced    |
+| Shim verification                       | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                               | Verified    |
+
+No test was removed.

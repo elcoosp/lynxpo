@@ -1906,3 +1906,21 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   platform download retry is still in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-90] Native-integration batch 9: sqlite/keep-awake/quick-actions/clipboard/network-addons/screen-capture/font Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  sqlite (in-memory demo table, INSERT/CREATE/SELECT roundtrip),
+  keep-awake (idle-timer toggle), quick-actions (shortcutItems
+  read/write, shared-defaults initial action), clipboard
+  (general pasteboard), network-addons (placeholder certificate
+  info, non-empty interceptor check), screen-capture (available/
+  granted stubs), and font (loaded-name set, identity processing),
+  matching generated specs 1:1 with `@objc` registration names
+  preserved and module state retained where the legacy twin had
+  it. Verified via `swiftc -typecheck -warnings-as-errors`
+  against protocol mirrors; Android twins already conformed and
+  are unchanged. The iOS 26.4 platform download retry is still
+  in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
