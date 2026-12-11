@@ -42,7 +42,7 @@ for (const name of readdirSync(modulesDir)) {
     : undefined;
   if (!pkg.peerDependencies) delete pkg.peerDependencies;
   pkg.devDependencies = {
-    ...(pkg.devDependencies ?? {}),
+    ...pkg.devDependencies,
     ...(hadReact ? { '@lynx-js/react': '^0.126.0' } : {}),
     '@lynx-js/types': '^4.0.0',
   };

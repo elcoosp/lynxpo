@@ -1,24 +1,26 @@
 {
   "name": "@strata/background-fetch",
-  "author": "elcoosp <elcoosp@gmail.com>",
   "version": "0.1.0",
-  "type": "module",
   "description": "expo-background-fetch native module for Lynx (ports expo-background-fetch)",
-  "main": "./dist/lynx/index.js",
-  "exports": {
-    ".": {
-      "types": "./dist/lynx/facade/lynx.d.ts",
-      "strata:lynx": "./dist/lynx/index.js",
-      "strata:nitro": "./dist/nitro/index.js"
-    },
-    "./react": {
-      "types": "./dist/react/react/background-fetch.d.ts",
-      "strata:lynx": "./dist/react/index.js",
-      "strata:nitro": "./dist/react/index.js"
-    }
+  "keywords": [
+    "autolink",
+    "background-fetch",
+    "expo",
+    "lynx",
+    "lynxjs",
+    "react-lynx"
+  ],
+  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/modules/background-fetch#readme",
+  "bugs": {
+    "url": "https://github.com/elcoosp/lynxpo/issues"
   },
-  "module": "./dist/lynx/index.js",
-  "types": "./dist/lynx/facade/lynx.d.ts",
+  "license": "Apache-2.0",
+  "author": "elcoosp <elcoosp@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elcoosp/lynxpo.git",
+    "directory": "packages/modules/background-fetch"
+  },
   "files": [
     "android",
     "contract",
@@ -34,13 +36,30 @@
     "types",
     "react"
   ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/lynx/index.js",
+  "module": "./dist/lynx/index.js",
+  "types": "./dist/lynx/facade/lynx.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/lynx/facade/lynx.d.ts",
+      "strata:lynx": "./dist/lynx/index.js",
+      "strata:nitro": "./dist/nitro/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/react/background-fetch.d.ts",
+      "strata:lynx": "./dist/react/index.js",
+      "strata:nitro": "./dist/react/index.js"
+    }
+  },
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build": "rslib build",
     "dev": "rslib build --watch",
-    "check": "biome check --error-on-warnings",
+    "check": "oxlint --deny-warnings . && oxfmt --check .",
     "fmt": "biome format --write",
     "check:fix": "biome check --write --unsafe"
   },
@@ -49,33 +68,14 @@
     "@lynx-js/react": "^0.129.4",
     "@lynx-js/types": "^4.4.2",
     "@rslib/core": "^1.0.7",
-    "react-native-nitro-modules": "0.37.2",
-    "@strata/react": "workspace:*"
+    "@strata/react": "workspace:*",
+    "react-native-nitro-modules": "0.37.2"
   },
   "peerDependencies": {
     "@lynx-js/react": ">=0.129.1 <1",
-    "react-native-nitro-modules": "0.37.2",
-    "@strata/react": "0.1.0"
+    "@strata/react": "0.1.0",
+    "react-native-nitro-modules": "0.37.2"
   },
-  "license": "Apache-2.0",
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/elcoosp/lynxpo.git",
-    "directory": "packages/modules/background-fetch"
-  },
-  "bugs": {
-    "url": "https://github.com/elcoosp/lynxpo/issues"
-  },
-  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/modules/background-fetch#readme",
-  "keywords": [
-    "autolink",
-    "background-fetch",
-    "expo",
-    "lynx",
-    "lynxjs",
-    "react-lynx"
-  ],
   "peerDependenciesMeta": {
     "react-native-nitro-modules": {
       "optional": true

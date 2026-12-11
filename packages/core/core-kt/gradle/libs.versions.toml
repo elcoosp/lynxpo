@@ -65,7 +65,6 @@ okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
 primjs = { module = "org.lynxsdk.lynx:primjs", version.ref = "primjs" }
 webpsupport = { module = "com.facebook.fresco:webpsupport", version.ref = "fresco" }
 
-
 ktts-plugin = { module = "lynxpo.ktts:ktts-plugin", version.ref = "kttsPlugin" }
 
 [plugins]

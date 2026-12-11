@@ -2,11 +2,20 @@
   "$schema": "https://nitro.margelo.com/nitro.schema.json",
   "cxxNamespace": ["strata", "haptics"],
   "ios": { "iosModuleName": "StrataHaptics" },
-  "android": { "androidNamespace": ["strata", "haptics"], "androidCxxLibName": "strata_haptics" },
+  "android": {
+    "androidNamespace": ["strata", "haptics"],
+    "androidCxxLibName": "strata_haptics"
+  },
   "autolinking": {
     "HapticsModule": {
-      "ios": { "language": "swift", "implementationClassName": "HybridHapticsModule" },
-      "android": { "language": "kotlin", "implementationClassName": "HybridHapticsModule" }
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridHapticsModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridHapticsModule"
+      }
     }
   },
   "ignorePaths": ["**/node_modules"]

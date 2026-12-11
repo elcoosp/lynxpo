@@ -1,22 +1,22 @@
 {
   "name": "@strata/go-server",
-  "author": "elcoosp <elcoosp@gmail.com>",
   "version": "0.1.0",
   "private": true,
-  "type": "module",
   "description": "Strata Go dev server: bundle + QR flows for the Lynx and Nitro engines (M7).",
-  "main": "./src/server.mjs",
-  "scripts": {
-    "dev": "node src/server.mjs",
-    "check": "biome check --error-on-warnings"
-  },
-  "dependencies": {
-    "qrcode": "^1.5.4"
-  },
   "license": "Apache-2.0",
+  "author": "elcoosp <elcoosp@gmail.com>",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/elcoosp/lynxpo.git",
     "directory": "packages/go-server"
+  },
+  "type": "module",
+  "main": "./src/server.mjs",
+  "scripts": {
+    "dev": "node src/server.mjs",
+    "check": "oxlint --deny-warnings . && oxfmt --check ."
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4"
   }
 }

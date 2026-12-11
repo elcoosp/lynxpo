@@ -50,9 +50,8 @@ function loadFacades() {
   facadesPromise ??= (async () => {
     installMockNatives();
     const device = await import('../../modules/device/facade/lynx.ts');
-    const secureStore = await import(
-      '../../modules/secure-store/facade/lynx.ts'
-    );
+    const secureStore =
+      await import('../../modules/secure-store/facade/lynx.ts');
     return { device, secureStore };
   })();
   return facadesPromise;

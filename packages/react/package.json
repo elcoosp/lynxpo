@@ -1,10 +1,36 @@
 {
   "name": "@strata/react",
-  "author": "elcoosp <elcoosp@gmail.com>",
   "version": "0.1.0",
-  "type": "module",
   "description": "React ergonomics layer for Strata: Suspense-friendly resource helpers over the dual-engine facades.",
+  "keywords": [
+    "autolink",
+    "expo",
+    "lynx",
+    "lynxjs",
+    "react",
+    "react-lynx",
+    "strata"
+  ],
+  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/react#readme",
+  "bugs": {
+    "url": "https://github.com/elcoosp/lynxpo/issues"
+  },
+  "license": "Apache-2.0",
+  "author": "elcoosp <elcoosp@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elcoosp/lynxpo.git",
+    "directory": "packages/react"
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "type": "module",
+  "sideEffects": false,
   "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/src/index.d.ts",
@@ -12,19 +38,13 @@
       "require": "./dist/cjs/index.cjs"
     }
   },
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
-  "files": [
-    "dist",
-    "src"
-  ],
   "publishConfig": {
     "access": "public"
   },
   "scripts": {
     "build": "rslib build",
     "dev": "rslib build --watch",
-    "check": "biome check --error-on-warnings",
+    "check": "oxlint --deny-warnings . && oxfmt --check .",
     "fmt": "biome format --write",
     "check:fix": "biome check --write --unsafe"
   },
@@ -36,25 +56,5 @@
   },
   "peerDependencies": {
     "@lynx-js/react": ">=0.129.1 <1"
-  },
-  "license": "Apache-2.0",
-  "sideEffects": false,
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/elcoosp/lynxpo.git",
-    "directory": "packages/react"
-  },
-  "bugs": {
-    "url": "https://github.com/elcoosp/lynxpo/issues"
-  },
-  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/react#readme",
-  "keywords": [
-    "autolink",
-    "expo",
-    "lynx",
-    "lynxjs",
-    "react",
-    "react-lynx",
-    "strata"
-  ]
+  }
 }

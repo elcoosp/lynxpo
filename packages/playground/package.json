@@ -1,10 +1,11 @@
 {
   "name": "@lynxpo/playground",
   "version": "1.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "build": "rspeedy build",
-    "check": "biome check --error-on-warnings",
+    "check": "oxlint --deny-warnings . && oxfmt --check .",
     "dev": "rspeedy dev",
     "fmt": "biome format --write",
     "preview": "rspeedy preview",
@@ -102,6 +103,5 @@
   },
   "engines": {
     "node": ">=20.19"
-  },
-  "private": true
+  }
 }

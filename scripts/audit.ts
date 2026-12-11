@@ -121,7 +121,9 @@ function parseMethods(dts: string): MethodInfo[] {
       params: params.trim(),
       returns: returns.trim(),
       async:
-        /Promise/.test(returns) || /Async$/.test(name) || /Async\b/.test(name),
+        /Promise/.test(returns) ||
+        name.endsWith('Async') ||
+        /Async\b/.test(name),
     });
   }
   return out;
