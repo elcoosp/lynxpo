@@ -9,6 +9,8 @@ import Foundation
 /// lands with native integration; the legacy stub behavior
 /// (no-op print, empty printer record, unavailable) is preserved
 /// 1:1. Registration name stays `Print` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Print") @interface Print
 @objc(Print)
 public final class Print: NSObject, PrintSpec {
 

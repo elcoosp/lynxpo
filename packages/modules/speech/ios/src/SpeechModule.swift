@@ -11,6 +11,8 @@ import Foundation
 /// legacy/Android behavior); the voice list is read live from
 /// AVSpeechSynthesisVoice. Registration name stays `SpeechModule`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SpeechModule") @interface SpeechModule
 @objc(SpeechModule)
 public final class SpeechModule: NSObject, SpeechModuleSpec {
 

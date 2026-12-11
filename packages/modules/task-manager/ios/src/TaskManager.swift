@@ -9,6 +9,8 @@ import Foundation
 /// (nothing registered) is preserved 1:1; BGTaskScheduler-backed
 /// registry lands with native integration. Registration name stays
 /// `TaskManager` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("TaskManager") @interface TaskManager
 @objc(TaskManager)
 public final class TaskManager: NSObject, TaskManagerSpec {
 

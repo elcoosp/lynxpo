@@ -9,6 +9,8 @@ import Foundation
 /// no prefetch/loading) are preserved 1:1 until image caching lands
 /// with native integration. Registration name stays `Image`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Image") @interface Image
 @objc(Image)
 public final class Image: NSObject, ImageSpec {
 

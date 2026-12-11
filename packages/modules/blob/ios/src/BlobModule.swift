@@ -9,6 +9,8 @@ import Foundation
 /// blobId → (base64-decoded bytes, type) store with clamped
 /// slicing and text/base64/arrayBuffer readbacks. Registration
 /// name stays `BlobModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BlobModule") @interface BlobModule
 @objc(BlobModule)
 public final class BlobModule: NSObject, BlobModuleSpec {
 

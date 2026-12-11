@@ -12,6 +12,8 @@ import Foundation
 /// the frame sample (a faithful CameraView exposes the live
 /// preview through a layer, not a per-frame bridge pull).
 /// Registration name stays `CameraModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("CameraModule") @interface CameraModule
 @objc(CameraModule)
 public final class CameraModule: NSObject, CameraModuleSpec, AVCapturePhotoCaptureDelegate {
 

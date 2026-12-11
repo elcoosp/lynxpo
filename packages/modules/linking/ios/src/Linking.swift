@@ -9,6 +9,8 @@ import Foundation
 /// integration; the legacy stub values (empty initial URL, cannot
 /// open, no-op open) are preserved 1:1. Registration name stays
 /// `Linking` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Linking") @interface Linking
 @objc(Linking)
 public final class Linking: NSObject, LinkingSpec {
 

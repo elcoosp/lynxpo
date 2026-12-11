@@ -12,6 +12,8 @@ import Security
 /// HEX/BASE64 output, SecRandomCopyBytes base64 (1..1024 bytes),
 /// and UUID generation. Registration name stays `CryptoModule`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("CryptoModule") @interface CryptoModule
 @objc(CryptoModule)
 public final class CryptoModule: NSObject, CryptoModuleSpec {
 

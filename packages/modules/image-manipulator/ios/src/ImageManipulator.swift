@@ -9,6 +9,8 @@ import Foundation
 /// integration; the legacy pending-integration error record and
 /// unavailable flag are preserved 1:1. Registration name stays
 /// `ImageManipulator` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ImageManipulator") @interface ImageManipulator
 @objc(ImageManipulator)
 public final class ImageManipulator: NSObject, ImageManipulatorSpec {
 

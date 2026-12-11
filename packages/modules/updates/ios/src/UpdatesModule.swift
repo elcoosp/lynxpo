@@ -9,6 +9,8 @@ import Foundation
 /// wired in this host, so the legacy stub records are preserved
 /// 1:1 (no update available, manual check only). Registration name
 /// stays `UpdatesModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("UpdatesModule") @interface UpdatesModule
 @objc(UpdatesModule)
 public final class UpdatesModule: NSObject, UpdatesModuleSpec {
 

@@ -10,6 +10,8 @@ import Foundation
 /// not surfaced in this showcase); interceptor registration is the
 /// legacy non-empty-name check. Registration name stays
 /// `NetworkAddons` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("NetworkAddons") @interface NetworkAddons
 @objc(NetworkAddons)
 public final class NetworkAddons: NSObject, NetworkAddonsSpec {
 

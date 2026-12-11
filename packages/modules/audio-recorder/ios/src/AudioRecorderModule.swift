@@ -12,6 +12,8 @@ import Foundation
 /// temp file, pause/resume via the recorder, and stop returning
 /// the file URL string. Registration name stays
 /// `AudioRecorderModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("AudioRecorderModule") @interface AudioRecorderModule
 @objc(AudioRecorderModule)
 public final class AudioRecorderModule: NSObject, AudioRecorderModuleSpec {
 

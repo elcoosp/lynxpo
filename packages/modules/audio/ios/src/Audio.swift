@@ -9,6 +9,8 @@ import Foundation
 /// simulator showcase; the legacy stub status and no-op controls
 /// are preserved 1:1 for API parity. Registration name stays
 /// `Audio` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Audio") @interface Audio
 @objc(Audio)
 public final class Audio: NSObject, AudioSpec {
 

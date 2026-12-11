@@ -10,6 +10,8 @@ import UIKit
 /// trait collection and setting it is a safe no-op, exactly as the
 /// legacy twin behaved. Registration name stays `Appearance`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Appearance") @interface Appearance
 @objc(Appearance)
 public final class Appearance: NSObject, AppearanceSpec {
 

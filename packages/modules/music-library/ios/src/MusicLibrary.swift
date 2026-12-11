@@ -9,6 +9,8 @@ import Foundation
 /// with native integration; the legacy stub values (empty lists,
 /// undetermined permissions) are preserved 1:1. Registration name
 /// stays `MusicLibrary` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("MusicLibrary") @interface MusicLibrary
 @objc(MusicLibrary)
 public final class MusicLibrary: NSObject, MusicLibrarySpec {
 

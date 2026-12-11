@@ -12,6 +12,8 @@ import LocalAuthentication
 /// evaluation but returns the pending-integration record because
 /// the reply cannot resolve the synchronous spec. Registration
 /// name stays `LocalAuthenticationModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LocalAuthenticationModule") @interface LocalAuthenticationModule
 @objc(LocalAuthenticationModule)
 public final class LocalAuthenticationModule: NSObject, LocalAuthenticationModuleSpec {
 

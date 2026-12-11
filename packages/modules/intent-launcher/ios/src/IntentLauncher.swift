@@ -9,6 +9,8 @@ import Foundation
 /// (empty results, nothing opened); preserved 1:1 until native
 /// integration wires URL opening. Registration name stays
 /// `IntentLauncher` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("IntentLauncher") @interface IntentLauncher
 @objc(IntentLauncher)
 public final class IntentLauncher: NSObject, IntentLauncherSpec {
 

@@ -9,6 +9,8 @@ import Foundation
 /// module-scoped set, exactly as the legacy twin did; family
 /// processing is the identity on non-web. Registration name stays
 /// `FontModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("FontModule") @interface FontModule
 @objc(FontModule)
 public final class FontModule: NSObject, FontModuleSpec {
 

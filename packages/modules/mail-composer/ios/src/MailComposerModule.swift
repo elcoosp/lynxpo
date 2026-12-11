@@ -10,6 +10,8 @@ import UIKit
 /// `mailto:` canOpenURL check; composing builds and opens the
 /// `mailto:` URL exactly as the legacy (unregistered) compose path
 /// did. Registration name stays `MailComposerModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("MailComposerModule") @interface MailComposerModule
 @objc(MailComposerModule)
 public final class MailComposerModule: NSObject, MailComposerModuleSpec {
 

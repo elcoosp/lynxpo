@@ -9,6 +9,8 @@ import UIKit
 /// replacing the legacy ObjC twin). Registration name stays
 /// `ConstantsModule` via `@objc`; methods mirror the generated
 /// `ConstantsModuleSpec` protocol ported 1:1 from the ObjC twin.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ConstantsModule") @interface ConstantsModule
 @objc(ConstantsModule)
 public final class ConstantsModule: NSObject, ConstantsModuleSpec {
 

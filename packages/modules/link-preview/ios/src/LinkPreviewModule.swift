@@ -9,6 +9,8 @@ import Foundation
 /// synchronous summary (full LPMetadataProvider fetch is async and
 /// lands with native integration). Registration name stays
 /// `LinkPreviewModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LinkPreviewModule") @interface LinkPreviewModule
 @objc(LinkPreviewModule)
 public final class LinkPreviewModule: NSObject, LinkPreviewModuleSpec {
 

@@ -10,6 +10,8 @@ import Foundation
 /// CNContactStore (status readback, fire-and-forget request,
 /// contact/container counts). Registration name stays
 /// `ContactsModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ContactsModule") @interface ContactsModule
 @objc(ContactsModule)
 public final class ContactsModule: NSObject, ContactsModuleSpec {
 

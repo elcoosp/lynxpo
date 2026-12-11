@@ -9,6 +9,8 @@ import Foundation
 /// (black reported, setters ignored); preserved 1:1 until window
 /// styling lands with native integration. Registration name stays
 /// `SystemUi` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SystemUi") @interface SystemUi
 @objc(SystemUi)
 public final class SystemUi: NSObject, SystemUiSpec {
 

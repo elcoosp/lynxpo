@@ -10,6 +10,8 @@ import Foundation
 /// false and permissions report undetermined (there is nothing to
 /// request). Registration name stays `LightSensorModule` via
 /// `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LightSensorModule") @interface LightSensorModule
 @objc(LightSensorModule)
 public final class LightSensorModule: NSObject, LightSensorModuleSpec {
 

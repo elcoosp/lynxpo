@@ -10,6 +10,8 @@ import Foundation
 /// integration; the legacy availability check, extension sniff,
 /// and explanatory record are preserved 1:1. Registration name
 /// stays `LivePhoto` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LivePhoto") @interface LivePhoto
 @objc(LivePhoto)
 public final class LivePhoto: NSObject, LivePhotoSpec {
 

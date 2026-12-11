@@ -17,6 +17,8 @@ import UIKit
 /// through the synchronous spec would fake a cancellation. The
 /// presentation machinery lands with the async result channel.
 /// Registration name stays `ImagePickerModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ImagePickerModule") @interface ImagePickerModule
 @objc(ImagePickerModule)
 public final class ImagePickerModule: NSObject, ImagePickerModuleSpec {
 

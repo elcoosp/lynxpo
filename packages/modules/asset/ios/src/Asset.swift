@@ -8,6 +8,8 @@ import Foundation
 /// the legacy ObjC twin). Ported 1:1: scheme-stripped filesystem
 /// existence/size/name/`file://` URI reporting. Registration name
 /// stays `Asset` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Asset") @interface Asset
 @objc(Asset)
 public final class Asset: NSObject, AssetSpec {
 

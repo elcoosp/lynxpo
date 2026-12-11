@@ -8,6 +8,8 @@ import Foundation
 /// the legacy ObjC twin). AVPlayer-backed playback lands with
 /// native integration; the legacy stub status and no-op controls
 /// are preserved 1:1. Registration name stays `Video` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Video") @interface Video
 @objc(Video)
 public final class Video: NSObject, VideoSpec {
 

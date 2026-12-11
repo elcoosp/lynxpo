@@ -10,6 +10,8 @@ import UIKit
 /// `UIScreen.main.brightness`; iOS always reports system brightness
 /// (manual mode 2) since auto-brightness is not directly readable.
 /// Registration name stays `BrightnessModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BrightnessModule") @interface BrightnessModule
 @objc(BrightnessModule)
 public final class BrightnessModule: NSObject, BrightnessModuleSpec {
 

@@ -11,6 +11,8 @@ import UIKit
 /// review prompt is left to StoreKit's own throttling, exactly as
 /// the legacy twin did. Registration name stays
 /// `StoreReviewModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("StoreReviewModule") @interface StoreReviewModule
 @objc(StoreReviewModule)
 public final class StoreReviewModule: NSObject, StoreReviewModuleSpec {
 

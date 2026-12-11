@@ -9,6 +9,8 @@ import Foundation
 /// hinge-posture sensor API for apps, so availability is honestly
 /// false and there is never a current hinge record. Registration
 /// name stays `HingeModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("HingeModule") @interface HingeModule
 @objc(HingeModule)
 public final class HingeModule: NSObject, HingeModuleSpec {
 

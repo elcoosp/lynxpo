@@ -11,6 +11,8 @@ import Security
 /// stays `com.lynxpo.securestore` — renaming it would orphan items
 /// already stored under the legacy service. Registration name
 /// stays `SecureStoreModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SecureStoreModule") @interface SecureStoreModule
 @objc(SecureStoreModule)
 public final class SecureStoreModule: NSObject, SecureStoreModuleSpec {
 

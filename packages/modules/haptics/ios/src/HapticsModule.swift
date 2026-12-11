@@ -9,6 +9,8 @@ import UIKit
 /// replacing the pilot ObjC twin). Ported 1:1: string-keyed impact
 /// styles, notification kinds, and selection feedback via UIKit
 /// generators. Registration name stays `HapticsModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("HapticsModule") @interface HapticsModule
 @objc(HapticsModule)
 public final class HapticsModule: NSObject, HapticsModuleSpec {
 

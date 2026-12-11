@@ -8,6 +8,8 @@ import UIKit
 /// replacing the legacy ObjC twin). Registration name stays
 /// `BatteryModule` via the `@objc` name; methods mirror the generated
 /// `BatteryModuleSpec` protocol from `spec/battery.spec.ts`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BatteryModule") @interface BatteryModule
 @objc(BatteryModule)
 public final class BatteryModule: NSObject, BatteryModuleSpec {
 

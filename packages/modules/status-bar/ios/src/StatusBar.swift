@@ -9,6 +9,8 @@ import Foundation
 /// (all setters ignored); preserved 1:1 until UIApplication status
 /// bar styling lands with native integration. Registration name
 /// stays `StatusBar` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("StatusBar") @interface StatusBar
 @objc(StatusBar)
 public final class StatusBar: NSObject, StatusBarSpec {
 

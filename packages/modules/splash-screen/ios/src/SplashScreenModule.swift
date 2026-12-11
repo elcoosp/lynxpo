@@ -9,6 +9,8 @@ import Foundation
 /// screen to control — it is already hidden once the Lynx view
 /// mounts — so the legacy immediate resolutions are preserved 1:1.
 /// Registration name stays `SplashScreenModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SplashScreenModule") @interface SplashScreenModule
 @objc(SplashScreenModule)
 public final class SplashScreenModule: NSObject, SplashScreenModuleSpec {
 

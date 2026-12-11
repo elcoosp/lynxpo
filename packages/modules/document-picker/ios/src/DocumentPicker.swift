@@ -10,6 +10,8 @@ import Foundation
 /// native integration this keeps the legacy stub behavior (empty
 /// result, unavailable) ported 1:1. Registration name stays
 /// `DocumentPicker` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("DocumentPicker") @interface DocumentPicker
 @objc(DocumentPicker)
 public final class DocumentPicker: NSObject, DocumentPickerSpec {
 

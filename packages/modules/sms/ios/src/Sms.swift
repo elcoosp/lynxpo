@@ -9,6 +9,8 @@ import Foundation
 /// (MFMessageComposeViewController presentation lands with native
 /// integration); preserved 1:1. Registration name stays `Sms`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Sms") @interface Sms
 @objc(Sms)
 public final class Sms: NSObject, SmsSpec {
 

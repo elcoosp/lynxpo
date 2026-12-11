@@ -12,6 +12,8 @@ import Foundation
 /// Measurement events land with the native event bridge, so
 /// listener registration is a no-op for now. Registration name
 /// stays `BarometerModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BarometerModule") @interface BarometerModule
 @objc(BarometerModule)
 public final class BarometerModule: NSObject, BarometerModuleSpec {
 

@@ -9,6 +9,8 @@ import Foundation
 /// stub (no share-sheet presentation); that behavior is preserved
 /// 1:1 until native integration wires UIActivityViewController.
 /// Registration name stays `Sharing` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Sharing") @interface Sharing
 @objc(Sharing)
 public final class Sharing: NSObject, SharingSpec {
 

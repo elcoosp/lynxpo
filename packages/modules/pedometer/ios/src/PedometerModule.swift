@@ -12,6 +12,8 @@ import Foundation
 /// events land with the native event bridge, so listener
 /// registration is a no-op for now. Registration name stays
 /// `PedometerModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("PedometerModule") @interface PedometerModule
 @objc(PedometerModule)
 public final class PedometerModule: NSObject, PedometerModuleSpec {
 

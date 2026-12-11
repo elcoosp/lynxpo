@@ -11,6 +11,8 @@ import Foundation
 /// spec methods return synchronously with the legacy values
 /// (`nil` results become `NSNull` across the bridge). Registration
 /// name stays `FileSystemModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("FileSystemModule") @interface FileSystemModule
 @objc(FileSystemModule)
 public final class FileSystemModule: NSObject, FileSystemModuleSpec {
 

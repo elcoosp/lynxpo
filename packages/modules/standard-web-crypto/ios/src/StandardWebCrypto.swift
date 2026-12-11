@@ -12,6 +12,8 @@ import Security
 /// MD5 substrings, SHA-256 fallback) via CryptoKit; random bytes
 /// come from SecRandomCopyBytes and are hex-encoded as legacy.
 /// Registration name stays `StandardWebCrypto` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("StandardWebCrypto") @interface StandardWebCrypto
 @objc(StandardWebCrypto)
 public final class StandardWebCrypto: NSObject, StandardWebCryptoSpec {
 

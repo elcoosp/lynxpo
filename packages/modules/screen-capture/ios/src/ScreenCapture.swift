@@ -9,6 +9,8 @@ import Foundation
 /// (available, granted) are preserved 1:1 until screenshotting
 /// protections land with native integration. Registration name
 /// stays `ScreenCapture` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ScreenCapture") @interface ScreenCapture
 @objc(ScreenCapture)
 public final class ScreenCapture: NSObject, ScreenCaptureSpec {
 

@@ -10,6 +10,8 @@ import Foundation
 /// carrier info is unavailable regardless, so values stay the honest
 /// "unknown" defaults the ObjC twin returned (generation 0, nil
 /// strings). Registration name stays `CellularModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("CellularModule") @interface CellularModule
 @objc(CellularModule)
 public final class CellularModule: NSObject, CellularModuleSpec {
 

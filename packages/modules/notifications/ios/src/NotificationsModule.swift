@@ -13,6 +13,8 @@ import UserNotifications
 /// badge, and the push token stays the empty placeholder until APNs
 /// registration lands. Registration name stays
 /// `NotificationsModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("NotificationsModule") @interface NotificationsModule
 @objc(NotificationsModule)
 public final class NotificationsModule: NSObject, NotificationsModuleSpec {
 

@@ -9,6 +9,8 @@ import UIKit
 /// replacing the legacy ObjC twin). Ported 1:1 against the general
 /// pasteboard. Registration name stays `ClipboardModule` via
 /// `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ClipboardModule") @interface ClipboardModule
 @objc(ClipboardModule)
 public final class ClipboardModule: NSObject, ClipboardModuleSpec {
 

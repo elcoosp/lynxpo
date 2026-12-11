@@ -9,6 +9,8 @@ import Foundation
 /// (setters ignored, visibility always reported visible); preserved
 /// 1:1 until window bar styling lands with native integration.
 /// Registration name stays `NavigationBar` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("NavigationBar") @interface NavigationBar
 @objc(NavigationBar)
 public final class NavigationBar: NSObject, NavigationBarSpec {
 

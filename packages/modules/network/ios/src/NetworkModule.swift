@@ -11,6 +11,8 @@ import UIKit
 /// `NetworkModule` via the `@objc` name; methods mirror the
 /// generated `NetworkModuleSpec` protocol ported 1:1 from the ObjC
 /// implementation (getifaddrs IPv4 scan + reachability state).
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("NetworkModule") @interface NetworkModule
 @objc(NetworkModule)
 public final class NetworkModule: NSObject, NetworkModuleSpec {
 

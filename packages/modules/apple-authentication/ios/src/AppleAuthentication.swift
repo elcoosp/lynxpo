@@ -14,6 +14,8 @@ import Foundation
 /// cannot be delivered. The presentation/delegate wiring lands
 /// with the async result channel. Registration name stays
 /// `AppleAuthentication` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("AppleAuthentication") @interface AppleAuthentication
 @objc(AppleAuthentication)
 public final class AppleAuthentication: NSObject, AppleAuthenticationSpec {
 

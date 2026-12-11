@@ -11,6 +11,8 @@ import Photos
 /// The pre-iOS-14 access-level APIs are deprecated upstream, so on
 /// those systems the status reads as undetermined. Registration
 /// name stays `MediaLibraryModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("MediaLibraryModule") @interface MediaLibraryModule
 @objc(MediaLibraryModule)
 public final class MediaLibraryModule: NSObject, MediaLibraryModuleSpec {
 

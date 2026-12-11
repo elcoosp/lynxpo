@@ -10,6 +10,8 @@ import Foundation
 /// samples are pulled synchronously from the shared motion manager
 /// exactly as legacy did (start, read, stop). Registration name
 /// stays `SensorsModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SensorsModule") @interface SensorsModule
 @objc(SensorsModule)
 public final class SensorsModule: NSObject, SensorsModuleSpec {
 

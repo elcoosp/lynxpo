@@ -9,6 +9,8 @@ import Foundation
 /// lands with native integration; the legacy stub behavior (status
 /// 0, no-op register/unregister) is preserved 1:1. Registration
 /// name stays `BackgroundFetch` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BackgroundFetch") @interface BackgroundFetch
 @objc(BackgroundFetch)
 public final class BackgroundFetch: NSObject, BackgroundFetchSpec {
 

@@ -12,6 +12,8 @@ import Foundation
 /// (mirroring the Rust core's test-support surface) but never
 /// presented as real age data. Registration name stays
 /// `AgeRangeModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("AgeRangeModule") @interface AgeRangeModule
 @objc(AgeRangeModule)
 public final class AgeRangeModule: NSObject, AgeRangeModuleSpec {
 

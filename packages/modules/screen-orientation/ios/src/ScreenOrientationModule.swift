@@ -11,6 +11,8 @@ import UIKit
 /// on iOS 16+ falling back to the legacy KVC path, and the lock
 /// state reports Sensor (4) since iOS has no global lock.
 /// Registration name stays `ScreenOrientationModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ScreenOrientationModule") @interface ScreenOrientationModule
 @objc(ScreenOrientationModule)
 public final class ScreenOrientationModule: NSObject, ScreenOrientationModuleSpec {
 

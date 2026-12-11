@@ -11,6 +11,8 @@ import Foundation
 /// generated spec returns synchronously, so support is reported
 /// honestly instead of pretending a token was minted.
 /// Registration name stays `AppIntegrity` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("AppIntegrity") @interface AppIntegrity
 @objc(AppIntegrity)
 public final class AppIntegrity: NSObject, AppIntegritySpec {
 

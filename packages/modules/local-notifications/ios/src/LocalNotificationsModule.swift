@@ -14,6 +14,8 @@ import UserNotifications
 /// a calendar trigger; without one the notification is delivered
 /// immediately. Registration name stays `LocalNotificationsModule`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LocalNotificationsModule") @interface LocalNotificationsModule
 @objc(LocalNotificationsModule)
 public final class LocalNotificationsModule: NSObject, LocalNotificationsModuleSpec {
 

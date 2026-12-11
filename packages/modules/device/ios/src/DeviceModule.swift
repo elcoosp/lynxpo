@@ -9,6 +9,8 @@ import UIKit
 /// the legacy ObjC twin). Registration name stays `DeviceModule` via
 /// the `@objc` name; methods mirror the generated `DeviceModuleSpec`
 /// protocol ported 1:1 from the ObjC implementation.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("DeviceModule") @interface DeviceModule
 @objc(DeviceModule)
 public final class DeviceModule: NSObject, DeviceModuleSpec {
 

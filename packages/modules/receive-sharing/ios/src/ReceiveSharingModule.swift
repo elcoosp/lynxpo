@@ -9,6 +9,8 @@ import Foundation
 /// 1:1: the initial intent is read from the shared-defaults bridge
 /// key written by the host, none is present in this build.
 /// Registration name stays `ReceiveSharingModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ReceiveSharingModule") @interface ReceiveSharingModule
 @objc(ReceiveSharingModule)
 public final class ReceiveSharingModule: NSObject, ReceiveSharingModuleSpec {
 

@@ -11,6 +11,8 @@ import UIKit
 /// Swift form of `TARGET_OS_SIMULATOR`) and the executable-mtime
 /// install-time heuristic. Registration name stays `EnvInfoModule`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("EnvInfoModule") @interface EnvInfoModule
 @objc(EnvInfoModule)
 public final class EnvInfoModule: NSObject, EnvInfoModuleSpec {
 

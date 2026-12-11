@@ -11,6 +11,8 @@ import Foundation
 /// request (the manager is intentionally not retained, as legacy),
 /// and the last known fix or the zero/-1 sentinel. Registration
 /// name stays `LocationModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LocationModule") @interface LocationModule
 @objc(LocationModule)
 public final class LocationModule: NSObject, LocationModuleSpec {
 

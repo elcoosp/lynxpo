@@ -9,6 +9,8 @@ import Foundation
 /// thumbnailing lands with native integration; the legacy stub
 /// behavior (empty result, unavailable) is preserved 1:1.
 /// Registration name stays `VideoThumbnails` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("VideoThumbnails") @interface VideoThumbnails
 @objc(VideoThumbnails)
 public final class VideoThumbnails: NSObject, VideoThumbnailsSpec {
 

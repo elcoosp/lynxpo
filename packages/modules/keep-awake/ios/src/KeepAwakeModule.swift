@@ -9,6 +9,8 @@ import UIKit
 /// replacing the legacy ObjC twin). Ported 1:1: activation toggles
 /// `UIApplication.isIdleTimerDisabled`. Registration name stays
 /// `KeepAwakeModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("KeepAwakeModule") @interface KeepAwakeModule
 @objc(KeepAwakeModule)
 public final class KeepAwakeModule: NSObject, KeepAwakeModuleSpec {
 

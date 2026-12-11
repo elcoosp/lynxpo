@@ -12,6 +12,8 @@ import Foundation
 /// report granted. Measurement events land with the native event
 /// bridge, so listener registration is a no-op for now.
 /// Registration name stays `MagnetometerModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("MagnetometerModule") @interface MagnetometerModule
 @objc(MagnetometerModule)
 public final class MagnetometerModule: NSObject, MagnetometerModuleSpec {
 

@@ -9,6 +9,8 @@ import Foundation
 /// empty initial URL) are preserved 1:1 until SFSafariViewController
 /// presentation lands with native integration. Registration name
 /// stays `WebBrowserModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("WebBrowserModule") @interface WebBrowserModule
 @objc(WebBrowserModule)
 public final class WebBrowserModule: NSObject, WebBrowserModuleSpec {
 

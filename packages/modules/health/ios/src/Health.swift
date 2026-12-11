@@ -9,6 +9,8 @@ import Foundation
 /// the simulator showcase; the legacy stub answers (unavailable,
 /// empty permissions/records) are preserved 1:1. Registration
 /// name stays `Health` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Health") @interface Health
 @objc(Health)
 public final class Health: NSObject, HealthSpec {
 

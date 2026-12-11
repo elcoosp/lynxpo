@@ -10,6 +10,8 @@ import Foundation
 /// `lynxpo` row, CREATE clears, SELECT returns current rows) is
 /// preserved 1:1. Registration name stays `SqliteModule` via
 /// `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("SqliteModule") @interface SqliteModule
 @objc(SqliteModule)
 public final class SqliteModule: NSObject, SqliteModuleSpec {
 

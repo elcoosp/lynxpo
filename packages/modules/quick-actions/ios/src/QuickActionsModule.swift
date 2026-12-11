@@ -10,6 +10,8 @@ import UIKit
 /// `UIApplication.shared.shortcutItems`; the initial action is
 /// read from the host's shared-defaults bridge key. Registration
 /// name stays `QuickActionsModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("QuickActionsModule") @interface QuickActionsModule
 @objc(QuickActionsModule)
 public final class QuickActionsModule: NSObject, QuickActionsModuleSpec {
 

@@ -9,6 +9,8 @@ import Foundation
 /// the reversed bundle-id scheme, and provider info reports the
 /// system browsers (iOS does not expose installed apps by bundle
 /// id). Registration name stays `AuthSession` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("AuthSession") @interface AuthSession
 @objc(AuthSession)
 public final class AuthSession: NSObject, AuthSessionSpec {
 

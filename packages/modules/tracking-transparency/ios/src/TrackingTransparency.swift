@@ -11,6 +11,8 @@ import Foundation
 /// dialog answer arrives (the generated spec resolves
 /// synchronously). Registration name stays `TrackingTransparency`
 /// via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("TrackingTransparency") @interface TrackingTransparency
 @objc(TrackingTransparency)
 public final class TrackingTransparency: NSObject, TrackingTransparencySpec {
 

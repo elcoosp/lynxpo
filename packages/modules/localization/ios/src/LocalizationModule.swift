@@ -9,6 +9,8 @@ import Foundation
 /// entries (measurement system via `usesMetricSystem`, as legacy)
 /// and the current calendar entry with its BCP 47 calendar mapping.
 /// Registration name stays `LocalizationModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("LocalizationModule") @interface LocalizationModule
 @objc(LocalizationModule)
 public final class LocalizationModule: NSObject, LocalizationModuleSpec {
 

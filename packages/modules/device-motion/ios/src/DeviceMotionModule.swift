@@ -12,6 +12,8 @@ import Foundation
 /// granted. Measurement events land with the native event bridge,
 /// so listener registration is a no-op for now. Registration name
 /// stays `DeviceMotionModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("DeviceMotionModule") @interface DeviceMotionModule
 @objc(DeviceMotionModule)
 public final class DeviceMotionModule: NSObject, DeviceMotionModuleSpec {
 

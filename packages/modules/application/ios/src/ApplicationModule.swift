@@ -13,6 +13,8 @@ import UIKit
 /// answers empty and last-update mirrors the install time, which
 /// is how iOS reports a (re)installed bundle's timestamps.
 /// Registration name stays `ApplicationModule` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("ApplicationModule") @interface ApplicationModule
 @objc(ApplicationModule)
 public final class ApplicationModule: NSObject, ApplicationModuleSpec {
 

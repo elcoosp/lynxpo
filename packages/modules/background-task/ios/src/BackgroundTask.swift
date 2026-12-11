@@ -9,6 +9,8 @@ import Foundation
 /// land with native integration; the legacy stub behavior
 /// (unavailable, nothing registered) is preserved 1:1.
 /// Registration name stays `BackgroundTask` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("BackgroundTask") @interface BackgroundTask
 @objc(BackgroundTask)
 public final class BackgroundTask: NSObject, BackgroundTaskSpec {
 

@@ -10,6 +10,8 @@ import Foundation
 /// 1:1 from EventKit; events/permissions/creation keep the legacy
 /// stub answers until the EventKit flows land with native
 /// integration. Registration name stays `Calendar` via `@objc`.
+// Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
+// @LynxNativeModule("Calendar") @interface Calendar
 @objc(Calendar)
 public final class Calendar: NSObject, CalendarSpec {
 
