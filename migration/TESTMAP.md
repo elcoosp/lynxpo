@@ -675,3 +675,12 @@ No test was removed.
 | iOS generated headers                                      | Paths unchanged (`ios/src/generated`); manifests now carry `com.strata.*` names (publish-readiness regex already allows both)                                                                   | Cut over    |
 
 No test was removed.
+
+## M4 — screenshot parity gate (harness ready, CI-activated)
+
+| Legacy coverage                 | Strata replacement                                                                                                                                                                                                                    | Disposition      |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| No visual regression gate       | `scripts/screenshot-check.mjs`: runtime-guarded host build + simulator capture + PNG pixel-diff (≤2% budget) vs `apps/go/screenshots/` goldens; exits 2 fast with guidance when no runtime exists (verified locally), 1 on regression | Added (CI-gated) |
+| All 66 iOS twins (syntax-level) | `clang -fsyntax-only` sweep over every module `.m` against regenerated headers passes (66/66)                                                                                                                                         | Verified         |
+
+No test was removed; first golden capture lands with CI runtime availability.

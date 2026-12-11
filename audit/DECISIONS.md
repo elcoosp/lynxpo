@@ -1771,3 +1771,19 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm check:types`,
   `pnpm check:glue`, `pnpm check:prebuild`, `pnpm check:routes`,
   `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-81] M4 screenshot gate harness + full iOS twin syntax sweep — RECORDED (M4)
+
+- **Implemented:** clang syntax sweep over all 66 legacy iOS twins
+  against regenerated spec headers passes (11 adapted in D-79, the
+  remaining 55 unchanged-shape). `scripts/screenshot-check.mjs`
+  implements the parity gate (runtime guard → host build → simctl
+  boot/install/launch/screenshot → stdlib PNG decode + ≤2%
+  differing-pixel budget, `--update` recaptures goldens); verified
+  locally that it exits 2 with guidance when no simulator runtime is
+  installed (no false results). Goldens land on first CI capture;
+  `apps/go/screenshots/README.md` documents the flow. The iOS 26.4
+  platform download was started in this environment; full host build
+  verification follows its completion/CI.
+- **Gates:** local suite green at time of recording, including the
+  clang sweep and the screenshot guard exit path.
