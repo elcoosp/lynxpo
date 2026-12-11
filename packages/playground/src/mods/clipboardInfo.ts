@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetString,
-  getHasString,
-  getSetStringAsync,
-} from '@lynxpo/mods-clipboard';
+import { clipboard } from '@strata/clipboard';
 
 export interface ModuleAction {
   label: string;
@@ -18,8 +14,8 @@ export interface ModuleInfo {
 }
 
 function readClipboard(): { has: boolean; text: string | null } {
-  const has = getHasString();
-  const raw = getGetString();
+  const has = clipboard.hasString();
+  const raw = clipboard.getString();
   // Coerce defensively: the bridge may return undefined (module not yet ready)
   // or a non-string value; normalize so the Preview row can never throw on
   // `.slice` / `<text>` rendering.
@@ -61,7 +57,7 @@ export function useClipboardInfo(): ModuleInfo {
 
   const copySample = useCallback(async () => {
     try {
-      await getSetStringAsync('LynxPo 🚀 native clipboard');
+      await clipboard.setStringAsync('LynxPo 🚀 native clipboard');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,0 +1,16 @@
+{
+  "lynx": {
+    "class": "StrataMeshGradientView",
+    "element": "strata-view-mesh-gradient-view"
+  },
+  "nitroUi": {
+    "view": "StrataMeshGradientView"
+  },
+  "props": {
+    "colors": "string[]",
+    "columns": "number",
+    "points": "number[]",
+    "rows": "number",
+    "smoothsColors": "boolean"
+  }
+}

@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailableAsync,
-  getProviderInfoAsync,
-  getRedirectUriAsync,
-} from '@lynxpo/mods-auth-session';
+import { authSession } from '@strata/auth-session';
 
 export interface ModuleAction {
   label: string;
@@ -29,18 +25,18 @@ export function useAuthSessionInfo(): ModuleInfo {
   const refresh = useCallback(() => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = authSession.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getRedirectUriAsync = getRedirectUriAsync();
+      const v_getRedirectUriAsync = authSession.redirectUriAsync();
       rows.push({
         label: 'redirectUriAsync',
         value:
           v_getRedirectUriAsync == null ? '—' : String(v_getRedirectUriAsync),
       });
-      const v_getProviderInfoAsync = getProviderInfoAsync();
+      const v_getProviderInfoAsync = authSession.providerInfoAsync();
       if (
         v_getProviderInfoAsync &&
         typeof v_getProviderInfoAsync === 'object'
@@ -71,7 +67,7 @@ export function useAuthSessionInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actProviderInfoAsync = useCallback(() => {
     try {
-      getProviderInfoAsync();
+      authSession.providerInfoAsync();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

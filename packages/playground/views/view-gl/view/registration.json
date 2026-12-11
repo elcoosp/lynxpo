@@ -1,0 +1,12 @@
+{
+  "lynx": {
+    "class": "StrataGlView",
+    "element": "strata-view-gl-view"
+  },
+  "nitroUi": {
+    "view": "StrataGlView"
+  },
+  "props": {
+    "clearColor": "number[]"
+  }
+}

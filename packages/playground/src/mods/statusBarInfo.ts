@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getSetBackgroundColor,
-  getSetHidden,
-  getSetStyle,
-} from '@lynxpo/mods-status-bar';
+import { statusBar } from '@strata/status-bar';
 
 export interface ModuleAction {
   label: string;
@@ -41,7 +37,7 @@ export function useStatusBarInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSetdark = useCallback(() => {
     try {
-      getSetStyle('dark');
+      statusBar.setStyle('dark');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -51,7 +47,7 @@ export function useStatusBarInfo(): ModuleInfo {
   actions.push({ label: 'Set dark', onPress: actSetdark });
   const actSetlight = useCallback(() => {
     try {
-      getSetStyle('light');
+      statusBar.setStyle('light');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -61,7 +57,7 @@ export function useStatusBarInfo(): ModuleInfo {
   actions.push({ label: 'Set light', onPress: actSetlight });
   const actHide = useCallback(() => {
     try {
-      getSetHidden(true);
+      statusBar.setHidden(true);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -71,7 +67,7 @@ export function useStatusBarInfo(): ModuleInfo {
   actions.push({ label: 'Hide', onPress: actHide });
   const actShow = useCallback(() => {
     try {
-      getSetHidden(false);
+      statusBar.setHidden(false);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -81,7 +77,7 @@ export function useStatusBarInfo(): ModuleInfo {
   actions.push({ label: 'Show', onPress: actShow });
   const actSetbgblue = useCallback(() => {
     try {
-      getSetBackgroundColor('#3b82f6');
+      statusBar.setBackgroundColor('#3b82f6');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

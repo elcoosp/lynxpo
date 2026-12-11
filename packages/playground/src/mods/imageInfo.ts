@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetCacheSize,
-  getIsImageLoading,
-  getPrefetch,
-} from '@lynxpo/mods-image';
+import { image } from '@strata/image';
 
 export interface ModuleAction {
   label: string;
@@ -28,9 +24,9 @@ export function useImageInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetCacheSize = getGetCacheSize();
-      const v_getIsImageLoading = getIsImageLoading('file:///sample.png');
-      const v_getPrefetch = getPrefetch('file:///sample.png');
+      const v_getGetCacheSize = image.getCacheSize();
+      const v_getIsImageLoading = image.isImageLoading('file:///sample.png');
+      const v_getPrefetch = image.prefetch('file:///sample.png');
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetCacheSize',

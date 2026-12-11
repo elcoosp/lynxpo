@@ -1,0 +1,14 @@
+{
+  "lynx": {
+    "class": "StrataImageView",
+    "element": "strata-view-image-view"
+  },
+  "nitroUi": {
+    "view": "StrataImageView"
+  },
+  "props": {
+    "contentFit": "string",
+    "source": "string",
+    "tintColor": "string"
+  }
+}

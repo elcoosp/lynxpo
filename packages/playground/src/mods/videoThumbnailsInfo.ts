@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailableAsync,
-  getThumbnailAsync,
-} from '@lynxpo/mods-video-thumbnails';
+import { videoThumbnails } from '@strata/video-thumbnails';
 
 export interface ModuleAction {
   label: string;
@@ -27,8 +24,8 @@ export function useVideoThumbnailsInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync();
-      const v_getThumbnailAsync = getThumbnailAsync(
+      const v_getIsAvailableAsync = videoThumbnails.isAvailableAsync();
+      const v_getThumbnailAsync = videoThumbnails.thumbnailAsync(
         'file:///sample.mp4',
         JSON.stringify({ time: 0 }),
       );
@@ -64,7 +61,10 @@ export function useVideoThumbnailsInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actGeneratethumbnail = useCallback(() => {
     try {
-      getThumbnailAsync('file:///sample.mp4', JSON.stringify({ time: 1.0 }));
+      videoThumbnails.thumbnailAsync(
+        'file:///sample.mp4',
+        JSON.stringify({ time: 1.0 }),
+      );
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

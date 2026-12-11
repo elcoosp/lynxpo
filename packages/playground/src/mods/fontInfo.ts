@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getLoadedFonts } from '@lynxpo/mods-font';
+import { font } from '@strata/font';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -19,7 +19,7 @@ export function useFontInfo(): ModuleInfo {
 
   const refresh = () => {
     try {
-      const loaded = getLoadedFonts() as unknown as string[];
+      const loaded = font.loadedFonts();
       const list = Array.isArray(loaded) ? loaded : [];
       setRows([
         { label: 'Loaded fonts', value: String(list.length) },
@@ -45,11 +45,7 @@ export function useFontInfo(): ModuleInfo {
       label: 'Load sample',
       onPress: () => {
         try {
-          // loadAsync is a command exposed as getLoadAsync in the ktts output.
-          const mod = require('@lynxpo/mods-font') as {
-            getLoadAsync?: (family: string) => void;
-          };
-          mod.getLoadAsync?.('LynxPoSans');
+          font.loadAsync('LynxPoSans');
           refresh();
         } catch (err) {
           setError(err instanceof Error ? err : new Error(String(err)));

@@ -1,8 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getGetOrientation,
-  getGetOrientationLock,
-} from '@lynxpo/mods-screen-orientation';
+import { screenOrientation } from '@strata/screen-orientation';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -21,8 +18,8 @@ export function useScreenOrientationInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const v0 = getGetOrientation();
-      const v1 = getGetOrientationLock();
+      const v0 = screenOrientation.getOrientation();
+      const v1 = screenOrientation.getOrientationLock();
       setRows([
         {
           label: 'Orientation',

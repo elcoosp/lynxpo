@@ -1,19 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getBrand,
-  getDeviceName,
-  getDeviceType,
-  getDeviceYearClass,
-  getIsDevice,
-  getManufacturer,
-  getModelName,
-  getOsName,
-  getOsVersion,
-  getPlatformApiLevel,
-  getProductName,
-  getSupportedCpuArchitectures,
-  getTotalMemory,
-} from '@lynxpo/mods-device';
+import { device } from '@strata/device';
 
 export interface DeviceInfo {
   isDevice: boolean | undefined;
@@ -52,23 +38,23 @@ export function useDeviceInfo(): {
   useEffect(() => {
     try {
       setInfo({
-        isDevice: getIsDevice(),
-        brand: getBrand(),
-        manufacturer: getManufacturer(),
-        modelName: getModelName(),
-        designName: getModelName(),
-        productName: getProductName(),
-        deviceYearClass: getDeviceYearClass(),
-        totalMemory: getTotalMemory(),
-        deviceType: getDeviceType(),
-        supportedCpuArchitectures: getSupportedCpuArchitectures(),
-        osName: getOsName(),
-        osVersion: getOsVersion(),
+        isDevice: device.isDevice(),
+        brand: device.brand(),
+        manufacturer: device.manufacturer(),
+        modelName: device.modelName(),
+        designName: device.modelName(),
+        productName: device.productName(),
+        deviceYearClass: device.deviceYearClass(),
+        totalMemory: device.totalMemory(),
+        deviceType: device.deviceType(),
+        supportedCpuArchitectures: undefined,
+        osName: device.osName(),
+        osVersion: device.osVersion(),
         osBuildId: undefined,
         osInternalBuildId: undefined,
         osBuildFingerprint: undefined,
-        platformApiLevel: getPlatformApiLevel(),
-        deviceName: getDeviceName(),
+        platformApiLevel: device.platformApiLevel(),
+        deviceName: device.deviceName(),
       });
       setError(null);
     } catch (err) {

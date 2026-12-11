@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getAddInterceptorAsync,
-  getCertificateInfoAsync,
-  getIsAvailableAsync,
-} from '@lynxpo/mods-network-addons';
+import { networkAddons } from '@strata/network-addons';
 
 export interface ModuleAction {
   label: string;
@@ -29,12 +25,13 @@ export function useNetworkAddonsInfo(): ModuleInfo {
   const refresh = useCallback(() => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = networkAddons.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getCertificateInfoAsync = getCertificateInfoAsync('example.com');
+      const v_getCertificateInfoAsync =
+        networkAddons.certificateInfoAsync('example.com');
       if (
         v_getCertificateInfoAsync &&
         typeof v_getCertificateInfoAsync === 'object'
@@ -53,7 +50,8 @@ export function useNetworkAddonsInfo(): ModuleInfo {
       } else {
         rows.push({ label: 'certificateInfoAsync', value: '—' });
       }
-      const v_getAddInterceptorAsync = getAddInterceptorAsync('logging');
+      const v_getAddInterceptorAsync =
+        networkAddons.addInterceptorAsync('logging');
       rows.push({
         label: 'addInterceptorAsync',
         value: v_getAddInterceptorAsync ? 'Yes' : 'No',
@@ -70,7 +68,7 @@ export function useNetworkAddonsInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actAddInterceptorAsync = useCallback(() => {
     try {
-      getAddInterceptorAsync('logging');
+      networkAddons.addInterceptorAsync('logging');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

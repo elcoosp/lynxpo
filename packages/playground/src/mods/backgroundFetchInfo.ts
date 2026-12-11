@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetStatus,
-  getRegisterTaskAsync,
-  getUnregisterTaskAsync,
-} from '@lynxpo/mods-background-fetch';
+import { backgroundFetch } from '@strata/background-fetch';
 
 export interface ModuleAction {
   label: string;
@@ -28,7 +24,7 @@ export function useBackgroundFetchInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetStatus = getGetStatus();
+      const v_getGetStatus = backgroundFetch.getStatus();
       const rows: { label: string; value: string }[] = [];
       if (v_getGetStatus && typeof v_getGetStatus === 'object') {
         for (const [k, val] of Object.entries(v_getGetStatus)) {
@@ -57,7 +53,7 @@ export function useBackgroundFetchInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actRegisterfetch = useCallback(() => {
     try {
-      getRegisterTaskAsync('LynxPoFetch');
+      backgroundFetch.registerTaskAsync('LynxPoFetch');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -67,7 +63,7 @@ export function useBackgroundFetchInfo(): ModuleInfo {
   actions.push({ label: 'Register fetch', onPress: actRegisterfetch });
   const actUnregister = useCallback(() => {
     try {
-      getUnregisterTaskAsync('LynxPoFetch');
+      backgroundFetch.unregisterTaskAsync('LynxPoFetch');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

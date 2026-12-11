@@ -1,0 +1,35 @@
+{
+  "module": "view-glass-effect",
+  "interface_name": "GlassEffectViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataGlassEffectView",
+    "props": [
+      {
+        "name": "borderRadius",
+        "ty": "number",
+        "optional": false
+      },
+      {
+        "name": "tintColor",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "style",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "interactive",
+        "ty": "boolean",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

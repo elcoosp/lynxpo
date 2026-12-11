@@ -17,6 +17,20 @@ export interface ModEntry {
 
 export const MODULES: ModEntry[] = [
   {
+    pkg: 'age-range',
+    name: 'ageRange',
+    label: 'AgeRange',
+    key: 'AgeRangeModule',
+    methods: [
+      { name: 'requestAgeRangeAsync', zeroArg: false },
+      { name: 'requestAgeSignalsAccessAsync', zeroArg: true },
+      { name: 'isEligibleForAgeFeaturesAsync', zeroArg: true },
+      { name: 'getRequiredRegulatoryFeaturesAsync', zeroArg: true },
+      { name: 'showSignificantUpdateAcknowledgmentAsync', zeroArg: false },
+      { name: 'setFakeAgeSignals', zeroArg: false },
+    ],
+  },
+  {
     pkg: 'app-integrity',
     name: 'appIntegrity',
     label: 'App Integrity',
@@ -88,6 +102,22 @@ export const MODULES: ModEntry[] = [
     ],
   },
   {
+    pkg: 'audio-recorder',
+    name: 'audioRecorder',
+    label: 'Audio Recorder',
+    key: 'AudioRecorderModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'startRecordingAsync', zeroArg: false },
+      { name: 'pauseRecordingAsync', zeroArg: true },
+      { name: 'resumeRecordingAsync', zeroArg: true },
+      { name: 'stopRecordingAsync', zeroArg: true },
+      { name: 'getStatusAsync', zeroArg: true },
+    ],
+  },
+  {
     pkg: 'auth-session',
     name: 'authSession',
     label: 'Auth Session',
@@ -119,6 +149,19 @@ export const MODULES: ModEntry[] = [
       { name: 'registerTaskAsync', zeroArg: false },
       { name: 'unregisterTaskAsync', zeroArg: false },
       { name: 'getStatus', zeroArg: true },
+    ],
+  },
+  {
+    pkg: 'barometer',
+    name: 'barometer',
+    label: 'Barometer',
+    key: 'BarometerModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
     ],
   },
   {
@@ -296,6 +339,19 @@ export const MODULES: ModEntry[] = [
     ],
   },
   {
+    pkg: 'device-motion',
+    name: 'deviceMotion',
+    label: 'DeviceMotion',
+    key: 'DeviceMotionModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
+    ],
+  },
+  {
     pkg: 'document-picker',
     name: 'documentPicker',
     label: 'Document Picker',
@@ -347,9 +403,10 @@ export const MODULES: ModEntry[] = [
     label: 'Haptics',
     key: 'HapticsModule',
     methods: [
-      { name: 'impactAsync', zeroArg: false },
-      { name: 'notificationAsync', zeroArg: false },
-      { name: 'selectionAsync', zeroArg: true },
+      { name: 'impact', zeroArg: false },
+      { name: 'notification', zeroArg: false },
+      { name: 'selection', zeroArg: true },
+      { name: 'supportsHaptics', zeroArg: true },
     ],
   },
   {
@@ -363,6 +420,18 @@ export const MODULES: ModEntry[] = [
       { name: 'requestPermissionsAsync', zeroArg: false },
       { name: 'recordsAsync', zeroArg: false },
       { name: 'writeRecordsAsync', zeroArg: false },
+    ],
+  },
+  {
+    pkg: 'hinge',
+    name: 'hinge',
+    label: 'Hinge',
+    key: 'HingeModule',
+    methods: [
+      { name: 'isAvailable', zeroArg: true },
+      { name: 'getHinge', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
     ],
   },
   {
@@ -465,6 +534,21 @@ export const MODULES: ModEntry[] = [
     ],
   },
   {
+    pkg: 'local-notifications',
+    name: 'localNotifications',
+    label: 'Local Notifications',
+    key: 'LocalNotificationsModule',
+    methods: [
+      { name: 'scheduleNotificationAsync', zeroArg: false },
+      { name: 'cancelScheduledNotificationAsync', zeroArg: false },
+      { name: 'cancelAllScheduledNotificationsAsync', zeroArg: true },
+      { name: 'getAllScheduledNotificationsAsync', zeroArg: true },
+      { name: 'getNextTriggerDateAsync', zeroArg: false },
+      { name: 'getBadgeCountAsync', zeroArg: true },
+      { name: 'setBadgeCountAsync', zeroArg: false },
+    ],
+  },
+  {
     pkg: 'localization',
     name: 'localization',
     label: 'Localization',
@@ -497,6 +581,19 @@ export const MODULES: ModEntry[] = [
       { name: 'isAvailableAsync', zeroArg: true },
       { name: 'getClientsAsync', zeroArg: true },
       { name: 'composeAsync', zeroArg: false },
+    ],
+  },
+  {
+    pkg: 'magnetometer',
+    name: 'magnetometer',
+    label: 'Magnetometer',
+    key: 'MagnetometerModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
     ],
   },
   {
@@ -571,6 +668,20 @@ export const MODULES: ModEntry[] = [
       { name: 'isDeviceRegisteredForRemoteMessages', zeroArg: true },
       { name: 'badgeCountAsync', zeroArg: true },
       { name: 'devicePushTokenAsync', zeroArg: true },
+    ],
+  },
+  {
+    pkg: 'pedometer',
+    name: 'pedometer',
+    label: 'Pedometer',
+    key: 'PedometerModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getStepCountAsync', zeroArg: false },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
     ],
   },
   {
@@ -829,6 +940,19 @@ export const MODULES: ModEntry[] = [
       { name: 'getInitialIntentAsync', zeroArg: false },
       { name: 'hasIntentAsync', zeroArg: true },
       { name: 'addListener', zeroArg: false },
+    ],
+  },
+  {
+    pkg: 'light-sensor',
+    name: 'lightSensor',
+    label: 'LightSensor',
+    key: 'LightSensorModule',
+    methods: [
+      { name: 'isAvailableAsync', zeroArg: true },
+      { name: 'getPermissionsAsync', zeroArg: true },
+      { name: 'requestPermissionsAsync', zeroArg: true },
+      { name: 'addListener', zeroArg: false },
+      { name: 'removeListeners', zeroArg: false },
     ],
   },
   {

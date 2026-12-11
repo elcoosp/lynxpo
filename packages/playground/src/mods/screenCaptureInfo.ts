@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getAllowScreenCapture,
-  getIsAvailableAsync,
-  getPermissionsAsync,
-  getPreventScreenCapture,
-  getRequestPermissionsAsync,
-} from '@lynxpo/mods-screen-capture';
+import { screenCapture } from '@strata/screen-capture';
 
 export interface ModuleAction {
   label: string;
@@ -30,8 +24,8 @@ export function useScreenCaptureInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync();
-      const v_getPermissionsAsync = getPermissionsAsync();
+      const v_getIsAvailableAsync = screenCapture.isAvailableAsync();
+      const v_getPermissionsAsync = screenCapture.permissionsAsync();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'isAvailable',
@@ -64,7 +58,7 @@ export function useScreenCaptureInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actPreventscreencapture = useCallback(() => {
     try {
-      getPreventScreenCapture();
+      screenCapture.preventScreenCapture();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -75,7 +69,7 @@ export function useScreenCaptureInfo(): ModuleInfo {
 
   const actAllowscreencapture = useCallback(() => {
     try {
-      getAllowScreenCapture();
+      screenCapture.allowScreenCapture();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -86,7 +80,7 @@ export function useScreenCaptureInfo(): ModuleInfo {
 
   const actRequestpermissions = useCallback(() => {
     try {
-      getRequestPermissionsAsync();
+      screenCapture.requestPermissionsAsync();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,13 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getAndroidId,
-  getApplicationId,
-  getApplicationName,
-  getGetInstallationTime,
-  getGetLastUpdateTime,
-  getNativeApplicationVersion,
-  getNativeBuildVersion,
-} from '@lynxpo/mods-application';
+import { application } from '@strata/application';
 
 export interface ApplicationInfo {
   applicationName: string | undefined;
@@ -37,13 +29,13 @@ export function useApplicationInfo(): {
   useEffect(() => {
     try {
       setInfo({
-        applicationName: getApplicationName(),
-        applicationId: getApplicationId(),
-        nativeApplicationVersion: getNativeApplicationVersion(),
-        nativeBuildVersion: getNativeBuildVersion(),
-        androidId: getAndroidId(),
-        installationTime: getGetInstallationTime(),
-        lastUpdateTime: getGetLastUpdateTime(),
+        applicationName: application.applicationName(),
+        applicationId: application.applicationId(),
+        nativeApplicationVersion: application.nativeApplicationVersion(),
+        nativeBuildVersion: application.nativeBuildVersion(),
+        androidId: application.androidId(),
+        installationTime: application.getInstallationTime(),
+        lastUpdateTime: application.getLastUpdateTime(),
       });
       setError(null);
     } catch (err) {

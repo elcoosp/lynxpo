@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetAuthorizationStatus,
-  getRequestAuthorization,
-} from '@lynxpo/mods-tracking-transparency';
+import { trackingTransparency } from '@strata/tracking-transparency';
 
 export interface ModuleAction {
   label: string;
@@ -27,7 +24,8 @@ export function useTrackingTransparencyInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetAuthorizationStatus = getGetAuthorizationStatus();
+      const v_getGetAuthorizationStatus =
+        trackingTransparency.getAuthorizationStatus();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetAuthorizationStatus',
@@ -45,7 +43,7 @@ export function useTrackingTransparencyInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const requestPermission = useCallback(() => {
     try {
-      getRequestAuthorization();
+      trackingTransparency.requestAuthorization();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

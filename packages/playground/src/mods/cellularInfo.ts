@@ -1,11 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getGetCarrierName,
-  getGetCellularGeneration,
-  getGetIsoCountryCode,
-  getGetMobileCountryCode,
-  getGetMobileNetworkCode,
-} from '@lynxpo/mods-cellular';
+import { cellular } from '@strata/cellular';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -24,11 +18,11 @@ export function useCellularInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const v0 = getGetCellularGeneration();
-      const v1 = getGetCarrierName();
-      const v2 = getGetIsoCountryCode();
-      const v3 = getGetMobileCountryCode();
-      const v4 = getGetMobileNetworkCode();
+      const v0 = cellular.getCellularGeneration();
+      const v1 = cellular.getCarrierName();
+      const v2 = cellular.getIsoCountryCode();
+      const v3 = cellular.getMobileCountryCode();
+      const v4 = cellular.getMobileNetworkCode();
       setRows([
         {
           label: 'Generation',

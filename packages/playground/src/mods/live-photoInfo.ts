@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailableAsync,
-  getIsLivePhotoAsync,
-  getSaveLivePhotoAsync,
-} from '@lynxpo/mods-live-photo';
+import { livePhoto } from '@strata/live-photo';
 
 export interface ModuleAction {
   label: string;
@@ -29,19 +25,19 @@ export function useLivePhotoInfo(): ModuleInfo {
   const refresh = useCallback(async () => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = await getIsAvailableAsync();
+      const v_getIsAvailableAsync = await livePhoto.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getIsLivePhotoAsync = await getIsLivePhotoAsync(
+      const v_getIsLivePhotoAsync = await livePhoto.isLivePhotoAsync(
         '/sdcard/DCIM/live.heic',
       );
       rows.push({
         label: 'isLivePhotoAsync',
         value: v_getIsLivePhotoAsync ? 'Yes' : 'No',
       });
-      const v_getSaveLivePhotoAsync = await getSaveLivePhotoAsync(
+      const v_getSaveLivePhotoAsync = await livePhoto.saveLivePhotoAsync(
         '/a.mp4',
         '/b.heic',
       );
@@ -61,7 +57,7 @@ export function useLivePhotoInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSaveLivePhotoAsync = useCallback(() => {
     try {
-      void getSaveLivePhotoAsync('/a.mp4', '/b.heic');
+      void livePhoto.saveLivePhotoAsync('/a.mp4', '/b.heic');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,0 +1,30 @@
+{
+  "module": "view-video",
+  "interface_name": "VideoViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataVideoView",
+    "props": [
+      {
+        "name": "source",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "muted",
+        "ty": "boolean",
+        "optional": false
+      },
+      {
+        "name": "loop",
+        "ty": "boolean",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

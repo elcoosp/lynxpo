@@ -1,0 +1,7 @@
+{
+  "key": "ViewCameraModule",
+  "label": "View Camera",
+  "methods": [],
+  "name": "viewCamera",
+  "pkg": "view-camera"
+}

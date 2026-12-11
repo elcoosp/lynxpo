@@ -1,0 +1,17 @@
+{
+  "lynx": {
+    "class": "StrataSymbolsView",
+    "element": "strata-view-symbols-view"
+  },
+  "nitroUi": {
+    "view": "StrataSymbolsView"
+  },
+  "props": {
+    "name": "string",
+    "pointSize": "number",
+    "scale": "string",
+    "symbolType": "string",
+    "tintColor": "string",
+    "weight": "string"
+  }
+}

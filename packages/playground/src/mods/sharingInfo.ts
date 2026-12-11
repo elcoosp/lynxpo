@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import { getIsAvailable, getShareAsync } from '@lynxpo/mods-sharing';
+import { sharing } from '@strata/sharing';
 
 export interface ModuleAction {
   label: string;
@@ -24,7 +24,7 @@ export function useSharingInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailable = getIsAvailable();
+      const v_getIsAvailable = sharing.isAvailable();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'IsAvailable',
@@ -42,7 +42,7 @@ export function useSharingInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSharetext = useCallback(() => {
     try {
-      getShareAsync('https://lynx.dev');
+      sharing.shareAsync('https://lynx.dev');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

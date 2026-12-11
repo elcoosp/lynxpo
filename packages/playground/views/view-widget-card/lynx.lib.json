@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewwidgetcard",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewwidgetcard", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

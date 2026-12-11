@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_video"],
+  "ios": { "iosModuleName": "StrataViewVideo" },
+  "android": { "androidNamespace": ["strata", "view_video"], "androidCxxLibName": "strata_view_video" },
+  "autolinking": {
+    "ViewVideoModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewVideoModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewVideoModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetStatus,
-  getIsAvailableAsync,
-  getRegisterTaskAsync,
-  getUnregisterTaskAsync,
-} from '@lynxpo/mods-background-task';
+import { backgroundTask } from '@strata/background-task';
 
 export interface ModuleAction {
   label: string;
@@ -29,8 +24,8 @@ export function useBackgroundTaskInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync();
-      const v_getStatus = getGetStatus();
+      const v_getIsAvailableAsync = backgroundTask.isAvailableAsync();
+      const v_getStatus = backgroundTask.getStatus();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'isAvailable',
@@ -63,7 +58,7 @@ export function useBackgroundTaskInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actRegistertask = useCallback(() => {
     try {
-      getRegisterTaskAsync(
+      backgroundTask.registerTaskAsync(
         'LynxPoBgTask',
         JSON.stringify({ minimumInterval: 15 }),
       );
@@ -76,7 +71,7 @@ export function useBackgroundTaskInfo(): ModuleInfo {
   actions.push({ label: 'Register task', onPress: actRegistertask });
   const actUnregistertask = useCallback(() => {
     try {
-      getUnregisterTaskAsync('LynxPoBgTask');
+      backgroundTask.unregisterTaskAsync('LynxPoBgTask');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

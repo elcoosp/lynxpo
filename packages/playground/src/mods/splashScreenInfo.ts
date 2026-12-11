@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getHideAsync, getStatusAsync } from '@lynxpo/mods-splash-screen';
+import { splashScreen } from '@strata/splash-screen';
 
 export interface SplashScreenInfo {
   status: string;
@@ -14,7 +14,7 @@ export function useSplashScreenInfo() {
   useEffect(() => {
     let cancelled = false;
     setLoading(true);
-    Promise.all([getStatusAsync(), getHideAsync()])
+    Promise.all([splashScreen.statusAsync(), splashScreen.hideAsync()])
       .then(([status, hideResult]) => {
         if (!cancelled) setInfo({ status, hideResult });
       })

@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getInitialURL, getIsAvailable } from '@lynxpo/mods-web-browser';
+import { webBrowser } from '@strata/web-browser';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -18,8 +18,8 @@ export function useWebBrowserInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const available = getIsAvailable() as unknown as boolean;
-      const initialURL = getInitialURL() as unknown as string;
+      const available = webBrowser.isAvailable() as unknown as boolean;
+      const initialURL = webBrowser.initialURL() as unknown as string;
 
       setRows([
         { label: 'Available', value: available ? 'Yes' : 'No' },

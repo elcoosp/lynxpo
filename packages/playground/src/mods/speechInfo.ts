@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getIsSpeaking, getSupported, getVoices } from '@lynxpo/mods-speech';
+import { speech } from '@strata/speech';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -18,9 +18,9 @@ export function useSpeechInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const speaking = getIsSpeaking() as unknown as boolean;
-      const supported = getSupported() as unknown as boolean;
-      const voices = getVoices() as unknown as unknown[];
+      const speaking = speech.isSpeaking();
+      const supported = speech.supported();
+      const voices = speech.voices() as unknown[];
 
       setRows([
         { label: 'Supported', value: supported ? 'Yes' : 'No' },

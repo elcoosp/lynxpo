@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getGetClients, getIsAvailable } from '@lynxpo/mods-mail-composer';
+import { mailComposer } from '@strata/mail-composer';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -18,8 +18,8 @@ export function useMailComposerInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const v0 = getIsAvailable();
-      const v1 = getGetClients();
+      const v0 = mailComposer.isAvailable();
+      const v1 = mailComposer.getClients();
       setRows([
         { label: 'Available', value: v0 ? 'Yes' : 'No' },
         { label: 'Clients', value: v1?.length ? String(v1.length) : '0' },

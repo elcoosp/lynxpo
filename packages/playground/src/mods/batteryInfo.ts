@@ -1,10 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getGetBatteryLevel,
-  getGetBatteryState,
-  getIsBatteryOptimizationEnabled,
-  getIsLowPowerModeEnabled,
-} from '@lynxpo/mods-battery';
+import { battery } from '@strata/battery';
 
 export interface BatteryInfo {
   batteryLevel: number; // 0..1, or -1 if unknown
@@ -42,10 +37,10 @@ export function useBatteryInfo(): {
   useEffect(() => {
     try {
       setInfo({
-        batteryLevel: getGetBatteryLevel(),
-        batteryState: getGetBatteryState(),
-        lowPowerMode: getIsLowPowerModeEnabled(),
-        batteryOptimizationEnabled: getIsBatteryOptimizationEnabled(),
+        batteryLevel: battery.getBatteryLevel(),
+        batteryState: battery.getBatteryState(),
+        lowPowerMode: battery.isLowPowerModeEnabled(),
+        batteryOptimizationEnabled: battery.isBatteryOptimizationEnabled(),
       });
       setError(null);
     } catch (err) {

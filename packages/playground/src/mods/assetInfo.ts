@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getAssetInfoAsync,
-  getIsAvailableAsync,
-  getLocalUriAsync,
-} from '@lynxpo/mods-asset';
+import { asset } from '@strata/asset';
 
 export interface ModuleAction {
   label: string;
@@ -29,12 +25,12 @@ export function useAssetInfo(): ModuleInfo {
   const refresh = useCallback(() => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = asset.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getAssetInfoAsync = getAssetInfoAsync(
+      const v_getAssetInfoAsync = asset.assetInfoAsync(
         'file:///sdcard/DCIM/photo.jpg',
       );
       if (v_getAssetInfoAsync && typeof v_getAssetInfoAsync === 'object') {
@@ -52,7 +48,7 @@ export function useAssetInfo(): ModuleInfo {
       } else {
         rows.push({ label: 'assetInfoAsync', value: '—' });
       }
-      const v_getLocalUriAsync = getLocalUriAsync(
+      const v_getLocalUriAsync = asset.localUriAsync(
         'file:///sdcard/DCIM/photo.jpg',
       );
       rows.push({
@@ -71,7 +67,7 @@ export function useAssetInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actLocalUriAsync = useCallback(() => {
     try {
-      getLocalUriAsync('file:///sdcard/DCIM/photo.jpg');
+      asset.localUriAsync('file:///sdcard/DCIM/photo.jpg');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailable,
-  getPrintAsync,
-  getSelectPrinter,
-} from '@lynxpo/mods-print';
+import { print } from '@strata/print';
 
 export interface ModuleAction {
   label: string;
@@ -28,8 +24,8 @@ export function usePrintInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailable = getIsAvailable();
-      const v_getSelectPrinter = getSelectPrinter();
+      const v_getIsAvailable = print.isAvailable();
+      const v_getSelectPrinter = print.selectPrinter();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'IsAvailable',
@@ -62,7 +58,7 @@ export function usePrintInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actPrinttest = useCallback(() => {
     try {
-      getPrintAsync('/tmp/test.pdf');
+      print.printAsync('/tmp/test.pdf');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

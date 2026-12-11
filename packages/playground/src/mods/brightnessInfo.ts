@@ -1,9 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getGetBrightness,
-  getGetSystemBrightnessMode,
-  getIsUsingSystemBrightness,
-} from '@lynxpo/mods-brightness';
+import { brightness } from '@strata/brightness';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -22,9 +18,9 @@ export function useBrightnessInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const v0 = getGetBrightness();
-      const v1 = getIsUsingSystemBrightness();
-      const v2 = getGetSystemBrightnessMode();
+      const v0 = brightness.getBrightness();
+      const v1 = brightness.isUsingSystemBrightness();
+      const v2 = brightness.getSystemBrightnessMode();
       setRows([
         {
           label: 'Brightness',

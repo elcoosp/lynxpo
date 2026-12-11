@@ -78,24 +78,39 @@ const decap = (value: string) => value.charAt(0).toLowerCase() + value.slice(1);
  */
 const NO_NATIVE_CALL = new Set(['device.getSupportedCpuArchitectures']);
 
+function isDualEngine(pkg: string) {
+  const manifest = JSON.parse(
+    fs.readFileSync(path.join(modulesDir, pkg, 'package.json'), 'utf8'),
+  ) as { exports?: Record<string, Record<string, string>> };
+  return manifest.exports?.['.']?.['strata:lynx'] !== undefined;
+}
+
 function loadModule(pkg: string) {
-  const entry = path.join(modulesDir, pkg, 'src/index.ts');
+  const entry = isDualEngine(pkg)
+    ? path.join(modulesDir, pkg, 'facade/lynx.ts')
+    : path.join(modulesDir, pkg, 'src/index.ts');
   return import(pathToFileURL(entry).href);
 }
 
 describe('module facades', () => {
   for (const mod of MODULES) {
     describe(mod.pkg, () => {
+      const dualEngine = isDualEngine(mod.pkg);
       let facade: Record<string, unknown>;
+      let instance: Record<string, unknown> | undefined;
 
       beforeAll(async () => {
         facade = (await loadModule(mod.pkg)) as Record<string, unknown>;
+        if (dualEngine) {
+          instance = facade[mod.name] as Record<string, unknown>;
+        }
       });
 
       it('exposes every registered method in getter or direct style', () => {
         for (const method of mod.methods) {
-          const asGetter = facade[`get${cap(method.name)}`];
-          const asDirect = facade[method.name];
+          const target = instance ?? facade;
+          const asGetter = target[`get${cap(method.name)}`];
+          const asDirect = target[method.name];
           expect(
             asGetter ?? asDirect,
             `${mod.pkg}: no export for native method ${method.name}`,
@@ -106,12 +121,13 @@ describe('module facades', () => {
       it('forwards every registered method to the native module', () => {
         for (const method of mod.methods) {
           const nativeKey = `${mod.key}.${method.name}`;
-          const exportName = facade[`get${cap(method.name)}`]
+          const target = instance ?? facade;
+          const exportName = target[`get${cap(method.name)}`]
             ? `get${cap(method.name)}`
             : method.name;
           if (NO_NATIVE_CALL.has(`${mod.pkg}.${exportName}`)) continue;
           recorded.get(nativeKey)?.mockClear();
-          (facade[exportName] as (...args: unknown[]) => unknown)();
+          (target[exportName] as (...args: unknown[]) => unknown)();
           expect(
             recorded.get(nativeKey)?.mock.calls.length,
             `${mod.pkg}.${exportName} -> ${nativeKey}`,
@@ -120,6 +136,7 @@ describe('module facades', () => {
       });
 
       it('maps every get* export back to a registered native method', () => {
+        if (dualEngine) return;
         const registered = new Set(mod.methods.map((m) => m.name));
         for (const name of Object.keys(facade)) {
           if (!/^get[A-Z]/.test(name)) continue;
@@ -135,6 +152,7 @@ describe('module facades', () => {
       });
 
       it('gives every use* hook a get* partner', () => {
+        if (dualEngine) return;
         for (const name of Object.keys(facade)) {
           if (!/^use[A-Z]/.test(name)) continue;
           expect(

@@ -1,9 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getExecSync,
-  getGetAllSync,
-  getOpenDatabase,
-} from '@lynxpo/mods-sqlite';
+import { sqlite } from '@strata/sqlite';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -22,9 +18,14 @@ export function useSqliteInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      getOpenDatabase('lynxpo');
-      getExecSync("INSERT INTO kv (id, value) VALUES (1, 'lynxpo')");
-      const result = getGetAllSync('SELECT * FROM kv') as unknown as unknown[];
+      sqlite.openDatabase('lynxpo');
+      sqlite.execSync(
+        'CREATE TABLE IF NOT EXISTS kv (id INTEGER PRIMARY KEY, value TEXT)',
+      );
+      sqlite.execSync(
+        "INSERT OR REPLACE INTO kv (id, value) VALUES (1, 'lynxpo')",
+      );
+      const result = sqlite.getAllSync('SELECT * FROM kv');
 
       const list = Array.isArray(result) ? result : [];
       const last =
@@ -33,7 +34,7 @@ export function useSqliteInfo(): ModuleInfo {
           : null;
 
       setRows([
-        { label: 'Engine', value: 'SQLite (in-memory)' },
+        { label: 'Engine', value: 'SQLite (portable Rust core)' },
         { label: 'Rows', value: String(list.length) },
         {
           label: 'Last value',

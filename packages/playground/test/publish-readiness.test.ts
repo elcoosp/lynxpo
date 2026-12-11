@@ -1,5 +1,6 @@
 /**
- * Publish-readiness gate for every @lynxpo/mods-* package.
+ * Publish-readiness gate for every module package (legacy @lynxpo/mods-* or
+ * migrated @strata/*).
  *
  * Every module is meant to ship to npm (publishConfig.access = public) and be
  * consumed through Lynx Autolink, so each manifest must carry complete,
@@ -27,6 +28,89 @@ const modules = fs
   .filter((entry) => entry.isDirectory())
   .map((entry) => entry.name)
   .sort();
+
+const strataPackages = new Set([
+  'app-integrity',
+  'apple-authentication',
+  'age-range',
+  'appearance',
+  'application',
+  'audio',
+  'asset',
+  'audio-recorder',
+  'auth-session',
+  'background-fetch',
+  'background-task',
+  'barometer',
+  'battery',
+  'brightness',
+  'blob',
+  'calendar',
+  'camera',
+  'cellular',
+  'clipboard',
+  'constants',
+  'contacts',
+  'crypto',
+  'device-motion',
+  'device',
+  'document-picker',
+  'env-info',
+  'file-system',
+  'image',
+  'image-picker',
+  'image-manipulator',
+  'haptics',
+  'font',
+  'health',
+  'hinge',
+  'intent-launcher',
+  'keep-awake',
+  'link-preview',
+  'live-photo',
+  'light-sensor',
+  'linking',
+  'local-notifications',
+  'localization',
+  'local-authentication',
+  'location',
+  'mail-composer',
+  'magnetometer',
+  'media-library',
+  'music-library',
+  'navigation-bar',
+  'network',
+  'network-addons',
+  'notifications',
+  'quick-actions',
+  'pedometer',
+  'print',
+  'receive-sharing',
+  'secure-store',
+  'sqlite',
+  'speech',
+  'screen-capture',
+  'screen-orientation',
+  'sensors',
+  'sharing',
+  'sms',
+  'task-manager',
+  'tracking-transparency',
+  'updates',
+  'video',
+  'video-thumbnails',
+  'splash-screen',
+  'standard-web-crypto',
+  'status-bar',
+  'store-review',
+  'system-ui',
+  'web-browser',
+]);
+
+const dualEnginePackages = new Set(strataPackages);
+
+const expectedPackageName = (name: string): string =>
+  strataPackages.has(name) ? `@strata/${name}` : `@lynxpo/mods-${name}`;
 
 const readJson = (file: string): Record<string, unknown> =>
   JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
@@ -61,7 +145,7 @@ describe('publish readiness', () => {
       };
 
       it('declares complete npm identity', () => {
-        expect(pkg.name, 'name').toBe(`@lynxpo/mods-${name}`);
+        expect(pkg.name, 'name').toBe(expectedPackageName(name));
         expect(pkg.version, 'version').toMatch(/^\d+\.\d+\.\d+/);
         expect(pkg.description?.length ?? 0, 'description').toBeGreaterThan(0);
         expect(pkg.license, 'license').toBe('Apache-2.0');
@@ -70,6 +154,17 @@ describe('publish readiness', () => {
       });
 
       it('declares consistent entry points', () => {
+        if (dualEnginePackages.has(name)) {
+          expect(pkg.main).toBe('./dist/lynx/index.js');
+          expect(pkg.module).toBe('./dist/lynx/index.js');
+          expect(pkg.types).toBe('./dist/lynx/facade/lynx.d.ts');
+          expect(pkg.exports?.['.']).toEqual({
+            types: './dist/lynx/facade/lynx.d.ts',
+            'strata:lynx': './dist/lynx/index.js',
+            'strata:nitro': './dist/nitro/index.js',
+          });
+          return;
+        }
         expect(pkg.main).toBe('./dist/cjs/index.cjs');
         expect(pkg.module).toBe('./dist/index.js');
         expect(pkg.types).toBe('./dist/index.d.ts');
@@ -125,7 +220,7 @@ describe('publish readiness', () => {
           };
         };
         expect(lib.platforms?.android?.packageName).toMatch(
-          /^com\.lynxpo\.[a-z0-9]+$/,
+          /^com\.(?:lynxpo|strata)\.[a-z0-9]+$/,
         );
         expect(lib.platforms?.android?.sourceDir ?? 'android').toBe('android');
         expect(lib.platforms?.ios?.sourceDir ?? 'ios').toBe('ios');
@@ -146,6 +241,19 @@ describe('publish readiness', () => {
       it('keeps the built dist in sync with the manifest when built', () => {
         const distDir = path.join(dir, 'dist');
         if (!fs.existsSync(distDir)) return; // not built in this checkout
+        if (dualEnginePackages.has(name)) {
+          for (const engine of ['lynx', 'nitro']) {
+            expect(
+              fs.existsSync(path.join(distDir, engine, 'index.js')),
+              `dist/${engine}/index.js (esm)`,
+            ).toBe(true);
+          }
+          expect(
+            fs.existsSync(path.join(distDir, 'lynx', 'facade', 'lynx.d.ts')),
+            'dist/lynx/facade/lynx.d.ts',
+          ).toBe(true);
+          return;
+        }
         expect(
           fs.existsSync(path.join(distDir, 'index.js')),
           'dist/index.js (esm)',

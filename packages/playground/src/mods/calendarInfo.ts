@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCreateEvent,
-  getGetCalendars,
-  getGetPermissions,
-  getRequestPermissions,
-} from '@lynxpo/mods-calendar';
+import { calendar } from '@strata/calendar';
 
 export interface ModuleAction {
   label: string;
@@ -31,8 +26,8 @@ export function useCalendarInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetCalendars = getGetCalendars();
-      const v_getGetPermissions = getGetPermissions();
+      const v_getGetCalendars = calendar.getCalendars();
+      const v_getGetPermissions = calendar.getPermissions();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetCalendars',
@@ -70,7 +65,7 @@ export function useCalendarInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermissions();
+      calendar.requestPermissions();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -80,7 +75,7 @@ export function useCalendarInfo(): ModuleInfo {
   actions.push({ label: 'Request permission', onPress: requestPermission });
   const actCreatesampleevent = useCallback(() => {
     try {
-      const id = getCreateEvent('LynxPo', '2026-01-01', '2026-01-02');
+      const id = calendar.createEvent('LynxPo', '2026-01-01', '2026-01-02');
       setLastEventId(id && id.length > 0 ? id : 'event-created');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));

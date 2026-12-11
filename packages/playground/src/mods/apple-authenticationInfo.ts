@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCredentialAsync,
-  getCredentialStateAsync,
-  getIsAvailableAsync,
-} from '@lynxpo/mods-apple-authentication';
+import { appleAuthentication } from '@strata/apple-authentication';
 
 export interface ModuleAction {
   label: string;
@@ -26,15 +22,16 @@ export function useAppleAuthenticationInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = appleAuthentication.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getCredentialAsync = getCredentialAsync('{}');
+      const v_getCredentialAsync =
+        await appleAuthentication.credentialAsync('{}');
       if (v_getCredentialAsync && typeof v_getCredentialAsync === 'object') {
         for (const [k, val] of Object.entries(v_getCredentialAsync)) {
           rows.push({
@@ -51,7 +48,7 @@ export function useAppleAuthenticationInfo(): ModuleInfo {
         rows.push({ label: 'credentialAsync', value: '—' });
       }
       const v_getCredentialStateAsync =
-        getCredentialStateAsync('000000.000000.0000');
+        await appleAuthentication.credentialStateAsync('000000.000000.0000');
       rows.push({
         label: 'credentialStateAsync',
         value:
@@ -71,7 +68,7 @@ export function useAppleAuthenticationInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actCredentialAsync = useCallback(() => {
     try {
-      getCredentialAsync('{}');
+      void appleAuthentication.credentialAsync('{}');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

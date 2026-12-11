@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCurrentPositionAsync,
-  getPermissionsAsync,
-  getProviderStatus,
-  getRequestPermission,
-} from '@lynxpo/mods-location';
+import { location } from '@strata/location';
 
 export interface ModuleAction {
   label: string;
@@ -27,14 +22,14 @@ export function useLocationInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const status = getProviderStatus() as unknown as Record<string, boolean>;
-      const perms = getPermissionsAsync() as unknown as {
+      const status = location.providerStatus() as Record<string, boolean>;
+      const perms = (await location.permissionsAsync()) as unknown as {
         status: string;
         granted: boolean;
       };
-      const pos = getCurrentPositionAsync() as unknown as {
+      const pos = (await location.currentPositionAsync()) as unknown as {
         latitude: number;
         longitude: number;
         accuracy: number;
@@ -82,17 +77,17 @@ export function useLocationInfo(): ModuleInfo {
 
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermission();
+      location.requestPermission();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
       // The grant lands asynchronously; refresh after a short delay.
-      setTimeout(refresh, 600);
+      setTimeout(() => void refresh(), 600);
     }
   }, [refresh]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return {

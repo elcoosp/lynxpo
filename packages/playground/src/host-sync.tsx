@@ -1,11 +1,5 @@
 import { root } from '@lynx-js/react';
-import {
-  getBrand,
-  getDeviceType,
-  getModelName,
-  getOsName,
-  getOsVersion,
-} from '@lynxpo/mods-device';
+import { device } from '@strata/device';
 
 const s = (v: unknown): string =>
   v === null || v === undefined ? '—' : String(v);
@@ -16,15 +10,15 @@ export function HostSync() {
   const txt =
     'LynxPo host renders. ' +
     'Device: ' +
-    s(getBrand()) +
+    s(device.brand()) +
     ' ' +
-    s(getModelName()) +
+    s(device.modelName()) +
     ' ' +
-    s(getDeviceType()) +
+    s(device.deviceType()) +
     ' ' +
-    s(getOsName()) +
+    s(device.osName()) +
     ' ' +
-    s(getOsVersion());
+    s(device.osVersion());
   return (
     <view>
       <text>{txt}</text>

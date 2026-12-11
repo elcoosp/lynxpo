@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetRegisteredTasks,
-  getIsTaskRegistered,
-  getUnregisterTaskAsync,
-} from '@lynxpo/mods-task-manager';
+import { taskManager } from '@strata/task-manager';
 
 export interface ModuleAction {
   label: string;
@@ -28,8 +24,9 @@ export function useTaskManagerInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetRegisteredTasks = getGetRegisteredTasks();
-      const v_getIsTaskRegistered = getIsTaskRegistered('lynxpo-demo-task');
+      const v_getGetRegisteredTasks = taskManager.getRegisteredTasks();
+      const v_getIsTaskRegistered =
+        taskManager.isTaskRegistered('lynxpo-demo-task');
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetRegisteredTasks',
@@ -53,7 +50,7 @@ export function useTaskManagerInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actUnregister = useCallback(() => {
     try {
-      getUnregisterTaskAsync('LynxPoTask');
+      taskManager.unregisterTaskAsync('LynxPoTask');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_linear_gradient"],
+  "ios": { "iosModuleName": "StrataViewLinearGradient" },
+  "android": { "androidNamespace": ["strata", "view_linear_gradient"], "androidCxxLibName": "strata_view_linear_gradient" },
+  "autolinking": {
+    "ViewLinearGradientModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewLinearGradientModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewLinearGradientModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

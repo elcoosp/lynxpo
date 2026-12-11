@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCanOpenURL,
-  getStartActivity,
-  getStartActivityAsync,
-} from '@lynxpo/mods-intent-launcher';
+import { intentLauncher } from '@strata/intent-launcher';
 
 export interface ModuleAction {
   label: string;
@@ -28,7 +24,7 @@ export function useIntentLauncherInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getCanOpenURL = getCanOpenURL('');
+      const v_getCanOpenURL = intentLauncher.canOpenURL('');
       const rows: { label: string; value: string }[] = [];
       rows.push({ label: 'canOpenURL', value: v_getCanOpenURL ? 'Yes' : 'No' });
       setRows(rows);
@@ -43,7 +39,10 @@ export function useIntentLauncherInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actOpenbrowser = useCallback(() => {
     try {
-      getStartActivity('android.intent.action.VIEW', 'https://lynxjs.org');
+      intentLauncher.startActivity(
+        'android.intent.action.VIEW',
+        'https://lynxjs.org',
+      );
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -53,7 +52,7 @@ export function useIntentLauncherInfo(): ModuleInfo {
   actions.push({ label: 'Open browser', onPress: actOpenbrowser });
   const actStartactivityasync = useCallback(() => {
     try {
-      getStartActivityAsync(
+      intentLauncher.startActivityAsync(
         JSON.stringify({
           action: 'android.intent.action.VIEW',
           data: 'https://lynxjs.org',

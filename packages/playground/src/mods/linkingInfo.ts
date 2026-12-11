@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCanOpenURL,
-  getGetInitialURL,
-  getOpenURL,
-} from '@lynxpo/mods-linking';
+import { linking } from '@strata/linking';
 
 export interface ModuleAction {
   label: string;
@@ -28,8 +24,8 @@ export function useLinkingInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetInitialURL = getGetInitialURL();
-      const v_getCanOpenURL = getCanOpenURL('https://lynx.dev');
+      const v_getGetInitialURL = linking.getInitialURL();
+      const v_getCanOpenURL = linking.canOpenURL('https://lynx.dev');
       const rows: { label: string; value: string }[] = [];
       rows.push({ label: 'GetInitialURL', value: v_getGetInitialURL || '—' });
       rows.push({ label: 'CanOpenURL', value: v_getCanOpenURL ? 'Yes' : 'No' });
@@ -45,7 +41,7 @@ export function useLinkingInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actOpenlynxdev = useCallback(() => {
     try {
-      getOpenURL('https://lynx.dev');
+      linking.openURL('https://lynx.dev');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

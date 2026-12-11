@@ -1,9 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getDigestString,
-  getGetRandomBytes,
-  getRandomUUID,
-} from '@lynxpo/mods-crypto';
+import { crypto } from '@strata/crypto';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -23,10 +19,10 @@ export function useCryptoInfo(): ModuleInfo {
   useEffect(() => {
     try {
       const sample = 'LynxPo 🔐';
-      const sha256 = getDigestString('SHA256', sample, 'HEX') ?? '—';
-      const md5 = getDigestString('MD5', sample, 'HEX') ?? '—';
-      const random = getGetRandomBytes(16) ?? '—';
-      const uuid = getRandomUUID() ?? '—';
+      const sha256 = crypto.digestString('SHA256', sample, 'HEX') ?? '—';
+      const md5 = crypto.digestString('MD5', sample, 'HEX') ?? '—';
+      const random = crypto.getRandomBytes(16) ?? '—';
+      const uuid = crypto.randomUUID() ?? '—';
       setRows([
         { label: 'SHA-256("LynxPo 🔐")', value: sha256 },
         { label: 'MD5("LynxPo 🔐")', value: md5 },

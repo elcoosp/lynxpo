@@ -1,0 +1,7 @@
+{
+  "key": "ViewSymbolsModule",
+  "label": "View Symbols",
+  "methods": [],
+  "name": "viewSymbols",
+  "pkg": "view-symbols"
+}

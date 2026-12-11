@@ -1,0 +1,13 @@
+{
+  "lynx": {
+    "class": "StrataDomView",
+    "element": "strata-view-dom-view"
+  },
+  "nitroUi": {
+    "view": "StrataDomView"
+  },
+  "props": {
+    "markup": "string",
+    "source": "string"
+  }
+}

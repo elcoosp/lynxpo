@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailableAsync,
-  getManipulateAsync,
-} from '@lynxpo/mods-image-manipulator';
+import { imageManipulator } from '@strata/image-manipulator';
 
 export interface ModuleAction {
   label: string;
@@ -25,10 +22,11 @@ export function useImageManipulatorInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync('file:///sample.png');
-      const v_getManipulateAsync = getManipulateAsync(
+      const v_getIsAvailableAsync =
+        await imageManipulator.isAvailableAsync('file:///sample.png');
+      const v_getManipulateAsync = await imageManipulator.manipulateAsync(
         'file:///sample.png',
         JSON.stringify(['resize', 'rotate']),
         JSON.stringify({ compress: 0.8 }),
@@ -64,22 +62,23 @@ export function useImageManipulatorInfo(): ModuleInfo {
 
   const actions: ModuleAction[] = [];
   const actManipulatesample = useCallback(() => {
-    try {
-      getManipulateAsync(
+    imageManipulator
+      .manipulateAsync(
         'file:///sample.png',
         JSON.stringify(['resize', 'rotate']),
         JSON.stringify({ compress: 0.8 }),
-      );
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      setTimeout(refresh, 300);
-    }
+      )
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err : new Error(String(err)));
+      })
+      .finally(() => {
+        setTimeout(() => void refresh(), 300);
+      });
   }, [refresh]);
   actions.push({ label: 'Manipulate sample', onPress: actManipulatesample });
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return { rows, loading, error, actions };

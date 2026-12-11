@@ -1,0 +1,60 @@
+{
+  "name": "@strata/react",
+  "author": "elcoosp <elcoosp@gmail.com>",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "React ergonomics layer for Strata: Suspense-friendly resource helpers over the dual-engine facades.",
+  "main": "./dist/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/cjs/index.cjs"
+    }
+  },
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "src"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rslib build",
+    "dev": "rslib build --watch",
+    "check": "biome check --error-on-warnings",
+    "fmt": "biome format --write",
+    "check:fix": "biome check --write --unsafe"
+  },
+  "devDependencies": {
+    "@elcoosp-configs/rslib": "~2.1.0",
+    "@lynx-js/react": "^0.129.4",
+    "@lynx-js/types": "^4.4.2",
+    "@rslib/core": "^1.0.7"
+  },
+  "peerDependencies": {
+    "@lynx-js/react": ">=0.129.1 <1"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elcoosp/lynxpo.git",
+    "directory": "packages/react"
+  },
+  "bugs": {
+    "url": "https://github.com/elcoosp/lynxpo/issues"
+  },
+  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/react#readme",
+  "keywords": [
+    "autolink",
+    "expo",
+    "lynx",
+    "lynxjs",
+    "react",
+    "react-lynx",
+    "strata"
+  ]
+}

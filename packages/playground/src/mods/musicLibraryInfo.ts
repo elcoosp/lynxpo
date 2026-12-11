@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetAlbums,
-  getGetPermissions,
-  getGetSongs,
-  getRequestPermissions,
-} from '@lynxpo/mods-music-library';
+import { musicLibrary } from '@strata/music-library';
 
 export interface ModuleAction {
   label: string;
@@ -29,9 +24,9 @@ export function useMusicLibraryInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetAlbums = getGetAlbums();
-      const v_getGetPermissions = getGetPermissions();
-      const v_getGetSongs = getGetSongs('');
+      const v_getGetAlbums = musicLibrary.getAlbums();
+      const v_getGetPermissions = musicLibrary.getPermissions();
+      const v_getGetSongs = musicLibrary.getSongs('');
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetAlbums',
@@ -72,7 +67,7 @@ export function useMusicLibraryInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermissions();
+      musicLibrary.requestPermissions();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -82,7 +77,7 @@ export function useMusicLibraryInfo(): ModuleInfo {
   actions.push({ label: 'Request permission', onPress: requestPermission });
   const actGetsongs = useCallback(() => {
     try {
-      getGetSongs('');
+      musicLibrary.getSongs('');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import { getIsAvailable, getSendSMS } from '@lynxpo/mods-sms';
+import { sms } from '@strata/sms';
 
 export interface ModuleAction {
   label: string;
@@ -24,7 +24,7 @@ export function useSmsInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailable = getIsAvailable();
+      const v_getIsAvailable = sms.isAvailable();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'IsAvailable',
@@ -42,7 +42,7 @@ export function useSmsInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSendtestSMS = useCallback(() => {
     try {
-      getSendSMS(['+33000000000'], 'Hello from LynxPo');
+      sms.sendSMS(['+33000000000'], 'Hello from LynxPo');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

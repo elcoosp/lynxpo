@@ -1,10 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  deleteItemAsync,
-  getIsAvailable,
-  getItemAsync,
-  setItemAsync,
-} from '@lynxpo/mods-secure-store';
+import { secureStore } from '@strata/secure-store';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -29,11 +24,11 @@ export function useSecureStoreInfo(): ModuleInfo {
     let isMounted = true;
     const run = async () => {
       try {
-        const available = getIsAvailable() ?? false;
-        await setItemAsync(TEST_KEY, TEST_VALUE);
-        const read = (await getItemAsync(TEST_KEY)) ?? '—';
-        await deleteItemAsync(TEST_KEY);
-        const afterDelete = await getItemAsync(TEST_KEY);
+        const available = secureStore.isAvailable();
+        await secureStore.setItemAsync(TEST_KEY, TEST_VALUE);
+        const read = (await secureStore.getItemAsync(TEST_KEY)) ?? '—';
+        await secureStore.deleteItemAsync(TEST_KEY);
+        const afterDelete = await secureStore.getItemAsync(TEST_KEY);
         if (!isMounted) return;
         setRows([
           { label: 'Store available', value: available ? 'Yes' : 'No' },

@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewblur",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewblur", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

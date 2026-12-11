@@ -1,0 +1,20 @@
+{
+  "module": "view-gl",
+  "interface_name": "GlViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataGlView",
+    "props": [
+      {
+        "name": "clearColor",
+        "ty": "number[]",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

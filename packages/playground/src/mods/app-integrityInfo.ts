@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getCodeHashAsync,
-  getIntegrityTokenAsync,
-  getIsAvailableAsync,
-} from '@lynxpo/mods-app-integrity';
+import { appIntegrity } from '@strata/app-integrity';
 
 export interface ModuleAction {
   label: string;
@@ -26,15 +22,16 @@ export function useAppIntegrityInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = appIntegrity.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getIntegrityTokenAsync = getIntegrityTokenAsync('{}');
+      const v_getIntegrityTokenAsync =
+        await appIntegrity.integrityTokenAsync('{}');
       if (
         v_getIntegrityTokenAsync &&
         typeof v_getIntegrityTokenAsync === 'object'
@@ -53,7 +50,7 @@ export function useAppIntegrityInfo(): ModuleInfo {
       } else {
         rows.push({ label: 'integrityTokenAsync', value: '—' });
       }
-      const v_getCodeHashAsync = getCodeHashAsync();
+      const v_getCodeHashAsync = appIntegrity.codeHashAsync();
       if (v_getCodeHashAsync && typeof v_getCodeHashAsync === 'object') {
         for (const [k, val] of Object.entries(v_getCodeHashAsync)) {
           rows.push({
@@ -81,7 +78,7 @@ export function useAppIntegrityInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actIntegrityTokenAsync = useCallback(() => {
     try {
-      getIntegrityTokenAsync('{}');
+      void appIntegrity.integrityTokenAsync('{}');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -91,7 +88,7 @@ export function useAppIntegrityInfo(): ModuleInfo {
   actions.push({ label: 'integrityToken', onPress: actIntegrityTokenAsync });
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return { rows, loading, error, actions };

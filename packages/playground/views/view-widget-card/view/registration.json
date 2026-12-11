@@ -1,0 +1,13 @@
+{
+  "lynx": {
+    "class": "StrataWidgetCardView",
+    "element": "strata-view-widget-card-view"
+  },
+  "nitroUi": {
+    "view": "StrataWidgetCardView"
+  },
+  "props": {
+    "backgroundColor": "string",
+    "cornerRadius": "number"
+  }
+}

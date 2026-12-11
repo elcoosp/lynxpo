@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewimage",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewimage", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

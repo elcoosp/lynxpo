@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getIsAvailableAsync,
-  getPermissionsAsync,
-  getRecordsAsync,
-  getRequestPermissionsAsync,
-} from '@lynxpo/mods-health';
+import { health } from '@strata/health';
 
 export interface ModuleAction {
   label: string;
@@ -27,10 +22,10 @@ export function useHealthInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync();
-      const v_getPermissionsAsync = getPermissionsAsync();
+      const v_getIsAvailableAsync = await health.isAvailableAsync();
+      const v_getPermissionsAsync = await health.permissionsAsync();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'isAvailable',
@@ -62,31 +57,33 @@ export function useHealthInfo(): ModuleInfo {
 
   const actions: ModuleAction[] = [];
   const actRequestpermissions = useCallback(() => {
-    try {
-      getRequestPermissionsAsync(JSON.stringify(['Steps', 'HeartRate']));
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      setTimeout(refresh, 300);
-    }
+    health
+      .requestPermissionsAsync(JSON.stringify(['Steps', 'HeartRate']))
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err : new Error(String(err)));
+      })
+      .finally(() => {
+        setTimeout(() => void refresh(), 300);
+      });
   }, [refresh]);
   actions.push({
     label: 'Request permissions',
     onPress: actRequestpermissions,
   });
   const actGetrecords = useCallback(() => {
-    try {
-      getRecordsAsync(JSON.stringify({ type: 'Steps' }));
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      setTimeout(refresh, 300);
-    }
+    health
+      .recordsAsync(JSON.stringify({ type: 'Steps' }))
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err : new Error(String(err)));
+      })
+      .finally(() => {
+        setTimeout(() => void refresh(), 300);
+      });
   }, [refresh]);
   actions.push({ label: 'Get records', onPress: actGetrecords });
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return { rows, loading, error, actions };

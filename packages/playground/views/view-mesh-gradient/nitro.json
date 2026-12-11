@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_mesh_gradient"],
+  "ios": { "iosModuleName": "StrataViewMeshGradient" },
+  "android": { "androidNamespace": ["strata", "view_mesh_gradient"], "androidCxxLibName": "strata_view_mesh_gradient" },
+  "autolinking": {
+    "ViewMeshGradientModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewMeshGradientModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewMeshGradientModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

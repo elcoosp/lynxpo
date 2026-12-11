@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getGetCalendars, getGetLocales } from '@lynxpo/mods-localization';
+import { localization } from '@strata/localization';
 
 export interface LocalizationInfo {
   primaryLocale: {
@@ -34,8 +34,8 @@ export function useLocalizationInfo(): {
 
   useEffect(() => {
     try {
-      const locales = getGetLocales() || [];
-      const calendars = getGetCalendars() || [];
+      const locales = localization.getLocales() || [];
+      const calendars = localization.getCalendars() || [];
       const primary =
         (locales[0] as Record<string, unknown> | undefined) ?? null;
       const calendar =

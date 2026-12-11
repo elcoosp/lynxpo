@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getDigestAsync,
-  getIsAvailableAsync,
-  getRandomBytesAsync,
-} from '@lynxpo/mods-standard-web-crypto';
+import { standardWebCrypto } from '@strata/standard-web-crypto';
 
 export interface ModuleAction {
   label: string;
@@ -26,21 +22,25 @@ export function useStandardWebCryptoInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
       const rows: { label: string; value: string }[] = [];
-      const v_getIsAvailableAsync = getIsAvailableAsync();
+      const v_getIsAvailableAsync = await standardWebCrypto.isAvailableAsync();
       rows.push({
         label: 'isAvailableAsync',
         value: v_getIsAvailableAsync ? 'Yes' : 'No',
       });
-      const v_getRandomBytesAsync = getRandomBytesAsync('16');
+      const v_getRandomBytesAsync =
+        await standardWebCrypto.randomBytesAsync('16');
       rows.push({
         label: 'randomBytesAsync',
         value:
           v_getRandomBytesAsync == null ? '—' : String(v_getRandomBytesAsync),
       });
-      const v_getDigestAsync = getDigestAsync('SHA-256', 'hello');
+      const v_getDigestAsync = await standardWebCrypto.digestAsync(
+        'SHA-256',
+        'hello',
+      );
       rows.push({
         label: 'digestAsync',
         value: v_getDigestAsync == null ? '—' : String(v_getDigestAsync),
@@ -56,18 +56,19 @@ export function useStandardWebCryptoInfo(): ModuleInfo {
 
   const actions: ModuleAction[] = [];
   const actRandomBytesAsync = useCallback(() => {
-    try {
-      getRandomBytesAsync('16');
-    } catch (err) {
-      setError(err instanceof Error ? err : new Error(String(err)));
-    } finally {
-      setTimeout(refresh, 300);
-    }
+    standardWebCrypto
+      .randomBytesAsync('16')
+      .catch((err: unknown) => {
+        setError(err instanceof Error ? err : new Error(String(err)));
+      })
+      .finally(() => {
+        setTimeout(() => void refresh(), 300);
+      });
   }, [refresh]);
   actions.push({ label: 'randomBytes', onPress: actRandomBytesAsync });
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return { rows, loading, error, actions };

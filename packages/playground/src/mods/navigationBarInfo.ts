@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetVisibility,
-  getSetBackgroundColor,
-  getSetButtonStyle,
-  getSetVisibility,
-} from '@lynxpo/mods-navigation-bar';
+import { navigationBar } from '@strata/navigation-bar';
 
 export interface ModuleAction {
   label: string;
@@ -29,7 +24,7 @@ export function useNavigationBarInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetVisibility = getGetVisibility();
+      const v_getGetVisibility = navigationBar.getVisibility();
       const rows: { label: string; value: string }[] = [];
       if (v_getGetVisibility && typeof v_getGetVisibility === 'object') {
         for (const [k, val] of Object.entries(v_getGetVisibility)) {
@@ -58,7 +53,7 @@ export function useNavigationBarInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actHide = useCallback(() => {
     try {
-      getSetVisibility(false);
+      navigationBar.setVisibility(false);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -68,7 +63,7 @@ export function useNavigationBarInfo(): ModuleInfo {
   actions.push({ label: 'Hide', onPress: actHide });
   const actShow = useCallback(() => {
     try {
-      getSetVisibility(true);
+      navigationBar.setVisibility(true);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -78,7 +73,7 @@ export function useNavigationBarInfo(): ModuleInfo {
   actions.push({ label: 'Show', onPress: actShow });
   const actSetdarkbuttons = useCallback(() => {
     try {
-      getSetButtonStyle('dark');
+      navigationBar.setButtonStyle('dark');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -88,7 +83,7 @@ export function useNavigationBarInfo(): ModuleInfo {
   actions.push({ label: 'Set dark buttons', onPress: actSetdarkbuttons });
   const actSetbgblack = useCallback(() => {
     try {
-      getSetBackgroundColor('#000000');
+      navigationBar.setBackgroundColor('#000000');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

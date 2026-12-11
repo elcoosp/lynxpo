@@ -1,8 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getDocumentAsync,
-  getIsAvailableAsync,
-} from '@lynxpo/mods-document-picker';
+import { documentPicker } from '@strata/document-picker';
 
 export interface ModuleAction {
   label: string;
@@ -27,8 +24,10 @@ export function useDocumentPickerInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getIsAvailableAsync = getIsAvailableAsync();
-      const v_getDocumentAsync = getDocumentAsync(JSON.stringify({}));
+      const v_getIsAvailableAsync = documentPicker.isAvailableAsync();
+      const v_getDocumentAsync = documentPicker.documentAsync(
+        JSON.stringify({}),
+      );
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'isAvailable',
@@ -61,7 +60,7 @@ export function useDocumentPickerInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actPickdocument = useCallback(() => {
     try {
-      getDocumentAsync(
+      documentPicker.documentAsync(
         JSON.stringify({ type: 'image/*', copyToCacheDirectory: true }),
       );
     } catch (err) {

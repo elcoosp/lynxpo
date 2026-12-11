@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getContactCount,
-  getContainerCount,
-  getPermissionsAsync,
-  getRequestPermission,
-} from '@lynxpo/mods-contacts';
+import { contacts } from '@strata/contacts';
 
 export interface ModuleAction {
   label: string;
@@ -27,14 +22,17 @@ export function useContactsInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const perms = getPermissionsAsync() as unknown as { status: string };
-      const contactCount = getContactCount() as unknown as number;
-      const containerCount = getContainerCount() as unknown as number;
+      const perms = await contacts.permissionsAsync();
+      const contactCount = contacts.contactCount();
+      const containerCount = contacts.containerCount();
 
       setRows([
-        { label: 'Permission', value: perms?.status ?? '—' },
+        {
+          label: 'Permission',
+          value: typeof perms.status === 'string' ? perms.status : '—',
+        },
         {
           label: 'Contacts',
           value: typeof contactCount === 'number' ? String(contactCount) : '—',
@@ -55,16 +53,16 @@ export function useContactsInfo(): ModuleInfo {
 
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermission();
+      contacts.requestPermission();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
-      setTimeout(refresh, 600);
+      setTimeout(() => void refresh(), 600);
     }
   }, [refresh]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return {

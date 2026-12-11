@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getBadgeCountAsync,
-  getDevicePushTokenAsync,
-  getIsDeviceRegisteredForRemoteMessages,
-  getPermissionsAsync,
-  getRequestPermission,
-} from '@lynxpo/mods-notifications';
+import { notifications } from '@strata/notifications';
 
 export interface ModuleAction {
   label: string;
@@ -29,13 +23,16 @@ export function useNotificationsInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const perms = getPermissionsAsync() as unknown as { status: string };
-      const registered =
-        getIsDeviceRegisteredForRemoteMessages() as unknown as boolean;
-      const badge = getBadgeCountAsync() as unknown as number;
-      const token = getDevicePushTokenAsync() as unknown as { data: string };
+      const perms = (await notifications.permissionsAsync()) as unknown as {
+        status: string;
+      };
+      const registered = notifications.isDeviceRegisteredForRemoteMessages();
+      const badge = await notifications.badgeCountAsync();
+      const token = (await notifications.devicePushTokenAsync()) as unknown as {
+        data: string;
+      };
 
       setRows([
         { label: 'Permission', value: perms?.status ?? '—' },
@@ -59,16 +56,16 @@ export function useNotificationsInfo(): ModuleInfo {
 
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermission();
+      notifications.requestPermission();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
-      setTimeout(refresh, 600);
+      setTimeout(() => void refresh(), 600);
     }
   }, [refresh]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return {

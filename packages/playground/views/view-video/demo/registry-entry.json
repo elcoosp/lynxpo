@@ -1,0 +1,7 @@
+{
+  "key": "ViewVideoModule",
+  "label": "View Video",
+  "methods": [],
+  "name": "viewVideo",
+  "pkg": "view-video"
+}

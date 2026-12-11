@@ -1,10 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  deleteAsync,
-  getInfoAsync,
-  readAsStringAsync,
-  writeAsStringAsync,
-} from '@lynxpo/mods-file-system';
+import { fileSystem } from '@strata/file-system';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -29,11 +24,11 @@ export function useFileSystemInfo(): ModuleInfo {
     let isMounted = true;
     const run = async () => {
       try {
-        await writeAsStringAsync(TEST_PATH, TEST_VALUE);
-        const read = await readAsStringAsync(TEST_PATH);
-        const info = await getInfoAsync(TEST_PATH);
-        await deleteAsync(TEST_PATH);
-        const afterDelete = await getInfoAsync(TEST_PATH);
+        await fileSystem.writeAsStringAsync(TEST_PATH, TEST_VALUE);
+        const read = await fileSystem.readAsStringAsync(TEST_PATH);
+        const info = await fileSystem.getInfoAsync(TEST_PATH);
+        await fileSystem.deleteAsync(TEST_PATH);
+        const afterDelete = await fileSystem.getInfoAsync(TEST_PATH);
         if (!isMounted) return;
         setRows([
           { label: 'Wrote', value: TEST_VALUE },

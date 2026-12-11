@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetStatus,
-  getPause,
-  getPlay,
-  getSetIsLooping,
-  getSetVolume,
-} from '@lynxpo/mods-audio';
+import { audio } from '@strata/audio';
 
 export interface ModuleAction {
   label: string;
@@ -30,7 +24,7 @@ export function useAudioInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetStatus = getGetStatus();
+      const v_getGetStatus = audio.getStatus();
       const rows: { label: string; value: string }[] = [];
       if (v_getGetStatus && typeof v_getGetStatus === 'object') {
         for (const [k, val] of Object.entries(v_getGetStatus)) {
@@ -59,7 +53,7 @@ export function useAudioInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actPause = useCallback(() => {
     try {
-      getPause();
+      audio.pause();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -69,7 +63,7 @@ export function useAudioInfo(): ModuleInfo {
   actions.push({ label: 'Pause', onPress: actPause });
   const actPlay = useCallback(() => {
     try {
-      getPlay();
+      audio.play();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -79,7 +73,7 @@ export function useAudioInfo(): ModuleInfo {
   actions.push({ label: 'Play', onPress: actPlay });
   const actSetvolume05 = useCallback(() => {
     try {
-      getSetVolume(0.5);
+      audio.setVolume(0.5);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -89,7 +83,7 @@ export function useAudioInfo(): ModuleInfo {
   actions.push({ label: 'Set volume 0.5', onPress: actSetvolume05 });
   const actLoopon = useCallback(() => {
     try {
-      getSetIsLooping(true);
+      audio.setIsLooping(true);
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

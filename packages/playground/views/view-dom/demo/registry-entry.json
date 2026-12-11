@@ -1,0 +1,7 @@
+{
+  "key": "ViewDomModule",
+  "label": "View Dom",
+  "methods": [],
+  "name": "viewDom",
+  "pkg": "view-dom"
+}

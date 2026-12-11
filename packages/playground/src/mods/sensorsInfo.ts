@@ -1,9 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getAccelerometer,
-  getGyroscope,
-  getIsAvailable,
-} from '@lynxpo/mods-sensors';
+import { sensors } from '@strata/sensors';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -23,9 +19,17 @@ export function useSensorsInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const available = getIsAvailable() ?? false;
-      const accel = getAccelerometer() ?? { x: 0, y: 0, z: 0 };
-      const gyro = getGyroscope() ?? { x: 0, y: 0, z: 0 };
+      const available = sensors.isAvailable() ?? false;
+      const accel = (sensors.getAccelerometer() ?? {
+        x: 0,
+        y: 0,
+        z: 0,
+      }) as { x: number; y: number; z: number };
+      const gyro = (sensors.getGyroscope() ?? {
+        x: 0,
+        y: 0,
+        z: 0,
+      }) as { x: number; y: number; z: number };
       const f = (n: number) => (typeof n === 'number' ? n.toFixed(3) : '—');
       setRows([
         { label: 'Sensors available', value: available ? 'Yes' : 'No' },

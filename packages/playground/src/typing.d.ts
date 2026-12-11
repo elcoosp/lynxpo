@@ -1,5 +1,5 @@
 import type { NativeModules as INativeModules } from '@lynx-js/types';
-import type { DeviceModule } from '@lynxpo/mods-device';
+import type { Device } from '@strata/device';
 
 /** Shape of the native permissions module registered as `NativePermissionsModule`. */
 export interface NativePermissionsModule {
@@ -16,8 +16,8 @@ declare global {
   // eslint-disable-next-line no-var
   var NativeModules: {
     NativePermissionsModule?: NativePermissionsModule;
-    NativeDeviceModule?: DeviceModule;
-    DeviceModule?: DeviceModule;
+    NativeDeviceModule?: Device;
+    DeviceModule?: Device;
     LynxNodeAPI?: {
       requireNodeAddon(name: string): void;
     };

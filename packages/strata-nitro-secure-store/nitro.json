@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "secure_store"],
+  "ios": { "iosModuleName": "StrataSecureStore" },
+  "android": { "androidNamespace": ["strata", "secure_store"], "androidCxxLibName": "strata_secure_store" },
+  "autolinking": {
+    "SecureStoreModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSecureStoreModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSecureStoreModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,12 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetCameraPermissions,
-  getGetCameraPermissionsAsync,
-  getGetMediaLibraryPermissions,
-  getGetMediaLibraryPermissionsAsync,
-  getLaunchCameraAsync,
-  getLaunchImageLibraryAsync,
-} from '@lynxpo/mods-image-picker';
+import { imagePicker } from '@strata/image-picker';
 
 export interface ModuleAction {
   label: string;
@@ -60,8 +53,8 @@ export function useImagePickerInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const camera = getGetCameraPermissions();
-      const media = getGetMediaLibraryPermissions();
+      const camera = imagePicker.getCameraPermissions();
+      const media = imagePicker.getMediaLibraryPermissions();
       setRows([
         { label: 'Camera', value: statusOf(camera) },
         { label: 'Media library', value: statusOf(media) },
@@ -76,7 +69,7 @@ export function useImagePickerInfo(): ModuleInfo {
 
   const requestCamera = useCallback(async () => {
     try {
-      await getGetCameraPermissionsAsync();
+      await imagePicker.getCameraPermissionsAsync();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -86,7 +79,7 @@ export function useImagePickerInfo(): ModuleInfo {
 
   const requestMedia = useCallback(async () => {
     try {
-      await getGetMediaLibraryPermissionsAsync();
+      await imagePicker.getMediaLibraryPermissionsAsync();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -96,7 +89,8 @@ export function useImagePickerInfo(): ModuleInfo {
 
   const launchCamera = useCallback(async () => {
     try {
-      const result = (await getLaunchCameraAsync()) as PickerResult;
+      const result =
+        (await imagePicker.launchCameraAsync()) as unknown as PickerResult;
       setPickerRow(setRows, 'Camera result', result, 'captured');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
@@ -105,7 +99,8 @@ export function useImagePickerInfo(): ModuleInfo {
 
   const launchLibrary = useCallback(async () => {
     try {
-      const result = (await getLaunchImageLibraryAsync()) as PickerResult;
+      const result =
+        (await imagePicker.launchImageLibraryAsync()) as unknown as PickerResult;
       setPickerRow(setRows, 'Library result', result, 'picked');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));

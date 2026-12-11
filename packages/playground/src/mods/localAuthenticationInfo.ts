@@ -1,10 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getGetEnrolledLevel,
-  getHasHardware,
-  getIsEnrolled,
-  getSupportedAuthenticationTypes,
-} from '@lynxpo/mods-local-authentication';
+import { localAuthentication } from '@strata/local-authentication';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -24,10 +19,10 @@ export function useLocalAuthenticationInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const hardware = getHasHardware();
-      const enrolled = getIsEnrolled();
-      const level = getGetEnrolledLevel() ?? '—';
-      const types = getSupportedAuthenticationTypes() ?? '—';
+      const hardware = localAuthentication.hasHardware();
+      const enrolled = localAuthentication.isEnrolled();
+      const level = localAuthentication.getEnrolledLevel() ?? '—';
+      const types = localAuthentication.supportedAuthenticationTypes() ?? '—';
       setRows([
         { label: 'Has hardware', value: hardware ? 'Yes' : 'No' },
         { label: 'Is enrolled', value: enrolled ? 'Yes' : 'No' },

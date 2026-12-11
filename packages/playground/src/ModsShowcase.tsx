@@ -1,5 +1,5 @@
-import { useCallback, useState } from '@lynx-js/react';
-import { useGetNetworkStateAsync } from '@lynxpo/mods-network';
+import { useCallback, useEffect, useState } from '@lynx-js/react';
+import { network } from '@strata/network';
 import { CameraShowcase } from './CameraShowcase.js';
 import { useAppIntegrityInfo } from './mods/app-integrityInfo.js';
 import { useAppearanceInfo } from './mods/appearanceInfo.js';
@@ -62,6 +62,38 @@ import { useTrackingTransparencyInfo } from './mods/trackingTransparencyInfo.js'
 import { useVideoInfo } from './mods/videoInfo.js';
 import { useVideoThumbnailsInfo } from './mods/videoThumbnailsInfo.js';
 import { useWebBrowserInfo } from './mods/webBrowserInfo.js';
+
+function useNetworkStateAsync() {
+  const [value, setValue] = useState<Record<string, unknown>>();
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<Error | null>(null);
+
+  useEffect(() => {
+    let mounted = true;
+    setLoading(true);
+    network
+      .getNetworkStateAsync()
+      .then((result) => {
+        if (mounted) {
+          setValue(result);
+          setError(null);
+        }
+      })
+      .catch((err: unknown) => {
+        if (mounted) {
+          setError(err instanceof Error ? err : new Error(String(err)));
+        }
+      })
+      .finally(() => {
+        if (mounted) setLoading(false);
+      });
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  return { value, loading, error };
+}
 
 interface Row {
   label: string;
@@ -138,7 +170,7 @@ export function ModsShowcase() {
     value: networkAsync,
     loading: networkAsyncLoading,
     error: networkAsyncErr,
-  } = useGetNetworkStateAsync();
+  } = useNetworkStateAsync();
   const { rows: screenOrientationRows, error: screenOrientationErr } =
     useScreenOrientationInfo();
   const { rows: sensorsRows, error: sensorsErr } = useSensorsInfo();

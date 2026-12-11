@@ -1,11 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getAvailableCameraTypes,
-  getAvailableVideoCodecs,
-  getCameraPermissionsAsync,
-  getMicrophonePermissionsAsync,
-  getRequestCameraPermission,
-} from '@lynxpo/mods-camera';
+import { camera } from '@strata/camera';
 
 export interface ModuleAction {
   label: string;
@@ -29,18 +23,22 @@ export function useCameraInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const cam = getCameraPermissionsAsync() as unknown as { status: string };
-      const mic = getMicrophonePermissionsAsync() as unknown as {
-        status: string;
-      };
-      const types = getAvailableCameraTypes() as unknown as unknown[];
-      const codecs = getAvailableVideoCodecs() as unknown as unknown[];
+      const cam = await camera.cameraPermissionsAsync();
+      const mic = await camera.microphonePermissionsAsync();
+      const types = camera.availableCameraTypes();
+      const codecs = camera.availableVideoCodecs();
 
       setRows([
-        { label: 'Camera permission', value: cam?.status ?? '—' },
-        { label: 'Mic permission', value: mic?.status ?? '—' },
+        {
+          label: 'Camera permission',
+          value: typeof cam.status === 'string' ? cam.status : '—',
+        },
+        {
+          label: 'Mic permission',
+          value: typeof mic.status === 'string' ? mic.status : '—',
+        },
         {
           label: 'Camera types',
           value: Array.isArray(types) ? types.join(', ') : '—',
@@ -60,16 +58,16 @@ export function useCameraInfo(): ModuleInfo {
 
   const requestPermission = useCallback(() => {
     try {
-      getRequestCameraPermission();
+      camera.requestCameraPermission();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
-      setTimeout(refresh, 600);
+      setTimeout(() => void refresh(), 600);
     }
   }, [refresh]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return {

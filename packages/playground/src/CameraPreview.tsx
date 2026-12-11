@@ -1,13 +1,5 @@
 import { useEffect, useRef, useState } from '@lynx-js/react';
-import {
-  getCaptureFrame,
-  getFlipCamera,
-  getIsTorchAvailable,
-  getRequestCameraPermission,
-  getSetTorch,
-  getStartCamera,
-  getStopCamera,
-} from '@lynxpo/mods-camera';
+import { camera } from '@strata/camera';
 
 /**
  * CameraPreview — a custom native Lynx UI component that renders a live camera
@@ -49,7 +41,7 @@ export function CameraPreview() {
     let requested = false;
     const tryStart = () => {
       'background only';
-      const ok = getStartCamera();
+      const ok = camera.startCamera();
       if (ok) {
         if (startTimer.current !== null) {
           clearInterval(startTimer.current);
@@ -57,10 +49,10 @@ export function CameraPreview() {
         }
         setRunning(true);
         setStatus('Live');
-        setTorchAvail(getIsTorchAvailable());
+        setTorchAvail(camera.isTorchAvailable());
         if (frameTimer.current === null) {
           frameTimer.current = setInterval(() => {
-            const f = getCaptureFrame();
+            const f = camera.captureFrame();
             // Only repaint when a fresh frame arrived; otherwise keep the last
             // good frame on screen (avoids black flashes between deliveries).
             if (f) setFrame(`data:image/jpeg;base64,${f}`);
@@ -71,7 +63,7 @@ export function CameraPreview() {
           // Trigger the OS permission dialog (host activity shows it). The retry
           // loop below will open the session once the user grants access.
           requested = true;
-          getRequestCameraPermission();
+          camera.requestCameraPermission();
         }
         tries += 1;
         setStatus(
@@ -92,20 +84,20 @@ export function CameraPreview() {
   const stop = () => {
     'background only';
     stopTimers();
-    getStopCamera();
+    camera.stopCamera();
     setRunning(false);
     setFrame('');
   };
 
   const flip = () => {
     'background only';
-    getFlipCamera();
+    camera.flipCamera();
   };
 
   const toggleTorch = () => {
     'background only';
     const next = !torch;
-    getSetTorch(next);
+    camera.setTorch(next);
     setTorch(next);
   };
 

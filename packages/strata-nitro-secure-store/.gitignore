@@ -1,0 +1,4 @@
+android/.cxx/
+android/build/
+android/src/main/jniLibs/*/*.so
+ios/vendor/*.a

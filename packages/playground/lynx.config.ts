@@ -4,6 +4,13 @@ import { defineConfig } from '@lynx-js/rspeedy';
 import { androidPermissionsPlugin } from './src/plugins/android-perms.ts';
 
 export default defineConfig({
+  tools: {
+    rspack: {
+      resolve: {
+        conditionNames: ['strata:lynx'],
+      },
+    },
+  },
   source: {
     entry: {
       main: ['./src/index.tsx'],

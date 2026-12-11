@@ -1,10 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getAlbumsAsync,
-  getAssetsAsync,
-  getPermissionsAsync,
-  getRequestPermission,
-} from '@lynxpo/mods-media-library';
+import { mediaLibrary } from '@strata/media-library';
 
 export interface ModuleAction {
   label: string;
@@ -27,14 +22,17 @@ export function useMediaLibraryInfo(): ModuleInfo {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
 
-  const refresh = useCallback(() => {
+  const refresh = useCallback(async () => {
     try {
-      const perms = getPermissionsAsync() as unknown as { status: string };
-      const albums = getAlbumsAsync() as unknown as unknown[];
-      const assets = getAssetsAsync() as unknown as { totalCount: number };
+      const perms = await mediaLibrary.permissionsAsync();
+      const albums = await mediaLibrary.albumsAsync();
+      const assets = await mediaLibrary.assetsAsync();
 
       setRows([
-        { label: 'Permission', value: perms?.status ?? '—' },
+        {
+          label: 'Permission',
+          value: typeof perms.status === 'string' ? perms.status : '—',
+        },
         {
           label: 'Albums',
           value: String(Array.isArray(albums) ? albums.length : 0),
@@ -42,7 +40,7 @@ export function useMediaLibraryInfo(): ModuleInfo {
         {
           label: 'Total assets',
           value:
-            assets && typeof assets.totalCount === 'number'
+            typeof assets.totalCount === 'number'
               ? String(assets.totalCount)
               : '—',
         },
@@ -57,16 +55,16 @@ export function useMediaLibraryInfo(): ModuleInfo {
 
   const requestPermission = useCallback(() => {
     try {
-      getRequestPermission();
+      mediaLibrary.requestPermission();
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
-      setTimeout(refresh, 600);
+      setTimeout(() => void refresh(), 600);
     }
   }, [refresh]);
 
   useEffect(() => {
-    refresh();
+    void refresh();
   }, [refresh]);
 
   return {

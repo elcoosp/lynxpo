@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewlineargradient",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewlineargradient", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

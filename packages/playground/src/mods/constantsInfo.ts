@@ -1,14 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getAppOwnership,
-  getExecutionEnvironment,
-  getInstallationId,
-  getIsHeadless,
-  getPlatform,
-  getSessionId,
-  getSystemFonts,
-  getVersion,
-} from '@lynxpo/mods-constants';
+import { constants } from '@strata/constants';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -27,14 +18,14 @@ export function useConstantsInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const appOwnership = getAppOwnership();
-      const platform = getPlatform();
-      const execEnv = getExecutionEnvironment();
-      const sessionId = getSessionId();
-      const installationId = getInstallationId();
-      const isHeadless = getIsHeadless();
-      const systemFonts = getSystemFonts();
-      const version = getVersion();
+      const appOwnership = constants.appOwnership();
+      const platform = constants.platform();
+      const execEnv = constants.executionEnvironment();
+      const sessionId = constants.sessionId();
+      const installationId = constants.installationId();
+      const isHeadless = constants.isHeadless();
+      const systemFonts = constants.systemFonts();
+      const version = constants.version();
 
       const fontCount = Array.isArray(systemFonts) ? systemFonts.length : 0;
       const buildVersion =

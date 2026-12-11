@@ -1,5 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import { getIsActivated } from '@lynxpo/mods-keep-awake';
+import { keepAwake } from '@strata/keep-awake';
 
 export interface ModuleInfo {
   rows: { label: string; value: string }[];
@@ -18,7 +18,7 @@ export function useKeepAwakeInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const v0 = getIsActivated();
+      const v0 = keepAwake.isActivated();
       setRows([{ label: 'Activated', value: v0 ? 'Yes' : 'No' }]);
       setError(null);
     } catch (err) {

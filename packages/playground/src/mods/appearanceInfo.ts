@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import { getGetColorScheme, getSetColorScheme } from '@lynxpo/mods-appearance';
+import { appearance } from '@strata/appearance';
 
 export interface ModuleAction {
   label: string;
@@ -24,7 +24,7 @@ export function useAppearanceInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetColorScheme = getGetColorScheme();
+      const v_getGetColorScheme = appearance.getColorScheme();
       const rows: { label: string; value: string }[] = [];
       rows.push({ label: 'GetColorScheme', value: v_getGetColorScheme || '—' });
       setRows(rows);
@@ -39,7 +39,7 @@ export function useAppearanceInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSetdark = useCallback(() => {
     try {
-      getSetColorScheme('dark');
+      appearance.setColorScheme('dark');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -49,7 +49,7 @@ export function useAppearanceInfo(): ModuleInfo {
   actions.push({ label: 'Set dark', onPress: actSetdark });
   const actSetlight = useCallback(() => {
     try {
-      getSetColorScheme('light');
+      appearance.setColorScheme('light');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

@@ -1,9 +1,5 @@
 import { useCallback, useEffect, useState } from '@lynx-js/react';
-import {
-  getGetBackgroundColor,
-  getSetBackgroundColor,
-  getSetStatusBarBackgroundColor,
-} from '@lynxpo/mods-system-ui';
+import { systemUi } from '@strata/system-ui';
 
 export interface ModuleAction {
   label: string;
@@ -28,7 +24,7 @@ export function useSystemUiInfo(): ModuleInfo {
 
   const refresh = useCallback(() => {
     try {
-      const v_getGetBackgroundColor = getGetBackgroundColor();
+      const v_getGetBackgroundColor = systemUi.getBackgroundColor();
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetBackgroundColor',
@@ -46,7 +42,7 @@ export function useSystemUiInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSetbgblack = useCallback(() => {
     try {
-      getSetBackgroundColor('#000000');
+      systemUi.setBackgroundColor('#000000');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -56,7 +52,7 @@ export function useSystemUiInfo(): ModuleInfo {
   actions.push({ label: 'Set bg black', onPress: actSetbgblack });
   const actSetstatusbarbgblue = useCallback(() => {
     try {
-      getSetStatusBarBackgroundColor('#3b82f6');
+      systemUi.setStatusBarBackgroundColor('#3b82f6');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

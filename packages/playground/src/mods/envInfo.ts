@@ -1,9 +1,5 @@
 import { useEffect, useState } from '@lynx-js/react';
-import {
-  getEnvInfo,
-  getInstallTime,
-  getIsRunningOnDevice,
-} from '@lynxpo/mods-env-info';
+import { envInfo } from '@strata/env-info';
 
 export interface EnvInfo {
   isRunningOnDevice: boolean | undefined;
@@ -29,10 +25,15 @@ export function useEnvInfo(): {
 
   useEffect(() => {
     try {
-      const raw = getEnvInfo();
+      const raw = envInfo.envInfo() as {
+        osName?: string;
+        osVersion?: string;
+        appVersion?: string;
+        appId?: string;
+      };
       setInfo({
-        isRunningOnDevice: getIsRunningOnDevice(),
-        installTime: getInstallTime(),
+        isRunningOnDevice: envInfo.isRunningOnDevice(),
+        installTime: envInfo.installTime(),
         osName: raw?.osName,
         osVersion: raw?.osVersion,
         appVersion: raw?.appVersion,
