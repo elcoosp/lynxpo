@@ -666,3 +666,12 @@ No test was removed; the suite gained a go-server bench endpoint test.
 | Full iOS host build (`check:native:ios`)                   | Blocked locally: no simulator runtime installed (platform download in flight); CI remains the full-build gate                                                                                                                                                                             | Deferred (CI)      |
 
 No test was removed.
+
+## Native integration — com.strata.* namespace cutover
+
+| Legacy coverage                                            | Strata replacement                                                                                                                                                                              | Disposition |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Generated specs under `com.lynxpo.*` packages (74 modules) | Spec `@native-package` flipped to `com.strata.*`; generated Java specs relocated, twin imports repointed (64 files), old generated dirs removed. `pnpm check:native:android` green post-cutover | Cut over    |
+| iOS generated headers                                      | Paths unchanged (`ios/src/generated`); manifests now carry `com.strata.*` names (publish-readiness regex already allows both)                                                                   | Cut over    |
+
+No test was removed.

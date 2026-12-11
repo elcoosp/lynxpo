@@ -1750,3 +1750,24 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   in CI, not claimed here.
 - **Gates:** local suite incl. `pnpm check:native:android` (D-74)
   remains green; clang syntax verification for the 11 iOS twins.
+
+## [D-80] Namespace cutover to com.strata.* — RECORDED (M3/M7)
+
+- **Implemented:** every module spec's `@native-package` flipped from
+  `com.lynxpo.*` to `com.strata.*` (74 specs; haptics pilot already
+  com.strata). Regenerated codegen + autolink artifacts: lynx.lib.json
+  names, generated Java specs moved to `com/strata/<pkg>/generated/`
+  (old `com/lynxpo/<pkg>/generated/` dirs removed), legacy twin
+  imports repointed (64 files; twin Java packages unchanged — JS
+  registration names come from `@LynxNativeModule(name=...)`, not the
+  Java package). iOS generated header paths unchanged. Golden
+  fixtures regenerated (manifests). `pnpm check:native:android`
+  BUILD SUCCESSFUL after cutover; full local suite green in the same
+  state. The remaining legacy-namespace surface is the twin classes'
+  own packages, which retire with the shim-integration tranche.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (75 + 80 golden modules), `pnpm check:native:android`,
+  `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm check:types`,
+  `pnpm check:glue`, `pnpm check:prebuild`, `pnpm check:routes`,
+  `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
