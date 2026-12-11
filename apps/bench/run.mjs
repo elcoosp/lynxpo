@@ -2,6 +2,7 @@
 
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -102,19 +103,29 @@ const specs = specFiles.map((file) => {
   return { file, moduleName, methods };
 });
 
+const checkMode = process.argv.includes('--check');
+
 let total = 0;
 for (const spec of specs) {
-  const packageDir = path.join(
-    root,
-    `packages/strata-nitro-${spec.moduleName}`,
-  );
-  if (!existsSync(packageDir)) {
-    console.error(`bench: no Nitro package for ${spec.moduleName}; skipping`);
+  // Implementations may live in the standalone Nitro reference package
+  // (M1 pilots) or in the module's generated glue dirs (post-migration).
+  const candidateDirs = [
+    path.join(root, `packages/strata-nitro-${spec.moduleName}`),
+    path.join(root, `packages/modules/${spec.moduleName}/glue`),
+    path.join(root, `packages/modules/${spec.moduleName}/ios`),
+    path.join(root, `packages/modules/${spec.moduleName}/android`),
+  ].filter((dir) => existsSync(dir));
+  const sources = candidateDirs
+    .flatMap((dir) => walk(dir))
+    .filter((file) => file.endsWith('.swift') || file.endsWith('.kt'))
+    .filter((file) => !file.includes('/generated/'))
+    .map((file) => ({ file, source: readFileSync(file, 'utf8') }));
+  if (sources.length === 0) {
+    console.error(
+      `bench: no native impl sources for ${spec.moduleName}; skipping`,
+    );
     continue;
   }
-  const sources = walk(packageDir)
-    .filter((file) => file.endsWith('.swift') || file.endsWith('.kt'))
-    .map((file) => ({ file, source: readFileSync(file, 'utf8') }));
 
   for (const method of spec.methods) {
     let found = false;
@@ -137,6 +148,10 @@ for (const spec of specs) {
 if (process.exitCode) process.exit(process.exitCode);
 
 console.error(`bench: static main-hop count for @thread js = ${total}`);
+
+const outPath = checkMode
+  ? path.join(os.tmpdir(), `strata-bench-check-${process.pid}.json`)
+  : baseline;
 execFileSync(
   'cargo',
   [
@@ -146,9 +161,41 @@ execFileSync(
     '--release',
     '--',
     '--out',
-    baseline,
+    outPath,
     '--main-hop',
     String(total),
   ],
   { cwd: root, stdio: 'inherit' },
 );
+
+if (checkMode) {
+  const committed = JSON.parse(readFileSync(baseline, 'utf8'));
+  const measured = JSON.parse(readFileSync(outPath, 'utf8'));
+  let failed = false;
+  for (const [name, metric] of Object.entries(committed.metrics)) {
+    const next = measured.metrics?.[name];
+    if (!next) {
+      console.error(`bench:check FAIL ${name}: missing from measured output`);
+      failed = true;
+      continue;
+    }
+    if (metric.kind === 'static-scan') {
+      const ok = next.value === metric.value;
+      console.log(
+        `bench:check ${ok ? 'PASS' : 'FAIL'} ${name}: ${next.value} (baseline ${metric.value})`,
+      );
+      if (!ok) failed = true;
+    } else {
+      // Regression = >20% relative growth AND >1 unit (ns/op) absolute:
+      // sub-nanosecond metrics (empty_call ~0.3) are timer-noise dominated.
+      const ok = !(
+        next.value > metric.value * 1.2 && next.value - metric.value > 1.0
+      );
+      console.log(
+        `bench:check ${ok ? 'PASS' : 'FAIL'} ${name}: ${next.value} vs baseline ${metric.value} (+20% budget)`,
+      );
+      if (!ok) failed = true;
+    }
+  }
+  process.exit(failed ? 1 : 0);
+}

@@ -115,6 +115,10 @@ export function createGoServer(options = {}) {
           });
         return sendJson(200, manifest);
       }
+      if (url.pathname === '/bench') {
+        const { runFacadeBench } = await import('./bench.mjs');
+        return sendJson(200, await runFacadeBench());
+      }
       if (url.pathname.startsWith('/bundles/')) {
         const name = path.basename(url.pathname.slice('/bundles/'.length));
         const bundlePath = path.join(

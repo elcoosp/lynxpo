@@ -76,3 +76,30 @@ describe('@strata/go-server', () => {
     expect(unknown.status).toBe(404);
   });
 });
+
+describe('@strata/go-server bench endpoint', () => {
+  it('reports facade dispatch timings', async () => {
+    const { createGoServer } = await import('../src/server.mjs');
+    const server = createGoServer();
+    await new Promise<void>((resolve) => {
+      server.listen(0, '127.0.0.1', resolve);
+    });
+    try {
+      const base = `http://127.0.0.1:${server.address().port}`;
+      const response = await fetch(`${base}/bench`);
+      expect(response.status).toBe(200);
+      const body = (await response.json()) as {
+        metrics?: Record<string, { unit: string; value: number }>;
+      };
+      expect(body.metrics?.facade_empty_call?.unit).toBe('ns/op');
+      expect(body.metrics?.facade_empty_call?.value).toBeGreaterThan(0);
+      expect(body.metrics?.facade_string_1kb_roundtrip?.value).toBeGreaterThan(
+        0,
+      );
+    } finally {
+      await new Promise<void>((resolve) => {
+        server.close(() => resolve());
+      });
+    }
+  });
+});
