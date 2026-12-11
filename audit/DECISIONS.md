@@ -1981,3 +1981,27 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   The iOS 26.4 platform download retry is still in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-94] Native-integration batch 13: localization/screen-orientation/blob/local-authentication/file-system/camera/image-picker Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** the last seven legacy ObjC twins replaced by
+  Swift shims: localization (NSLocale entries via bridged object
+  values, BCP-47 calendar map), screen-orientation (scene-first
+  orientation, iOS 16 geometry-preferences lock with legacy KVC
+  fallback), blob (in-memory base64 store, clamped slices),
+  local-authentication (LAContext evaluability; authenticate
+  starts evaluation but returns the pending record as adapted
+  legacy did), file-system (sandboxed Documents operations),
+  camera (AVFoundation session/torch/still capture; device
+  discovery via the modern DiscoverySession instead of the
+  deprecated devices(for:)), and image-picker (permission
+  readbacks/requests ported; dead picker-presentation machinery
+  dropped since launches return pending-integration records).
+  All match generated specs with `@objc` registration names
+  preserved. Verified via `swiftc -typecheck -warnings-as-errors`
+  against protocol mirrors. **Zero hand-written ObjC twins remain
+  in the tree.** Android twins already conformed and are
+  unchanged. The iOS 26.4 platform download retry is still in
+  flight; the full host build remains the CI completion gate.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.

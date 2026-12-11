@@ -792,3 +792,12 @@ No test was removed.
 | Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                                                                     | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 13 (localization, screen-orientation, blob, local-authentication, file-system, camera, image-picker)
+
+| Legacy coverage                                           | Strata replacement                                                                                                                                                                                                                                                                              | Disposition |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the seven modules (last ObjC twins) | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted — zero ObjC twins remain; Android twins already conforming. Camera discovery uses modern DiscoverySession; image-picker drops dead presentation machinery (launches stay honest pending records) | Replaced    |
+| Shim verification                                         | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                                                                                                               | Verified    |
+
+No test was removed.
