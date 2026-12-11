@@ -2084,3 +2084,23 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   the twins exist on both platforms now, the wiring does not.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android` and `pnpm check:native:ios`.
+
+## [D-98] M8 iOS registration via autolink scanner markers — RECORDED (M3/M7)
+
+- **Implemented:** a fresh `pod install` initially produced an
+  empty registry: cocoapods-lynx-library 4.2.0 scans sources with
+  the ObjC-text regex `@LynxNativeModule("Name") @interface Class`,
+  which Swift classes never emit. Each Swift shim now carries the
+  declaration as an explicit scanner marker comment (documented
+  as such in-file), the nine M8 packages are linked into the
+  playground workspace (`workspace:*` deps), and `pod install`
+  registers 75/75 modules with pristine plugin-generated Pods
+  projects — `pnpm check:native:ios` BUILD SUCCEEDED on them and
+  screenshot parity holds (0.72% differ). This supersedes the
+  D-96 local Pods surgery. Android host registration remains
+  deferred with the full Strata Go host (apps/go is a skeleton
+  with empty dependencies by design; twins are compile-verified
+  by `check:native:android`).
+- **Gates:** `pod install` ✅, `pnpm check:native:ios` ✅,
+  `pnpm check:screenshots` ✅ (0.72% ≤ 2%), full local suite at
+  recording time.

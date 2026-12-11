@@ -829,3 +829,13 @@ No test was removed.
 | Twin verification                           | `pnpm check:native:android` BUILD SUCCESSFUL (compiles every module's Android sources, incl. the 9 new Kotlin twins). Host app registration (apps/go placeholders, iOS autolink/Pods) remains a follow-up | Verified    |
 
 No test was removed.
+
+## Native integration — M8 iOS registration (pod install)
+
+| Legacy coverage                                             | Strata replacement                                                                                                                                                                                                                                                                                                                    | Disposition |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Registry generated from ObjC `@LynxNativeModule` interfaces | Swift shims carry explicit autolink scanner markers (`@LynxNativeModule("X") @interface X` comments — the 4.2.0 plugin scanner is text-based and ObjC-shaped); M8 packages linked into the playground workspace; fresh `pod install` registers **75/75** modules and generates pristine Pods projects (superseding the local surgery) | Registered  |
+| Full iOS build on generated projects                        | `pnpm check:native:ios` BUILD SUCCEEDED on plugin-generated projects; screenshot parity still passes (0.72%)                                                                                                                                                                                                                          | Verified    |
+| Android host registration for M8                            | No Lynx host app exists yet on Android (apps/go is a generated skeleton with empty dependencies by design); twins compile-verified by `check:native:android`. Full Go host wiring remains separate generator work                                                                                                                     | Deferred    |
+
+No test was removed.
