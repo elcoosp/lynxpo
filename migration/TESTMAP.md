@@ -657,3 +657,12 @@ No test was removed; the suite gained go-server endpoint tests.
 | No in-host facade timings                                                                                | `@strata/go-server` `GET /bench`: host-process mock-native facade dispatch timings (empty call, 1 KiB secure-store round-trip), endpoint-tested                                                  | Added         |
 
 No test was removed; the suite gained a go-server bench endpoint test.
+
+## Native integration (iOS) — ObjC twins adapted, syntax-verified
+
+| Legacy coverage                                            | Strata replacement                                                                                                                                                                                                                                                                        | Disposition        |
+| ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------ |
+| Legacy ObjC twins predating regenerated specs (11 modules) | Signatures adapted mirroring Android: Promise methods return `id`, callback forms return results directly, launches return honest pending-integration errors, haptics rewritten to pilot API. All 11 files pass `clang -fsyntax-only` against generated headers (check-glue stub pattern) | Adapted + verified |
+| Full iOS host build (`check:native:ios`)                   | Blocked locally: no simulator runtime installed (platform download in flight); CI remains the full-build gate                                                                                                                                                                             | Deferred (CI)      |
+
+No test was removed.

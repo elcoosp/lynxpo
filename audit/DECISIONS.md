@@ -1729,3 +1729,24 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `pnpm check:android-libs`, and `pnpm biome ci .` pass.
   (Regression rule: >20% relative growth with a >1ns/op absolute
   noise floor — sub-nanosecond metrics are timer-noise dominated.)
+
+## [D-79] Native integration: iOS ObjC twins adapted — RECORDED (M3/M7)
+
+- **Implemented:** the same 11 modules adapted on Android in D-74 now
+  have iOS twins aligned to the regenerated spec headers: Promise
+  methods return `id` (boxed values/dicts), callback forms return
+  results directly, image-picker launches return pending-integration
+  error dicts (presentation machinery retained), haptics rewritten to
+  the pilot string API, plus missing-method completions
+  (`manipulateAsync`, `getInitialIntentAsync` already present —
+  duplicates from the first pass removed). All 11 files pass
+  `clang -fsyntax-only -fobjc-arc` against the iOS 26.4 simulator SDK
+  with generated headers (check-glue stub pattern).
+- **Deferred:** the full `check:native:ios` xcodebuild — no simulator
+  runtime is installed in this environment (platform download
+  attempted via `xcodebuild -downloadPlatform iOS`); completion and
+  the full host build remain the CI gate. ObjC runtime behavior
+  (selector dispatch through generated glue) is therefore verified
+  in CI, not claimed here.
+- **Gates:** local suite incl. `pnpm check:native:android` (D-74)
+  remains green; clang syntax verification for the 11 iOS twins.
