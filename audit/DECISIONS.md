@@ -1804,3 +1804,20 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   tranche (delete legacy twin, add shims, re-verify both builds).
 - **Gates:** `pnpm check:native:android` ✅ (new), plus the full
   local suite at recording time.
+
+## [D-83] Native-integration batch 2: device/network/cellular/constants Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  device (utsname machine model, SystemVersion build, year-class
+  heuristic), network (getifaddrs IPv4 + SCNetworkReachability state,
+  async getters mirroring legacy returns incl. the string-typed
+  IP async), cellular (honest unknown values — CoreTelephony is
+  deprecated/unlinked in this host, as the ObjC twin documented), and
+  constants (environment values, font family names, version dict).
+  Android twins already matched generated specs (device was already
+  Kotlin) and are unchanged. All four Swift shims pass
+  `swiftc -typecheck` against protocol mirrors of the generated
+  headers; registration is via `@objc` class names verified against
+  `LynxGeneratedLibraryRegistry` NSClassFromString lookup.
+- **Gates:** `pnpm check:native:android` green (untouched Android
+  side), full local suite green at recording time.

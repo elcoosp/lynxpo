@@ -693,3 +693,12 @@ No test was removed; first golden capture lands with CI runtime availability.
 | Shim verification              | Swift: `swiftc -typecheck` vs protocol mirror of generated header. Kotlin: aggregate `check:native:android` green. Full iOS host build remains CI-gated (runtime download in flight) | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 2 (device, network, cellular, constants)
+
+| Legacy coverage                                         | Strata replacement                                                                                                                                                                 | Disposition |
+| ------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for device/network/cellular/constants | Authored Swift shims (`<Module>.swift`, `@objc` registration names preserved); legacy `.h/.m` deleted. Android twins already spec-conforming (device already Kotlin) and unchanged | Replaced    |
+| Shim verification                                       | Swift: `swiftc -typecheck` vs protocol mirrors of generated headers (4/4). Android aggregate build stays green (untouched)                                                         | Verified    |
+
+No test was removed.
