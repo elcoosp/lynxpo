@@ -27,13 +27,13 @@ public class StandardWebCrypto extends StandardWebCryptoSpec {
   }
 
   @LynxMethod
-  public boolean isAvailableAsync() {
+  public Object isAvailableAsync() {
     // Web Crypto primitives are available on every Android API level.
     return true;
   }
 
   @LynxMethod
-  public String randomBytesAsync(String length) {
+  public Object randomBytesAsync(String length) {
     int n;
     try {
       n = Integer.parseInt(length == null ? "0" : length.trim());
@@ -53,7 +53,7 @@ public class StandardWebCrypto extends StandardWebCryptoSpec {
   }
 
   @LynxMethod
-  public String digestAsync(String algorithm, String data) {
+  public Object digestAsync(String algorithm, String data) {
     if (data == null) {
       return "";
     }

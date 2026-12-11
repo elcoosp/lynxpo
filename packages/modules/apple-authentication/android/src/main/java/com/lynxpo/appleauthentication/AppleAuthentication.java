@@ -7,7 +7,6 @@ import com.lynx.tasm.behavior.LynxContext;
 import android.content.Context;
 import com.lynx.jsbridge.LynxNativeModule;
 import com.lynxpo.appleauthentication.generated.AppleAuthenticationSpec;
-import com.lynx.react.bridge.Callback;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 
@@ -31,20 +30,16 @@ public class AppleAuthentication extends AppleAuthenticationSpec {
   }
 
   @Override
-  public void credentialAsync(String options, Object cb) {
+  public Object credentialAsync(String options) {
     WritableMap map = new JavaOnlyMap();
     map.putBoolean("available", false);
     map.putString("error", "Sign in with Apple is only available on iOS.");
     map.putString("source", "android-unsupported");
-    if (cb instanceof Callback) {
-      ((Callback) cb).invoke(map);
-    }
+    return map;
   }
 
   @Override
-  public void credentialStateAsync(String user, Object cb) {
-    if (cb instanceof Callback) {
-      ((Callback) cb).invoke("unsupported");
-    }
+  public Object credentialStateAsync(String user) {
+    return "unsupported";
   }
 }

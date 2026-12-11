@@ -11,109 +11,94 @@ import android.os.Vibrator;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.haptics.generated.HapticsModuleSpec;
-import com.lynx.jsbridge.Promise;
+import com.strata.haptics.generated.HapticsModuleSpec;
 
 /**
  * Android counterpart of the iOS {@code HapticsModule}. Exposes haptic feedback
- * to JS via {@code NativeModules.HapticsModule}, faithfully porting the native
- * method surface of Expo's {@code expo-haptics} (latest) module. Method names
- * MUST match the iOS methodLookup keys so the shared {@code @lynxpo/mods-
- * haptics} accessors resolve on both platforms.
- *
- * <p>Expo wraps these in async TS helpers; the underlying native calls are
- * synchronous commands, so they are exposed here as synchronous {@link
- * LynxMethod}s.
+ * to JS via {@code NativeModules.HapticsModule}, implementing the Strata
+ * spec surface ({@code impact}/{@code notification}/{@code selection}/
+ * {@code supportsHaptics}) generated from `spec/haptics.spec.ts`.
  */
 @LynxNativeModule(name = "HapticsModule")
 public class HapticsModule extends HapticsModuleSpec {
-
-  // Feedback style enums mirror Expo's HapticsFeedbackType / ImpactStyle.
-  private static final int IMPACT_LIGHT = 0;
-  private static final int IMPACT_MEDIUM = 1;
-  private static final int IMPACT_HEAVY = 2;
-  private static final int IMPACT_RIGID = 3;
-  private static final int IMPACT_SOFT = 4;
-
-  private static final int NOTIFICATION_SUCCESS = 0;
-  private static final int NOTIFICATION_WARNING = 1;
-  private static final int NOTIFICATION_ERROR = 2;
 
   public HapticsModule(LynxContext context) {
     super(context);
   }
 
   @LynxMethod
-  public Object impactAsync(double style) {
+  @Override
+  public void impact(String style) {
     Vibrator vibrator = vibrator();
     if (vibrator == null) {
-      return null;
+      return;
     }
-    int s = (int) style;
     long duration;
     int amplitude;
-    switch (s) {
-      case IMPACT_LIGHT:
-        duration = 20;
-        amplitude = 60;
-        break;
-      case IMPACT_MEDIUM:
-        duration = 35;
-        amplitude = 120;
-        break;
-      case IMPACT_HEAVY:
+    switch (style == null ? "" : style) {
+      case "heavy":
         duration = 50;
         amplitude = 255;
         break;
-      case IMPACT_RIGID:
+      case "rigid":
         duration = 20;
         amplitude = 255;
         break;
-      case IMPACT_SOFT:
+      case "soft":
         duration = 40;
         amplitude = 80;
         break;
+      case "medium":
+        duration = 35;
+        amplitude = 120;
+        break;
+      case "light":
       default:
         duration = 20;
-        amplitude = 120;
+        amplitude = 60;
         break;
     }
     vibrate(vibrator, duration, amplitude);
-    return null;
   }
 
   @LynxMethod
-  public Object notificationAsync(double type) {
+  @Override
+  public void notification(String kind) {
     Vibrator vibrator = vibrator();
     if (vibrator == null) {
-      return null;
+      return;
     }
-    int t = (int) type;
-    switch (t) {
-      case NOTIFICATION_SUCCESS:
+    switch (kind == null ? "" : kind) {
+      case "success":
         vibrate(vibrator, new long[] {0, 30, 60, 30}, -1);
         break;
-      case NOTIFICATION_WARNING:
+      case "warning":
         vibrate(vibrator, new long[] {0, 30, 60, 30, 60, 30}, -1);
         break;
-      case NOTIFICATION_ERROR:
+      case "error":
         vibrate(vibrator, new long[] {0, 40, 50, 40, 50, 40}, -1);
         break;
       default:
         vibrate(vibrator, 30, 120);
         break;
     }
-    return null;
   }
 
   @LynxMethod
-  public Object selectionAsync() {
+  @Override
+  public void selection() {
     Vibrator vibrator = vibrator();
     if (vibrator == null) {
-      return null;
+      return;
     }
     vibrate(vibrator, 15, 40);
-    return null;
+  }
+
+  @LynxMethod
+  @Override
+  public Object supportsHaptics() {
+    Vibrator vibrator = vibrator();
+    return vibrator != null && vibrator.hasVibrator();
   }
 
   private Vibrator vibrator() {
@@ -135,18 +120,5 @@ public class HapticsModule extends HapticsModuleSpec {
     } else {
       vibrator.vibrate(pattern, repeat);
     }
-  }
-
-  @LynxMethod
-  public void impactAsync(double style, final Promise promise) {
-    try { impactAsync(style); promise.resolve(null); } catch (Exception e) { promise.reject("ERR_LYNX_MODULE", e.getMessage()); }
-  }
-  @LynxMethod
-  public void notificationAsync(double type, final Promise promise) {
-    try { notificationAsync(type); promise.resolve(null); } catch (Exception e) { promise.reject("ERR_LYNX_MODULE", e.getMessage()); }
-  }
-  @LynxMethod
-  public void selectionAsync(final Promise promise) {
-    try { selectionAsync(); promise.resolve(null); } catch (Exception e) { promise.reject("ERR_LYNX_MODULE", e.getMessage()); }
   }
 }

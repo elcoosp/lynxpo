@@ -11,7 +11,6 @@ import android.content.pm.Signature;
 import android.os.Build;
 import com.lynx.jsbridge.LynxNativeModule;
 import com.lynxpo.appintegrity.generated.AppIntegritySpec;
-import com.lynx.react.bridge.Callback;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import java.security.MessageDigest;
@@ -48,7 +47,7 @@ public class AppIntegrity extends AppIntegritySpec {
   }
 
   @Override
-  public void integrityTokenAsync(String options, Object cb) {
+  public Object integrityTokenAsync(String options) {
     WritableMap map = new JavaOnlyMap();
     // A real token requires the Play Integrity client + a cloud project +
     // a backend verification exchange. We surface that constraint truthfully.
@@ -59,13 +58,11 @@ public class AppIntegrity extends AppIntegritySpec {
             + "verification (requestIntegrityToken + decrypt on backend). "
             + "Not performed on-device.");
     map.putString("source", "PlayIntegrity");
-    if (cb instanceof Callback) {
-      ((Callback) cb).invoke(map);
-    }
+    return map;
   }
 
   @Override
-  public WritableMap codeHashAsync() {
+  public Object codeHashAsync() {
     WritableMap map = new JavaOnlyMap();
     Context ctx = mContext;
     if (ctx == null) {

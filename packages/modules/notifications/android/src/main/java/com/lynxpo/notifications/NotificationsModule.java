@@ -33,7 +33,7 @@ public class NotificationsModule extends NotificationsModuleSpec {
   }
 
   @LynxMethod
-  public WritableMap permissionsAsync() {
+  public Object permissionsAsync() {
     boolean granted = Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
         || mContext.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
             == PackageManager.PERMISSION_GRANTED;
@@ -70,12 +70,12 @@ public class NotificationsModule extends NotificationsModuleSpec {
   }
 
   @LynxMethod
-  public double badgeCountAsync() {
+  public Object badgeCountAsync() {
     return 0d;
   }
 
   @LynxMethod
-  public WritableMap devicePushTokenAsync() {
+  public Object devicePushTokenAsync() {
     WritableMap map = new JavaOnlyMap();
     map.putString("data", "");
     return map;

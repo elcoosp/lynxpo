@@ -18,7 +18,7 @@ public class UpdatesModule extends UpdatesModuleSpec {
   }
 
   @LynxMethod
-  public WritableMap getNativeStateAsync() {
+  public Object getNativeStateAsync() {
     WritableMap map = new JavaOnlyMap();
     map.putBoolean("isUpdateAvailable", false);
     map.putBoolean("isEmergencyUpdate", false);
@@ -30,7 +30,7 @@ public class UpdatesModule extends UpdatesModuleSpec {
   }
 
   @LynxMethod
-  public WritableMap checkForUpdateAsync() {
+  public Object checkForUpdateAsync() {
     WritableMap map = new JavaOnlyMap();
     map.putBoolean("isAvailable", false);
     map.putString("reason", "no-remote-config");
@@ -38,7 +38,7 @@ public class UpdatesModule extends UpdatesModuleSpec {
   }
 
   @LynxMethod
-  public WritableMap fetchUpdateAsync() {
+  public Object fetchUpdateAsync() {
     WritableMap map = new JavaOnlyMap();
     map.putBoolean("isNew", false);
     map.putNull("manifest");
@@ -47,11 +47,12 @@ public class UpdatesModule extends UpdatesModuleSpec {
   }
 
   @LynxMethod
-  public boolean isUpdateAvailableAsync() {
+  public Object isUpdateAvailableAsync() {
     return false;
   }
 
   @LynxMethod
-  public void reloadAsync() {
+  public Object reloadAsync() {
+    return null;
   }
 }

@@ -24,12 +24,12 @@ public class Health extends HealthSpec {
   }
 
   @LynxMethod
-  public boolean isAvailableAsync() {
+  public Object isAvailableAsync() {
     return true;
   }
 
   @LynxMethod
-  public WritableMap permissionsAsync() {
+  public Object permissionsAsync() {
     WritableMap m = new JavaOnlyMap();
     m.putBoolean("available", true);
     m.putString("status", "granted");
@@ -37,7 +37,7 @@ public class Health extends HealthSpec {
   }
 
   @LynxMethod
-  public WritableMap requestPermissionsAsync(String permissions) {
+  public Object requestPermissionsAsync(String permissions) {
     WritableMap m = new JavaOnlyMap();
     m.putBoolean("available", true);
     m.putString("status", "granted");
@@ -45,7 +45,7 @@ public class Health extends HealthSpec {
   }
 
   @LynxMethod
-  public WritableMap recordsAsync(String options) {
+  public Object recordsAsync(String options) {
     WritableMap m = new JavaOnlyMap();
     m.putBoolean("available", true);
     m.putString("status", "granted");
@@ -53,7 +53,7 @@ public class Health extends HealthSpec {
   }
 
   @LynxMethod
-  public WritableMap writeRecordsAsync(String records) {
+  public Object writeRecordsAsync(String records) {
     WritableMap m = new JavaOnlyMap();
     m.putBoolean("available", true);
     m.putString("status", "granted");

@@ -24,7 +24,7 @@ public class ImageManipulator extends ImageManipulatorSpec {
   }
 
   @LynxMethod
-  public WritableMap manipulateAsync(String uri, String actions, String saveOptions) {
+  public Object manipulateAsync(String uri, String actions, String saveOptions) {
     WritableMap m = new JavaOnlyMap();
     m.putString("source", "LynxPo: ImageManipulator.manipulateAsync (stub)");
     m.putBoolean("available", true);
@@ -32,7 +32,7 @@ public class ImageManipulator extends ImageManipulatorSpec {
   }
 
   @LynxMethod
-  public boolean isAvailableAsync(String uri) {
+  public Object isAvailableAsync(String uri) {
     return true;
   }
 

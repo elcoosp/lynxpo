@@ -26,7 +26,7 @@ public class ReceiveSharingModule extends ReceiveSharingModuleSpec {
   }
 
   @LynxMethod
-  public WritableMap getInitialIntentAsync() {
+  public Object getInitialIntentAsync() {
     String raw = prefs.getString("intent", null);
     if (raw == null) {
       return null;
@@ -58,6 +58,7 @@ public class ReceiveSharingModule extends ReceiveSharingModuleSpec {
   }
 
   @LynxMethod
-  public void addListener(String event) {
+  public Object addListener(String event) {
+    return null;
   }
 }

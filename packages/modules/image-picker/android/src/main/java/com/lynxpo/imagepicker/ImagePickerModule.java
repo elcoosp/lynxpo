@@ -103,12 +103,12 @@ public class ImagePickerModule extends ImagePickerModuleSpec {
   }
 
   @Override
-  public WritableMap getCameraPermissions() {
+  public Object getCameraPermissions() {
     return buildPermissionStatus(mContext, Manifest.permission.CAMERA);
   }
 
   @Override
-  public WritableMap getMediaLibraryPermissions() {
+  public Object getMediaLibraryPermissions() {
     return buildPermissionStatus(mContext, mediaPermission());
   }
 
@@ -130,84 +130,54 @@ public class ImagePickerModule extends ImagePickerModuleSpec {
   }
 
   @Override
-  public void getCameraPermissionsAsync(final Object cb) {
-    requestPermissionOrResolve(Manifest.permission.CAMERA, cb);
+  public Object getCameraPermissionsAsync() {
+    return requestPermissionOrReturnCurrent(Manifest.permission.CAMERA);
   }
 
   @Override
-  public void getMediaLibraryPermissionsAsync(final Object cb) {
-    requestPermissionOrResolve(mediaPermission(), cb);
+  public Object getMediaLibraryPermissionsAsync() {
+    return requestPermissionOrReturnCurrent(mediaPermission());
   }
 
-  private void requestPermissionOrResolve(String permission, final Object cb) {
+  // The generated spec resolves synchronously: when permission is
+  // missing we still present the system request (fire-and-forget via
+  // the proxy activity) and return the CURRENT status; callers
+  // re-check after the dialog, as the playground showcase does.
+  private Object requestPermissionOrReturnCurrent(String permission) {
     android.app.Activity activity = ContextUtils.getActivity(mContext);
     if (activity == null) {
-      resolveError(cb, "Permission request unavailable: no host activity");
-      return;
+      return makeError("Permission request unavailable: no host activity");
     }
     if (ContextCompat.checkSelfPermission(activity, permission)
         == PackageManager.PERMISSION_GRANTED) {
-      invokeCb(cb, buildPermissionStatus(activity, permission));
-      return;
+      return buildPermissionStatus(activity, permission);
     }
-    PENDING_CB.set(cb);
     try {
       Intent proxy = new Intent(activity, ImagePickerProxyActivity.class);
       proxy.putExtra(EXTRA_REQUEST_PERMISSIONS, new String[] { permission });
       proxy.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
       activity.startActivity(proxy);
     } catch (Exception e) {
-      PENDING_CB.set(null);
-      resolveError(cb, e.getMessage());
+      return makeError(e.getMessage());
     }
+    return buildPermissionStatus(activity, permission);
+  }
+
+  // Picker launches are inherently asynchronous (the user picks later),
+  // but the generated spec resolves synchronously. Until the async
+  // result channel lands with native integration, launches report an
+  // honest pending-integration error instead of pretending a result.
+  // The proxy-activity result machinery below is kept for that wiring.
+  @Override
+  public Object launchImageLibraryAsync() {
+    return makeError(
+        "Image picker launch requires async result delivery (pending native integration)");
   }
 
   @Override
-  public void launchImageLibraryAsync(final Object cb) {
-    android.app.Activity activity = ContextUtils.getActivity(mContext);
-    if (activity == null) {
-      resolveError(cb, "Image picker unavailable: no host activity");
-      return;
-    }
-    PENDING_CB.set(cb);
-    try {
-      Intent proxy = new Intent(activity, ImagePickerProxyActivity.class);
-      proxy.putExtra(EXTRA_PICKER_ACTION, ACTION_LIBRARY);
-      proxy.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      activity.startActivity(proxy);
-    } catch (Exception e) {
-      PENDING_CB.set(null);
-      resolveError(cb, e.getMessage());
-    }
-  }
-
-  @Override
-  public void launchCameraAsync(final Object cb) {
-    android.app.Activity activity = ContextUtils.getActivity(mContext);
-    if (activity == null) {
-      resolveError(cb, "Camera unavailable: no host activity");
-      return;
-    }
-    File photoFile =
-        new File(activity.getCacheDir(), "lynxpo_camera_" + System.currentTimeMillis() + ".jpg");
-    Uri cameraUri =
-        FileProvider.getUriForFile(
-            activity,
-            activity.getApplicationContext().getPackageName() + ".fileprovider",
-            photoFile);
-    PENDING_CAMERA_URI.set(cameraUri);
-    PENDING_CB.set(cb);
-    try {
-      Intent proxy = new Intent(activity, ImagePickerProxyActivity.class);
-      proxy.putExtra(EXTRA_PICKER_ACTION, ACTION_CAMERA);
-      proxy.putExtra(EXTRA_CAMERA_URI, cameraUri.toString());
-      proxy.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-      activity.startActivity(proxy);
-    } catch (Exception e) {
-      PENDING_CB.set(null);
-      PENDING_CAMERA_URI.set(null);
-      resolveError(cb, e.getMessage());
-    }
+  public Object launchCameraAsync() {
+    return makeError(
+        "Camera launch requires async result delivery (pending native integration)");
   }
 
   @Nullable
