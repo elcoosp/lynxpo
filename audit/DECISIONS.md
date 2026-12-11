@@ -1845,3 +1845,17 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   twins already conformed and are unchanged.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-86] Native-integration batch 5: updates/intent-launcher/navigation-bar/status-bar Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC stub twins for
+  updates (no-remote-config records), intent-launcher (empty
+  results), navigation-bar (ignored setters, visible reported), and
+  status-bar (ignored setters), matching generated specs 1:1 with
+  `@objc` registration names preserved. Verified via
+  `swiftc -typecheck` against protocol mirrors; Android twins
+  already conformed and are unchanged. The iOS 26.4 platform
+  download restarted in the background (first attempt timed out at
+  60 min); full host build verification follows its completion.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.

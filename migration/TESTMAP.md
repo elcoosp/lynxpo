@@ -720,3 +720,12 @@ No test was removed.
 | Shim verification                           | Swift: `swiftc -typecheck` vs protocol mirrors (4/4). Android aggregate build untouched/green                                         | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 5 (updates, intent-launcher, navigation-bar, status-bar)
+
+| Legacy coverage                             | Strata replacement                                                                                                                    | Disposition |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC stub twins for the four modules | Authored Swift shims preserving stub behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming | Replaced    |
+| Shim verification                           | Swift: `swiftc -typecheck` vs protocol mirrors (4/4). Android aggregate build untouched/green                                         | Verified    |
+
+No test was removed.
