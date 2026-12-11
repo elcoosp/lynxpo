@@ -604,3 +604,12 @@ New-module authoring cost: spec + `core.rs` only per module (gate: ≤ 2). No te
 | Unpublished changeset train   | Train staged against all `@strata/*` packages; execution deferred (scope ownership unverified — `@strata/react` is npm 404 — and credentials are owner-held); `ship.toml` records the delivery | Staged      |
 
 No test was removed.
+
+## M4 — generated per-module React hooks
+
+| Legacy coverage                                                                                     | Strata replacement                                                                                                                                             | Disposition |
+| --------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Hand-written per-module `use*` hooks in legacy facades + playground-local hooks                     | Generated `react/<module>.ts` per package (one `use<Method>` per spec method over `@strata/react` `useResource`, exported via `./react` subpath), golden-gated | Added       |
+| Stale autolink bindings in 5 modules (clipboard, env-info, intent-launcher, network, splash-screen) | Regenerated bindings from current specs (check-codegen caught the drift)                                                                                       | Fixed       |
+
+No test was removed; hook files are typechecked via per-module tsconfig `react` include + self-name `paths` mapping, and built by a third rslib entry per package.
