@@ -1,0 +1,41 @@
+// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Licensed under the Apache License Version 2.0 that can be found in the
+// LICENSE file in the root directory of this source tree.
+
+import Foundation
+
+/// Swift shim for the updates module (integration tranche,
+/// replacing the legacy ObjC twin). No remote update config is
+/// wired in this host, so the legacy stub records are preserved
+/// 1:1 (no update available, manual check only). Registration name
+/// stays `UpdatesModule` via `@objc`.
+@objc(UpdatesModule)
+public final class UpdatesModule: NSObject, UpdatesModuleSpec {
+  @objc public func getNativeStateAsync() -> Any {
+    [
+      "isUpdateAvailable": false,
+      "isEmergencyUpdate": false,
+      "isRollback": false,
+      "checkAutomatically": true,
+      "updateId": "",
+      "createdAt": 0,
+    ] as [String: Any]
+  }
+
+  @objc public func checkForUpdateAsync() -> Any {
+    ["isAvailable": false, "reason": "no-remote-config"] as [String: Any]
+  }
+
+  @objc public func fetchUpdateAsync() -> Any {
+    ["isNew": false, "manifest": NSNull(), "error": NSNull()] as [String: Any]
+  }
+
+  @objc public func isUpdateAvailableAsync() -> Any {
+    NSNumber(value: false)
+  }
+
+  @objc public func reloadAsync() -> Any {
+    // No-op: the host reloads via its own mechanism.
+    NSNull()
+  }
+}
