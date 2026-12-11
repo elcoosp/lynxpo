@@ -613,3 +613,12 @@ No test was removed.
 | Stale autolink bindings in 5 modules (clipboard, env-info, intent-launcher, network, splash-screen) | Regenerated bindings from current specs (check-codegen caught the drift)                                                                                       | Fixed       |
 
 No test was removed; hook files are typechecked via per-module tsconfig `react` include + self-name `paths` mapping, and built by a third rslib entry per package.
+
+## M5 remainder — valibot config layer + Android library budgets
+
+| Legacy coverage             | Strata replacement                                                                                                                          | Disposition |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Hand-maintained config JSON | `strata.config.ts` valibot schema compiled by `scripts/gen-config.mjs` to `strata.config.json`, drift-gated by `check:config`               | Added       |
+| No .so size tracking        | `scripts/android-libs.mjs` cargo-ndk builds (22 cores, arm64-v8a) + `bench/android-libs.json` budgets, gated by `check:android-libs` (+10%) | Added       |
+
+No test was removed.

@@ -1628,3 +1628,22 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   (75 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test`,
   `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
   `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-73] M5 remainder: valibot config layer + Android .so budgets — RECORDED (M5)
+
+- **Implemented:** `strata.config.ts` defines the valibot schema and
+  repo values; `scripts/gen-config.mjs` validates and emits
+  `strata.config.json` (the Rust machine layer, unchanged shape);
+  `pnpm check:config` drift-gates. `scripts/android-libs.mjs` builds
+  all 22 module cores for `aarch64-linux-android` via cargo-ndk
+  (verified locally, ~33s incremental) and records per-crate `.so`
+  sizes in `bench/android-libs.json` (~456KB floor from static std;
+  secure-store largest at ~513KB); `pnpm check:android-libs` fails on
+  >10% growth. Build outputs stay gitignored under
+  `bench/android-libs/`; only the baseline is committed.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`,
+  `pnpm check:config`, `pnpm check:android-libs`, `pnpm build`,
+  `pnpm typecheck`, `pnpm test`, `pnpm check:types`, `pnpm check:glue`,
+  and `pnpm biome ci .` pass.

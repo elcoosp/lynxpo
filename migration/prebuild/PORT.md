@@ -40,3 +40,14 @@
 scraping cross-check from the legacy android-permissions plugin is
 not reimplemented here (manifest-driven injection supersedes it; the
 scraping plugin remains in the playground for legacy hosts).
+
+## Addendum: valibot config layer + Android size budgets
+
+- `strata.config.ts` (valibot schema + repo values) compiles via
+  `scripts/gen-config.mjs` to the `strata.config.json` machine layer;
+  `pnpm check:config` drift-gates the pair. The Rust crate still
+  consumes only JSON.
+- `scripts/android-libs.mjs` builds all 22 `strata-m-*` cdylibs for
+  arm64-v8a via `cargo ndk` (32s incremental locally) and records
+  `.so` sizes in `bench/android-libs.json`; `pnpm check:android-libs`
+  fails on >10% growth per library. Artifacts stay gitignored.
