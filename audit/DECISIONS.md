@@ -1859,3 +1859,19 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   60 min); full host build verification follows its completion.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-87] Native-integration batch 6: receive-sharing/video-thumbnails/web-browser/image-manipulator/linking Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC stub twins for
+  receive-sharing (shared-defaults intent read, no listener events),
+  video-thumbnails (empty result, unavailable), web-browser
+  (available, empty initial URL), image-manipulator
+  (pending-integration error record), and linking (empty initial
+  URL, cannot-open, no-op open), matching generated specs 1:1 with
+  `@objc` registration names preserved. Verified via
+  `swiftc -typecheck` against protocol mirrors; Android twins
+  already conformed and are unchanged. The iOS 26.4 platform
+  download retry is still in flight; full host build verification
+  follows its completion.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
