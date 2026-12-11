@@ -2,7 +2,7 @@
  * @module location
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.location
+ * @native-package com.strata.location
  *
  * OS-API shim module (CLLocationManager / LocationManager). Permission
  * requirements are declared per-method via `@permission` from the frozen

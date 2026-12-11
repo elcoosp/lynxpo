@@ -6,7 +6,7 @@ package com.lynxpo.appleauthentication;
 import com.lynx.tasm.behavior.LynxContext;
 import android.content.Context;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.appleauthentication.generated.AppleAuthenticationSpec;
+import com.strata.appleauthentication.generated.AppleAuthenticationSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 

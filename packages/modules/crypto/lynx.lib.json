@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.crypto",
+  "name": "com.strata.crypto",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.crypto", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.crypto", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.localization",
+  "name": "com.strata.localization",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.localization", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.localization", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

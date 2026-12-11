@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.localauthentication",
+  "native_package": "com.strata.localauthentication",
   "methods": [
     {
       "name": "hasHardware",

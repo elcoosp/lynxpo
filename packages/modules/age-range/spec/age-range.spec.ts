@@ -2,7 +2,7 @@
  * @module age-range
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.agerange
+ * @native-package com.strata.agerange
  *
  * Portable age-range core (new in M8; no legacy twin — the surface
  * follows Expo SDK's AgeRange over Play Age Signals / Declared Age

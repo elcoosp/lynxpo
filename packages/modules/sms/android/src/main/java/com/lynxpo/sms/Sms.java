@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.sms.generated.SmsSpec;
+import com.strata.sms.generated.SmsSpec;
 import com.lynx.react.bridge.ReadableArray;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.react.bridge.JavaOnlyMap;

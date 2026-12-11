@@ -2,7 +2,7 @@
  * @module secure-store
  * @platforms ios,android
  * @class A
- * @native-package com.lynxpo.securestore
+ * @native-package com.strata.securestore
  *
  * Portable Rust core (AES-GCM via RustCrypto). Key custody stays in the OS
  * Keychain/Keystore shims; only the cryptographic envelope is portable.

@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "Audio",
-  "native_package": "com.lynxpo.audio",
+  "native_package": "com.strata.audio",
   "methods": [
     {
       "name": "getStatus",

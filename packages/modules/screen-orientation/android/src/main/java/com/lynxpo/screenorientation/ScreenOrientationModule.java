@@ -9,7 +9,7 @@ import android.content.pm.ActivityInfo;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.screenorientation.generated.ScreenOrientationModuleSpec;
+import com.strata.screenorientation.generated.ScreenOrientationModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

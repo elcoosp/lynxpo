@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.documentpicker",
+  "name": "com.strata.documentpicker",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.documentpicker", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.documentpicker", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

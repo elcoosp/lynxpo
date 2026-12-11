@@ -2,7 +2,7 @@
  * @module blob
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.blob
+ * @native-package com.strata.blob
  *
  * Portable in-memory blob store. The Rust core owns the process-scoped
  * blobId → (bytes, type) registry; payloads cross the bridge base64-

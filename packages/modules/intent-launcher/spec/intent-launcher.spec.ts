@@ -1,7 +1,7 @@
 /**
  * @module intent-launcher
  * @platforms android,ios
- * @native-package com.lynxpo.intentlauncher
+ * @native-package com.strata.intentlauncher
  * @class B
  * @native IntentLauncher
  *

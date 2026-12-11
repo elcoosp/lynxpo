@@ -12,7 +12,7 @@ import android.provider.Settings;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.application.generated.ApplicationModuleSpec;
+import com.strata.application.generated.ApplicationModuleSpec;
 
 /**
  * Android counterpart of the iOS {@code ApplicationModule}. Exposes app metadata

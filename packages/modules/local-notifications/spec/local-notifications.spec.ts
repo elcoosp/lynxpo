@@ -2,7 +2,7 @@
  * @module local-notifications
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.localnotifications
+ * @native-package com.strata.localnotifications
  *
  * Portable local-notifications core (new in M8; the scheduling half
  * of Expo SDK's expo-notifications — push tokens/channels/permissions

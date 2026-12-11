@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.sharing",
+  "name": "com.strata.sharing",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.sharing", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.sharing", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

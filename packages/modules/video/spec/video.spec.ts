@@ -2,7 +2,7 @@
  * @module video
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.video
+ * @native-package com.strata.video
  * @native Video
  *
  * OS-API shim module (AVPlayer / MediaPlayer video surface).

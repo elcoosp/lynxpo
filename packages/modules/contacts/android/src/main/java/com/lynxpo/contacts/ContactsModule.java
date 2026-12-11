@@ -11,7 +11,7 @@ import android.provider.ContactsContract;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.contacts.generated.ContactsModuleSpec;
+import com.strata.contacts.generated.ContactsModuleSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 

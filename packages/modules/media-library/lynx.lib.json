@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.medialibrary",
+  "name": "com.strata.medialibrary",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.medialibrary", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.medialibrary", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

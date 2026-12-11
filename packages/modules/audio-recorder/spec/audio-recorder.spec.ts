@@ -2,7 +2,7 @@
  * @module audio-recorder
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.audiorecorder
+ * @native-package com.strata.audiorecorder
  *
  * Portable audio-recorder core (new in M8; the recorder half of Expo
  * SDK's expo-audio — playback stays with `@strata/audio`). The Rust

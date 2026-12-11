@@ -2,7 +2,7 @@
  * @module updates
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.updates
+ * @native-package com.strata.updates
  *
  * OS-API shim module (Expo Updates-style OTA surface). Async methods
  * resolve to records/booleans per the legacy types + facade

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.font`
+- Native package: `com.strata.font`
 
 ## Methods
 

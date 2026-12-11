@@ -9,7 +9,7 @@ import android.view.WindowManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.screencapture.generated.ScreenCaptureSpec;
+import com.strata.screencapture.generated.ScreenCaptureSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 

@@ -1,7 +1,7 @@
 /**
  * @module linking
  * @platforms android,ios
- * @native-package com.lynxpo.linking
+ * @native-package com.strata.linking
  * @class B
  * @native Linking
  *

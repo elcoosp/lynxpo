@@ -12,7 +12,7 @@ import androidx.core.content.ContextCompat;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.cellular.generated.CellularModuleSpec;
+import com.strata.cellular.generated.CellularModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

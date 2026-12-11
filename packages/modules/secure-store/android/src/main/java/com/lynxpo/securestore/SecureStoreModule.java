@@ -9,7 +9,7 @@ import android.content.SharedPreferences;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.securestore.generated.SecureStoreModuleSpec;
+import com.strata.securestore.generated.SecureStoreModuleSpec;
 import com.lynx.jsbridge.Promise;
 import java.lang.reflect.Method;
 

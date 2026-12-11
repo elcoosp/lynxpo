@@ -9,7 +9,7 @@ import android.content.pm.PackageManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.webbrowser.generated.WebBrowserModuleSpec;
+import com.strata.webbrowser.generated.WebBrowserModuleSpec;
 
 /**
  * Android counterpart of the iOS {@code WebBrowserModule}. Exposes web-browser availability to

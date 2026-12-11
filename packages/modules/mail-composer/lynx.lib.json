@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.mailcomposer",
+  "name": "com.strata.mailcomposer",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.mailcomposer", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.mailcomposer", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

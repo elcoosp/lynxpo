@@ -2,7 +2,7 @@
  * @module sqlite
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.sqlite
+ * @native-package com.strata.sqlite
  *
  * Portable SQLite core. The Rust core owns database open/exec/query semantics;
  * native shims only resolve the on-device database path.

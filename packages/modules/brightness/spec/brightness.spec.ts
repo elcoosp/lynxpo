@@ -2,7 +2,7 @@
  * @module brightness
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.brightness
+ * @native-package com.strata.brightness
  *
  * OS-API shim module (UIScreen / Settings.System). Async getter
  * returns follow the legacy facade typings (`Promise<string>` for the

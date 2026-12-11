@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "Image",
-  "native_package": "com.lynxpo.image",
+  "native_package": "com.strata.image",
   "methods": [
     {
       "name": "getCacheSize",

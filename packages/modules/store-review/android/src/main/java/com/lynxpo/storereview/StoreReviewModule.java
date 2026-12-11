@@ -11,7 +11,7 @@ import android.net.Uri;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.storereview.generated.StoreReviewModuleSpec;
+import com.strata.storereview.generated.StoreReviewModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

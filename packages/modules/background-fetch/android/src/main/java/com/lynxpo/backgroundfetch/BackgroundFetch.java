@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.backgroundfetch.generated.BackgroundFetchSpec;
+import com.strata.backgroundfetch.generated.BackgroundFetchSpec;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;

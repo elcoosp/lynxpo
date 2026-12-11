@@ -11,7 +11,7 @@ import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.tasm.behavior.LynxContext;
-import com.lynxpo.receivesharing.generated.ReceiveSharingModuleSpec;
+import com.strata.receivesharing.generated.ReceiveSharingModuleSpec;
 import org.json.JSONArray;
 import org.json.JSONObject;
 

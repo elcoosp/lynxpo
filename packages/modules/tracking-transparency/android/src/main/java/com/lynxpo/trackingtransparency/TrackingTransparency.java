@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.trackingtransparency.generated.TrackingTransparencySpec;
+import com.strata.trackingtransparency.generated.TrackingTransparencySpec;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.react.bridge.JavaOnlyMap;
 

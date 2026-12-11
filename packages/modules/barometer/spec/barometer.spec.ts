@@ -2,7 +2,7 @@
  * @module barometer
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.barometer
+ * @native-package com.strata.barometer
  *
  * Portable barometer core (new in M8; no legacy twin — the surface
  * follows Expo SDK's Barometer from expo-sensors). The Rust core owns

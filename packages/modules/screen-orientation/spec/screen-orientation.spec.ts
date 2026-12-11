@@ -2,7 +2,7 @@
  * @module screen-orientation
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.screenorientation
+ * @native-package com.strata.screenorientation
  *
  * OS-API shim module (UIDevice orientation / ActivityInfo). Async
  * getter returns follow the legacy facade typings (`Promise<number>` /

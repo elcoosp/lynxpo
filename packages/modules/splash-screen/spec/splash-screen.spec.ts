@@ -1,7 +1,7 @@
 /**
  * @module splash-screen
  * @platforms android,ios
- * @native-package com.lynxpo.splashscreen
+ * @native-package com.strata.splashscreen
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/splash-screen/report.json.

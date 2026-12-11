@@ -9,7 +9,7 @@ import android.util.Base64;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.blob.generated.BlobModuleSpec;
+import com.strata.blob.generated.BlobModuleSpec;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.UUID;

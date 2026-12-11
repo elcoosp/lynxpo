@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.audio`
+- Native package: `com.strata.audio`
 - Native module name: `Audio`
 
 ## Methods

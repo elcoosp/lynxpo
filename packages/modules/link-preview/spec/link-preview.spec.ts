@@ -2,7 +2,7 @@
  * @module link-preview
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.linkpreview
+ * @native-package com.strata.linkpreview
  *
  * OS-API shim module (link-metadata fetch). The single async method
  * resolves to a metadata record. No playground showcase hook exists

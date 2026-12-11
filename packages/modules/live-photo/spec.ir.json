@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "LivePhoto",
-  "native_package": "com.lynxpo.livephoto",
+  "native_package": "com.strata.livephoto",
   "methods": [
     {
       "name": "isAvailableAsync",

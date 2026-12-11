@@ -2,7 +2,7 @@
  * @module music-library
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.musiclibrary
+ * @native-package com.strata.musiclibrary
  * @native MusicLibrary
  *
  * Portable music-library core. The Rust core owns album/song record

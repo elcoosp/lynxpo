@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.intentlauncher",
+  "name": "com.strata.intentlauncher",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.intentlauncher", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.intentlauncher", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.filesystem",
+  "native_package": "com.strata.filesystem",
   "methods": [
     {
       "name": "writeAsStringAsync",

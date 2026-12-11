@@ -2,7 +2,7 @@
  * @module tracking-transparency
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.trackingtransparency
+ * @native-package com.strata.trackingtransparency
  * @native TrackingTransparency
  *
  * OS-API shim module (App Tracking Transparency). Both methods are

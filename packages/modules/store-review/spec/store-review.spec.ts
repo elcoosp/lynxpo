@@ -1,7 +1,7 @@
 /**
  * @module store-review
  * @platforms android,ios
- * @native-package com.lynxpo.storereview
+ * @native-package com.strata.storereview
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/store-review/report.json.

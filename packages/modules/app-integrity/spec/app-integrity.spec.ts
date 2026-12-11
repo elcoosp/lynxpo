@@ -2,7 +2,7 @@
  * @module app-integrity
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.appintegrity
+ * @native-package com.strata.appintegrity
  * @native AppIntegrity
  *
  * OS-API shim module (Play Integrity / App Attest). Thread/return

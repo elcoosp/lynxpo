@@ -2,7 +2,7 @@
  * @module light-sensor
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.lightsensor
+ * @native-package com.strata.lightsensor
  *
  * Portable light-sensor core (new in M8; no legacy twin — the surface
  * follows Expo SDK's LightSensor from expo-sensors). The Rust core

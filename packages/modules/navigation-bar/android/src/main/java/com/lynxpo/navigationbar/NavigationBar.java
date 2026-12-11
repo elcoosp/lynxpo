@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.navigationbar.generated.NavigationBarSpec;
+import com.strata.navigationbar.generated.NavigationBarSpec;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;

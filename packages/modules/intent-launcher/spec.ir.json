@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "IntentLauncher",
-  "native_package": "com.lynxpo.intentlauncher",
+  "native_package": "com.strata.intentlauncher",
   "methods": [
     {
       "name": "startActivity",

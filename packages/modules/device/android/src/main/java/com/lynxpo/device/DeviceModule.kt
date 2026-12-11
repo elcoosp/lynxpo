@@ -2,7 +2,7 @@ package com.lynxpo.device
 
 import com.lynx.jsbridge.LynxNativeModule
 import com.lynx.tasm.behavior.LynxContext
-import com.lynxpo.device.generated.DeviceModuleSpec
+import com.strata.device.generated.DeviceModuleSpec
 
 import android.content.Context
 import android.content.res.Configuration

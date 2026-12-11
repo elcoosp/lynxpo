@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.device",
+  "native_package": "com.strata.device",
   "methods": [
     {
       "name": "isDevice",

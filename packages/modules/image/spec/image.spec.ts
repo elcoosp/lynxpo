@@ -2,7 +2,7 @@
  * @module image
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.image
+ * @native-package com.strata.image
  * @native Image
  *
  * Portable image-prefetch core. The Rust core owns prefetch/cache state

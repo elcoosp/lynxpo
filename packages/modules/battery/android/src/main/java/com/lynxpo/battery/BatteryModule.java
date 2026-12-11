@@ -12,7 +12,7 @@ import android.os.PowerManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.battery.generated.BatteryModuleSpec;
+import com.strata.battery.generated.BatteryModuleSpec;
 
 /**
  * Android counterpart of the iOS {@code BatteryModule}. Exposes battery info to

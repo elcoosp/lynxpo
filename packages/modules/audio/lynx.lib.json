@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.audio",
+  "name": "com.strata.audio",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.audio", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.audio", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

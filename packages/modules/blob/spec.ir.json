@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.blob",
+  "native_package": "com.strata.blob",
   "methods": [
     {
       "name": "create",

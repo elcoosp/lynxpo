@@ -2,7 +2,7 @@
  * @module contacts
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.contacts
+ * @native-package com.strata.contacts
  *
  * Portable contacts core. The Rust core owns permission-status
  * normalization (`granted`/`denied`/`undetermined`) and record counting;

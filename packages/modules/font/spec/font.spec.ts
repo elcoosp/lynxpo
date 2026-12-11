@@ -2,7 +2,7 @@
  * @module font
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.font
+ * @native-package com.strata.font
  *
  * OS-API shim module (CTFontManager / Typeface). `loadedFonts`
  * resolves to a string array per the legacy facade typing (codemod

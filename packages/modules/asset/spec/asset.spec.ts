@@ -2,7 +2,7 @@
  * @module asset
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.asset
+ * @native-package com.strata.asset
  * @native Asset
  *
  * OS-API shim module (Expo Asset-style uri resolution). Despite their

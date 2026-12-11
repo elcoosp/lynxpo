@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.receivesharing",
+  "name": "com.strata.receivesharing",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.receivesharing", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.receivesharing", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

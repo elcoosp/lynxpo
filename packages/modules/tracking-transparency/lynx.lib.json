@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.trackingtransparency",
+  "name": "com.strata.trackingtransparency",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.trackingtransparency", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.trackingtransparency", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

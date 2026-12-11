@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.networkaddons.generated.NetworkAddonsSpec;
+import com.strata.networkaddons.generated.NetworkAddonsSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import java.net.URL;

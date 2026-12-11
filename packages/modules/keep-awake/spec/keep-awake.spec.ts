@@ -1,7 +1,7 @@
 /**
  * @module keep-awake
  * @platforms android,ios
- * @native-package com.lynxpo.keepawake
+ * @native-package com.strata.keepawake
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/keep-awake/report.json.

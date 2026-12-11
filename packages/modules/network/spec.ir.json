@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.network",
+  "native_package": "com.strata.network",
   "methods": [
     {
       "name": "getIpAddress",

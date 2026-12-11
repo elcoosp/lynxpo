@@ -1,7 +1,7 @@
 /**
  * @module status-bar
  * @platforms android,ios
- * @native-package com.lynxpo.statusbar
+ * @native-package com.strata.statusbar
  * @class B
  * @native StatusBar
  *

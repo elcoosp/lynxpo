@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.hinge",
+  "native_package": "com.strata.hinge",
   "methods": [
     {
       "name": "isAvailable",

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.devicemotion`
+- Native package: `com.strata.devicemotion`
 
 ## Methods
 

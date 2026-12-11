@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.imagemanipulator`
+- Native package: `com.strata.imagemanipulator`
 - Native module name: `ImageManipulator`
 
 ## Methods

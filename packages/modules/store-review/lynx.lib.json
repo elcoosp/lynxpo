@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.storereview",
+  "name": "com.strata.storereview",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.storereview", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.storereview", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

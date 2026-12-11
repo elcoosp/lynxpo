@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.agerange",
+  "native_package": "com.strata.agerange",
   "methods": [
     {
       "name": "requestAgeRangeAsync",

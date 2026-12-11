@@ -5,7 +5,7 @@ import android.content.Context;
 import com.lynx.tasm.behavior.LynxContext;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.speech.generated.SpeechModuleSpec;
+import com.strata.speech.generated.SpeechModuleSpec;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

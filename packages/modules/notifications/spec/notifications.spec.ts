@@ -2,7 +2,7 @@
  * @module notifications
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.notifications
+ * @native-package com.strata.notifications
  *
  * OS-API shim module (UNUserNotifications / NotificationManager).
  * Permission requirements are declared via `@permission` from the

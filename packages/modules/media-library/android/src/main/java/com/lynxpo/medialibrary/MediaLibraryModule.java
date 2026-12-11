@@ -12,7 +12,7 @@ import android.provider.MediaStore;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.medialibrary.generated.MediaLibraryModuleSpec;
+import com.strata.medialibrary.generated.MediaLibraryModuleSpec;
 import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;

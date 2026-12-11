@@ -12,7 +12,7 @@ import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
 import com.lynx.jsbridge.Promise;
-import com.lynxpo.localauthentication.generated.LocalAuthenticationModuleSpec;
+import com.strata.localauthentication.generated.LocalAuthenticationModuleSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import java.lang.reflect.Method;
 

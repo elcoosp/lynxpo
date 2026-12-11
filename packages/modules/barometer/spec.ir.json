@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.barometer",
+  "native_package": "com.strata.barometer",
   "methods": [
     {
       "name": "isAvailableAsync",

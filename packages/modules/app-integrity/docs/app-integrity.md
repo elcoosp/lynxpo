@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.appintegrity`
+- Native package: `com.strata.appintegrity`
 - Native module name: `AppIntegrity`
 
 ## Methods

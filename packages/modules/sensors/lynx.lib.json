@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.sensors",
+  "name": "com.strata.sensors",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.sensors", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.sensors", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

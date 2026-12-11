@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.appintegrity",
+  "name": "com.strata.appintegrity",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.appintegrity", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.appintegrity", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.health`
+- Native package: `com.strata.health`
 - Native module name: `Health`
 
 ## Methods

@@ -2,7 +2,7 @@
  * @module cellular
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.cellular
+ * @native-package com.strata.cellular
  *
  * OS-API shim module (TelephonyManager / CoreTelephony). Async getter
  * returns follow the legacy facade typings (`Promise<number>` /

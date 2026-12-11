@@ -2,7 +2,7 @@
  * @module background-task
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.backgroundtask
+ * @native-package com.strata.backgroundtask
  * @native BackgroundTask
  *
  * OS-API shim module (BGTaskScheduler / WorkManager). Despite their

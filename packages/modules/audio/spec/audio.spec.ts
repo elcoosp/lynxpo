@@ -2,7 +2,7 @@
  * @module audio
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.audio
+ * @native-package com.strata.audio
  * @native Audio
  *
  * OS-API shim module (AVPlayer / MediaPlayer). Playback-only surface

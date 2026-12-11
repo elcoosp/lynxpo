@@ -9,7 +9,7 @@ import android.view.WindowManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.brightness.generated.BrightnessModuleSpec;
+import com.strata.brightness.generated.BrightnessModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

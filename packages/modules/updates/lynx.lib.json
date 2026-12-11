@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.updates",
+  "name": "com.strata.updates",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.updates", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.updates", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

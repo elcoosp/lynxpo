@@ -2,7 +2,7 @@
  * @module background-fetch
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.backgroundfetch
+ * @native-package com.strata.backgroundfetch
  * @native BackgroundFetch
  *
  * OS-API shim module (BGTaskScheduler / JobScheduler). Despite their

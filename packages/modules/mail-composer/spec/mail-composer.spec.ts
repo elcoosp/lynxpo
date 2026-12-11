@@ -2,7 +2,7 @@
  * @module mail-composer
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.mailcomposer
+ * @native-package com.strata.mailcomposer
  *
  * OS-API shim module (MFMailComposeViewController / ACTION_SENDTO).
  * Client lists resolve to `string[]` per the legacy facade (codemod

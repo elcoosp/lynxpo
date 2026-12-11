@@ -2,7 +2,7 @@
  * @module navigation-bar
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.navigationbar
+ * @native-package com.strata.navigationbar
  * @native NavigationBar
  *
  * OS-API shim module (Android NavigationBar / iOS bar appearance).

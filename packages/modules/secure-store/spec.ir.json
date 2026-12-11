@@ -6,7 +6,7 @@
     "android"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.securestore",
+  "native_package": "com.strata.securestore",
   "methods": [
     {
       "name": "isAvailable",

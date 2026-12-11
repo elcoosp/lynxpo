@@ -8,7 +8,7 @@ import com.lynx.jsbridge.LynxNativeModule;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.tasm.behavior.LynxContext;
-import com.lynxpo.updates.generated.UpdatesModuleSpec;
+import com.strata.updates.generated.UpdatesModuleSpec;
 
 @LynxNativeModule(name = "UpdatesModule")
 public class UpdatesModule extends UpdatesModuleSpec {

@@ -2,7 +2,7 @@
  * @module network-addons
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.networkaddons
+ * @native-package com.strata.networkaddons
  * @native NetworkAddons
  *
  * OS-API shim module (TLS/network instrumentation add-ons). Despite

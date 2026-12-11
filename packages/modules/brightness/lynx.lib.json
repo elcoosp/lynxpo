@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.brightness",
+  "name": "com.strata.brightness",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.brightness", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.brightness", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

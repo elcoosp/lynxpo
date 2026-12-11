@@ -2,7 +2,7 @@
  * @module standard-web-crypto
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.standardwebcrypto
+ * @native-package com.strata.standardwebcrypto
  * @native StandardWebCrypto
  *
  * Portable WebCrypto-subset core. The Rust core (over the shared

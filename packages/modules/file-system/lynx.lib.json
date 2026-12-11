@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.filesystem",
+  "name": "com.strata.filesystem",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.filesystem", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.filesystem", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

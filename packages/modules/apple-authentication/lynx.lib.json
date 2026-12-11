@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.appleauthentication",
+  "name": "com.strata.appleauthentication",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.appleauthentication", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.appleauthentication", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

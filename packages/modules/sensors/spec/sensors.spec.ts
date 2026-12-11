@@ -2,7 +2,7 @@
  * @module sensors
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.sensors
+ * @native-package com.strata.sensors
  *
  * OS-API shim module (CoreMotion / SensorManager). Readings are
  * `{x, y, z}` records (the legacy facade's `SensorReading`); sync

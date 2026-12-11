@@ -10,7 +10,7 @@ import android.os.Build;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.notifications.generated.NotificationsModuleSpec;
+import com.strata.notifications.generated.NotificationsModuleSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 

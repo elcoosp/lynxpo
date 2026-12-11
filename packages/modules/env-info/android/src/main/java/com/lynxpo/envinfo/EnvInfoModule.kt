@@ -3,7 +3,7 @@ package com.lynxpo.envinfo
 import com.lynx.jsbridge.LynxModule
 import com.lynx.jsbridge.LynxNativeModule
 import com.lynx.tasm.behavior.LynxContext
-import com.lynxpo.envinfo.generated.EnvInfoModuleSpec
+import com.strata.envinfo.generated.EnvInfoModuleSpec
 
 import android.content.Context
 import android.content.pm.PackageManager

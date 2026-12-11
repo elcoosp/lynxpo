@@ -15,7 +15,7 @@ import androidx.core.os.LocaleListCompat;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.localization.generated.LocalizationModuleSpec;
+import com.strata.localization.generated.LocalizationModuleSpec;
 import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.JavaOnlyMap;
 import java.text.DecimalFormatSymbols;

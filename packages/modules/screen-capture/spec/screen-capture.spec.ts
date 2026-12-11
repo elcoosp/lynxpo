@@ -2,7 +2,7 @@
  * @module screen-capture
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.screencapture
+ * @native-package com.strata.screencapture
  * @native ScreenCapture
  *
  * OS-API shim module (secure-window flags / capture detection).

@@ -2,7 +2,7 @@
  * @module crypto
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.crypto
+ * @native-package com.strata.crypto
  *
  * Portable crypto core. The Rust core (RustCrypto digests, OS randomness)
  * owns digest and random-bytes semantics; native shims only forward calls.

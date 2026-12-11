@@ -11,7 +11,7 @@ import android.content.pm.PackageManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.asset.generated.AssetSpec;
+import com.strata.asset.generated.AssetSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import java.io.File;

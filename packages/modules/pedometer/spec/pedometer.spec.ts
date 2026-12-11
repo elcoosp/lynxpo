@@ -2,7 +2,7 @@
  * @module pedometer
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.pedometer
+ * @native-package com.strata.pedometer
  *
  * Portable pedometer core (new in M8; no legacy twin — the surface
  * follows Expo SDK's Pedometer from expo-sensors). The Rust core owns

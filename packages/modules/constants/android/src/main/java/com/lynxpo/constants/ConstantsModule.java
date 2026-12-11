@@ -9,7 +9,7 @@ import android.provider.Settings;
 import com.lynx.tasm.behavior.LynxContext;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.constants.generated.ConstantsModuleSpec;
+import com.strata.constants.generated.ConstantsModuleSpec;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.webbrowser",
+  "name": "com.strata.webbrowser",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.webbrowser", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.webbrowser", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

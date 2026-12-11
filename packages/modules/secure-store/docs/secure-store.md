@@ -4,7 +4,7 @@
 
 - Platforms: ios, android
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.securestore`
+- Native package: `com.strata.securestore`
 
 ## Methods
 

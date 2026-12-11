@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.devicemotion",
+  "name": "com.strata.devicemotion",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.devicemotion", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.devicemotion", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

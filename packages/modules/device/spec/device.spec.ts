@@ -1,7 +1,7 @@
 /**
  * @module device
  * @platforms android,ios
- * @native-package com.lynxpo.device
+ * @native-package com.strata.device
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/device/report.json.

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.backgroundfetch",
+  "name": "com.strata.backgroundfetch",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.backgroundfetch", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.backgroundfetch", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

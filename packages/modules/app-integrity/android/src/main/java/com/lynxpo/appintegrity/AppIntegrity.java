@@ -10,7 +10,7 @@ import android.content.pm.PackageManager;
 import android.content.pm.Signature;
 import android.os.Build;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.appintegrity.generated.AppIntegritySpec;
+import com.strata.appintegrity.generated.AppIntegritySpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import java.security.MessageDigest;

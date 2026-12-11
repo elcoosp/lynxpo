@@ -2,7 +2,7 @@
  * @module receive-sharing
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.receivesharing
+ * @native-package com.strata.receivesharing
  *
  * OS-API shim module (shared-intent delivery). Shapes follow the
  * legacy facade: `getInitialIntentAsync`/`addListener` are

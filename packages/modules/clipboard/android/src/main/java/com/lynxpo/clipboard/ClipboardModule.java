@@ -10,7 +10,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.clipboard.generated.ClipboardModuleSpec;
+import com.strata.clipboard.generated.ClipboardModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

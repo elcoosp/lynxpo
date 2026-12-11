@@ -1,7 +1,7 @@
 /**
  * @module system-ui
  * @platforms android,ios
- * @native-package com.lynxpo.systemui
+ * @native-package com.strata.systemui
  * @class B
  * @native SystemUi
  *

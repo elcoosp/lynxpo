@@ -2,7 +2,7 @@
  * @module video-thumbnails
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.videothumbnails
+ * @native-package com.strata.videothumbnails
  * @native VideoThumbnails
  *
  * OS-API shim module (AVAsset image generation / MediaMetadataRetriever).

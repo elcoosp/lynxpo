@@ -2,7 +2,7 @@
  * @module auth-session
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.authsession
+ * @native-package com.strata.authsession
  * @native AuthSession
  *
  * OS-API shim module (Expo AuthSession-style redirect surface).

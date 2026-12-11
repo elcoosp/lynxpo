@@ -13,7 +13,7 @@ import android.os.Build;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.network.generated.NetworkModuleSpec;
+import com.strata.network.generated.NetworkModuleSpec;
 import com.lynx.jsbridge.Promise;
 import com.lynx.jsbridge.Arguments;
 import com.lynx.react.bridge.WritableMap;

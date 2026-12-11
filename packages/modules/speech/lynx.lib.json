@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.speech",
+  "name": "com.strata.speech",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.speech", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.speech", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

@@ -1,7 +1,7 @@
 /**
  * @module application
  * @platforms android,ios
- * @native-package com.lynxpo.application
+ * @native-package com.strata.application
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/application/report.json.

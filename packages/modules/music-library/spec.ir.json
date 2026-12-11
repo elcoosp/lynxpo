@@ -7,7 +7,7 @@
   ],
   "class": "A",
   "native_name": "MusicLibrary",
-  "native_package": "com.lynxpo.musiclibrary",
+  "native_package": "com.strata.musiclibrary",
   "methods": [
     {
       "name": "getAlbums",

@@ -2,7 +2,7 @@
  * @module quick-actions
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.quickactions
+ * @native-package com.strata.quickactions
  *
  * OS-API shim module (UIApplicationShortcutItem / ShortcutManager).
  * Shortcut lists resolve to typed record arrays (both twins return

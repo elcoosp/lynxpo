@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.systemui",
+  "name": "com.strata.systemui",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.systemui", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.systemui", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

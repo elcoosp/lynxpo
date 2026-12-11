@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.audiorecorder",
+  "native_package": "com.strata.audiorecorder",
   "methods": [
     {
       "name": "isAvailableAsync",

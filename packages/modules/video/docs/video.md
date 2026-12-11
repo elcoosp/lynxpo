@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.video`
+- Native package: `com.strata.video`
 - Native module name: `Video`
 
 ## Methods

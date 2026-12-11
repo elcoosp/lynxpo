@@ -2,7 +2,7 @@
  * @module document-picker
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.documentpicker
+ * @native-package com.strata.documentpicker
  * @native DocumentPicker
  *
  * OS-API shim module (UIDocumentPickerViewController / ACTION_OPEN_DOCUMENT).

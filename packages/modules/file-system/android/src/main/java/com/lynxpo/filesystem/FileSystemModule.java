@@ -9,7 +9,7 @@ import android.os.Environment;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.filesystem.generated.FileSystemModuleSpec;
+import com.strata.filesystem.generated.FileSystemModuleSpec;
 import com.lynx.jsbridge.Promise;
 import java.io.File;
 import java.io.IOException;

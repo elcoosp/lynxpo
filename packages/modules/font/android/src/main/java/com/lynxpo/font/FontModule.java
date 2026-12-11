@@ -9,7 +9,7 @@ import android.graphics.Typeface;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.font.generated.FontModuleSpec;
+import com.strata.font.generated.FontModuleSpec;
 import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.WritableArray;
 import java.util.HashSet;

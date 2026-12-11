@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.font",
+  "native_package": "com.strata.font",
   "methods": [
     {
       "name": "isLoaded",

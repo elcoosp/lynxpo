@@ -2,7 +2,7 @@
  * @module task-manager
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.taskmanager
+ * @native-package com.strata.taskmanager
  * @native TaskManager
  *
  * OS-API shim module (background-task registry). All methods are

@@ -10,7 +10,7 @@ import android.content.pm.PackageManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.authsession.generated.AuthSessionSpec;
+import com.strata.authsession.generated.AuthSessionSpec;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 

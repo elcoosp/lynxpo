@@ -1,7 +1,7 @@
 /**
  * @module clipboard
  * @platforms android,ios
- * @native-package com.lynxpo.clipboard
+ * @native-package com.strata.clipboard
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/clipboard/report.json.

@@ -12,7 +12,7 @@ import android.net.Uri;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.mailcomposer.generated.MailComposerModuleSpec;
+import com.strata.mailcomposer.generated.MailComposerModuleSpec;
 import com.lynx.jsbridge.Promise;
 import com.lynx.react.bridge.JavaOnlyArray;
 import java.util.ArrayList;

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.print",
+  "name": "com.strata.print",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.print", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.print", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

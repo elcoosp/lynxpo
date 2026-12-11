@@ -2,7 +2,7 @@
  * @module sharing
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.sharing
+ * @native-package com.strata.sharing
  * @native Sharing
  *
  * OS-API shim module (UIActivityViewController / ACTION_SEND intent).

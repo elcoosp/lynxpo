@@ -27,7 +27,7 @@ import android.util.Size;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.camera.generated.CameraModuleSpec;
+import com.strata.camera.generated.CameraModuleSpec;
 import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;

@@ -2,7 +2,7 @@
  * @module image-picker
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.imagepicker
+ * @native-package com.strata.imagepicker
  *
  * OS-API shim module (UIImagePickerController / ACTION_PICK + camera
  * intent). Permission requirements are declared per-method via

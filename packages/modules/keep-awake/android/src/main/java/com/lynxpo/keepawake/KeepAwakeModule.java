@@ -9,7 +9,7 @@ import android.view.WindowManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.keepawake.generated.KeepAwakeModuleSpec;
+import com.strata.keepawake.generated.KeepAwakeModuleSpec;
 import com.lynx.jsbridge.Promise;
 
 /**

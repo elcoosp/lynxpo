@@ -1,7 +1,7 @@
 /**
  * @module network
  * @platforms android,ios
- * @native-package com.lynxpo.network
+ * @native-package com.strata.network
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/network/report.json.

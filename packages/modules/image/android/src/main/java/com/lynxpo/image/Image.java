@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.image.generated.ImageSpec;
+import com.strata.image.generated.ImageSpec;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;

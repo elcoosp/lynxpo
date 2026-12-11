@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "StatusBar",
-  "native_package": "com.lynxpo.statusbar",
+  "native_package": "com.strata.statusbar",
   "methods": [
     {
       "name": "setStyle",

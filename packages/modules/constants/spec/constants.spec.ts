@@ -2,7 +2,7 @@
  * @module constants
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.constants
+ * @native-package com.strata.constants
  *
  * OS-API shim module (Expo Constants-style environment surface).
  * `systemFonts` resolves to a string array per the legacy facade

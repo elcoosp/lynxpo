@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.pedometer",
+  "name": "com.strata.pedometer",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.pedometer", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.pedometer", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

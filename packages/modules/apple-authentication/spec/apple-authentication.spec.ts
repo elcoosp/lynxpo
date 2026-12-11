@@ -2,7 +2,7 @@
  * @module apple-authentication
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.appleauthentication
+ * @native-package com.strata.appleauthentication
  * @native AppleAuthentication
  *
  * OS-API shim module (Sign in with Apple / ASAuthorization). Despite

@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.lightsensor",
+  "native_package": "com.strata.lightsensor",
   "methods": [
     {
       "name": "isAvailableAsync",

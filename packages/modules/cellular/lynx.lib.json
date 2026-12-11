@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.cellular",
+  "name": "com.strata.cellular",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.cellular", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.cellular", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

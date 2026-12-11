@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.clipboard",
+  "name": "com.strata.clipboard",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.clipboard", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.clipboard", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

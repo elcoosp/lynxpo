@@ -2,7 +2,7 @@
  * @module magnetometer
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.magnetometer
+ * @native-package com.strata.magnetometer
  *
  * Portable magnetometer core (new in M8; no legacy twin — the surface
  * follows Expo SDK's Magnetometer from expo-sensors). The Rust core

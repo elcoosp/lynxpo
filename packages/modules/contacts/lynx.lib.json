@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.contacts",
+  "name": "com.strata.contacts",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.contacts", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.contacts", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

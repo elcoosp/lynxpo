@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.notifications",
+  "name": "com.strata.notifications",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.notifications", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.notifications", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

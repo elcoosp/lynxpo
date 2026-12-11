@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.backgroundtask",
+  "name": "com.strata.backgroundtask",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.backgroundtask", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.backgroundtask", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

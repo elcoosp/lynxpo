@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.location",
+  "name": "com.strata.location",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.location", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.location", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

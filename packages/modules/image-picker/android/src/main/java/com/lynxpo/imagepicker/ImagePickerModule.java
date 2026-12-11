@@ -14,7 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.imagepicker.generated.ImagePickerModuleSpec;
+import com.strata.imagepicker.generated.ImagePickerModuleSpec;
 import com.lynx.react.bridge.Callback;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;

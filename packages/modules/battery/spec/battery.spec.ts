@@ -1,7 +1,7 @@
 /**
  * @module battery
  * @platforms android,ios
- * @native-package com.lynxpo.battery
+ * @native-package com.strata.battery
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/battery/report.json.

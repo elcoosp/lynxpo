@@ -2,7 +2,7 @@
  * @module media-library
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.medialibrary
+ * @native-package com.strata.medialibrary
  *
  * Portable media-library core. The Rust core owns permission-status
  * normalization (shared with contacts), album grouping (title-keyed,

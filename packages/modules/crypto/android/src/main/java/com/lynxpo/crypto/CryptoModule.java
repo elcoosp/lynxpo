@@ -8,7 +8,7 @@ import android.content.Context;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.crypto.generated.CryptoModuleSpec;
+import com.strata.crypto.generated.CryptoModuleSpec;
 import com.lynx.jsbridge.Promise;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;

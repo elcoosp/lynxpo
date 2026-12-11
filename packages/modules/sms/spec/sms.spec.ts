@@ -2,7 +2,7 @@
  * @module sms
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.sms
+ * @native-package com.strata.sms
  * @native Sms
  *
  * OS-API shim module (MFMessageComposeViewController / ACTION_SENDTO).

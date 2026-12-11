@@ -2,7 +2,7 @@
  * @module health
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.health
+ * @native-package com.strata.health
  * @native Health
  *
  * Portable health core. The Rust core owns availability/permission

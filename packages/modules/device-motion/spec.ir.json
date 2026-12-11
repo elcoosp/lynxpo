@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "A",
-  "native_package": "com.lynxpo.devicemotion",
+  "native_package": "com.strata.devicemotion",
   "methods": [
     {
       "name": "isAvailableAsync",

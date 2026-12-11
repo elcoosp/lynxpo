@@ -2,7 +2,7 @@
  * @module device-motion
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.devicemotion
+ * @native-package com.strata.devicemotion
  *
  * Portable device-motion core (new in M8; no legacy twin — the
  * surface follows Expo SDK's DeviceMotion from expo-sensors). The

@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.envinfo",
+  "name": "com.strata.envinfo",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.envinfo", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.envinfo", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

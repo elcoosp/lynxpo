@@ -2,7 +2,7 @@
  * @module local-authentication
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.localauthentication
+ * @native-package com.strata.localauthentication
  *
  * OS-API shim module (LocalAuthentication / BiometricPrompt). The
  * prompt-presenting `authenticateAsync` carries the biometrics

@@ -6,7 +6,7 @@
     "ios"
   ],
   "class": "B",
-  "native_package": "com.lynxpo.brightness",
+  "native_package": "com.strata.brightness",
   "methods": [
     {
       "name": "getBrightness",

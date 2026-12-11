@@ -2,7 +2,7 @@
  * @module print
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.print
+ * @native-package com.strata.print
  * @native Print
  *
  * OS-API shim module (UIPrintInteractionController / PrintManager).

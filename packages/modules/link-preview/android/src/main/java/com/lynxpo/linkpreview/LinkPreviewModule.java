@@ -9,7 +9,7 @@ import com.lynx.react.bridge.JavaOnlyArray;
 import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.tasm.behavior.LynxContext;
-import com.lynxpo.linkpreview.generated.LinkPreviewModuleSpec;
+import com.strata.linkpreview.generated.LinkPreviewModuleSpec;
 
 @LynxNativeModule(name = "LinkPreviewModule")
 public class LinkPreviewModule extends LinkPreviewModuleSpec {

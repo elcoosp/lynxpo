@@ -2,7 +2,7 @@
  * @module camera
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.camera
+ * @native-package com.strata.camera
  *
  * OS-API shim module (AVFoundation / Camera2). Permission requirements
  * are declared per-method via `@permission` from the frozen

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.barometer`
+- Native package: `com.strata.barometer`
 
 ## Methods
 

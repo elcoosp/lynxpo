@@ -2,7 +2,7 @@
  * @module live-photo
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.livephoto
+ * @native-package com.strata.livephoto
  * @native LivePhoto
  *
  * OS-API shim module (PHLivePhoto / motion-photo surface). All three

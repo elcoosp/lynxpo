@@ -7,7 +7,7 @@
   ],
   "class": "B",
   "native_name": "BackgroundFetch",
-  "native_package": "com.lynxpo.backgroundfetch",
+  "native_package": "com.strata.backgroundfetch",
   "methods": [
     {
       "name": "getStatus",

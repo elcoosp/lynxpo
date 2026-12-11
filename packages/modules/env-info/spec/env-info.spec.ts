@@ -1,7 +1,7 @@
 /**
  * @module env-info
  * @platforms android,ios
- * @native-package com.lynxpo.envinfo
+ * @native-package com.strata.envinfo
  * @class B
  *
  * Lifted from legacy types/index.d.ts. Review migration/env-info/report.json.

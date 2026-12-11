@@ -15,7 +15,7 @@ import com.lynx.react.bridge.JavaOnlyMap;
 import com.lynx.react.bridge.WritableArray;
 import com.lynx.react.bridge.WritableMap;
 import com.lynx.tasm.behavior.LynxContext;
-import com.lynxpo.quickactions.generated.QuickActionsModuleSpec;
+import com.strata.quickactions.generated.QuickActionsModuleSpec;
 import java.util.ArrayList;
 import java.util.List;
 import org.json.JSONArray;

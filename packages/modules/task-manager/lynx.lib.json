@@ -1,7 +1,7 @@
 {
-  "name": "com.lynxpo.taskmanager",
+  "name": "com.strata.taskmanager",
   "platforms": {
-    "android": { "packageName": "com.lynxpo.taskmanager", "sourceDir": "android" },
+    "android": { "packageName": "com.strata.taskmanager", "sourceDir": "android" },
     "ios": { "sourceDir": "ios" }
   }
 }

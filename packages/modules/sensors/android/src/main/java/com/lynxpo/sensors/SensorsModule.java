@@ -12,7 +12,7 @@ import android.hardware.SensorManager;
 import com.lynx.jsbridge.LynxMethod;
 import com.lynx.jsbridge.LynxModule;
 import com.lynx.jsbridge.LynxNativeModule;
-import com.lynxpo.sensors.generated.SensorsModuleSpec;
+import com.strata.sensors.generated.SensorsModuleSpec;
 import com.lynx.jsbridge.Promise;
 import com.lynx.react.bridge.JavaOnlyMap;
 

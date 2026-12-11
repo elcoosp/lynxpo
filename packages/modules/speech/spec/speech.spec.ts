@@ -2,7 +2,7 @@
  * @module speech
  * @platforms android,ios
  * @class B
- * @native-package com.lynxpo.speech
+ * @native-package com.strata.speech
  *
  * OS-API shim module (AVSpeechSynthesizer / TextToSpeech). This is a
  * playback-only surface (no recording), so no `@permission` annotation

@@ -2,7 +2,7 @@
  * @module image-manipulator
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.imagemanipulator
+ * @native-package com.strata.imagemanipulator
  * @native ImageManipulator
  *
  * Portable image-manipulation planning core. The Rust core owns URI

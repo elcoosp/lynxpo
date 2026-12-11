@@ -2,7 +2,7 @@
  * @module hinge
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.hinge
+ * @native-package com.strata.hinge
  *
  * Portable hinge core (new in M8; no legacy twin — the surface
  * follows Expo SDK's Hinge for foldables). The Rust core owns

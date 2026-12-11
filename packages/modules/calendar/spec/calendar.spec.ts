@@ -2,7 +2,7 @@
  * @module calendar
  * @platforms android,ios
  * @class A
- * @native-package com.lynxpo.calendar
+ * @native-package com.strata.calendar
  * @native Calendar
  *
  * Portable calendar core. The Rust core owns calendar/event record
