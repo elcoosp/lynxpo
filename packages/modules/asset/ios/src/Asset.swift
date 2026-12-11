@@ -10,6 +10,24 @@ import Foundation
 /// stays `Asset` via `@objc`.
 @objc(Asset)
 public final class Asset: NSObject, AssetSpec {
+
+  @objc public static var name: String { "Asset" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "assetInfoAsync": "assetInfoAsync:",
+      "localUriAsync": "localUriAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool { true }
 
   @objc public func assetInfoAsync(_ uri: String) -> Any {

@@ -11,6 +11,25 @@ import Foundation
 /// stays `StatusBar` via `@objc`.
 @objc(StatusBar)
 public final class StatusBar: NSObject, StatusBarSpec {
+
+  @objc public static var name: String { "StatusBar" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "setStyle": "setStyle:",
+      "setHidden": "setHidden:",
+      "setNetworkActivityIndicatorVisible": "setNetworkActivityIndicatorVisible:",
+      "setBackgroundColor": "setBackgroundColor:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func setStyle(_ style: String) {
     _ = style
   }

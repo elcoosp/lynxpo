@@ -11,25 +11,57 @@ import UIKit
 /// generators. Registration name stays `HapticsModule` via `@objc`.
 @objc(HapticsModule)
 public final class HapticsModule: NSObject, HapticsModuleSpec {
+
+  @objc public static var name: String { "HapticsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "impact": "impact:",
+      "notification": "notification:",
+      "selection": "selection",
+      "supportsHaptics": "supportsHaptics",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func impact(_ style: String) {
-    let impactStyle: UIImpactFeedbackStyle
-    switch style {
-    case "medium":
-      impactStyle = .medium
-    case "heavy":
-      impactStyle = .heavy
-    case "rigid":
-      impactStyle = .rigid
-    case "soft":
-      impactStyle = .soft
-    default:
-      impactStyle = .light
+    let impactStyle: UIImpactFeedbackGenerator.FeedbackStyle
+    // Rigid/soft styles need iOS 13+; fall back to the nearest
+    // classic weight on older systems.
+    if #available(iOS 13.0, *) {
+      switch style {
+      case "medium":
+        impactStyle = .medium
+      case "heavy":
+        impactStyle = .heavy
+      case "rigid":
+        impactStyle = .rigid
+      case "soft":
+        impactStyle = .soft
+      default:
+        impactStyle = .light
+      }
+    } else {
+      switch style {
+      case "medium", "rigid":
+        impactStyle = .medium
+      case "heavy":
+        impactStyle = .heavy
+      default:
+        impactStyle = .light
+      }
     }
     UIImpactFeedbackGenerator(style: impactStyle).impactOccurred()
   }
 
   @objc public func notification(_ kind: String) {
-    let type: UINotificationFeedbackType
+    let type: UINotificationFeedbackGenerator.FeedbackType
     switch kind {
     case "warning":
       type = .warning

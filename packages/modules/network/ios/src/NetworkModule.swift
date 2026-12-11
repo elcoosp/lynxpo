@@ -13,6 +13,27 @@ import UIKit
 /// implementation (getifaddrs IPv4 scan + reachability state).
 @objc(NetworkModule)
 public final class NetworkModule: NSObject, NetworkModuleSpec {
+
+  @objc public static var name: String { "NetworkModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getIpAddress": "getIpAddress",
+      "getNetworkState": "getNetworkState",
+      "getIpAddressAsync": "getIpAddressAsync",
+      "getNetworkStateAsync": "getNetworkStateAsync",
+      "addListener": "addListener:",
+      "removeListeners": "removeListeners:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getIpAddress() -> String? {
     var interfaces: UnsafeMutablePointer<ifaddrs>?
     guard getifaddrs(&interfaces) == 0, let interfaces else { return nil }

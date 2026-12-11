@@ -10,6 +10,25 @@ import UIKit
 /// `BatteryModuleSpec` protocol from `spec/battery.spec.ts`.
 @objc(BatteryModule)
 public final class BatteryModule: NSObject, BatteryModuleSpec {
+
+  @objc public static var name: String { "BatteryModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getBatteryLevel": "getBatteryLevel",
+      "getBatteryState": "getBatteryState",
+      "isLowPowerModeEnabled": "isLowPowerModeEnabled",
+      "isBatteryOptimizationEnabled": "isBatteryOptimizationEnabled",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getBatteryLevel() -> Double {
     let device = UIDevice.current
     device.isBatteryMonitoringEnabled = true

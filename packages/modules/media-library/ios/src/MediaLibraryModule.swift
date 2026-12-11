@@ -13,6 +13,25 @@ import Photos
 /// name stays `MediaLibraryModule` via `@objc`.
 @objc(MediaLibraryModule)
 public final class MediaLibraryModule: NSObject, MediaLibraryModuleSpec {
+
+  @objc public static var name: String { "MediaLibraryModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "permissionsAsync": "permissionsAsync",
+      "requestPermission": "requestPermission",
+      "albumsAsync": "albumsAsync",
+      "assetsAsync": "assetsAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func permissionsAsync() -> Any {
     let status = Self.authorizationStatus
     let granted = status == .authorized

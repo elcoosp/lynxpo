@@ -11,6 +11,26 @@ import Foundation
 /// name stays `Health` via `@objc`.
 @objc(Health)
 public final class Health: NSObject, HealthSpec {
+
+  @objc public static var name: String { "Health" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "permissionsAsync": "permissionsAsync",
+      "requestPermissionsAsync": "requestPermissionsAsync:",
+      "recordsAsync": "recordsAsync:",
+      "writeRecordsAsync": "writeRecordsAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Any {
     NSNumber(value: false)
   }

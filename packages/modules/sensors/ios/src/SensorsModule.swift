@@ -12,6 +12,27 @@ import Foundation
 /// stays `SensorsModule` via `@objc`.
 @objc(SensorsModule)
 public final class SensorsModule: NSObject, SensorsModuleSpec {
+
+  @objc public static var name: String { "SensorsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getAccelerometer": "getAccelerometer",
+      "getGyroscope": "getGyroscope",
+      "isAvailable": "isAvailable",
+      "getAccelerometerAsync": "getAccelerometerAsync",
+      "getGyroscopeAsync": "getGyroscopeAsync",
+      "isAvailableAsync": "isAvailableAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private static let motionManager = CMMotionManager()
 
   @objc public func getAccelerometer() -> Any? {

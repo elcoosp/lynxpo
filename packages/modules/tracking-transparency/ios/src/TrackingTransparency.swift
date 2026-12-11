@@ -13,6 +13,23 @@ import Foundation
 /// via `@objc`.
 @objc(TrackingTransparency)
 public final class TrackingTransparency: NSObject, TrackingTransparencySpec {
+
+  @objc public static var name: String { "TrackingTransparency" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getAuthorizationStatus": "getAuthorizationStatus",
+      "requestAuthorization": "requestAuthorization",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getAuthorizationStatus() -> String {
     if #available(iOS 14.0, *) {
       return Self.string(for: ATTrackingManager.trackingAuthorizationStatus)

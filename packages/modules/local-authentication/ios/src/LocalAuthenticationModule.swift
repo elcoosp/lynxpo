@@ -14,6 +14,30 @@ import LocalAuthentication
 /// name stays `LocalAuthenticationModule` via `@objc`.
 @objc(LocalAuthenticationModule)
 public final class LocalAuthenticationModule: NSObject, LocalAuthenticationModuleSpec {
+
+  @objc public static var name: String { "LocalAuthenticationModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "hasHardware": "hasHardware",
+      "isEnrolled": "isEnrolled",
+      "getEnrolledLevel": "getEnrolledLevel",
+      "supportedAuthenticationTypes": "supportedAuthenticationTypes",
+      "hasHardwareAsync": "hasHardwareAsync",
+      "isEnrolledAsync": "isEnrolledAsync",
+      "getEnrolledLevelAsync": "getEnrolledLevelAsync",
+      "supportedAuthenticationTypesAsync": "supportedAuthenticationTypesAsync",
+      "authenticateAsync": "authenticateAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func hasHardware() -> Bool {
     var error: NSError?
     let evaluable = LAContext().canEvaluatePolicy(

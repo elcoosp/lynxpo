@@ -11,6 +11,25 @@ import UIKit
 /// `KeepAwakeModule` via `@objc`.
 @objc(KeepAwakeModule)
 public final class KeepAwakeModule: NSObject, KeepAwakeModuleSpec {
+
+  @objc public static var name: String { "KeepAwakeModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isActivated": "isActivated",
+      "activateAsync": "activateAsync",
+      "deactivateAsync": "deactivateAsync",
+      "isActivatedAsync": "isActivatedAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isActivated() -> Bool {
     UIApplication.shared.isIdleTimerDisabled
   }

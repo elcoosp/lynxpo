@@ -19,6 +19,27 @@ import UIKit
 /// Registration name stays `ImagePickerModule` via `@objc`.
 @objc(ImagePickerModule)
 public final class ImagePickerModule: NSObject, ImagePickerModuleSpec {
+
+  @objc public static var name: String { "ImagePickerModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getCameraPermissions": "getCameraPermissions",
+      "getMediaLibraryPermissions": "getMediaLibraryPermissions",
+      "getCameraPermissionsAsync": "getCameraPermissionsAsync",
+      "getMediaLibraryPermissionsAsync": "getMediaLibraryPermissionsAsync",
+      "launchImageLibraryAsync": "launchImageLibraryAsync",
+      "launchCameraAsync": "launchCameraAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getCameraPermissions() -> Any {
     let status = AVCaptureDevice.authorizationStatus(for: .video)
     return Self.permissionDict(
@@ -77,7 +98,10 @@ public final class ImagePickerModule: NSObject, ImagePickerModuleSpec {
   }
 
   private static func photoGranted(_ status: PHAuthorizationStatus) -> Bool {
-    status == .authorized || status == .limited
+    if #available(iOS 14.0, *) {
+      return status == .authorized || status == .limited
+    }
+    return status == .authorized
   }
 
   private static func permissionDict(status: String, granted: Bool) -> [String: Any] {

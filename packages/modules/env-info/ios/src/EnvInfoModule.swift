@@ -13,6 +13,24 @@ import UIKit
 /// via `@objc`.
 @objc(EnvInfoModule)
 public final class EnvInfoModule: NSObject, EnvInfoModuleSpec {
+
+  @objc public static var name: String { "EnvInfoModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isRunningOnDevice": "isRunningOnDevice",
+      "installTime": "installTime",
+      "envInfo": "envInfo",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isRunningOnDevice() -> Bool {
     #if targetEnvironment(simulator)
       false

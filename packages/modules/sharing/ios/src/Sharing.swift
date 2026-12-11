@@ -11,6 +11,23 @@ import Foundation
 /// Registration name stays `Sharing` via `@objc`.
 @objc(Sharing)
 public final class Sharing: NSObject, SharingSpec {
+
+  @objc public static var name: String { "Sharing" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "shareAsync": "shareAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailable() -> Bool { false }
 
   @objc public func shareAsync(_ url: String) {

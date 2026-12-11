@@ -13,6 +13,24 @@ import Foundation
 /// Registration name stays `AppIntegrity` via `@objc`.
 @objc(AppIntegrity)
 public final class AppIntegrity: NSObject, AppIntegritySpec {
+
+  @objc public static var name: String { "AppIntegrity" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "integrityTokenAsync": "integrityTokenAsync:",
+      "codeHashAsync": "codeHashAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool {
     Self.supported
   }

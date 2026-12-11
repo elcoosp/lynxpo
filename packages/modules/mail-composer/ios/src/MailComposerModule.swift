@@ -12,6 +12,26 @@ import UIKit
 /// did. Registration name stays `MailComposerModule` via `@objc`.
 @objc(MailComposerModule)
 public final class MailComposerModule: NSObject, MailComposerModuleSpec {
+
+  @objc public static var name: String { "MailComposerModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "getClients": "getClients",
+      "isAvailableAsync": "isAvailableAsync",
+      "getClientsAsync": "getClientsAsync",
+      "composeAsync": "composeAsync:body:recipients:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailable() -> Bool {
     guard let url = URL(string: "mailto:") else { return false }
     return UIApplication.shared.canOpenURL(url)

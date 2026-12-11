@@ -11,6 +11,24 @@ import Foundation
 /// `IntentLauncher` via `@objc`.
 @objc(IntentLauncher)
 public final class IntentLauncher: NSObject, IntentLauncherSpec {
+
+  @objc public static var name: String { "IntentLauncher" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "startActivity": "startActivity:data:",
+      "startActivityAsync": "startActivityAsync:",
+      "canOpenURL": "canOpenURL:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func startActivity(_ activity: String, data: String) -> String {
     _ = activity
     _ = data

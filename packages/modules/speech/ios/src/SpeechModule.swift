@@ -13,6 +13,24 @@ import Foundation
 /// via `@objc`.
 @objc(SpeechModule)
 public final class SpeechModule: NSObject, SpeechModuleSpec {
+
+  @objc public static var name: String { "SpeechModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isSpeaking": "isSpeaking",
+      "supported": "supported",
+      "voices": "voices",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isSpeaking() -> Bool { false }
 
   @objc public func supported() -> Bool { true }

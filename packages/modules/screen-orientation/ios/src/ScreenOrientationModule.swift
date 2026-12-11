@@ -13,8 +13,36 @@ import UIKit
 /// Registration name stays `ScreenOrientationModule` via `@objc`.
 @objc(ScreenOrientationModule)
 public final class ScreenOrientationModule: NSObject, ScreenOrientationModuleSpec {
+
+  @objc public static var name: String { "ScreenOrientationModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getOrientation": "getOrientation",
+      "getOrientationLock": "getOrientationLock",
+      "supportsOrientationLock": "supportsOrientationLock",
+      "getOrientationAsync": "getOrientationAsync",
+      "getOrientationLockAsync": "getOrientationLockAsync",
+      "lockAsync": "lockAsync:",
+      "unlockAsync": "unlockAsync",
+      "lockPlatformAsync": "lockPlatformAsync:",
+      "supportsOrientationLockAsync": "supportsOrientationLockAsync",
+      "addListener": "addListener:",
+      "removeListeners": "removeListeners:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getOrientation() -> Double {
-    if let scene = Self.firstScene {
+    if #available(iOS 13.0, *),
+       let scene = UIApplication.shared.connectedScenes
+         .compactMap({ $0 as? UIWindowScene }).first {
       switch scene.interfaceOrientation {
       case .portrait:
         return 1
@@ -87,12 +115,6 @@ public final class ScreenOrientationModule: NSObject, ScreenOrientationModuleSpe
     _ = count
   }
 
-  private static var firstScene: UIWindowScene? {
-    UIApplication.shared.connectedScenes
-      .compactMap { $0 as? UIWindowScene }
-      .first
-  }
-
   private static func lock(orientation: Int) {
     let target: UIInterfaceOrientation
     switch orientation {
@@ -106,7 +128,8 @@ public final class ScreenOrientationModule: NSObject, ScreenOrientationModuleSpe
       target = .portrait
     }
     if #available(iOS 16.0, *) {
-      guard let scene = firstScene else { return }
+      guard let scene = UIApplication.shared.connectedScenes
+              .compactMap({ $0 as? UIWindowScene }).first else { return }
       let mask: UIInterfaceOrientationMask = switch target {
       case .landscapeLeft:
         .landscapeLeft

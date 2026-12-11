@@ -12,6 +12,24 @@ import Foundation
 /// `@objc`.
 @objc(SqliteModule)
 public final class SqliteModule: NSObject, SqliteModuleSpec {
+
+  @objc public static var name: String { "SqliteModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "openDatabase": "openDatabase:",
+      "execSync": "execSync:",
+      "getAllSync": "getAllSync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private static var rows: [[String: Any]] = []
 
   @objc public func openDatabase(_ name: String) {

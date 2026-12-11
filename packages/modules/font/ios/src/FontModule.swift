@@ -11,6 +11,25 @@ import Foundation
 /// `FontModule` via `@objc`.
 @objc(FontModule)
 public final class FontModule: NSObject, FontModuleSpec {
+
+  @objc public static var name: String { "FontModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isLoaded": "isLoaded:",
+      "loadedFonts": "loadedFonts",
+      "processFontFamily": "processFontFamily:",
+      "loadAsync": "loadAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private static var loadedSet = Set<String>()
 
   @objc public func isLoaded(_ fontFamily: String) -> Bool {

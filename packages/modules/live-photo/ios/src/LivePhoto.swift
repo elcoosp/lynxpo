@@ -12,6 +12,24 @@ import Foundation
 /// stays `LivePhoto` via `@objc`.
 @objc(LivePhoto)
 public final class LivePhoto: NSObject, LivePhotoSpec {
+
+  @objc public static var name: String { "LivePhoto" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "isLivePhotoAsync": "isLivePhotoAsync:",
+      "saveLivePhotoAsync": "saveLivePhotoAsync:photo:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Any {
     NSNumber(value: true)
   }

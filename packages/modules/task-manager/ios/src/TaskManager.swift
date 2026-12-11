@@ -11,6 +11,24 @@ import Foundation
 /// `TaskManager` via `@objc`.
 @objc(TaskManager)
 public final class TaskManager: NSObject, TaskManagerSpec {
+
+  @objc public static var name: String { "TaskManager" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isTaskRegistered": "isTaskRegistered:",
+      "getRegisteredTasks": "getRegisteredTasks",
+      "unregisterTaskAsync": "unregisterTaskAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isTaskRegistered(_ taskName: String) -> Bool {
     _ = taskName
     return false

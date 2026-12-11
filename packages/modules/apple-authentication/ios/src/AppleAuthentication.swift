@@ -16,6 +16,24 @@ import Foundation
 /// `AppleAuthentication` via `@objc`.
 @objc(AppleAuthentication)
 public final class AppleAuthentication: NSObject, AppleAuthenticationSpec {
+
+  @objc public static var name: String { "AppleAuthentication" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "credentialAsync": "credentialAsync:",
+      "credentialStateAsync": "credentialStateAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool {
     if #available(iOS 13.0, *) { return true }
     return false

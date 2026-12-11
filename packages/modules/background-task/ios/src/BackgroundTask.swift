@@ -11,6 +11,25 @@ import Foundation
 /// Registration name stays `BackgroundTask` via `@objc`.
 @objc(BackgroundTask)
 public final class BackgroundTask: NSObject, BackgroundTaskSpec {
+
+  @objc public static var name: String { "BackgroundTask" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "registerTaskAsync": "registerTaskAsync:options:",
+      "unregisterTaskAsync": "unregisterTaskAsync:",
+      "getStatus": "getStatus",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool { false }
 
   @objc public func registerTaskAsync(_ taskName: String, options: String) -> Bool {

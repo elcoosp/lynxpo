@@ -13,9 +13,28 @@ import Foundation
 /// name stays `LocationModule` via `@objc`.
 @objc(LocationModule)
 public final class LocationModule: NSObject, LocationModuleSpec {
+
+  @objc public static var name: String { "LocationModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "providerStatus": "providerStatus",
+      "permissionsAsync": "permissionsAsync",
+      "requestPermission": "requestPermission",
+      "currentPositionAsync": "currentPositionAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func providerStatus() -> Any {
     let servicesEnabled = CLLocationManager.locationServicesEnabled()
-    let authorized = Self.isAuthorized(CLLocationManager().authorizationStatus)
+    let authorized = Self.isAuthorized(Self.currentStatus())
     return [
       "locationServicesEnabled": servicesEnabled,
       "gpsAvailable": servicesEnabled,
@@ -25,7 +44,7 @@ public final class LocationModule: NSObject, LocationModuleSpec {
   }
 
   @objc public func permissionsAsync() -> Any {
-    let status = CLLocationManager().authorizationStatus
+    let status = Self.currentStatus()
     let granted = Self.isAuthorized(status)
     let statusString: String
     switch status {
@@ -43,13 +62,13 @@ public final class LocationModule: NSObject, LocationModuleSpec {
 
   @objc public func requestPermission() {
     let manager = CLLocationManager()
-    if Self.isAuthorized(manager.authorizationStatus) { return }
+    if Self.isAuthorized(Self.currentStatus()) { return }
     manager.requestWhenInUseAuthorization()
   }
 
   @objc public func currentPositionAsync() -> Any {
     let manager = CLLocationManager()
-    guard Self.isAuthorized(manager.authorizationStatus), let loc = manager.location else {
+    guard Self.isAuthorized(Self.currentStatus()), let loc = manager.location else {
       return ["latitude": 0, "longitude": 0, "accuracy": -1] as [String: Any]
     }
     return [
@@ -57,6 +76,15 @@ public final class LocationModule: NSObject, LocationModuleSpec {
       "longitude": loc.coordinate.longitude,
       "accuracy": loc.horizontalAccuracy,
     ] as [String: Any]
+  }
+
+  private static func currentStatus() -> CLAuthorizationStatus {
+    if #available(iOS 14.0, *) {
+      return CLLocationManager().authorizationStatus
+    }
+    // Pre-iOS-14 status is only exposed via the deprecated class
+    // property; report undetermined on those systems.
+    return .notDetermined
   }
 
   private static func isAuthorized(_ status: CLAuthorizationStatus) -> Bool {

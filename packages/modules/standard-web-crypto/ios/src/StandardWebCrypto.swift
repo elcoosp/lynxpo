@@ -14,6 +14,24 @@ import Security
 /// Registration name stays `StandardWebCrypto` via `@objc`.
 @objc(StandardWebCrypto)
 public final class StandardWebCrypto: NSObject, StandardWebCryptoSpec {
+
+  @objc public static var name: String { "StandardWebCrypto" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "randomBytesAsync": "randomBytesAsync:",
+      "digestAsync": "digestAsync:data:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Any {
     NSNumber(value: true)
   }
@@ -30,24 +48,22 @@ public final class StandardWebCrypto: NSObject, StandardWebCryptoSpec {
   @objc public func digestAsync(_ algorithm: String, data: String) -> Any {
     let input = [UInt8](data.utf8)
     let upper = algorithm.uppercased()
+    guard #available(iOS 13.0, *) else { return NSNull() }
     let digest: [UInt8]
     if upper.contains("SHA-1") || upper == "SHA1" {
-      digest = Self.bytes(of: Insecure.SHA1.hash(data: input))
+      digest = Array(Insecure.SHA1.hash(data: input))
     } else if upper.contains("SHA-384") {
-      digest = Self.bytes(of: SHA384.hash(data: input))
+      digest = Array(SHA384.hash(data: input))
     } else if upper.contains("SHA-512") {
-      digest = Self.bytes(of: SHA512.hash(data: input))
+      digest = Array(SHA512.hash(data: input))
     } else if upper.contains("MD5") {
-      digest = Self.bytes(of: Insecure.MD5.hash(data: input))
+      digest = Array(Insecure.MD5.hash(data: input))
     } else {
-      digest = Self.bytes(of: SHA256.hash(data: input))
+      digest = Array(SHA256.hash(data: input))
     }
     return Self.hex(digest)
   }
 
-  private static func bytes<D: Digest>(of digest: D) -> [UInt8] {
-    Array(digest)
-  }
 
   private static func hex(_ bytes: [UInt8]) -> String {
     bytes.map { String(format: "%02x", $0) }.joined()

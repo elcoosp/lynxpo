@@ -10,6 +10,26 @@ import Foundation
 /// are preserved 1:1. Registration name stays `Video` via `@objc`.
 @objc(Video)
 public final class Video: NSObject, VideoSpec {
+
+  @objc public static var name: String { "Video" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getStatus": "getStatus",
+      "play": "play",
+      "pause": "pause",
+      "setVolume": "setVolume:",
+      "setMuted": "setMuted:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getStatus() -> Any {
     [
       "isPlaying": false,

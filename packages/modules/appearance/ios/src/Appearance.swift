@@ -12,6 +12,23 @@ import UIKit
 /// via `@objc`.
 @objc(Appearance)
 public final class Appearance: NSObject, AppearanceSpec {
+
+  @objc public static var name: String { "Appearance" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getColorScheme": "getColorScheme",
+      "setColorScheme": "setColorScheme:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getColorScheme() -> String {
     if #available(iOS 13.0, *) {
       return UITraitCollection.current.userInterfaceStyle == .dark ? "dark" : "light"

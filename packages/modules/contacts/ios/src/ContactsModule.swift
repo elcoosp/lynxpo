@@ -12,6 +12,25 @@ import Foundation
 /// `ContactsModule` via `@objc`.
 @objc(ContactsModule)
 public final class ContactsModule: NSObject, ContactsModuleSpec {
+
+  @objc public static var name: String { "ContactsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "permissionsAsync": "permissionsAsync",
+      "requestPermission": "requestPermission",
+      "contactCount": "contactCount",
+      "containerCount": "containerCount",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func permissionsAsync() -> Any {
     let status = CNContactStore.authorizationStatus(for: .contacts)
     let granted = status == .authorized

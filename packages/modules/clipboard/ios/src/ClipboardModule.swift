@@ -11,6 +11,26 @@ import UIKit
 /// `@objc`.
 @objc(ClipboardModule)
 public final class ClipboardModule: NSObject, ClipboardModuleSpec {
+
+  @objc public static var name: String { "ClipboardModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getString": "getString",
+      "hasString": "hasString",
+      "getStringAsync": "getStringAsync",
+      "setStringAsync": "setStringAsync:",
+      "hasStringAsync": "hasStringAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getString() -> String? {
     UIPasteboard.general.string ?? ""
   }

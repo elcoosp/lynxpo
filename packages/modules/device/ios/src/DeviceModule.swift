@@ -11,6 +11,37 @@ import UIKit
 /// protocol ported 1:1 from the ObjC implementation.
 @objc(DeviceModule)
 public final class DeviceModule: NSObject, DeviceModuleSpec {
+
+  @objc public static var name: String { "DeviceModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isDevice": "isDevice",
+      "brand": "brand",
+      "manufacturer": "manufacturer",
+      "modelName": "modelName",
+      "designName": "designName",
+      "productName": "productName",
+      "deviceYearClass": "deviceYearClass",
+      "totalMemory": "totalMemory",
+      "deviceType": "deviceType",
+      "osName": "osName",
+      "osVersion": "osVersion",
+      "osBuildId": "osBuildId",
+      "osInternalBuildId": "osInternalBuildId",
+      "osBuildFingerprint": "osBuildFingerprint",
+      "platformApiLevel": "platformApiLevel",
+      "deviceName": "deviceName",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isDevice() -> Bool {
     let machine = Self.machineModel()
     let isSimulator =

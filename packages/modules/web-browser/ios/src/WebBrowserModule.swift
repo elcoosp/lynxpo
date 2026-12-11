@@ -11,6 +11,23 @@ import Foundation
 /// stays `WebBrowserModule` via `@objc`.
 @objc(WebBrowserModule)
 public final class WebBrowserModule: NSObject, WebBrowserModuleSpec {
+
+  @objc public static var name: String { "WebBrowserModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "initialURL": "initialURL",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailable() -> Bool { true }
 
   @objc public func initialURL() -> String { "" }

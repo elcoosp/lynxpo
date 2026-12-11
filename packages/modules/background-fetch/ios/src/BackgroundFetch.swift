@@ -11,6 +11,24 @@ import Foundation
 /// name stays `BackgroundFetch` via `@objc`.
 @objc(BackgroundFetch)
 public final class BackgroundFetch: NSObject, BackgroundFetchSpec {
+
+  @objc public static var name: String { "BackgroundFetch" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getStatus": "getStatus",
+      "registerTaskAsync": "registerTaskAsync:",
+      "unregisterTaskAsync": "unregisterTaskAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getStatus() -> Any {
     ["status": 0]
   }

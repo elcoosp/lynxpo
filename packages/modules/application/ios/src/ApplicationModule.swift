@@ -15,6 +15,28 @@ import UIKit
 /// Registration name stays `ApplicationModule` via `@objc`.
 @objc(ApplicationModule)
 public final class ApplicationModule: NSObject, ApplicationModuleSpec {
+
+  @objc public static var name: String { "ApplicationModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "applicationName": "applicationName",
+      "applicationId": "applicationId",
+      "nativeApplicationVersion": "nativeApplicationVersion",
+      "nativeBuildVersion": "nativeBuildVersion",
+      "androidId": "androidId",
+      "getInstallationTime": "getInstallationTime",
+      "getLastUpdateTime": "getLastUpdateTime",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private static var infoPlist: [String: Any] {
     Bundle.main.infoDictionary ?? [:]
   }

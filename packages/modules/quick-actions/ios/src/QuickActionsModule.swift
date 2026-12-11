@@ -12,6 +12,25 @@ import UIKit
 /// name stays `QuickActionsModule` via `@objc`.
 @objc(QuickActionsModule)
 public final class QuickActionsModule: NSObject, QuickActionsModuleSpec {
+
+  @objc public static var name: String { "QuickActionsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getShortcutItemsAsync": "getShortcutItemsAsync",
+      "setShortcutItemsAsync": "setShortcutItemsAsync:",
+      "clearShortcutItemsAsync": "clearShortcutItemsAsync",
+      "initialActionAsync": "initialActionAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getShortcutItemsAsync() -> Any {
     (UIApplication.shared.shortcutItems ?? []).map { item -> [String: Any] in
       [

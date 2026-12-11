@@ -11,6 +11,23 @@ import Foundation
 /// `ImageManipulator` via `@objc`.
 @objc(ImageManipulator)
 public final class ImageManipulator: NSObject, ImageManipulatorSpec {
+
+  @objc public static var name: String { "ImageManipulator" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "manipulateAsync": "manipulateAsync:actions:saveOptions:",
+      "isAvailableAsync": "isAvailableAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func manipulateAsync(_ uri: String, actions: String, saveOptions: String) -> Any {
     _ = uri
     _ = actions

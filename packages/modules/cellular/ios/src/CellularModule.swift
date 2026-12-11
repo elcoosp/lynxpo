@@ -12,6 +12,31 @@ import Foundation
 /// strings). Registration name stays `CellularModule` via `@objc`.
 @objc(CellularModule)
 public final class CellularModule: NSObject, CellularModuleSpec {
+
+  @objc public static var name: String { "CellularModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getCellularGeneration": "getCellularGeneration",
+      "getIsoCountryCode": "getIsoCountryCode",
+      "getCarrierName": "getCarrierName",
+      "getMobileCountryCode": "getMobileCountryCode",
+      "getMobileNetworkCode": "getMobileNetworkCode",
+      "getCellularGenerationAsync": "getCellularGenerationAsync",
+      "getIsoCountryCodeAsync": "getIsoCountryCodeAsync",
+      "getCarrierNameAsync": "getCarrierNameAsync",
+      "getMobileCountryCodeAsync": "getMobileCountryCodeAsync",
+      "getMobileNetworkCodeAsync": "getMobileNetworkCodeAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getCellularGeneration() -> Double {
     // Unknown without CoreTelephony (see header note).
     0

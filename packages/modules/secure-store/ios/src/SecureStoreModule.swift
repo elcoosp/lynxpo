@@ -13,6 +13,26 @@ import Security
 /// stays `SecureStoreModule` via `@objc`.
 @objc(SecureStoreModule)
 public final class SecureStoreModule: NSObject, SecureStoreModuleSpec {
+
+  @objc public static var name: String { "SecureStoreModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "setItemAsync": "setItemAsync:value:",
+      "getItemAsync": "getItemAsync:",
+      "deleteItemAsync": "deleteItemAsync:",
+      "isAvailableAsync": "isAvailableAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private static let service = "com.lynxpo.securestore"
 
   @objc public func isAvailable() -> Bool { true }

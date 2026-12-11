@@ -14,6 +14,26 @@ import Security
 /// via `@objc`.
 @objc(CryptoModule)
 public final class CryptoModule: NSObject, CryptoModuleSpec {
+
+  @objc public static var name: String { "CryptoModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getRandomBytes": "getRandomBytes:",
+      "randomUUID": "randomUUID",
+      "getRandomBytesAsync": "getRandomBytesAsync:",
+      "digestString": "digestString:data:encoding:",
+      "digestStringAsync": "digestStringAsync:data:encoding:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getRandomBytes(_ byteCount: Double) -> String? {
     let count = Int(byteCount)
     if count <= 0 || count > 1024 { return nil }
@@ -51,6 +71,7 @@ public final class CryptoModule: NSObject, CryptoModuleSpec {
   }
 
   private static func digestData(for algorithm: String, input: [UInt8]) -> [UInt8]? {
+    guard #available(iOS 13.0, *) else { return nil }
     switch algorithm {
     case "SHA1":
       return Array(Insecure.SHA1.hash(data: input))

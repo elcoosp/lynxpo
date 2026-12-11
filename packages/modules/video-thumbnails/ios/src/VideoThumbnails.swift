@@ -11,6 +11,23 @@ import Foundation
 /// Registration name stays `VideoThumbnails` via `@objc`.
 @objc(VideoThumbnails)
 public final class VideoThumbnails: NSObject, VideoThumbnailsSpec {
+
+  @objc public static var name: String { "VideoThumbnails" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "thumbnailAsync": "thumbnailAsync:options:",
+      "isAvailableAsync": "isAvailableAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func thumbnailAsync(_ source: String, options: String) -> Any {
     _ = source
     _ = options

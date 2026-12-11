@@ -11,6 +11,23 @@ import Foundation
 /// via `@objc`.
 @objc(Sms)
 public final class Sms: NSObject, SmsSpec {
+
+  @objc public static var name: String { "Sms" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "sendSMS": "sendSMS:message:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailable() -> Bool { false }
 
   @objc public func sendSMS(_ addresses: Any, message: String) {

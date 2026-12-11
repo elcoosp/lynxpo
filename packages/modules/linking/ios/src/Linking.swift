@@ -11,6 +11,24 @@ import Foundation
 /// `Linking` via `@objc`.
 @objc(Linking)
 public final class Linking: NSObject, LinkingSpec {
+
+  @objc public static var name: String { "Linking" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getInitialURL": "getInitialURL",
+      "canOpenURL": "canOpenURL:",
+      "openURL": "openURL:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getInitialURL() -> String { "" }
 
   @objc public func canOpenURL(_ url: String) -> Bool {

@@ -11,6 +11,28 @@ import Foundation
 /// name stays `BlobModule` via `@objc`.
 @objc(BlobModule)
 public final class BlobModule: NSObject, BlobModuleSpec {
+
+  @objc public static var name: String { "BlobModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "create": "create:type:",
+      "size": "size:",
+      "type": "type:",
+      "slice": "slice:start:end:contentType:",
+      "bytes": "bytes:",
+      "text": "text:",
+      "arrayBuffer": "arrayBuffer:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private var store: [String: Data] = [:]
   private var types: [String: String] = [:]
 

@@ -11,6 +11,24 @@ import Foundation
 /// Registration name stays `SplashScreenModule` via `@objc`.
 @objc(SplashScreenModule)
 public final class SplashScreenModule: NSObject, SplashScreenModuleSpec {
+
+  @objc public static var name: String { "SplashScreenModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "hideAsync": "hideAsync",
+      "preventAutoHideAsync": "preventAutoHideAsync",
+      "statusAsync": "statusAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func hideAsync() -> Any { "hidden" }
 
   @objc public func preventAutoHideAsync() -> Any {

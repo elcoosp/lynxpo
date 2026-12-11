@@ -11,6 +11,24 @@ import Foundation
 /// 1:1. Registration name stays `Print` via `@objc`.
 @objc(Print)
 public final class Print: NSObject, PrintSpec {
+
+  @objc public static var name: String { "Print" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "printAsync": "printAsync:",
+      "selectPrinter": "selectPrinter",
+      "isAvailable": "isAvailable",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func printAsync(_ uri: String) {
     _ = uri
   }

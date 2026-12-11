@@ -11,6 +11,24 @@ import Foundation
 /// Registration name stays `ReceiveSharingModule` via `@objc`.
 @objc(ReceiveSharingModule)
 public final class ReceiveSharingModule: NSObject, ReceiveSharingModuleSpec {
+
+  @objc public static var name: String { "ReceiveSharingModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getInitialIntentAsync": "getInitialIntentAsync",
+      "hasIntentAsync": "hasIntentAsync",
+      "addListener": "addListener:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getInitialIntentAsync() -> Any {
     if let intent = UserDefaults.standard.object(forKey: "lynxpo_share_intent") as? [String: Any] {
       return intent

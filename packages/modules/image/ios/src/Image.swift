@@ -11,6 +11,26 @@ import Foundation
 /// via `@objc`.
 @objc(Image)
 public final class Image: NSObject, ImageSpec {
+
+  @objc public static var name: String { "Image" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getCacheSize": "getCacheSize",
+      "clearCache": "clearCache",
+      "prefetch": "prefetch:",
+      "isImageLoading": "isImageLoading:",
+      "cancelLoading": "cancelLoading:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getCacheSize() -> Double { 0 }
 
   @objc public func clearCache() {}

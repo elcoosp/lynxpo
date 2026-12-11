@@ -12,6 +12,26 @@ import Foundation
 /// integration. Registration name stays `Calendar` via `@objc`.
 @objc(Calendar)
 public final class Calendar: NSObject, CalendarSpec {
+
+  @objc public static var name: String { "Calendar" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getCalendars": "getCalendars",
+      "getEvents": "getEvents:endDate:",
+      "requestPermissions": "requestPermissions",
+      "getPermissions": "getPermissions",
+      "createEvent": "createEvent:startDate:endDate:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getCalendars() -> Any {
     let store = EKEventStore()
     return store.calendars(for: .event).map { calendar -> [String: Any] in

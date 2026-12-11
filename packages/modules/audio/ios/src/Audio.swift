@@ -11,6 +11,26 @@ import Foundation
 /// `Audio` via `@objc`.
 @objc(Audio)
 public final class Audio: NSObject, AudioSpec {
+
+  @objc public static var name: String { "Audio" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getStatus": "getStatus",
+      "play": "play",
+      "pause": "pause",
+      "setVolume": "setVolume:",
+      "setIsLooping": "setIsLooping:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getStatus() -> Any {
     [
       "isPlaying": false,

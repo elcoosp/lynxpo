@@ -11,6 +11,25 @@ import Foundation
 /// stays `MusicLibrary` via `@objc`.
 @objc(MusicLibrary)
 public final class MusicLibrary: NSObject, MusicLibrarySpec {
+
+  @objc public static var name: String { "MusicLibrary" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getAlbums": "getAlbums",
+      "getSongs": "getSongs:",
+      "requestPermissions": "requestPermissions",
+      "getPermissions": "getPermissions",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getAlbums() -> Any { [Any]() }
 
   @objc public func getSongs(_ albumId: String) -> Any {

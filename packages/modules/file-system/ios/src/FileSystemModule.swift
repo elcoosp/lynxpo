@@ -13,21 +13,44 @@ import Foundation
 /// name stays `FileSystemModule` via `@objc`.
 @objc(FileSystemModule)
 public final class FileSystemModule: NSObject, FileSystemModuleSpec {
-  @objc public func writeAsStringAsync(_ path: String, contents: String) -> Any {
+
+  @objc public static var name: String { "FileSystemModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "writeAsStringAsync": "writeAsStringAsync:contents:",
+      "readAsStringAsync": "readAsStringAsync:",
+      "getInfoAsync": "getInfoAsync:",
+      "makeDirectoryAsync": "makeDirectoryAsync:",
+      "deleteAsync": "deleteAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
+  @objc(writeAsStringAsync:contents:)
+  public func write(asStringAsync path: String, contents: String) -> Any {
     guard let full = Self.resolvePath(path) else { return NSNull() }
     let parent = (full as NSString).deletingLastPathComponent
     try? FileManager.default.createDirectory(
       atPath: parent, withIntermediateDirectories: true)
-    _ = try? contents.write(toFile: full, atomically: true, encoding: .utf8)
+    _ = try? Data(contents.utf8).write(
+      to: URL(fileURLWithPath: full), options: [.atomic])
     return NSNull()
   }
 
-  @objc public func readAsStringAsync(_ path: String) -> Any {
+  @objc(readAsStringAsync:)
+  public func read(asStringAsync path: String) -> Any {
     guard let full = Self.resolvePath(path),
           FileManager.default.fileExists(atPath: full),
-          let contents = try? String(contentsOfFile: full, encoding: .utf8)
+          let data = try? Data(contentsOf: URL(fileURLWithPath: full))
     else { return NSNull() }
-    return contents
+    return String(decoding: data, as: UTF8.self)
   }
 
   @objc public func getInfoAsync(_ path: String) -> Any {

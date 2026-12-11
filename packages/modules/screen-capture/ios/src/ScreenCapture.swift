@@ -11,6 +11,26 @@ import Foundation
 /// stays `ScreenCapture` via `@objc`.
 @objc(ScreenCapture)
 public final class ScreenCapture: NSObject, ScreenCaptureSpec {
+
+  @objc public static var name: String { "ScreenCapture" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "preventScreenCapture": "preventScreenCapture",
+      "allowScreenCapture": "allowScreenCapture",
+      "permissionsAsync": "permissionsAsync",
+      "requestPermissionsAsync": "requestPermissionsAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool { true }
 
   @objc public func preventScreenCapture() -> Bool { true }

@@ -11,6 +11,24 @@ import Foundation
 /// `SystemUi` via `@objc`.
 @objc(SystemUi)
 public final class SystemUi: NSObject, SystemUiSpec {
+
+  @objc public static var name: String { "SystemUi" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getBackgroundColor": "getBackgroundColor",
+      "setBackgroundColor": "setBackgroundColor:",
+      "setStatusBarBackgroundColor": "setStatusBarBackgroundColor:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getBackgroundColor() -> String { "#000000" }
 
   @objc public func setBackgroundColor(_ color: String) {

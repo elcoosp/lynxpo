@@ -12,6 +12,24 @@ import Foundation
 /// `NetworkAddons` via `@objc`.
 @objc(NetworkAddons)
 public final class NetworkAddons: NSObject, NetworkAddonsSpec {
+
+  @objc public static var name: String { "NetworkAddons" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "certificateInfoAsync": "certificateInfoAsync:",
+      "addInterceptorAsync": "addInterceptorAsync:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool { true }
 
   @objc public func certificateInfoAsync(_ host: String) -> Any {

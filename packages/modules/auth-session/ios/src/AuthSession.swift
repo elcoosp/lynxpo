@@ -11,6 +11,24 @@ import Foundation
 /// id). Registration name stays `AuthSession` via `@objc`.
 @objc(AuthSession)
 public final class AuthSession: NSObject, AuthSessionSpec {
+
+  @objc public static var name: String { "AuthSession" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailableAsync": "isAvailableAsync",
+      "redirectUriAsync": "redirectUriAsync",
+      "providerInfoAsync": "providerInfoAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailableAsync() -> Bool { true }
 
   @objc public func redirectUriAsync() -> String {

@@ -11,6 +11,26 @@ import Foundation
 /// stays `UpdatesModule` via `@objc`.
 @objc(UpdatesModule)
 public final class UpdatesModule: NSObject, UpdatesModuleSpec {
+
+  @objc public static var name: String { "UpdatesModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getNativeStateAsync": "getNativeStateAsync",
+      "checkForUpdateAsync": "checkForUpdateAsync",
+      "fetchUpdateAsync": "fetchUpdateAsync",
+      "isUpdateAvailableAsync": "isUpdateAvailableAsync",
+      "reloadAsync": "reloadAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getNativeStateAsync() -> Any {
     [
       "isUpdateAvailable": false,

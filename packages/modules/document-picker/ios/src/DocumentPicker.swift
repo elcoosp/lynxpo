@@ -12,6 +12,23 @@ import Foundation
 /// `DocumentPicker` via `@objc`.
 @objc(DocumentPicker)
 public final class DocumentPicker: NSObject, DocumentPickerSpec {
+
+  @objc public static var name: String { "DocumentPicker" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "documentAsync": "documentAsync:",
+      "isAvailableAsync": "isAvailableAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func documentAsync(_ options: String) -> Any {
     _ = options
     return [String: Any]()

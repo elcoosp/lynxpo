@@ -12,6 +12,32 @@ import UIKit
 /// Registration name stays `BrightnessModule` via `@objc`.
 @objc(BrightnessModule)
 public final class BrightnessModule: NSObject, BrightnessModuleSpec {
+
+  @objc public static var name: String { "BrightnessModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getBrightness": "getBrightness",
+      "getSystemBrightness": "getSystemBrightness",
+      "isUsingSystemBrightness": "isUsingSystemBrightness",
+      "getSystemBrightnessMode": "getSystemBrightnessMode",
+      "getBrightnessAsync": "getBrightnessAsync",
+      "setBrightnessAsync": "setBrightnessAsync:",
+      "getSystemBrightnessAsync": "getSystemBrightnessAsync",
+      "isUsingSystemBrightnessAsync": "isUsingSystemBrightnessAsync",
+      "getSystemBrightnessModeAsync": "getSystemBrightnessModeAsync",
+      "addListener": "addListener:",
+      "removeListeners": "removeListeners:",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getBrightness() -> Double {
     Double(UIScreen.main.brightness)
   }

@@ -11,6 +11,25 @@ import Foundation
 /// Registration name stays `NavigationBar` via `@objc`.
 @objc(NavigationBar)
 public final class NavigationBar: NSObject, NavigationBarSpec {
+
+  @objc public static var name: String { "NavigationBar" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "setBackgroundColor": "setBackgroundColor:",
+      "setButtonStyle": "setButtonStyle:",
+      "setVisibility": "setVisibility:",
+      "getVisibility": "getVisibility",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func setBackgroundColor(_ color: String) {
     _ = color
   }

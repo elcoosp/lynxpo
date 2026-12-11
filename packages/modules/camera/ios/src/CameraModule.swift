@@ -14,6 +14,32 @@ import Foundation
 /// Registration name stays `CameraModule` via `@objc`.
 @objc(CameraModule)
 public final class CameraModule: NSObject, CameraModuleSpec, AVCapturePhotoCaptureDelegate {
+
+  @objc public static var name: String { "CameraModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "cameraPermissionsAsync": "cameraPermissionsAsync",
+      "requestCameraPermission": "requestCameraPermission",
+      "microphonePermissionsAsync": "microphonePermissionsAsync",
+      "availableCameraTypes": "availableCameraTypes",
+      "availableVideoCodecs": "availableVideoCodecs",
+      "startCamera": "startCamera",
+      "stopCamera": "stopCamera",
+      "flipCamera": "flipCamera",
+      "setTorch": "setTorch:",
+      "isTorchAvailable": "isTorchAvailable",
+      "captureFrame": "captureFrame",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   private var session: AVCaptureSession?
   private var videoInput: AVCaptureDeviceInput?
   private var photoOutput: AVCapturePhotoOutput?

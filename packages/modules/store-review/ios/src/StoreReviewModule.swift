@@ -13,6 +13,24 @@ import UIKit
 /// `StoreReviewModule` via `@objc`.
 @objc(StoreReviewModule)
 public final class StoreReviewModule: NSObject, StoreReviewModuleSpec {
+
+  @objc public static var name: String { "StoreReviewModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "isAvailable": "isAvailable",
+      "isAvailableAsync": "isAvailableAsync",
+      "requestReviewAsync": "requestReviewAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func isAvailable() -> Bool {
     // SKStoreReviewController exists since iOS 10.3, below the
     // iOS 12+ deployment target, so it is always present here.

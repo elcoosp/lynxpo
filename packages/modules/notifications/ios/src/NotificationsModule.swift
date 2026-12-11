@@ -15,6 +15,26 @@ import UserNotifications
 /// `NotificationsModule` via `@objc`.
 @objc(NotificationsModule)
 public final class NotificationsModule: NSObject, NotificationsModuleSpec {
+
+  @objc public static var name: String { "NotificationsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "permissionsAsync": "permissionsAsync",
+      "requestPermission": "requestPermission",
+      "isDeviceRegisteredForRemoteMessages": "isDeviceRegisteredForRemoteMessages",
+      "badgeCountAsync": "badgeCountAsync",
+      "devicePushTokenAsync": "devicePushTokenAsync",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func permissionsAsync() -> Any {
     let center = UNUserNotificationCenter.current()
     let semaphore = DispatchSemaphore(value: 0)

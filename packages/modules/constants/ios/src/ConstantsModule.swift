@@ -11,6 +11,29 @@ import UIKit
 /// `ConstantsModuleSpec` protocol ported 1:1 from the ObjC twin.
 @objc(ConstantsModule)
 public final class ConstantsModule: NSObject, ConstantsModuleSpec {
+
+  @objc public static var name: String { "ConstantsModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "appOwnership": "appOwnership",
+      "platform": "platform",
+      "executionEnvironment": "executionEnvironment",
+      "sessionId": "sessionId",
+      "installationId": "installationId",
+      "isHeadless": "isHeadless",
+      "systemFonts": "systemFonts",
+      "version": "version",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func appOwnership() -> String {
     // Lynxpo runs as a bare app, mirroring Expo's bare workflow.
     "bare"
@@ -30,7 +53,7 @@ public final class ConstantsModule: NSObject, ConstantsModuleSpec {
 
   @objc public func isHeadless() -> Bool { false }
 
-  @objc public func systemFonts() -> [String] {
+  @objc public func systemFonts() -> Any {
     UIFont.familyNames
   }
 

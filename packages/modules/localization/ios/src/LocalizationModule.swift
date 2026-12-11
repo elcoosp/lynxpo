@@ -11,6 +11,23 @@ import Foundation
 /// Registration name stays `LocalizationModule` via `@objc`.
 @objc(LocalizationModule)
 public final class LocalizationModule: NSObject, LocalizationModuleSpec {
+
+  @objc public static var name: String { "LocalizationModule" }
+
+  @objc public static var methodLookup: [String: String] {
+    [
+      "getLocales": "getLocales",
+      "getCalendars": "getCalendars",
+    ]
+  }
+
+  @objc public override init() {
+    super.init()
+  }
+
+  @objc public required init(param: Any) {
+    super.init()
+  }
   @objc public func getLocales() -> Any {
     let userSettingsLocale = Locale.current as NSLocale
     let preferred = NSLocale.preferredLanguages.isEmpty
