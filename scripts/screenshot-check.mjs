@@ -84,7 +84,7 @@ function decodePng(buffer) {
     offset += 12 + length;
   }
   const channels = colorType === 6 ? 4 : colorType === 2 ? 3 : 1;
-  if (bitDepth !== 8 || ![1, 2, 6].includes(channels)) {
+  if (bitDepth !== 8 || ![1, 3, 4].includes(channels)) {
     throw new Error(
       `unsupported PNG format (bitDepth=${bitDepth}, colorType=${colorType})`,
     );
@@ -160,18 +160,26 @@ run(
 );
 
 const udid = firstAvailableDevice();
-run('xcrun', ['simctl', 'boot', udid]);
+try {
+  run('xcrun', ['simctl', 'boot', udid]);
+} catch {
+  // Already booted (e.g. from a previous run) is fine.
+}
 const appPath = path.join(
   workDir,
   'build/Build/Products/Debug-iphonesimulator/LynxpoHost.app',
 );
 run('xcrun', ['simctl', 'install', udid, appPath]);
-run('xcrun', ['simctl', 'launch', udid, 'com.lynxpo.host']);
+run('xcrun', ['simctl', 'launch', udid, 'org.lynxpo.host']);
 // Give the host a moment to render its first frame.
 await new Promise((resolve) => setTimeout(resolve, 3000));
 const shotPath = path.join('/tmp', `strata-screenshot-${process.pid}.png`);
 run('xcrun', ['simctl', 'io', udid, 'screenshot', shotPath]);
-run('xcrun', ['simctl', 'shutdown', udid]);
+try {
+  run('xcrun', ['simctl', 'shutdown', udid]);
+} catch {
+  // Shutdown is best-effort.
+}
 
 const goldenPath = path.join(goldenDir, shotName);
 if (update) {

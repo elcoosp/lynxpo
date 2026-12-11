@@ -1,12 +1,11 @@
-# Screenshot goldens (pending first capture)
+# Screenshot goldens
 
 `scripts/screenshot-check.mjs` boots a simulator, builds and launches
 LynxpoHost, captures the first frame, and pixel-diffs it against
 `host-launch.png` here (budget: ≤2% differing pixels beyond ±8/channel).
 
-No golden exists yet: this environment has the iOS 26.4 SDK but no
-simulator runtime installed. First capture (on a runtime-equipped
-machine or CI):
+`host-launch.png` was captured locally with the iOS 26.4 simulator
+runtime. To recapture:
 
 ```sh
 xcodebuild -downloadPlatform iOS   # once
