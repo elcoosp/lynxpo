@@ -2136,3 +2136,32 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Gates:** `pnpm check:go` clean, `cargo test -p strata-cli`
   ✅, `:app:assembleDebug` ✅ + emulator launch/render ✅, full
   local suite at recording time.
+
+## [D-100] Go host completion: Android view behaviors + full iOS host — RECORDED (M7)
+
+- **Implemented:** (1) Android: the generator scans the 13
+  Class-C view IRs/templates and emits `StrataViewBehaviors.kt`
+  — a `Behavior` + `LynxUI` wrapper per element (legacy element
+  names from the iOS host's `LYNX_LAZY_REGISTER_UI` macros) with
+  `@LynxProp(name=…)` setters converting ReadableArray/Map to the
+  template vars — registered in MainActivity; template sources
+  join the app sourceSets. Emulator-verified: gradient, blur,
+  dom, symbols, checkbox, mesh-gradient, glass, and button all
+  render content (video shows the template's own error dialog
+  for its sample source). (2) iOS: the generator transforms the
+  playground host template into a full CocoaPods app under
+  `apps/go/ios` (Podfile, StrataGo.xcodeproj/xcworkspace, app
+  sources with the 13 UI classes, bundle id com.strata.go),
+  copies binary assets (showcase bundle, sample.mp4, xcassets)
+  during the write phase, and emits `apps/go/package.json`
+  linking all 75 `@strata/*` packages so autolink discovery
+  finds them. Verified: `pod install` registers 75/75,
+  `xcodebuild` BUILD SUCCEEDED, simulator launch renders the
+  showcase identically to the playground host. (3) CI: main is
+  red since 2026-11-24 on a pre-migration biome error; feat/strata
+  triggers CI only via PR (by workflow design) — local suite is
+  the gate until then. Publish remains blocked on @strata scope
+  credentials (E401/404 verified).
+- **Gates:** `pnpm check:go` clean, cargo tests ✅, Android
+  emulator render ✅, iOS Go build + simulator render ✅, full
+  local suite at recording time.
