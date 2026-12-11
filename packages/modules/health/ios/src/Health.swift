@@ -1,0 +1,36 @@
+// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Licensed under the Apache License Version 2.0 that can be found in the
+// LICENSE file in the root directory of this source tree.
+
+import Foundation
+
+/// Swift shim for the health module (integration tranche,
+/// replacing the legacy ObjC twin). HealthKit is unavailable in
+/// the simulator showcase; the legacy stub answers (unavailable,
+/// empty permissions/records) are preserved 1:1. Registration
+/// name stays `Health` via `@objc`.
+@objc(Health)
+public final class Health: NSObject, HealthSpec {
+  @objc public func isAvailableAsync() -> Any {
+    NSNumber(value: false)
+  }
+
+  @objc public func permissionsAsync() -> Any {
+    [String: Any]()
+  }
+
+  @objc public func requestPermissionsAsync(_ permissions: String) -> Any {
+    _ = permissions
+    return [String: Any]()
+  }
+
+  @objc public func recordsAsync(_ options: String) -> Any {
+    _ = options
+    return [Any]()
+  }
+
+  @objc public func writeRecordsAsync(_ records: String) -> Any {
+    _ = records
+    return [String: Any]()
+  }
+}
