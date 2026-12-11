@@ -1608,3 +1608,23 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   post-1.0/native-integration tranche rather than stubbed dishonestly.
 - **Gates:** full local suite green incl. `pnpm test:cov` at the new
   thresholds (see ship.toml).
+
+## [D-72] M4 generated per-module React hooks — RECORDED (M4)
+
+- **Implemented:** `strata-codegen` emits `react/<module>.ts` per
+  non-view spec: `use<Method>` hooks delegating to `@strata/react`
+  `useResource`, importing the facade instance by package name so
+  build-time `exports` conditions select the engine (no runtime
+  branching). Wiring per package: third rslib entry
+  (`dist/react/index.js`), `./react` exports subpath
+  (`dist/react/react/<module>.d.ts` declaration mirror),
+  tsconfig `include: react` + self-name `paths` mapping for
+  declaration emit, `@strata/react` peer+dev deps, biome generated
+  overrides. Unit-tested in the generator; golden-gated (75 modules).
+  Also fixed latent autolink drift in 5 modules caught by
+  `check:codegen` during regeneration (bindings refreshed).
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (75 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test`,
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
