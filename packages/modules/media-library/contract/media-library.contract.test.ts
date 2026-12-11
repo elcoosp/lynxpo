@@ -18,7 +18,7 @@ describe('MediaLibraryModule contract', () => {
   beforeEach(() => {
     native.permissionsAsync = vi.fn().mockReturnValue({});
     native.requestPermission = vi.fn().mockReturnValue(undefined);
-    native.albumsAsync = vi.fn().mockReturnValue(undefined);
+    native.albumsAsync = vi.fn().mockReturnValue([]);
     native.assetsAsync = vi.fn().mockReturnValue({});
   });
 

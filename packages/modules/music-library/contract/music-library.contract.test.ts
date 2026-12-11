@@ -16,8 +16,8 @@ import { musicLibrary as nitro } from '../facade/nitro';
 
 describe('MusicLibraryModule contract', () => {
   beforeEach(() => {
-    native.getAlbums = vi.fn().mockReturnValue(undefined);
-    native.getSongs = vi.fn().mockReturnValue(undefined);
+    native.getAlbums = vi.fn().mockReturnValue([]);
+    native.getSongs = vi.fn().mockReturnValue([]);
     native.requestPermissions = vi.fn().mockReturnValue({});
     native.getPermissions = vi.fn().mockReturnValue({});
   });

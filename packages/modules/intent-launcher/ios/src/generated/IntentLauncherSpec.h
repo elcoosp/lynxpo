@@ -7,7 +7,7 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol IntentLauncherSpec <LynxModule>
 
 - (NSString *)startActivity:(NSString *)activity data:(NSString *)data;
-- (NSString *)startActivityAsync:(NSString *)options;
+- (id)startActivityAsync:(NSString *)options;
 - (BOOL)canOpenURL:(NSString *)url;
 
 @end

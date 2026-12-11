@@ -16,8 +16,8 @@ import { localization as nitro } from '../facade/nitro';
 
 describe('LocalizationModule contract', () => {
   beforeEach(() => {
-    native.getLocales = vi.fn().mockReturnValue(undefined);
-    native.getCalendars = vi.fn().mockReturnValue(undefined);
+    native.getLocales = vi.fn().mockReturnValue([]);
+    native.getCalendars = vi.fn().mockReturnValue([]);
   });
 
   it('getLocales keeps contract parity', async () => {

@@ -15,7 +15,7 @@ public abstract class IntentLauncherSpec extends LynxContextModule {
   public abstract String startActivity(String activity, String data);
 
   @LynxMethod
-  public abstract String startActivityAsync(String options);
+  public abstract Object startActivityAsync(String options);
 
   @LynxMethod
   public abstract boolean canOpenURL(String url);

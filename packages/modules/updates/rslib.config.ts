@@ -24,5 +24,6 @@ export default defineConfig({
   lib: [
     engine('./facade/lynx.ts', './dist/lynx'),
     engine('./facade/nitro.ts', './dist/nitro'),
+    engine('./react/updates.ts', './dist/react'),
   ],
 });

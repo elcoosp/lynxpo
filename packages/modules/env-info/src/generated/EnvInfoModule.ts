@@ -5,7 +5,7 @@ const ADDON_NAME = "EnvInfoModule";
 export interface EnvInfoModuleSpec {
   isRunningOnDevice(): boolean;
   installTime(): number;
-  envInfo(): any;
+  envInfo(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

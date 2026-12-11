@@ -12,11 +12,11 @@ public abstract class SplashScreenModuleSpec extends LynxContextModule {
   }
 
   @LynxMethod
-  public abstract String hideAsync();
+  public abstract Object hideAsync();
 
   @LynxMethod
-  public abstract @Nullable String preventAutoHideAsync();
+  public abstract Object preventAutoHideAsync();
 
   @LynxMethod
-  public abstract String statusAsync();
+  public abstract Object statusAsync();
 }

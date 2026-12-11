@@ -4,9 +4,9 @@ const ADDON_NAME = "NetworkModule";
 
 export interface NetworkModuleSpec {
   getIpAddress(): string | null;
-  getNetworkState(): any;
-  getIpAddressAsync(): any;
-  getNetworkStateAsync(): any;
+  getNetworkState(): Record<string, unknown>;
+  getIpAddressAsync(): Promise<Record<string, unknown>>;
+  getNetworkStateAsync(): Promise<Record<string, unknown>>;
   addListener(eventName: string): void;
   removeListeners(count: number): void;
 }

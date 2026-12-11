@@ -17,8 +17,8 @@ import { sqlite as nitro } from '../facade/nitro';
 describe('SqliteModule contract', () => {
   beforeEach(() => {
     native.openDatabase = vi.fn().mockReturnValue(undefined);
-    native.execSync = vi.fn().mockReturnValue(undefined);
-    native.getAllSync = vi.fn().mockReturnValue(undefined);
+    native.execSync = vi.fn().mockReturnValue([]);
+    native.getAllSync = vi.fn().mockReturnValue([]);
   });
 
   it('openDatabase keeps contract parity', async () => {

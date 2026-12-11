@@ -10,7 +10,10 @@
     "resolveJsonModule": true,
     "moduleResolution": "bundler",
     "useDefineForClassFields": true,
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@strata/location": ["./facade/lynx.ts"]
+    }
   },
-  "include": ["src", "facade", "nitro", "contract"]
+  "include": ["src", "facade", "nitro", "contract", "react"]
 }

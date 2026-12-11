@@ -4,7 +4,7 @@ const ADDON_NAME = "IntentLauncher";
 
 export interface IntentLauncherSpec {
   startActivity(activity: string, data: string): string;
-  startActivityAsync(options: string): string;
+  startActivityAsync(options: string): Promise<string>;
   canOpenURL(url: string): boolean;
 }
 

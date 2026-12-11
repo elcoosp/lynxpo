@@ -5,9 +5,9 @@ const ADDON_NAME = "ClipboardModule";
 export interface ClipboardModuleSpec {
   getString(): string | null;
   hasString(): boolean;
-  getStringAsync(): any;
-  setStringAsync(text: string): any;
-  hasStringAsync(): any;
+  getStringAsync(): Promise<string>;
+  setStringAsync(text: string): Promise<void>;
+  hasStringAsync(): Promise<boolean>;
 }
 
 type AddonExports = Record<string, unknown>;

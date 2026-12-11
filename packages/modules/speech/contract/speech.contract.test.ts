@@ -18,7 +18,7 @@ describe('SpeechModule contract', () => {
   beforeEach(() => {
     native.isSpeaking = vi.fn().mockReturnValue(true);
     native.supported = vi.fn().mockReturnValue(true);
-    native.voices = vi.fn().mockReturnValue(undefined);
+    native.voices = vi.fn().mockReturnValue([]);
   });
 
   it('isSpeaking keeps contract parity', async () => {

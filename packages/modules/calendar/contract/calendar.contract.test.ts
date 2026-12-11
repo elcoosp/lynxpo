@@ -16,8 +16,8 @@ import { calendar as nitro } from '../facade/nitro';
 
 describe('CalendarModule contract', () => {
   beforeEach(() => {
-    native.getCalendars = vi.fn().mockReturnValue(undefined);
-    native.getEvents = vi.fn().mockReturnValue(undefined);
+    native.getCalendars = vi.fn().mockReturnValue([]);
+    native.getEvents = vi.fn().mockReturnValue([]);
     native.requestPermissions = vi.fn().mockReturnValue({});
     native.getPermissions = vi.fn().mockReturnValue({});
     native.createEvent = vi.fn().mockReturnValue('value');

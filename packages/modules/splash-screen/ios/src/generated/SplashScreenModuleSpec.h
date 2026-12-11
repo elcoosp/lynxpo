@@ -6,9 +6,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol SplashScreenModuleSpec <LynxModule>
 
-- (NSString *)hideAsync;
-- (nullable NSString *)preventAutoHideAsync;
-- (NSString *)statusAsync;
+- (id)hideAsync;
+- (id)preventAutoHideAsync;
+- (id)statusAsync;
 
 @end
 

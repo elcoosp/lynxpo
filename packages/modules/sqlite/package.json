@@ -10,6 +10,11 @@
       "types": "./dist/lynx/facade/lynx.d.ts",
       "strata:lynx": "./dist/lynx/index.js",
       "strata:nitro": "./dist/nitro/index.js"
+    },
+    "./react": {
+      "types": "./dist/react/react/sqlite.d.ts",
+      "strata:lynx": "./dist/react/index.js",
+      "strata:nitro": "./dist/react/index.js"
     }
   },
   "module": "./dist/lynx/index.js",
@@ -26,7 +31,8 @@
     "nitro.json",
     "spec",
     "spec.ir.json",
-    "types"
+    "types",
+    "react"
   ],
   "publishConfig": {
     "access": "public"
@@ -43,11 +49,13 @@
     "@lynx-js/react": "^0.129.4",
     "@lynx-js/types": "^4.4.2",
     "@rslib/core": "^1.0.7",
-    "react-native-nitro-modules": "0.37.2"
+    "react-native-nitro-modules": "0.37.2",
+    "@strata/react": "workspace:*"
   },
   "peerDependencies": {
     "@lynx-js/react": ">=0.129.1 <1",
-    "react-native-nitro-modules": "0.37.2"
+    "react-native-nitro-modules": "0.37.2",
+    "@strata/react": "0.1.0"
   },
   "license": "Apache-2.0",
   "sideEffects": false,

@@ -3,9 +3,9 @@
 const ADDON_NAME = "SplashScreenModule";
 
 export interface SplashScreenModuleSpec {
-  hideAsync(): string;
-  preventAutoHideAsync(): string | null;
-  statusAsync(): string;
+  hideAsync(): Promise<string>;
+  preventAutoHideAsync(): Promise<any>;
+  statusAsync(): Promise<string>;
 }
 
 type AddonExports = Record<string, unknown>;
