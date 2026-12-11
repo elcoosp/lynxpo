@@ -1,0 +1,6 @@
+Pods/
+build/
+xcuserdata/
+*.xcuserdatad/
+*.moved-aside
+*.hmap

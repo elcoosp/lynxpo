@@ -53,9 +53,10 @@ The activity loads `bundles/hostshowcase.lynx.bundle` from the dev
 server by default (`http://10.0.2.2:8787/...`); start it with
 `pnpm go:dev`. Verified on the API 36 emulator: the showcase
 renders and JS executes against the registered twins. Custom
-`lynxpo-*` element behaviors (Class-C views) are not yet registered
-in the Go host, so those cards render their frames without inner
-content; the iOS playground host remains the views reference.
+`lynxpo-*` element behaviors (Class-C views) are registered from
+the generated `StrataViewBehaviors` (Behavior + LynxUI wrappers
+around the template Views), so gradient/blur/dom/symbols/cards
+render their content.
 
 ## Engine flows (target architecture)
 

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict/>
+	<!-- Privacy usage descriptions: this host app exercises all 61 native
+	     modules (camera, contacts, calendar, location, photos, microphone,
+	     etc.), so the standard usage keys must be declared or the OS aborts
+	     the process when a module touches a privacy-sensitive API. -->
+	<key>NSCameraUsageDescription</key>
+	<string>StrataGo uses the camera to exercise camera native modules.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>StrataGo accesses the photo library to exercise photo native modules.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>StrataGo saves to the photo library to exercise photo native modules.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>StrataGo uses the microphone to exercise audio native modules.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>StrataGo accesses contacts to exercise contacts native modules.</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>StrataGo accesses calendars to exercise calendar native modules.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>StrataGo accesses reminders to exercise reminder native modules.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>StrataGo uses location to exercise location native modules.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>StrataGo uses location to exercise location native modules.</string>
+	<key>NSMotionUsageDescription</key>
+	<string>StrataGo accesses motion to exercise sensor native modules.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>StrataGo uses Face ID to exercise biometric native modules.</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>StrataGo uses Bluetooth to exercise bluetooth native modules.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>StrataGo uses Bluetooth to exercise bluetooth native modules.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>StrataGo uses speech recognition to exercise speech native modules.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>StrataGo accesses health to exercise health native modules.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>StrataGo updates health to exercise health native modules.</string>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>StrataGo accesses media to exercise media native modules.</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>StrataGo tracks usage to exercise tracking native modules.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>StrataGo uses the local network to exercise network native modules.</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_lynxpo._tcp</string>
+	</array>
+</dict>
+</plist>

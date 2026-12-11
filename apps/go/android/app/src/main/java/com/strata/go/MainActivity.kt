@@ -21,6 +21,7 @@ class MainActivity : Activity() {
         Log.d("StrataGo", "onCreate url=$url")
         val builder = LynxViewBuilder(this)
         StrataModuleRegistry.registerAll(builder)
+        StrataViewBehaviors.registerAll(builder)
         Log.d("StrataGo", "registered")
         val lynxView = LynxView(this, builder)
         Log.d("StrataGo", "view created")

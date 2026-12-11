@@ -14,6 +14,37 @@ android {
         versionCode = 1
         versionName = "0.1.0"
     }
+
+    sourceSets {
+        getByName("main") {
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-blur/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-blur/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-camera/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-camera/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-checkbox/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-checkbox/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-dom/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-dom/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-gl/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-gl/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-glass-effect/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-glass-effect/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-image/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-image/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-linear-gradient/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-linear-gradient/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-mesh-gradient/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-mesh-gradient/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-symbols/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-symbols/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-ui-button/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-ui-button/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-video/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-video/view")
+            kotlin.srcDirs("$rootDir/../../../packages/playground/views/view-widget-card/view")
+            java.srcDirs("$rootDir/../../../packages/playground/views/view-widget-card/view")
+        }
+    }
 }
 
 dependencies {

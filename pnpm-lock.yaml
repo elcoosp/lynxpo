@@ -208,6 +208,234 @@ importers:
 
   apps/bench: {}
 
+  apps/go:
+    dependencies:
+      '@strata/age-range':
+        specifier: workspace:*
+        version: link:../../packages/modules/age-range
+      '@strata/app-integrity':
+        specifier: workspace:*
+        version: link:../../packages/modules/app-integrity
+      '@strata/appearance':
+        specifier: workspace:*
+        version: link:../../packages/modules/appearance
+      '@strata/apple-authentication':
+        specifier: workspace:*
+        version: link:../../packages/modules/apple-authentication
+      '@strata/application':
+        specifier: workspace:*
+        version: link:../../packages/modules/application
+      '@strata/asset':
+        specifier: workspace:*
+        version: link:../../packages/modules/asset
+      '@strata/audio':
+        specifier: workspace:*
+        version: link:../../packages/modules/audio
+      '@strata/audio-recorder':
+        specifier: workspace:*
+        version: link:../../packages/modules/audio-recorder
+      '@strata/auth-session':
+        specifier: workspace:*
+        version: link:../../packages/modules/auth-session
+      '@strata/background-fetch':
+        specifier: workspace:*
+        version: link:../../packages/modules/background-fetch
+      '@strata/background-task':
+        specifier: workspace:*
+        version: link:../../packages/modules/background-task
+      '@strata/barometer':
+        specifier: workspace:*
+        version: link:../../packages/modules/barometer
+      '@strata/battery':
+        specifier: workspace:*
+        version: link:../../packages/modules/battery
+      '@strata/blob':
+        specifier: workspace:*
+        version: link:../../packages/modules/blob
+      '@strata/brightness':
+        specifier: workspace:*
+        version: link:../../packages/modules/brightness
+      '@strata/calendar':
+        specifier: workspace:*
+        version: link:../../packages/modules/calendar
+      '@strata/camera':
+        specifier: workspace:*
+        version: link:../../packages/modules/camera
+      '@strata/cellular':
+        specifier: workspace:*
+        version: link:../../packages/modules/cellular
+      '@strata/clipboard':
+        specifier: workspace:*
+        version: link:../../packages/modules/clipboard
+      '@strata/constants':
+        specifier: workspace:*
+        version: link:../../packages/modules/constants
+      '@strata/contacts':
+        specifier: workspace:*
+        version: link:../../packages/modules/contacts
+      '@strata/crypto':
+        specifier: workspace:*
+        version: link:../../packages/modules/crypto
+      '@strata/device':
+        specifier: workspace:*
+        version: link:../../packages/modules/device
+      '@strata/device-motion':
+        specifier: workspace:*
+        version: link:../../packages/modules/device-motion
+      '@strata/document-picker':
+        specifier: workspace:*
+        version: link:../../packages/modules/document-picker
+      '@strata/env-info':
+        specifier: workspace:*
+        version: link:../../packages/modules/env-info
+      '@strata/file-system':
+        specifier: workspace:*
+        version: link:../../packages/modules/file-system
+      '@strata/font':
+        specifier: workspace:*
+        version: link:../../packages/modules/font
+      '@strata/haptics':
+        specifier: workspace:*
+        version: link:../../packages/modules/haptics
+      '@strata/health':
+        specifier: workspace:*
+        version: link:../../packages/modules/health
+      '@strata/hinge':
+        specifier: workspace:*
+        version: link:../../packages/modules/hinge
+      '@strata/image':
+        specifier: workspace:*
+        version: link:../../packages/modules/image
+      '@strata/image-manipulator':
+        specifier: workspace:*
+        version: link:../../packages/modules/image-manipulator
+      '@strata/image-picker':
+        specifier: workspace:*
+        version: link:../../packages/modules/image-picker
+      '@strata/intent-launcher':
+        specifier: workspace:*
+        version: link:../../packages/modules/intent-launcher
+      '@strata/keep-awake':
+        specifier: workspace:*
+        version: link:../../packages/modules/keep-awake
+      '@strata/light-sensor':
+        specifier: workspace:*
+        version: link:../../packages/modules/light-sensor
+      '@strata/link-preview':
+        specifier: workspace:*
+        version: link:../../packages/modules/link-preview
+      '@strata/linking':
+        specifier: workspace:*
+        version: link:../../packages/modules/linking
+      '@strata/live-photo':
+        specifier: workspace:*
+        version: link:../../packages/modules/live-photo
+      '@strata/local-authentication':
+        specifier: workspace:*
+        version: link:../../packages/modules/local-authentication
+      '@strata/local-notifications':
+        specifier: workspace:*
+        version: link:../../packages/modules/local-notifications
+      '@strata/localization':
+        specifier: workspace:*
+        version: link:../../packages/modules/localization
+      '@strata/location':
+        specifier: workspace:*
+        version: link:../../packages/modules/location
+      '@strata/magnetometer':
+        specifier: workspace:*
+        version: link:../../packages/modules/magnetometer
+      '@strata/mail-composer':
+        specifier: workspace:*
+        version: link:../../packages/modules/mail-composer
+      '@strata/media-library':
+        specifier: workspace:*
+        version: link:../../packages/modules/media-library
+      '@strata/music-library':
+        specifier: workspace:*
+        version: link:../../packages/modules/music-library
+      '@strata/navigation-bar':
+        specifier: workspace:*
+        version: link:../../packages/modules/navigation-bar
+      '@strata/network':
+        specifier: workspace:*
+        version: link:../../packages/modules/network
+      '@strata/network-addons':
+        specifier: workspace:*
+        version: link:../../packages/modules/network-addons
+      '@strata/notifications':
+        specifier: workspace:*
+        version: link:../../packages/modules/notifications
+      '@strata/pedometer':
+        specifier: workspace:*
+        version: link:../../packages/modules/pedometer
+      '@strata/print':
+        specifier: workspace:*
+        version: link:../../packages/modules/print
+      '@strata/quick-actions':
+        specifier: workspace:*
+        version: link:../../packages/modules/quick-actions
+      '@strata/receive-sharing':
+        specifier: workspace:*
+        version: link:../../packages/modules/receive-sharing
+      '@strata/screen-capture':
+        specifier: workspace:*
+        version: link:../../packages/modules/screen-capture
+      '@strata/screen-orientation':
+        specifier: workspace:*
+        version: link:../../packages/modules/screen-orientation
+      '@strata/secure-store':
+        specifier: workspace:*
+        version: link:../../packages/modules/secure-store
+      '@strata/sensors':
+        specifier: workspace:*
+        version: link:../../packages/modules/sensors
+      '@strata/sharing':
+        specifier: workspace:*
+        version: link:../../packages/modules/sharing
+      '@strata/sms':
+        specifier: workspace:*
+        version: link:../../packages/modules/sms
+      '@strata/speech':
+        specifier: workspace:*
+        version: link:../../packages/modules/speech
+      '@strata/splash-screen':
+        specifier: workspace:*
+        version: link:../../packages/modules/splash-screen
+      '@strata/sqlite':
+        specifier: workspace:*
+        version: link:../../packages/modules/sqlite
+      '@strata/standard-web-crypto':
+        specifier: workspace:*
+        version: link:../../packages/modules/standard-web-crypto
+      '@strata/status-bar':
+        specifier: workspace:*
+        version: link:../../packages/modules/status-bar
+      '@strata/store-review':
+        specifier: workspace:*
+        version: link:../../packages/modules/store-review
+      '@strata/system-ui':
+        specifier: workspace:*
+        version: link:../../packages/modules/system-ui
+      '@strata/task-manager':
+        specifier: workspace:*
+        version: link:../../packages/modules/task-manager
+      '@strata/tracking-transparency':
+        specifier: workspace:*
+        version: link:../../packages/modules/tracking-transparency
+      '@strata/updates':
+        specifier: workspace:*
+        version: link:../../packages/modules/updates
+      '@strata/video':
+        specifier: workspace:*
+        version: link:../../packages/modules/video
+      '@strata/video-thumbnails':
+        specifier: workspace:*
+        version: link:../../packages/modules/video-thumbnails
+      '@strata/web-browser':
+        specifier: workspace:*
+        version: link:../../packages/modules/web-browser
+
   apps/nitro-host:
     dependencies:
       '@lynxpo/strata-nitro-haptics':
