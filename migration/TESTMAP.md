@@ -747,3 +747,12 @@ No test was removed.
 | Shim verification                      | Swift: `swiftc -typecheck` vs protocol mirrors (5/5). Android aggregate build untouched/green                                    | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 8 (splash-screen, speech, audio, store-review, live-photo, health)
+
+| Legacy coverage                       | Strata replacement                                                                                                                                                                                                         | Disposition |
+| ------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the six modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming. Store-review uses the scene-based `requestReview(in:)` (legacy call deprecated upstream) | Replaced    |
+| Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                          | Verified    |
+
+No test was removed.

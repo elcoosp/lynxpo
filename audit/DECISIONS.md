@@ -1889,3 +1889,20 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   download retry is still in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-89] Native-integration batch 8: splash-screen/speech/audio/store-review/live-photo/health Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  splash-screen (already-hidden resolutions), speech (live
+  AVSpeechSynthesisVoice list, never speaking), audio (stub
+  status/no-op controls), store-review (scene-based
+  `requestReview(in:)` replacing the deprecated pre-scene call;
+  nil-equivalent `NSNull` return as legacy), live-photo
+  (availability, extension sniff, picker-required record), and
+  health (unavailable stubs), matching generated specs 1:1 with
+  `@objc` registration names preserved. Verified via
+  `swiftc -typecheck -warnings-as-errors` against protocol mirrors; Android
+  twins already conformed and are unchanged. The iOS 26.4
+  platform download retry is still in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
