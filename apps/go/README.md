@@ -8,13 +8,16 @@ and built in CI.
 
 ## Layout
 
-| Path                          | Source                                                                                                                |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `go.manifest.json`            | Generated: engine pins (Lynx 4.2.0 / Nitro 0.37.2 from `audit/PINS.json`), all 66 modules + 13 views from spec IRs    |
-| `ios/Info.plist`              | Generated: merged usage descriptions from frozen `docs/permissions/` data (idempotent merge, existing keys preserved) |
-| `ios/Package.swift`           | Generated SPM skeleton (D-5: SPM-first; see decision record)                                                          |
-| `android/AndroidManifest.xml` | Generated: merged `<uses-permission>` entries from spec `@permission` annotations validated against frozen data       |
-| `android/settings.gradle.kts` | Generated: one `include(":modules:<name>")` per module                                                                |
+| Path                                      | Source                                                                                                                |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `go.manifest.json`                        | Generated: engine pins (Lynx 4.2.0 / Nitro 0.37.2 from `audit/PINS.json`), all 66 modules + 13 views from spec IRs    |
+| `ios/Info.plist`                          | Generated: merged usage descriptions from frozen `docs/permissions/` data (idempotent merge, existing keys preserved) |
+| `ios/Package.swift`                       | Generated SPM skeleton (D-5: SPM-first; see decision record)                                                          |
+| `android/AndroidManifest.xml`             | Generated: merged `<uses-permission>` entries from spec `@permission` annotations validated against frozen data       |
+| `android/settings.gradle.kts`             | Generated: one `include(":modules:<name>")` per module                                                                |
+| `android/modules/<name>/build.gradle.kts` | Generated: library module per spec, sourceSets point at the package's `android/src/main/java` tree                    |
+| `android/app/.../StrataModuleRegistry.kt` | Generated: registers every `@LynxNativeModule` twin class with the `LynxViewBuilder` (scanned from module sources)    |
+| `android/app/.../StrataGoApplication.kt`  | Generated: `LynxEnv` init (native loader, HTTP template provider, `BuiltInBehavior`)                                  |
 
 Handwritten host sources (app entry points, engine switcher, QR/bundle
 loading) land alongside these generated files; generation never
@@ -35,6 +38,24 @@ cargo run -p strata-cli -- go --check
 pnpm check:go
 pnpm doctor
 ```
+
+## Building the Android host
+
+```sh
+cd apps/go/android && ./gradlew :app:assembleDebug
+# Install + launch (emulator sees the dev server as 10.0.2.2):
+adb install -r app/build/outputs/apk/debug/app-debug.apk
+adb shell am start -n com.strata.go/.MainActivity
+# Override the bundle URL with an intent extra: lynx_url
+```
+
+The activity loads `bundles/hostshowcase.lynx.bundle` from the dev
+server by default (`http://10.0.2.2:8787/...`); start it with
+`pnpm go:dev`. Verified on the API 36 emulator: the showcase
+renders and JS executes against the registered twins. Custom
+`lynxpo-*` element behaviors (Class-C views) are not yet registered
+in the Go host, so those cards render their frames without inner
+content; the iOS playground host remains the views reference.
 
 ## Engine flows (target architecture)
 

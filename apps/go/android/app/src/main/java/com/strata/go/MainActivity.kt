@@ -3,19 +3,34 @@ package com.strata.go
 
 import android.app.Activity
 import android.os.Bundle
-import android.widget.TextView
+import android.util.Log
+import com.lynx.tasm.LynxLoadMeta
+import com.lynx.tasm.LynxView
+import com.lynx.tasm.LynxViewBuilder
 
 /**
- * Strata Go dual-engine shell entry (M7 seed). Engine selection,
- * bundle loading (Lynx URL flow / Nitro host), and module
- * registration land with native integration; this generated stub
- * keeps the app module compilable.
+ * Strata Go dual-engine host entry. Registers every generated
+ * module twin with the LynxViewBuilder, then loads the Lynx
+ * bundle from the dev server (lynx_url intent extra overrides
+ * the default emulator loopback URL).
  */
 class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val label = TextView(this)
-        label.text = "Strata Go (shell skeleton — see apps/go/README.md)"
-        setContentView(label)
+        val url = intent?.getStringExtra("lynx_url") ?: DEFAULT_URL
+        Log.d("StrataGo", "onCreate url=$url")
+        val builder = LynxViewBuilder(this)
+        StrataModuleRegistry.registerAll(builder)
+        Log.d("StrataGo", "registered")
+        val lynxView = LynxView(this, builder)
+        Log.d("StrataGo", "view created")
+        val meta = LynxLoadMeta.Builder().apply { setUrl(url) }.build()
+        lynxView.loadTemplate(meta)
+        Log.d("StrataGo", "loadTemplate called")
+        setContentView(lynxView)
+    }
+
+    companion object {
+        const val DEFAULT_URL = "http://10.0.2.2:8787/bundles/hostshowcase.lynx.bundle?fullscreen=true&enable_napi_addon=true"
     }
 }
