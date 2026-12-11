@@ -39,7 +39,11 @@
     "check:routes": "cargo run -q -p strata-cli -- routes --check",
     "doctor": "cargo run -q -p strata-cli -- doctor",
     "go:init": "cargo run -q -p strata-cli -- go",
-    "check:go": "cargo run -q -p strata-cli -- go --check"
+    "check:go": "cargo run -q -p strata-cli -- go --check",
+    "config:gen": "node scripts/gen-config.mjs",
+    "check:config": "node scripts/gen-config.mjs --check",
+    "android-libs:build": "node scripts/android-libs.mjs build",
+    "check:android-libs": "node scripts/android-libs.mjs check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
@@ -51,6 +55,7 @@
     "@vitest/coverage-v8": "^5.1.1",
     "turbo": "^2.11.13",
     "typescript": "^6.0.3",
+    "valibot": "^1.6.0",
     "vitest": "^5.1.1"
   }
 }

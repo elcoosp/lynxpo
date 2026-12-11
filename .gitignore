@@ -24,3 +24,6 @@ dump.txt
 # Test coverage output
 coverage
 .turbo/
+
+# cargo-ndk build outputs (scripts/android-libs.mjs)
+bench/android-libs/
