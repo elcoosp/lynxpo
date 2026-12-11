@@ -1,0 +1,128 @@
+{
+  "module": "crypto",
+  "package_name": "@lynxpo/mods-crypto",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "CryptoModuleSpec",
+  "spec": "/**\n * @module crypto\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.crypto\n *\n * Portable crypto core. The Rust core (RustCrypto digests, OS randomness)\n * owns digest and random-bytes semantics; native shims only forward calls.\n * `null` results mirror the legacy contract: unsupported algorithm,\n * out-of-range byte count, or randomness failure.\n */\nexport interface CryptoModuleSpec {\n  /** @thread js @sync */\n  getRandomBytes(byteCount: number): string | null;\n\n  /** @thread js @sync */\n  randomUUID(): string | null;\n\n  /** @thread js @async */\n  getRandomBytesAsync(byteCount: number): Promise<string | null>;\n\n  /** @thread js @sync */\n  digestString(\n    algorithm: string,\n    data: string,\n    encoding: string,\n  ): string | null;\n\n  /** @thread js @async */\n  digestStringAsync(\n    algorithm: string,\n    data: string,\n    encoding: string,\n  ): Promise<string | null>;\n}\n",
+  "source": {
+    "types": "./packages/modules/crypto/types/index.d.ts",
+    "manifest": "./packages/modules/crypto/lynx.lib.json",
+    "facade": "./packages/modules/crypto/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getRandomBytes",
+      "spec_name": "getRandomBytes",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "byteCount: number",
+          "spec": "byteCount: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [57, 106]
+    },
+    {
+      "legacy_name": "randomUUID",
+      "spec_name": "randomUUID",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [109, 137]
+    },
+    {
+      "legacy_name": "getRandomBytesAsync",
+      "spec_name": "getRandomBytesAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string | null>",
+      "params": [
+        {
+          "legacy": "byteCount: number",
+          "spec": "byteCount: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: both twins return the sync result directly (null on failure); mapped to Promise<string | null>",
+      "span": [140, 184]
+    },
+    {
+      "legacy_name": "digestString",
+      "spec_name": "digestString",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "algorithm: string",
+          "spec": "algorithm: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "data: string",
+          "spec": "data: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "encoding: string",
+          "spec": "encoding: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [187, 283]
+    },
+    {
+      "legacy_name": "digestStringAsync",
+      "spec_name": "digestStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string | null>",
+      "params": [
+        {
+          "legacy": "algorithm: string",
+          "spec": "algorithm: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "data: string",
+          "spec": "data: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "encoding: string",
+          "spec": "encoding: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: both twins return the sync result directly (null on failure); mapped to Promise<string | null>",
+      "span": [286, 360]
+    }
+  ],
+  "diagnostics": []
+}

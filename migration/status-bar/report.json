@@ -1,0 +1,92 @@
+{
+  "module": "status-bar",
+  "package_name": "@strata/status-bar",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "StatusBarSpec",
+  "spec": "/**\n * @module status-bar\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/status-bar/report.json.\n */\nexport interface StatusBarSpec {\n  /** @thread js @sync */\n  setStyle(style: string): void;\n  /** @thread js @sync */\n  setHidden(hidden: boolean): void;\n  /** @thread js @sync */\n  setNetworkActivityIndicatorVisible(visible: boolean): void;\n  /** @thread main @sync */\n  setBackgroundColor(color: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/status-bar/types/index.d.ts",
+    "manifest": "./packages/modules/status-bar/lynx.lib.json",
+    "facade": "./packages/modules/status-bar/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "setStyle",
+      "spec_name": "setStyle",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "style: string",
+          "spec": "style: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [54, 84]
+    },
+    {
+      "legacy_name": "setHidden",
+      "spec_name": "setHidden",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "hidden: boolean",
+          "spec": "hidden: boolean",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [87, 120]
+    },
+    {
+      "legacy_name": "setNetworkActivityIndicatorVisible",
+      "spec_name": "setNetworkActivityIndicatorVisible",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "visible: boolean",
+          "spec": "visible: boolean",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [123, 182]
+    },
+    {
+      "legacy_name": "setBackgroundColor",
+      "spec_name": "setBackgroundColor",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "color: string",
+          "spec": "color: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [185, 225]
+    }
+  ],
+  "diagnostics": []
+}

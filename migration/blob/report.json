@@ -1,0 +1,173 @@
+{
+  "module": "blob",
+  "package_name": "@lynxpo/mods-blob",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "BlobModuleSpec",
+  "spec": "/**\n * @module blob\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.blob\n *\n * Portable in-memory blob store. The Rust core owns the process-scoped\n * blobId \u2192 (bytes, type) registry; payloads cross the bridge base64-\n * encoded, exactly like the legacy twins. The hand-written JS `Blob`\n * class from the legacy facade is replaced by the generated instance.\n */\nexport interface BlobModuleSpec {\n  /** @thread js @sync */\n  create(payload: string, type: string): string | null;\n\n  /** @thread js @sync */\n  size(blobId: string): number;\n\n  /** @thread js @sync */\n  type(blobId: string): string;\n\n  /** @thread js @sync */\n  slice(\n    blobId: string,\n    start: number,\n    end: number,\n    contentType: string,\n  ): string | null;\n\n  /** @thread js @sync */\n  bytes(blobId: string): string | null;\n\n  /** @thread js @sync */\n  text(blobId: string): string | null;\n\n  /** @thread js @sync */\n  arrayBuffer(blobId: string): string | null;\n}\n",
+  "source": {
+    "types": "./packages/modules/blob/types/index.d.ts",
+    "manifest": "./packages/modules/blob/lynx.lib.json",
+    "facade": "./packages/modules/blob/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "create",
+      "spec_name": "create",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "payload: string",
+          "spec": "payload: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "type: string",
+          "spec": "type: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [55, 108]
+    },
+    {
+      "legacy_name": "size",
+      "spec_name": "size",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [111, 140]
+    },
+    {
+      "legacy_name": "type",
+      "spec_name": "type",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [143, 172]
+    },
+    {
+      "legacy_name": "slice",
+      "spec_name": "slice",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "start: number",
+          "spec": "start: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "end: number",
+          "spec": "end: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "contentType: string",
+          "spec": "contentType: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [175, 282]
+    },
+    {
+      "legacy_name": "bytes",
+      "spec_name": "bytes",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [285, 322]
+    },
+    {
+      "legacy_name": "text",
+      "spec_name": "text",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [325, 361]
+    },
+    {
+      "legacy_name": "arrayBuffer",
+      "spec_name": "arrayBuffer",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [
+        {
+          "legacy": "blobId: string",
+          "spec": "blobId: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [364, 407]
+    }
+  ],
+  "diagnostics": []
+}

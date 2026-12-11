@@ -1,0 +1,66 @@
+{
+  "module": "image-manipulator",
+  "package_name": "@lynxpo/mods-image-manipulator",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "ImageManipulatorSpec",
+  "spec": "/**\n * @module image-manipulator\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.imagemanipulator\n * @native ImageManipulator\n *\n * Portable image-manipulation planning core. The Rust core owns URI\n * availability rules and parsing/validation of the actions + save-options\n * JSON; native shims execute the validated plan with platform imaging\n * APIs. `manipulateAsync` is part of the intended surface (Android twin +\n * legacy hand-written facade) even though legacy `types/` omitted it and\n * the iOS twin never implemented it.\n */\nexport interface ImageManipulatorSpec {\n  /** @thread js @async */\n  manipulateAsync(\n    uri: string,\n    actions: string,\n    saveOptions: string,\n  ): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(uri: string): Promise<boolean>;\n}\n",
+  "source": {
+    "types": "./packages/modules/image-manipulator/types/index.d.ts",
+    "manifest": "./packages/modules/image-manipulator/lynx.lib.json",
+    "facade": "./packages/modules/image-manipulator/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "manipulateAsync",
+      "spec_name": "manipulateAsync",
+      "legacy_return": "(undeclared in types/)",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "uri: string (Android twin + legacy facade)",
+          "spec": "uri: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        },
+        {
+          "legacy": "actions: string (Android twin + legacy facade)",
+          "spec": "actions: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        },
+        {
+          "legacy": "saveOptions: string (Android twin + legacy facade)",
+          "spec": "saveOptions: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "present in Android twin and legacy src/index.ts facade, exercised by playground; omitted from legacy types/ and iOS twin",
+      "span": [0, 0]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "Promise<boolean>",
+      "params": [
+        {
+          "legacy": "uri: string",
+          "spec": "uri: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; both twins return boolean synchronously",
+      "span": [61, 100]
+    }
+  ],
+  "diagnostics": []
+}

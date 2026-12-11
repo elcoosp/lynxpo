@@ -1,0 +1,169 @@
+{
+  "module": "brightness",
+  "package_name": "@lynxpo/mods-brightness",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "BrightnessModuleSpec",
+  "spec": "/**\n * @module brightness\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.brightness\n *\n * OS-API shim module (UIScreen / Settings.System). Async getter\n * returns follow the legacy facade typings (`Promise<string>` for the\n * brightness reads \u2014 the codemod's Record fallback is corrected here).\n */\nexport interface BrightnessModuleSpec {\n  /** @thread js @sync */\n  getBrightness(): number;\n\n  /** @thread js @sync */\n  getSystemBrightness(): number;\n\n  /** @thread js @sync */\n  isUsingSystemBrightness(): boolean;\n\n  /** @thread js @sync */\n  getSystemBrightnessMode(): number;\n\n  /** @thread js @async */\n  getBrightnessAsync(): Promise<string>;\n\n  /** @thread js @async */\n  setBrightnessAsync(value: number): Promise<void>;\n\n  /** @thread js @async */\n  getSystemBrightnessAsync(): Promise<string>;\n\n  /** @thread js @async */\n  isUsingSystemBrightnessAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  getSystemBrightnessModeAsync(): Promise<number>;\n\n  /** @thread js @sync */\n  addListener(eventName: string): void;\n\n  /** @thread js @sync */\n  removeListeners(count: number): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/brightness/types/index.d.ts",
+    "manifest": "./packages/modules/brightness/lynx.lib.json",
+    "facade": "./packages/modules/brightness/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getBrightness",
+      "spec_name": "getBrightness",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [61, 85]
+    },
+    {
+      "legacy_name": "getSystemBrightness",
+      "spec_name": "getSystemBrightness",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [88, 118]
+    },
+    {
+      "legacy_name": "isUsingSystemBrightness",
+      "spec_name": "isUsingSystemBrightness",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [121, 156]
+    },
+    {
+      "legacy_name": "getSystemBrightnessMode",
+      "spec_name": "getSystemBrightnessMode",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [159, 193]
+    },
+    {
+      "legacy_name": "getBrightnessAsync",
+      "spec_name": "getBrightnessAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [196, 222]
+    },
+    {
+      "legacy_name": "setBrightnessAsync",
+      "spec_name": "setBrightnessAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "value: number",
+          "spec": "value: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<void>",
+      "span": [225, 264]
+    },
+    {
+      "legacy_name": "getSystemBrightnessAsync",
+      "spec_name": "getSystemBrightnessAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [267, 299]
+    },
+    {
+      "legacy_name": "isUsingSystemBrightnessAsync",
+      "spec_name": "isUsingSystemBrightnessAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `boolean` from method name (fallback review required); async naming/audit evidence",
+      "span": [302, 338]
+    },
+    {
+      "legacy_name": "getSystemBrightnessModeAsync",
+      "spec_name": "getSystemBrightnessModeAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<number>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `number` from method name (fallback review required); async naming/audit evidence",
+      "span": [341, 377]
+    },
+    {
+      "legacy_name": "addListener",
+      "spec_name": "addListener",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "eventName: string",
+          "spec": "eventName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [380, 417]
+    },
+    {
+      "legacy_name": "removeListeners",
+      "spec_name": "removeListeners",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "count: number",
+          "spec": "count: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [420, 457]
+    }
+  ],
+  "diagnostics": []
+}

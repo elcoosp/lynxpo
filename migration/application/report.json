@@ -1,0 +1,100 @@
+{
+  "module": "application",
+  "package_name": "@strata/application",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ApplicationModuleSpec",
+  "spec": "/**\n * @module application\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/application/report.json.\n */\nexport interface ApplicationModuleSpec {\n  /** @thread js @sync */\n  applicationName(): string;\n  /** @thread js @sync */\n  applicationId(): string;\n  /** @thread js @sync */\n  nativeApplicationVersion(): string;\n  /** @thread js @sync */\n  nativeBuildVersion(): string;\n  /** @thread js @sync */\n  androidId(): string;\n  /** @thread js @sync */\n  getInstallationTime(): number;\n  /** @thread js @sync */\n  getLastUpdateTime(): number;\n}\n",
+  "source": {
+    "types": "./packages/modules/application/types/index.d.ts",
+    "manifest": "./packages/modules/application/lynx.lib.json",
+    "facade": "./packages/modules/application/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "applicationName",
+      "spec_name": "applicationName",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [62, 88]
+    },
+    {
+      "legacy_name": "applicationId",
+      "spec_name": "applicationId",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [91, 115]
+    },
+    {
+      "legacy_name": "nativeApplicationVersion",
+      "spec_name": "nativeApplicationVersion",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [118, 153]
+    },
+    {
+      "legacy_name": "nativeBuildVersion",
+      "spec_name": "nativeBuildVersion",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [156, 185]
+    },
+    {
+      "legacy_name": "androidId",
+      "spec_name": "androidId",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [188, 208]
+    },
+    {
+      "legacy_name": "getInstallationTime",
+      "spec_name": "getInstallationTime",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [211, 241]
+    },
+    {
+      "legacy_name": "getLastUpdateTime",
+      "spec_name": "getLastUpdateTime",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [244, 272]
+    }
+  ],
+  "diagnostics": []
+}

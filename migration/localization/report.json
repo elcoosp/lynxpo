@@ -1,0 +1,40 @@
+{
+  "module": "localization",
+  "package_name": "@lynxpo/mods-localization",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "LocalizationModuleSpec",
+  "spec": "/**\n * @module localization\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.localization\n *\n * OS-API shim module (Locale / NSLocale). List returns resolve to\n * typed record arrays per the legacy facade typings (codemod Record\n * fallback corrected here).\n */\nexport interface LocalizationModuleSpec {\n  /** @thread js @sync */\n  getLocales(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getCalendars(): Array<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/localization/types/index.d.ts",
+    "manifest": "./packages/modules/localization/lynx.lib.json",
+    "facade": "./packages/modules/localization/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getLocales",
+      "spec_name": "getLocales",
+      "legacy_return": "any",
+      "spec_return": "Array<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Record<string, any | null>[] (lift Record fallback corrected)",
+      "span": [63, 81]
+    },
+    {
+      "legacy_name": "getCalendars",
+      "spec_name": "getCalendars",
+      "legacy_return": "any",
+      "spec_return": "Array<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Record<string, any | null>[] (lift Record fallback corrected)",
+      "span": [84, 104]
+    }
+  ],
+  "diagnostics": []
+}

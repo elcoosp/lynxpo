@@ -1,0 +1,85 @@
+{
+  "module": "font",
+  "package_name": "@lynxpo/mods-font",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "FontModuleSpec",
+  "spec": "/**\n * @module font\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.font\n *\n * OS-API shim module (CTFontManager / Typeface). `loadedFonts`\n * resolves to a string array per the legacy facade typing (codemod\n * Record fallback corrected here); `loadAsync` is a synchronous void\n * command in the legacy facade despite its name, so it stays `@sync`.\n */\nexport interface FontModuleSpec {\n  /** @thread js @sync */\n  isLoaded(fontFamily: string): boolean;\n\n  /** @thread js @sync */\n  loadedFonts(): string[];\n\n  /** @thread js @sync */\n  processFontFamily(fontFamily: string): string;\n\n  /** @thread js @sync */\n  loadAsync(fontFamily: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/font/types/index.d.ts",
+    "manifest": "./packages/modules/font/lynx.lib.json",
+    "facade": "./packages/modules/font/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isLoaded",
+      "spec_name": "isLoaded",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "fontFamily: string",
+          "spec": "fontFamily: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [55, 93]
+    },
+    {
+      "legacy_name": "loadedFonts",
+      "spec_name": "loadedFonts",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed string[] (lift Record fallback corrected)",
+      "span": [96, 115]
+    },
+    {
+      "legacy_name": "processFontFamily",
+      "spec_name": "processFontFamily",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [
+        {
+          "legacy": "fontFamily: string",
+          "spec": "fontFamily: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [118, 164]
+    },
+    {
+      "legacy_name": "loadAsync",
+      "spec_name": "loadAsync",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "fontFamily: string",
+          "spec": "fontFamily: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy facade keeps loadAsync a synchronous void command despite the Async name (lift Promise<void> corrected)",
+      "span": [167, 203]
+    }
+  ],
+  "diagnostics": []
+}

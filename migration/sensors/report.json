@@ -1,0 +1,88 @@
+{
+  "module": "sensors",
+  "package_name": "@lynxpo/mods-sensors",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "SensorsModuleSpec",
+  "spec": "/**\n * @module sensors\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sensors\n *\n * OS-API shim module (CoreMotion / SensorManager). Readings are\n * `{x, y, z}` records (the legacy facade's `SensorReading`); sync\n * getters resolve to `null` when no reading is available (the\n * codemod dropped the nullable union \u2014 corrected here from the legacy\n * facade typings).\n */\nexport interface SensorsModuleSpec {\n  /** @thread js @sync */\n  getAccelerometer(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  getGyroscope(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @async */\n  getAccelerometerAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  getGyroscopeAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n}\n",
+  "source": {
+    "types": "./packages/modules/sensors/types/index.d.ts",
+    "manifest": "./packages/modules/sensors/lynx.lib.json",
+    "facade": "./packages/modules/sensors/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getAccelerometer",
+      "spec_name": "getAccelerometer",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown> | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed SensorReading | null (codemod dropped nullable union; restored)",
+      "span": [58, 82]
+    },
+    {
+      "legacy_name": "getGyroscope",
+      "spec_name": "getGyroscope",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown> | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed SensorReading | null (codemod dropped nullable union; restored)",
+      "span": [85, 105]
+    },
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [108, 131]
+    },
+    {
+      "legacy_name": "getAccelerometerAsync",
+      "spec_name": "getAccelerometerAsync",
+      "legacy_return": "Promise<any>",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed Promise<SensorReading>",
+      "span": [134, 172]
+    },
+    {
+      "legacy_name": "getGyroscopeAsync",
+      "spec_name": "getGyroscopeAsync",
+      "legacy_return": "Promise<any>",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed Promise<SensorReading>",
+      "span": [175, 209]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [212, 249]
+    }
+  ],
+  "diagnostics": []
+}

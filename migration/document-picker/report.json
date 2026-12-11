@@ -1,0 +1,47 @@
+{
+  "module": "document-picker",
+  "package_name": "@lynxpo/mods-document-picker",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "DocumentPickerSpec",
+  "spec": "/**\n * @module document-picker\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.documentpicker\n * @native DocumentPicker\n *\n * OS-API shim module (UIDocumentPickerViewController / ACTION_OPEN_DOCUMENT).\n * Despite its `Async` name, `documentAsync` is synchronous in the\n * legacy facade and both twins (presentation on the main thread), so\n * it stays `@sync` (codemod Promise lift corrected). System pickers\n * need no runtime permission on either platform, so no `@permission`\n * annotation applies.\n */\nexport interface DocumentPickerSpec {\n  /** @thread main @sync */\n  documentAsync(options: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n}\n",
+  "source": {
+    "types": "./packages/modules/document-picker/types/index.d.ts",
+    "manifest": "./packages/modules/document-picker/lynx.lib.json",
+    "facade": "./packages/modules/document-picker/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "documentAsync",
+      "spec_name": "documentAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns Record synchronously despite the Async name (lift Promise<Record> corrected)",
+      "span": [59, 95]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [98, 126]
+    }
+  ],
+  "diagnostics": []
+}

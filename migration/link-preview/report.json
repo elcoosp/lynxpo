@@ -1,0 +1,35 @@
+{
+  "module": "link-preview",
+  "package_name": "@lynxpo/mods-link-preview",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "LinkPreviewModuleSpec",
+  "spec": "/**\n * @module link-preview\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.linkpreview\n *\n * OS-API shim module (link-metadata fetch). The single async method\n * resolves to a metadata record. No playground showcase hook exists\n * for this module.\n */\nexport interface LinkPreviewModuleSpec {\n  /** @thread js @async */\n  generateLinkPreviewAsync(url: string): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/link-preview/types/index.d.ts",
+    "manifest": "./packages/modules/link-preview/lynx.lib.json",
+    "facade": "./packages/modules/link-preview/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "generateLinkPreviewAsync",
+      "spec_name": "generateLinkPreviewAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "url: string",
+          "spec": "url: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: facade passes through the native Promise; twins return metadata maps",
+      "span": [62, 105]
+    }
+  ],
+  "diagnostics": []
+}

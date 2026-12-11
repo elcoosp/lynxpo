@@ -1,0 +1,53 @@
+{
+  "module": "sms",
+  "package_name": "@lynxpo/mods-sms",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "SmsSpec",
+  "spec": "/**\n * @module sms\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sms\n * @native Sms\n *\n * OS-API shim module (MFMessageComposeViewController / ACTION_SENDTO).\n * `sendSMS` carries the Android-only `@permission\n * android:android.permission.SEND_SMS` annotation from the frozen\n * `docs/permissions/` data (iOS cannot send programmatically without\n * user interaction and has no such permission key).\n */\nexport interface SmsSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync @permission android:android.permission.SEND_SMS */\n  sendSMS(addresses: string[], message: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/sms/types/index.d.ts",
+    "manifest": "./packages/modules/sms/lynx.lib.json",
+    "facade": "./packages/modules/sms/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [48, 71]
+    },
+    {
+      "legacy_name": "sendSMS",
+      "spec_name": "sendSMS",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "addresses: string[]",
+          "spec": "addresses: string[]",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "message: string",
+          "spec": "message: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [74, 126]
+    }
+  ],
+  "diagnostics": []
+}

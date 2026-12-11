@@ -1,0 +1,47 @@
+{
+  "module": "sharing",
+  "package_name": "@lynxpo/mods-sharing",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "SharingSpec",
+  "spec": "/**\n * @module sharing\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sharing\n * @native Sharing\n *\n * OS-API shim module (UIActivityViewController / ACTION_SEND intent).\n * `shareAsync` is a synchronous void command in the legacy facade\n * despite its name (codemod Promise lift corrected here); presenting\n * the share sheet runs on the main thread.\n */\nexport interface SharingSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync */\n  shareAsync(url: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/sharing/types/index.d.ts",
+    "manifest": "./packages/modules/sharing/lynx.lib.json",
+    "facade": "./packages/modules/sharing/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [52, 75]
+    },
+    {
+      "legacy_name": "shareAsync",
+      "spec_name": "shareAsync",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "url: string",
+          "spec": "url: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy facade keeps shareAsync a synchronous void command despite the Async name (lift Promise<void> corrected)",
+      "span": [78, 108]
+    }
+  ],
+  "diagnostics": []
+}

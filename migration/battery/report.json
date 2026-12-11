@@ -1,0 +1,64 @@
+{
+  "module": "battery",
+  "package_name": "@strata/battery",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "BatteryModuleSpec",
+  "spec": "/**\n * @module battery\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/battery/report.json.\n */\nexport interface BatteryModuleSpec {\n  /** @thread js @sync */\n  getBatteryLevel(): number;\n  /** @thread js @sync */\n  getBatteryState(): number;\n  /** @thread js @sync */\n  isLowPowerModeEnabled(): boolean;\n  /** @thread js @sync */\n  isBatteryOptimizationEnabled(): boolean;\n}\n",
+  "source": {
+    "types": "./packages/modules/battery/types/index.d.ts",
+    "manifest": "./packages/modules/battery/lynx.lib.json",
+    "facade": "./packages/modules/battery/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getBatteryLevel",
+      "spec_name": "getBatteryLevel",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [58, 84]
+    },
+    {
+      "legacy_name": "getBatteryState",
+      "spec_name": "getBatteryState",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [87, 113]
+    },
+    {
+      "legacy_name": "isLowPowerModeEnabled",
+      "spec_name": "isLowPowerModeEnabled",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [116, 149]
+    },
+    {
+      "legacy_name": "isBatteryOptimizationEnabled",
+      "spec_name": "isBatteryOptimizationEnabled",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [152, 192]
+    }
+  ],
+  "diagnostics": []
+}

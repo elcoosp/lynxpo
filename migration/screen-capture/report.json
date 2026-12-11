@@ -1,0 +1,76 @@
+{
+  "module": "screen-capture",
+  "package_name": "@lynxpo/mods-screen-capture",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ScreenCaptureSpec",
+  "spec": "/**\n * @module screen-capture\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.screencapture\n * @native ScreenCapture\n *\n * OS-API shim module (secure-window flags / capture detection).\n * Despite their `Async` names, all methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync`\n * (codemod Promise lifts corrected here from facade evidence).\n */\nexport interface ScreenCaptureSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  preventScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  allowScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  permissionsAsync(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  requestPermissionsAsync(): Record<string, unknown>;\n}\n",
+  "source": {
+    "types": "./packages/modules/screen-capture/types/index.d.ts",
+    "manifest": "./packages/modules/screen-capture/lynx.lib.json",
+    "facade": "./packages/modules/screen-capture/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [58, 86]
+    },
+    {
+      "legacy_name": "preventScreenCapture",
+      "spec_name": "preventScreenCapture",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [89, 121]
+    },
+    {
+      "legacy_name": "allowScreenCapture",
+      "spec_name": "allowScreenCapture",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [124, 154]
+    },
+    {
+      "legacy_name": "permissionsAsync",
+      "spec_name": "permissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns Record synchronously despite the Async name (lift Promise<Record> corrected)",
+      "span": [157, 181]
+    },
+    {
+      "legacy_name": "requestPermissionsAsync",
+      "spec_name": "requestPermissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns Record synchronously despite the Async name (lift Promise<Record> corrected)",
+      "span": [184, 215]
+    }
+  ],
+  "diagnostics": []
+}

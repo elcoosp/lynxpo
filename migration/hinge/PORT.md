@@ -1,0 +1,28 @@
+# hinge M8 port brief
+
+## Origin
+
+New M8 module (no legacy twin). Surface follows Expo SDK's Hinge
+(docs fetched 2026-12-11): synchronous `getHinge()` / `isAvailable()`
+plus change listeners; hinge is `null` when unavailable or the device
+has no hinge. Android never reports `closed` (angle near 0 is the
+signal); iOS via `UIHingeInteraction`.
+
+## Target
+
+- Spec: `packages/modules/hinge/spec/hinge.spec.ts`
+  (`@native-package com.lynxpo.hinge`), Class A.
+- Core: `crates/strata-m-hinge` (std + shared contacts snapshot):
+  angle sanitization/clamping `[0, 180]`, status parsing, Android
+  `closed`→`unknown` coercion, angle-derived status thresholds
+  (≤1° / ≥179°), `looks_closed` predicate. Native shims land at
+  integration time; generated bindings exist now.
+- Package: `@strata/hinge` dual-engine exports.
+
+## Acceptance
+
+- Rust core tests: reported-vs-derived status, Android coercion,
+  threshold edges, sanitization, status round-trips.
+- Generated dual-engine contract suite (4 methods).
+- Local gates: cargo fmt/clippy/test; pnpm build/typecheck/test/
+  check:codegen/check:types/check:prebuild/check:routes/check:go/doctor/biome.

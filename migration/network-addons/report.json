@@ -1,0 +1,66 @@
+{
+  "module": "network-addons",
+  "package_name": "@lynxpo/mods-network-addons",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "NetworkAddonsSpec",
+  "spec": "/**\n * @module network-addons\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.networkaddons\n * @native NetworkAddons\n *\n * OS-API shim module (TLS/network instrumentation add-ons). Despite\n * their `Async` names, all methods are synchronous in the legacy\n * facade and both native twins, so they stay `@sync` (codemod Promise\n * lifts corrected here from facade evidence).\n */\nexport interface NetworkAddonsSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  certificateInfoAsync(host: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  addInterceptorAsync(name: string): boolean;\n}\n",
+  "source": {
+    "types": "./packages/modules/network-addons/types/index.d.ts",
+    "manifest": "./packages/modules/network-addons/lynx.lib.json",
+    "facade": "./packages/modules/network-addons/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [58, 86]
+    },
+    {
+      "legacy_name": "certificateInfoAsync",
+      "spec_name": "certificateInfoAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [
+        {
+          "legacy": "host: string",
+          "spec": "host: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns Record synchronously despite the Async name (lift Promise<Record> corrected)",
+      "span": [89, 129]
+    },
+    {
+      "legacy_name": "addInterceptorAsync",
+      "spec_name": "addInterceptorAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "name: string",
+          "spec": "name: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [132, 175]
+    }
+  ],
+  "diagnostics": []
+}

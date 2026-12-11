@@ -1,0 +1,137 @@
+{
+  "module": "local-authentication",
+  "package_name": "@lynxpo/mods-local-authentication",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "LocalAuthenticationModuleSpec",
+  "spec": "/**\n * @module local-authentication\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.localauthentication\n *\n * OS-API shim module (LocalAuthentication / BiometricPrompt). The\n * prompt-presenting `authenticateAsync` carries the biometrics\n * `@permission` annotation from the frozen `docs/permissions/` data;\n * the legacy callback form resolves to a Promise (the legacy facade\n * already wrapped it that way). Async getter returns follow the legacy\n * facade typings (`Promise<string>` for level/types \u2014 the codemod's\n * number/Record fallbacks are corrected here).\n */\nexport interface LocalAuthenticationModuleSpec {\n  /** @thread js @sync */\n  hasHardware(): boolean;\n\n  /** @thread js @sync */\n  isEnrolled(): boolean;\n\n  /** @thread js @sync */\n  getEnrolledLevel(): string | null;\n\n  /** @thread js @sync */\n  supportedAuthenticationTypes(): string | null;\n\n  /** @thread js @async */\n  hasHardwareAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  isEnrolledAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  getEnrolledLevelAsync(): Promise<string>;\n\n  /** @thread js @async */\n  supportedAuthenticationTypesAsync(): Promise<string>;\n\n  /** @thread main @async @permission android:android.permission.USE_BIOMETRIC ios:NSFaceIDUsageDescription */\n  authenticateAsync(prompt: string): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/local-authentication/types/index.d.ts",
+    "manifest": "./packages/modules/local-authentication/lynx.lib.json",
+    "facade": "./packages/modules/local-authentication/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "hasHardware",
+      "spec_name": "hasHardware",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [70, 93]
+    },
+    {
+      "legacy_name": "isEnrolled",
+      "spec_name": "isEnrolled",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [96, 118]
+    },
+    {
+      "legacy_name": "getEnrolledLevel",
+      "spec_name": "getEnrolledLevel",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [121, 155]
+    },
+    {
+      "legacy_name": "supportedAuthenticationTypes",
+      "spec_name": "supportedAuthenticationTypes",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [158, 204]
+    },
+    {
+      "legacy_name": "hasHardwareAsync",
+      "spec_name": "hasHardwareAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: async naming/audit evidence; twins return boolean synchronously",
+      "span": [207, 231]
+    },
+    {
+      "legacy_name": "isEnrolledAsync",
+      "spec_name": "isEnrolledAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: async naming/audit evidence; twins return boolean synchronously",
+      "span": [234, 257]
+    },
+    {
+      "legacy_name": "getEnrolledLevelAsync",
+      "spec_name": "getEnrolledLevelAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: legacy facade typed Promise<string> (lift number fallback corrected)",
+      "span": [260, 289]
+    },
+    {
+      "legacy_name": "supportedAuthenticationTypesAsync",
+      "spec_name": "supportedAuthenticationTypesAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [292, 333]
+    },
+    {
+      "legacy_name": "authenticateAsync",
+      "spec_name": "authenticateAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "prompt: string",
+          "spec": "prompt: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: legacy callback form wrapped as Promise by the legacy facade; native reply maps",
+      "span": [336, 432]
+    }
+  ],
+  "diagnostics": []
+}

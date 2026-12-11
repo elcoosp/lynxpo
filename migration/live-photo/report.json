@@ -1,0 +1,72 @@
+{
+  "module": "live-photo",
+  "package_name": "@lynxpo/mods-live-photo",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "LivePhotoSpec",
+  "spec": "/**\n * @module live-photo\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.livephoto\n * @native LivePhoto\n *\n * OS-API shim module (PHLivePhoto / motion-photo surface). All three\n * methods are async booleans per the legacy types and facade typings.\n */\nexport interface LivePhotoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  isLivePhotoAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  saveLivePhotoAsync(video: string, photo: string): Promise<boolean>;\n}\n",
+  "source": {
+    "types": "./packages/modules/live-photo/types/index.d.ts",
+    "manifest": "./packages/modules/live-photo/lynx.lib.json",
+    "facade": "./packages/modules/live-photo/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; legacy types declare Promise<boolean>",
+      "span": [54, 91]
+    },
+    {
+      "legacy_name": "isLivePhotoAsync",
+      "spec_name": "isLivePhotoAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; legacy types declare Promise<boolean>",
+      "span": [94, 143]
+    },
+    {
+      "legacy_name": "saveLivePhotoAsync",
+      "spec_name": "saveLivePhotoAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [
+        {
+          "legacy": "video: string",
+          "spec": "video: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "photo: string",
+          "spec": "photo: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; legacy types declare Promise<boolean>",
+      "span": [146, 213]
+    }
+  ],
+  "diagnostics": []
+}

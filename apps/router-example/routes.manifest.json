@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "path": "/",
+      "file": "_layout.tsx",
+      "kind": "layout"
+    },
+    {
+      "path": "/",
+      "file": "index.tsx",
+      "kind": "page"
+    },
+    {
+      "path": "/feed",
+      "file": "(tabs)/feed.tsx",
+      "kind": "page"
+    },
+    {
+      "path": "/settings",
+      "file": "settings.tsx",
+      "kind": "page"
+    },
+    {
+      "path": "/users",
+      "file": "users/index.tsx",
+      "kind": "page"
+    },
+    {
+      "path": "/users/:id",
+      "file": "users/[id].tsx",
+      "kind": "page",
+      "params": [
+        {
+          "name": "id",
+          "kind": "dynamic"
+        }
+      ]
+    }
+  ]
+}

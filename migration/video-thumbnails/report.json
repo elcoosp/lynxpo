@@ -1,0 +1,53 @@
+{
+  "module": "video-thumbnails",
+  "package_name": "@lynxpo/mods-video-thumbnails",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "VideoThumbnailsSpec",
+  "spec": "/**\n * @module video-thumbnails\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.videothumbnails\n * @native VideoThumbnails\n *\n * OS-API shim module (AVAsset image generation / MediaMetadataRetriever).\n * Despite their `Async` names, both methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync` (codemod\n * Promise lifts corrected here from facade evidence).\n */\nexport interface VideoThumbnailsSpec {\n  /** @thread js @sync */\n  thumbnailAsync(source: string, options: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n}\n",
+  "source": {
+    "types": "./packages/modules/video-thumbnails/types/index.d.ts",
+    "manifest": "./packages/modules/video-thumbnails/lynx.lib.json",
+    "facade": "./packages/modules/video-thumbnails/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "thumbnailAsync",
+      "spec_name": "thumbnailAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [
+        {
+          "legacy": "source: string",
+          "spec": "source: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns Record synchronously despite the Async name (lift Promise<Record> corrected)",
+      "span": [60, 113]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [116, 144]
+    }
+  ],
+  "diagnostics": []
+}

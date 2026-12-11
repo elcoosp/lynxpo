@@ -1,0 +1,84 @@
+{
+  "module": "background-task",
+  "package_name": "@lynxpo/mods-background-task",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "BackgroundTaskSpec",
+  "spec": "/**\n * @module background-task\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.backgroundtask\n * @native BackgroundTask\n *\n * OS-API shim module (BGTaskScheduler / WorkManager). Despite their\n * `Async` names, all methods are synchronous in the legacy facade\n * and both native twins, so they stay `@sync` (codemod Promise lift\n * corrected here from facade evidence).\n */\nexport interface BackgroundTaskSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  registerTaskAsync(taskName: string, options: string): boolean;\n\n  /** @thread js @sync */\n  unregisterTaskAsync(taskName: string): boolean;\n\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n}\n",
+  "source": {
+    "types": "./packages/modules/background-task/types/index.d.ts",
+    "manifest": "./packages/modules/background-task/lynx.lib.json",
+    "facade": "./packages/modules/background-task/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade keeps it synchronous boolean despite the Async name (lift Promise<boolean> corrected)",
+      "span": [59, 87]
+    },
+    {
+      "legacy_name": "registerTaskAsync",
+      "spec_name": "registerTaskAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously (lift Promise<boolean> corrected)",
+      "span": [90, 152]
+    },
+    {
+      "legacy_name": "unregisterTaskAsync",
+      "spec_name": "unregisterTaskAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously (lift Promise<boolean> corrected)",
+      "span": [155, 202]
+    },
+    {
+      "legacy_name": "getStatus",
+      "spec_name": "getStatus",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade typed Record<string, any> synchronously",
+      "span": [205, 222]
+    }
+  ],
+  "diagnostics": []
+}

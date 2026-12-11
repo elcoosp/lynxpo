@@ -1,0 +1,116 @@
+{
+  "module": "image-picker",
+  "package_name": "@lynxpo/mods-image-picker",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ImagePickerModuleSpec",
+  "spec": "/**\n * @module image-picker\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.imagepicker\n *\n * OS-API shim module (UIImagePickerController / ACTION_PICK + camera\n * intent). Permission requirements are declared per-method via\n * `@permission` from the frozen `docs/permissions/` data. The legacy\n * callback-style `*Async(cb)` methods resolve to Promises here (the\n * legacy facade already wrapped them that way); picker presentation\n * runs on the main thread. Launch results are records\n * (`{cancelled, uri?, error?}`).\n */\nexport interface ImagePickerModuleSpec {\n  /** @thread js @sync @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  getCameraPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync @permission android:android.permission.READ_MEDIA_IMAGES ios:NSPhotoLibraryUsageDescription */\n  getMediaLibraryPermissions(): Record<string, unknown>;\n\n  /** @thread js @async @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  getCameraPermissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async @permission android:android.permission.READ_MEDIA_IMAGES ios:NSPhotoLibraryUsageDescription */\n  getMediaLibraryPermissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread main @async @permission android:android.permission.READ_MEDIA_IMAGES ios:NSPhotoLibraryUsageDescription */\n  launchImageLibraryAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread main @async @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  launchCameraAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/image-picker/types/index.d.ts",
+    "manifest": "./packages/modules/image-picker/lynx.lib.json",
+    "facade": "./packages/modules/image-picker/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getCameraPermissions",
+      "spec_name": "getCameraPermissions",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: both twins return {status, granted, canAskAgain, expires} maps; legacy facade typed Record",
+      "span": [62, 90]
+    },
+    {
+      "legacy_name": "getMediaLibraryPermissions",
+      "spec_name": "getMediaLibraryPermissions",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: both twins return permission maps; legacy facade typed Record",
+      "span": [93, 127]
+    },
+    {
+      "legacy_name": "getCameraPermissionsAsync",
+      "spec_name": "getCameraPermissionsAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: legacy callback form wrapped as Promise by the legacy facade; native evidence maps",
+      "span": [130, 205]
+    },
+    {
+      "legacy_name": "getMediaLibraryPermissionsAsync",
+      "spec_name": "getMediaLibraryPermissionsAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: legacy callback form wrapped as Promise by the legacy facade; native evidence maps",
+      "span": [208, 298]
+    },
+    {
+      "legacy_name": "launchImageLibraryAsync",
+      "spec_name": "launchImageLibraryAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: both twins resolve {cancelled, uri?, error?} result maps via legacy callback; facade wrapped as Promise",
+      "span": [301, 374]
+    },
+    {
+      "legacy_name": "launchCameraAsync",
+      "spec_name": "launchCameraAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any`/callback resolved from native/facade evidence: both twins resolve {cancelled, uri?, error?} result maps via legacy callback; facade wrapped as Promise",
+      "span": [377, 444]
+    }
+  ],
+  "diagnostics": []
+}

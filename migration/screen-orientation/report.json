@@ -1,0 +1,176 @@
+{
+  "module": "screen-orientation",
+  "package_name": "@lynxpo/mods-screen-orientation",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ScreenOrientationModuleSpec",
+  "spec": "/**\n * @module screen-orientation\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.screenorientation\n *\n * OS-API shim module (UIDevice orientation / ActivityInfo). Async\n * getter returns follow the legacy facade typings (`Promise<number>` /\n * `Promise<boolean>` \u2014 the codemod's `Promise<void>` fallbacks are\n * corrected here).\n */\nexport interface ScreenOrientationModuleSpec {\n  /** @thread main @sync */\n  getOrientation(): number;\n\n  /** @thread main @sync */\n  getOrientationLock(): number;\n\n  /** @thread main @sync */\n  supportsOrientationLock(): boolean;\n\n  /** @thread main @async */\n  getOrientationAsync(): Promise<number>;\n\n  /** @thread main @async */\n  getOrientationLockAsync(): Promise<number>;\n\n  /** @thread js @async */\n  lockAsync(orientation: number): Promise<void>;\n\n  /** @thread js @async */\n  unlockAsync(): Promise<void>;\n\n  /** @thread js @async */\n  lockPlatformAsync(orientation: number): Promise<void>;\n\n  /** @thread main @async */\n  supportsOrientationLockAsync(): Promise<boolean>;\n\n  /** @thread js @sync */\n  addListener(eventName: string): void;\n\n  /** @thread js @sync */\n  removeListeners(count: number): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/screen-orientation/types/index.d.ts",
+    "manifest": "./packages/modules/screen-orientation/lynx.lib.json",
+    "facade": "./packages/modules/screen-orientation/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getOrientation",
+      "spec_name": "getOrientation",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [68, 93]
+    },
+    {
+      "legacy_name": "getOrientationLock",
+      "spec_name": "getOrientationLock",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [96, 125]
+    },
+    {
+      "legacy_name": "supportsOrientationLock",
+      "spec_name": "supportsOrientationLock",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [128, 163]
+    },
+    {
+      "legacy_name": "getOrientationAsync",
+      "spec_name": "getOrientationAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<number>",
+      "params": [],
+      "thread": "main",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy facade typed the Promise form (lift Promise<void> fallback corrected from facade evidence)",
+      "span": [166, 203]
+    },
+    {
+      "legacy_name": "getOrientationLockAsync",
+      "spec_name": "getOrientationLockAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<number>",
+      "params": [],
+      "thread": "main",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy facade typed the Promise form (lift Promise<void> fallback corrected from facade evidence)",
+      "span": [206, 247]
+    },
+    {
+      "legacy_name": "lockAsync",
+      "spec_name": "lockAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "orientation: number",
+          "spec": "orientation: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [250, 296]
+    },
+    {
+      "legacy_name": "unlockAsync",
+      "spec_name": "unlockAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [299, 328]
+    },
+    {
+      "legacy_name": "lockPlatformAsync",
+      "spec_name": "lockPlatformAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "orientation: number",
+          "spec": "orientation: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [331, 385]
+    },
+    {
+      "legacy_name": "supportsOrientationLockAsync",
+      "spec_name": "supportsOrientationLockAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "main",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy facade typed the Promise form (lift Promise<void> fallback corrected from facade evidence)",
+      "span": [388, 434]
+    },
+    {
+      "legacy_name": "addListener",
+      "spec_name": "addListener",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "eventName: string",
+          "spec": "eventName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [437, 474]
+    },
+    {
+      "legacy_name": "removeListeners",
+      "spec_name": "removeListeners",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "count: number",
+          "spec": "count: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [477, 514]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,66 @@
+{
+  "module": "asset",
+  "package_name": "@lynxpo/mods-asset",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "AssetSpec",
+  "spec": "/**\n * @module asset\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.asset\n * @native Asset\n *\n * OS-API shim module (Expo Asset-style uri resolution). Despite their\n * `Async` names, all three methods are synchronous in the legacy\n * facade and both native twins (boolean / record / string returns),\n * so the spec keeps them `@sync` \u2014 the codemod's name-based Promise\n * lift is corrected here from facade evidence.\n */\nexport interface AssetSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  assetInfoAsync(uri: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  localUriAsync(uri: string): string;\n}\n",
+  "source": {
+    "types": "./packages/modules/asset/types/index.d.ts",
+    "manifest": "./packages/modules/asset/lynx.lib.json",
+    "facade": "./packages/modules/asset/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade keeps it synchronous boolean despite the Async name (lift Promise<boolean> corrected)",
+      "span": [50, 78]
+    },
+    {
+      "legacy_name": "assetInfoAsync",
+      "spec_name": "assetInfoAsync",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [
+        {
+          "legacy": "uri: string",
+          "spec": "uri: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade typed Record<string, any> synchronously (lift Promise fallback corrected)",
+      "span": [81, 114]
+    },
+    {
+      "legacy_name": "localUriAsync",
+      "spec_name": "localUriAsync",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [
+        {
+          "legacy": "uri: string",
+          "spec": "uri: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns string synchronously (lift Promise<string> corrected)",
+      "span": [117, 152]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,106 @@
+{
+  "module": "network",
+  "package_name": "@strata/network",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "NetworkModuleSpec",
+  "spec": "/**\n * @module network\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/network/report.json.\n */\nexport interface NetworkModuleSpec {\n  /** @thread js @sync */\n  getIpAddress(): string | null;\n  /** @thread js @sync */\n  getNetworkState(): Record<string, unknown>;\n  /** @thread js @async */\n  getIpAddressAsync(): Promise<Record<string, unknown>>;\n  /** @thread js @async */\n  getNetworkStateAsync(): Promise<Record<string, unknown>>;\n  /** @thread js @sync */\n  addListener(eventName: string): void;\n  /** @thread js @sync */\n  removeListeners(count: number): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/network/types/index.d.ts",
+    "manifest": "./packages/modules/network/lynx.lib.json",
+    "facade": "./packages/modules/network/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getIpAddress",
+      "spec_name": "getIpAddress",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [58, 88]
+    },
+    {
+      "legacy_name": "getNetworkState",
+      "spec_name": "getNetworkState",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "needs_review",
+      "reason": "`any` inferred as `Record<string, unknown>` from method name (fallback review required); no async evidence",
+      "span": [91, 114]
+    },
+    {
+      "legacy_name": "getIpAddressAsync",
+      "spec_name": "getIpAddressAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `Record<string, unknown>` from method name (fallback review required); async naming/audit evidence",
+      "span": [117, 142]
+    },
+    {
+      "legacy_name": "getNetworkStateAsync",
+      "spec_name": "getNetworkStateAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `Record<string, unknown>` from method name (fallback review required); async naming/audit evidence",
+      "span": [145, 173]
+    },
+    {
+      "legacy_name": "addListener",
+      "spec_name": "addListener",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "eventName: string",
+          "spec": "eventName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [176, 213]
+    },
+    {
+      "legacy_name": "removeListeners",
+      "spec_name": "removeListeners",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "count: number",
+          "spec": "count: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [216, 253]
+    }
+  ],
+  "diagnostics": [
+    "getNetworkState: `any` inferred as `Record<string, unknown>` from method name (fallback review required); no async evidence",
+    "getIpAddressAsync: `any` inferred as `Record<string, unknown>` from method name (fallback review required); async naming/audit evidence",
+    "getNetworkStateAsync: `any` inferred as `Record<string, unknown>` from method name (fallback review required); async naming/audit evidence"
+  ]
+}

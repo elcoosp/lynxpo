@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Grants access to the device camera.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Face ID/Touch ID on iOS.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Foreground location access. Android splits into fine/coarse; iOS uses a single key.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Required for audio recording.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Access to the photo library (read-only).</string>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>A message that informs the user why an app is requesting permission to use data for tracking the user or the device.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+	</array>
+</dict>
+</plist>

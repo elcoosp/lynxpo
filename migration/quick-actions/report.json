@@ -1,0 +1,71 @@
+{
+  "module": "quick-actions",
+  "package_name": "@lynxpo/mods-quick-actions",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "QuickActionsModuleSpec",
+  "spec": "/**\n * @module quick-actions\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.quickactions\n *\n * OS-API shim module (UIApplicationShortcutItem / ShortcutManager).\n * Shortcut lists resolve to typed record arrays (both twins return\n * arrays of shortcut maps; codemod Record fallbacks corrected here).\n * No playground showcase hook exists for this module.\n */\nexport interface QuickActionsModuleSpec {\n  /** @thread js @async */\n  getShortcutItemsAsync(): Promise<Array<Record<string, unknown>>>;\n\n  /** @thread js @async */\n  setShortcutItemsAsync(items: Array<Record<string, unknown>>): Promise<void>;\n\n  /** @thread js @async */\n  clearShortcutItemsAsync(): Promise<void>;\n\n  /** @thread js @async */\n  initialActionAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/quick-actions/types/index.d.ts",
+    "manifest": "./packages/modules/quick-actions/lynx.lib.json",
+    "facade": "./packages/modules/quick-actions/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getShortcutItemsAsync",
+      "spec_name": "getShortcutItemsAsync",
+      "legacy_return": "Promise<any>",
+      "spec_return": "Promise<Array<Record<string, unknown>>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return shortcut map arrays (lift Record fallback corrected)",
+      "span": [63, 101]
+    },
+    {
+      "legacy_name": "setShortcutItemsAsync",
+      "spec_name": "setShortcutItemsAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "items: any",
+          "spec": "items: Array<Record<string, unknown>>",
+          "status": "mapped",
+          "reason": "both twins accept shortcut map arrays (lift Record param corrected)"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins accept shortcut map arrays (lift Record param corrected to array)",
+      "span": [104, 153]
+    },
+    {
+      "legacy_name": "clearShortcutItemsAsync",
+      "spec_name": "clearShortcutItemsAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [156, 197]
+    },
+    {
+      "legacy_name": "initialActionAsync",
+      "spec_name": "initialActionAsync",
+      "legacy_return": "Promise<any>",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return shortcut maps; legacy facade passthrough Promise<any>",
+      "span": [200, 235]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,79 @@
+{
+  "module": "intent-launcher",
+  "package_name": "@strata/intent-launcher",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "IntentLauncherSpec",
+  "spec": "/**\n * @module intent-launcher\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/intent-launcher/report.json.\n */\nexport interface IntentLauncherSpec {\n  /** @thread js @sync */\n  startActivity(activity: string, data: string): string;\n  /** @thread js @async */\n  startActivityAsync(options: string): Promise<string>;\n  /** @thread js @sync */\n  canOpenURL(url: string): boolean;\n}\n",
+  "source": {
+    "types": "./packages/modules/intent-launcher/types/index.d.ts",
+    "manifest": "./packages/modules/intent-launcher/lynx.lib.json",
+    "facade": "./packages/modules/intent-launcher/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "startActivity",
+      "spec_name": "startActivity",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [
+        {
+          "legacy": "activity: string",
+          "spec": "activity: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "data: string",
+          "spec": "data: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [59, 113]
+    },
+    {
+      "legacy_name": "startActivityAsync",
+      "spec_name": "startActivityAsync",
+      "legacy_return": "string",
+      "spec_return": "Promise<string>",
+      "params": [
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved; async naming/audit evidence",
+      "span": [116, 160]
+    },
+    {
+      "legacy_name": "canOpenURL",
+      "spec_name": "canOpenURL",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "url: string",
+          "spec": "url: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [163, 196]
+    }
+  ],
+  "diagnostics": []
+}

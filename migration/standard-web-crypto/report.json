@@ -1,0 +1,72 @@
+{
+  "module": "standard-web-crypto",
+  "package_name": "@lynxpo/mods-standard-web-crypto",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "StandardWebCryptoSpec",
+  "spec": "/**\n * @module standard-web-crypto\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.standardwebcrypto\n * @native StandardWebCrypto\n *\n * Portable WebCrypto-subset core. The Rust core (over the shared\n * `strata-m-crypto` digests/randomness) owns algorithm-name resolution\n * (contains-match, SHA-256 default), hex encoding, and the legacy\n * string-length parsing for random bytes.\n */\nexport interface StandardWebCryptoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  randomBytesAsync(length: string): Promise<string>;\n\n  /** @thread js @async */\n  digestAsync(algorithm: string, data: string): Promise<string>;\n}\n",
+  "source": {
+    "types": "./packages/modules/standard-web-crypto/types/index.d.ts",
+    "manifest": "./packages/modules/standard-web-crypto/lynx.lib.json",
+    "facade": "./packages/modules/standard-web-crypto/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; native twins return the value synchronously",
+      "span": [62, 90]
+    },
+    {
+      "legacy_name": "randomBytesAsync",
+      "spec_name": "randomBytesAsync",
+      "legacy_return": "string",
+      "spec_return": "Promise<string>",
+      "params": [
+        {
+          "legacy": "length: string",
+          "spec": "length: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; native twins return the value synchronously",
+      "span": [93, 134]
+    },
+    {
+      "legacy_name": "digestAsync",
+      "spec_name": "digestAsync",
+      "legacy_return": "string",
+      "spec_return": "Promise<string>",
+      "params": [
+        {
+          "legacy": "algorithm: string",
+          "spec": "algorithm: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "data: string",
+          "spec": "data: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "async naming/audit evidence; native twins return the value synchronously",
+      "span": [137, 190]
+    }
+  ],
+  "diagnostics": []
+}

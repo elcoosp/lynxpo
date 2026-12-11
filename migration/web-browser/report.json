@@ -1,0 +1,40 @@
+{
+  "module": "web-browser",
+  "package_name": "@strata/web-browser",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "WebBrowserModuleSpec",
+  "spec": "/**\n * @module web-browser\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/web-browser/report.json.\n */\nexport interface WebBrowserModuleSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n  /** @thread js @sync */\n  initialURL(): string;\n}\n",
+  "source": {
+    "types": "./packages/modules/web-browser/types/index.d.ts",
+    "manifest": "./packages/modules/web-browser/lynx.lib.json",
+    "facade": "./packages/modules/web-browser/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [61, 84]
+    },
+    {
+      "legacy_name": "initialURL",
+      "spec_name": "initialURL",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [87, 108]
+    }
+  ],
+  "diagnostics": []
+}

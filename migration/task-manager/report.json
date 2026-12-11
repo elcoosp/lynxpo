@@ -1,0 +1,66 @@
+{
+  "module": "task-manager",
+  "package_name": "@lynxpo/mods-task-manager",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "TaskManagerSpec",
+  "spec": "/**\n * @module task-manager\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.taskmanager\n * @native TaskManager\n *\n * OS-API shim module (background-task registry). All methods are\n * synchronous in the legacy facade despite the `Async` name on\n * `unregisterTaskAsync` (codemod Promise lift corrected here);\n * `getRegisteredTasks` resolves to a string array per facade typing.\n */\nexport interface TaskManagerSpec {\n  /** @thread js @sync */\n  isTaskRegistered(taskName: string): boolean;\n\n  /** @thread js @sync */\n  getRegisteredTasks(): string[];\n\n  /** @thread js @sync */\n  unregisterTaskAsync(taskName: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/task-manager/types/index.d.ts",
+    "manifest": "./packages/modules/task-manager/lynx.lib.json",
+    "facade": "./packages/modules/task-manager/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isTaskRegistered",
+      "spec_name": "isTaskRegistered",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [56, 100]
+    },
+    {
+      "legacy_name": "getRegisteredTasks",
+      "spec_name": "getRegisteredTasks",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade typed string[] (lift Record fallback corrected)",
+      "span": [103, 129]
+    },
+    {
+      "legacy_name": "unregisterTaskAsync",
+      "spec_name": "unregisterTaskAsync",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade keeps it a synchronous void command despite the Async name (lift Promise<void> corrected)",
+      "span": [132, 176]
+    }
+  ],
+  "diagnostics": []
+}

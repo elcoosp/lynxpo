@@ -1,0 +1,87 @@
+{
+  "module": "clipboard",
+  "package_name": "@strata/clipboard",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ClipboardModuleSpec",
+  "spec": "/**\n * @module clipboard\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/clipboard/report.json.\n */\nexport interface ClipboardModuleSpec {\n  /** @thread js @sync */\n  getString(): string | null;\n  /** @thread js @sync */\n  hasString(): boolean;\n  /** @thread js @async */\n  getStringAsync(): Promise<string>;\n  /** @thread js @async */\n  setStringAsync(text: string): Promise<void>;\n  /** @thread js @async */\n  hasStringAsync(): Promise<boolean>;\n}\n",
+  "source": {
+    "types": "./packages/modules/clipboard/types/index.d.ts",
+    "manifest": "./packages/modules/clipboard/lynx.lib.json",
+    "facade": "./packages/modules/clipboard/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getString",
+      "spec_name": "getString",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [60, 87]
+    },
+    {
+      "legacy_name": "hasString",
+      "spec_name": "hasString",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [90, 111]
+    },
+    {
+      "legacy_name": "getStringAsync",
+      "spec_name": "getStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `string` from method name (fallback review required); async naming/audit evidence",
+      "span": [114, 136]
+    },
+    {
+      "legacy_name": "setStringAsync",
+      "spec_name": "setStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "text: string",
+          "spec": "text: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `void` from method name (fallback review required); async naming/audit evidence",
+      "span": [139, 173]
+    },
+    {
+      "legacy_name": "hasStringAsync",
+      "spec_name": "hasStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "needs_review",
+      "reason": "`any` inferred as `boolean` from method name (fallback review required); async naming/audit evidence",
+      "span": [176, 198]
+    }
+  ],
+  "diagnostics": [
+    "getStringAsync: `any` inferred as `string` from method name (fallback review required); async naming/audit evidence",
+    "setStringAsync: `any` inferred as `void` from method name (fallback review required); async naming/audit evidence",
+    "hasStringAsync: `any` inferred as `boolean` from method name (fallback review required); async naming/audit evidence"
+  ]
+}

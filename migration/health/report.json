@@ -1,0 +1,97 @@
+{
+  "module": "health",
+  "package_name": "@lynxpo/mods-health",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "HealthSpec",
+  "spec": "/**\n * @module health\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.health\n * @native Health\n *\n * Portable health core. The Rust core owns availability/permission\n * snapshots (shared with contacts), permission-request parsing, and\n * health-record query/write JSON validation and filtering; native\n * shims talk to HealthKit / Health Connect. Return shapes follow the\n * legacy facade types (records resolve to a Record; the codemod's\n * `void` fallback for `writeRecordsAsync` is corrected here, and the\n * iOS twin's bare-array/empty-map stubs are documented divergences).\n * Note: there is no upstream `expo-health`; this LynxPo-original\n * surface is retained as-is.\n */\nexport interface HealthSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  requestPermissionsAsync(\n    permissions: string,\n  ): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  recordsAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  writeRecordsAsync(records: string): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/health/types/index.d.ts",
+    "manifest": "./packages/modules/health/lynx.lib.json",
+    "facade": "./packages/modules/health/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from native/facade evidence: async naming/audit evidence; twins return boolean synchronously",
+      "span": [51, 79]
+    },
+    {
+      "legacy_name": "permissionsAsync",
+      "spec_name": "permissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from native/facade evidence: Android twin returns {available, status} map; legacy facade typed Record",
+      "span": [82, 106]
+    },
+    {
+      "legacy_name": "requestPermissionsAsync",
+      "spec_name": "requestPermissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "permissions: string",
+          "spec": "permissions: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from native/facade evidence: Android twin returns {available, status} map; legacy facade typed Record",
+      "span": [109, 159]
+    },
+    {
+      "legacy_name": "recordsAsync",
+      "spec_name": "recordsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from native/facade evidence: legacy facade typed Record<string, any> (Android map); iOS bare-array stub is a divergence",
+      "span": [162, 197]
+    },
+    {
+      "legacy_name": "writeRecordsAsync",
+      "spec_name": "writeRecordsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "records: string",
+          "spec": "records: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from native/facade evidence: Android twin returns {available, status} map; legacy facade typed Record (lift void fallback corrected)",
+      "span": [200, 240]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,76 @@
+{
+  "module": "notifications",
+  "package_name": "@lynxpo/mods-notifications",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "NotificationsModuleSpec",
+  "spec": "/**\n * @module notifications\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.notifications\n *\n * OS-API shim module (UNUserNotifications / NotificationManager).\n * Permission requirements are declared via `@permission` from the\n * frozen `docs/permissions/` data: Android `POST_NOTIFICATIONS`\n * (API 33+); iOS has no Info.plist key (the system prompts\n * automatically), so no `ios:` target is invented. Legacy `any`\n * returns resolve to records per the legacy facade's typings.\n */\nexport interface NotificationsModuleSpec {\n  /** @thread js @async @permission android:android.permission.POST_NOTIFICATIONS */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.POST_NOTIFICATIONS */\n  requestPermission(): void;\n\n  /** @thread js @sync */\n  isDeviceRegisteredForRemoteMessages(): boolean;\n\n  /** @thread js @async */\n  badgeCountAsync(): Promise<number>;\n\n  /** @thread js @async */\n  devicePushTokenAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "source": {
+    "types": "./packages/modules/notifications/types/index.d.ts",
+    "manifest": "./packages/modules/notifications/lynx.lib.json",
+    "facade": "./packages/modules/notifications/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "permissionsAsync",
+      "spec_name": "permissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return {status, granted, canAskAgain} maps; legacy facade typed Promise<Record>",
+      "span": [64, 88]
+    },
+    {
+      "legacy_name": "requestPermission",
+      "spec_name": "requestPermission",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [91, 117]
+    },
+    {
+      "legacy_name": "isDeviceRegisteredForRemoteMessages",
+      "spec_name": "isDeviceRegisteredForRemoteMessages",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [120, 167]
+    },
+    {
+      "legacy_name": "badgeCountAsync",
+      "spec_name": "badgeCountAsync",
+      "legacy_return": "number",
+      "spec_return": "Promise<number>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: async naming/audit evidence; twins return the badge synchronously",
+      "span": [170, 196]
+    },
+    {
+      "legacy_name": "devicePushTokenAsync",
+      "spec_name": "devicePushTokenAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return {data} token maps; legacy facade typed Promise<Record<string, string>>",
+      "span": [199, 227]
+    }
+  ],
+  "diagnostics": []
+}

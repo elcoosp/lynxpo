@@ -1,0 +1,112 @@
+{
+  "module": "constants",
+  "package_name": "@lynxpo/mods-constants",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "ConstantsModuleSpec",
+  "spec": "/**\n * @module constants\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.constants\n *\n * OS-API shim module (Expo Constants-style environment surface).\n * `systemFonts` resolves to a string array per the legacy facade\n * typing (codemod Record fallback corrected here).\n */\nexport interface ConstantsModuleSpec {\n  /** @thread js @sync */\n  appOwnership(): string;\n\n  /** @thread js @sync */\n  platform(): string;\n\n  /** @thread js @sync */\n  executionEnvironment(): string;\n\n  /** @thread js @sync */\n  sessionId(): string;\n\n  /** @thread js @sync */\n  installationId(): string;\n\n  /** @thread js @sync */\n  isHeadless(): boolean;\n\n  /** @thread js @sync */\n  systemFonts(): string[];\n\n  /** @thread js @sync */\n  version(): Record<string, unknown>;\n}\n",
+  "source": {
+    "types": "./packages/modules/constants/types/index.d.ts",
+    "manifest": "./packages/modules/constants/lynx.lib.json",
+    "facade": "./packages/modules/constants/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "appOwnership",
+      "spec_name": "appOwnership",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [60, 83]
+    },
+    {
+      "legacy_name": "platform",
+      "spec_name": "platform",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [86, 105]
+    },
+    {
+      "legacy_name": "executionEnvironment",
+      "spec_name": "executionEnvironment",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [108, 139]
+    },
+    {
+      "legacy_name": "sessionId",
+      "spec_name": "sessionId",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [142, 162]
+    },
+    {
+      "legacy_name": "installationId",
+      "spec_name": "installationId",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [165, 190]
+    },
+    {
+      "legacy_name": "isHeadless",
+      "spec_name": "isHeadless",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [193, 215]
+    },
+    {
+      "legacy_name": "systemFonts",
+      "spec_name": "systemFonts",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed string[] (lift Record fallback corrected)",
+      "span": [218, 237]
+    },
+    {
+      "legacy_name": "version",
+      "spec_name": "version",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Record<string, string>",
+      "span": [240, 255]
+    }
+  ],
+  "diagnostics": []
+}

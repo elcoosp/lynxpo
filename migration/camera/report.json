@@ -1,0 +1,155 @@
+{
+  "module": "camera",
+  "package_name": "@lynxpo/mods-camera",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "CameraModuleSpec",
+  "spec": "/**\n * @module camera\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.camera\n *\n * OS-API shim module (AVFoundation / Camera2). Permission requirements\n * are declared per-method via `@permission` from the frozen\n * `docs/permissions/` data (invariant: zero hardcoded permission data\n * beyond these annotations). Legacy `any` permission returns resolve to\n * records (`{status, granted, canAskAgain}` on iOS); the codemod's\n * boolean fallback for the string-list getters is corrected from the\n * legacy facade's `string[]` typing.\n */\nexport interface CameraModuleSpec {\n  /** @thread js @async @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  cameraPermissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  requestCameraPermission(): void;\n\n  /** @thread js @async @permission android:android.permission.RECORD_AUDIO ios:NSMicrophoneUsageDescription */\n  microphonePermissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  availableCameraTypes(): string[];\n\n  /** @thread js @sync */\n  availableVideoCodecs(): string[];\n\n  /** @thread js @sync */\n  startCamera(): boolean;\n\n  /** @thread js @sync */\n  stopCamera(): void;\n\n  /** @thread js @sync */\n  flipCamera(): void;\n\n  /** @thread js @sync */\n  setTorch(enabled: boolean): void;\n\n  /** @thread js @sync */\n  isTorchAvailable(): boolean;\n\n  /** @thread js @sync */\n  captureFrame(): string;\n}\n",
+  "source": {
+    "types": "./packages/modules/camera/types/index.d.ts",
+    "manifest": "./packages/modules/camera/lynx.lib.json",
+    "facade": "./packages/modules/camera/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "cameraPermissionsAsync",
+      "spec_name": "cameraPermissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return {status, granted, canAskAgain} maps; legacy facade typed Record",
+      "span": [57, 87]
+    },
+    {
+      "legacy_name": "requestCameraPermission",
+      "spec_name": "requestCameraPermission",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [90, 122]
+    },
+    {
+      "legacy_name": "microphonePermissionsAsync",
+      "spec_name": "microphonePermissionsAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: both twins return {status, granted, canAskAgain} maps; legacy facade typed Record",
+      "span": [125, 159]
+    },
+    {
+      "legacy_name": "availableCameraTypes",
+      "spec_name": "availableCameraTypes",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed string[]; both twins return string arrays (lift boolean fallback corrected)",
+      "span": [162, 190]
+    },
+    {
+      "legacy_name": "availableVideoCodecs",
+      "spec_name": "availableVideoCodecs",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native/facade evidence: legacy facade typed string[]; both twins return string arrays (lift boolean fallback corrected)",
+      "span": [193, 221]
+    },
+    {
+      "legacy_name": "startCamera",
+      "spec_name": "startCamera",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [224, 247]
+    },
+    {
+      "legacy_name": "stopCamera",
+      "spec_name": "stopCamera",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [250, 269]
+    },
+    {
+      "legacy_name": "flipCamera",
+      "spec_name": "flipCamera",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [272, 291]
+    },
+    {
+      "legacy_name": "setTorch",
+      "spec_name": "setTorch",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "enabled: boolean",
+          "spec": "enabled: boolean",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [294, 327]
+    },
+    {
+      "legacy_name": "isTorchAvailable",
+      "spec_name": "isTorchAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [330, 358]
+    },
+    {
+      "legacy_name": "captureFrame",
+      "spec_name": "captureFrame",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [361, 384]
+    }
+  ],
+  "diagnostics": []
+}

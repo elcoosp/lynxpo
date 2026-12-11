@@ -1,0 +1,66 @@
+{
+  "module": "background-fetch",
+  "package_name": "@lynxpo/mods-background-fetch",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "BackgroundFetchSpec",
+  "spec": "/**\n * @module background-fetch\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.backgroundfetch\n * @native BackgroundFetch\n *\n * OS-API shim module (BGTaskScheduler / JobScheduler). Despite their\n * `Async` names, `registerTaskAsync`/`unregisterTaskAsync` are\n * synchronous void commands in the legacy facade and both twins, so\n * they stay `@sync` (codemod Promise lift corrected). Registration\n * carries the iOS `UIBackgroundModes` declaration annotation from the\n * frozen `docs/permissions/` data (Android background fetch via\n * JobScheduler/WorkManager is implicit \u2014 no runtime permission).\n */\nexport interface BackgroundFetchSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync @permission ios:UIBackgroundModes */\n  registerTaskAsync(taskName: string): void;\n\n  /** @thread js @sync @permission ios:UIBackgroundModes */\n  unregisterTaskAsync(taskName: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/background-fetch/types/index.d.ts",
+    "manifest": "./packages/modules/background-fetch/lynx.lib.json",
+    "facade": "./packages/modules/background-fetch/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getStatus",
+      "spec_name": "getStatus",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade typed Record<string, any> synchronously",
+      "span": [60, 77]
+    },
+    {
+      "legacy_name": "registerTaskAsync",
+      "spec_name": "registerTaskAsync",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade keeps it a synchronous void command despite the Async name (lift Promise<void> corrected)",
+      "span": [80, 122]
+    },
+    {
+      "legacy_name": "unregisterTaskAsync",
+      "spec_name": "unregisterTaskAsync",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "taskName: string",
+          "spec": "taskName: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade keeps it a synchronous void command despite the Async name (lift Promise<void> corrected)",
+      "span": [125, 169]
+    }
+  ],
+  "diagnostics": []
+}

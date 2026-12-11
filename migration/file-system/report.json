@@ -1,0 +1,117 @@
+{
+  "module": "file-system",
+  "package_name": "@lynxpo/mods-file-system",
+  "class": "A",
+  "platforms": ["android", "ios"],
+  "interface_name": "FileSystemModuleSpec",
+  "spec": "/**\n * @module file-system\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.filesystem\n *\n * Portable file-system core. The Rust core owns sandbox path resolution\n * (one leading `/` stripped, any `..` rejected) and UTF-8 file IO under a\n * shim-supplied root directory (iOS Documents, Android files dir).\n */\nexport interface FileSystemModuleSpec {\n  /** @thread js @async */\n  writeAsStringAsync(path: string, contents: string): Promise<void>;\n\n  /** @thread js @async */\n  readAsStringAsync(path: string): Promise<string>;\n\n  /** @thread js @async */\n  getInfoAsync(path: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  makeDirectoryAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  deleteAsync(path: string): Promise<boolean | null>;\n}\n",
+  "source": {
+    "types": "./packages/modules/file-system/types/index.d.ts",
+    "manifest": "./packages/modules/file-system/lynx.lib.json",
+    "facade": "./packages/modules/file-system/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "writeAsStringAsync",
+      "spec_name": "writeAsStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "contents: string",
+          "spec": "contents: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: both twins return null/void after UTF-8 write; legacy facade typed Promise<void>",
+      "span": [61, 117]
+    },
+    {
+      "legacy_name": "readAsStringAsync",
+      "spec_name": "readAsStringAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: both twins return the UTF-8 file contents; legacy facade typed Promise<string>",
+      "span": [120, 157]
+    },
+    {
+      "legacy_name": "getInfoAsync",
+      "spec_name": "getInfoAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: both twins return {exists, isDirectory, size, uri} maps",
+      "span": [160, 192]
+    },
+    {
+      "legacy_name": "makeDirectoryAsync",
+      "spec_name": "makeDirectoryAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: iOS twin returns bool (created-or-exists); legacy facade typed Promise<boolean> (lift fallback corrected)",
+      "span": [195, 233]
+    },
+    {
+      "legacy_name": "deleteAsync",
+      "spec_name": "deleteAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<boolean | null>",
+      "params": [
+        {
+          "legacy": "path: string",
+          "spec": "path: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from native evidence: iOS twin returns bool when present, nil when missing; legacy facade typed Promise<boolean | null> (lift fallback corrected)",
+      "span": [236, 267]
+    }
+  ],
+  "diagnostics": []
+}

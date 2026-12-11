@@ -1,0 +1,34 @@
+# local-notifications M8 port brief
+
+## Origin
+
+New M8 module (no legacy twin). Scheduling half of Expo SDK's
+expo-notifications (docs fetched 2026-12-11): schedule/cancel/list,
+`getNextTriggerDateAsync`, badge get/set. Push tokens, channels, and
+permission prompts remain with `@strata/notifications` + native
+integration; foreground-presentation handlers and response listeners
+are JS-side follow-ups.
+
+## Target
+
+- Spec: `packages/modules/local-notifications/spec/local-notifications.spec.ts`
+  (`@native-package com.lynxpo.localnotifications`), Class A, with
+  Android-only `@permission POST_NOTIFICATIONS` on scheduling (frozen
+  data; iOS has no plist key for notifications).
+- Core: `crates/strata-m-local-notifications` (serde_json + shared
+  calendar/contacts): trigger parsing (enum strings + legacy bare
+  `{seconds}`), next-fire computation in UTC ISO (time-interval,
+  date, daily, weekly Expo weekday 1=Sunday, monthly/yearly with
+  month-length clamping), scheduling registry, badge state.
+  Documented simplification: UTC only — shims convert local
+  wall-clock triggers before calling in.
+- Package: `@strata/local-notifications` dual-engine exports.
+
+## Acceptance
+
+- Rust core tests: civil-date anchors, next-fire matrix (incl.
+  monthly/yearly clamping, past-date none), trigger validation,
+  registry lifecycle, badge semantics.
+- Generated dual-engine contract suite (7 methods).
+- Local gates: cargo fmt/clippy/test; pnpm build/typecheck/test/
+  check:codegen/check:types/check:prebuild/check:routes/check:go/doctor/biome.

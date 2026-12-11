@@ -1,0 +1,52 @@
+{
+  "module": "splash-screen",
+  "package_name": "@strata/splash-screen",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "SplashScreenModuleSpec",
+  "spec": "/**\n * @module splash-screen\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/splash-screen/report.json.\n */\nexport interface SplashScreenModuleSpec {\n  /** @thread js @async */\n  hideAsync(): Promise<string>;\n  /** @thread js @async */\n  preventAutoHideAsync(): Promise<string | null>;\n  /** @thread js @async */\n  statusAsync(): Promise<string>;\n}\n",
+  "source": {
+    "types": "./packages/modules/splash-screen/types/index.d.ts",
+    "manifest": "./packages/modules/splash-screen/lynx.lib.json",
+    "facade": "./packages/modules/splash-screen/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "hideAsync",
+      "spec_name": "hideAsync",
+      "legacy_return": "string",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved; async naming/audit evidence",
+      "span": [63, 83]
+    },
+    {
+      "legacy_name": "preventAutoHideAsync",
+      "spec_name": "preventAutoHideAsync",
+      "legacy_return": "string | null",
+      "spec_return": "Promise<string | null>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "union members mapped recursively; async naming/audit evidence",
+      "span": [86, 124]
+    },
+    {
+      "legacy_name": "statusAsync",
+      "spec_name": "statusAsync",
+      "legacy_return": "string",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved; async naming/audit evidence",
+      "span": [127, 149]
+    }
+  ],
+  "diagnostics": []
+}

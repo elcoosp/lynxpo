@@ -1,0 +1,52 @@
+{
+  "module": "store-review",
+  "package_name": "@strata/store-review",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "StoreReviewModuleSpec",
+  "spec": "/**\n * @module store-review\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/store-review/report.json.\n */\nexport interface StoreReviewModuleSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n  /** @thread js @async */\n  requestReviewAsync(): Promise<void>;\n}\n",
+  "source": {
+    "types": "./packages/modules/store-review/types/index.d.ts",
+    "manifest": "./packages/modules/store-review/lynx.lib.json",
+    "facade": "./packages/modules/store-review/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [62, 85]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [88, 125]
+    },
+    {
+      "legacy_name": "requestReviewAsync",
+      "spec_name": "requestReviewAsync",
+      "legacy_return": "Promise<void>",
+      "spec_return": "Promise<void>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [128, 164]
+    }
+  ],
+  "diagnostics": []
+}

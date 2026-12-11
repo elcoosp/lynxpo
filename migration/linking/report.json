@@ -1,0 +1,66 @@
+{
+  "module": "linking",
+  "package_name": "@strata/linking",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "LinkingSpec",
+  "spec": "/**\n * @module linking\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/linking/report.json.\n */\nexport interface LinkingSpec {\n  /** @thread js @sync */\n  getInitialURL(): string;\n  /** @thread js @sync */\n  canOpenURL(url: string): boolean;\n  /** @thread js @sync */\n  openURL(url: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/linking/types/index.d.ts",
+    "manifest": "./packages/modules/linking/lynx.lib.json",
+    "facade": "./packages/modules/linking/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getInitialURL",
+      "spec_name": "getInitialURL",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [52, 76]
+    },
+    {
+      "legacy_name": "canOpenURL",
+      "spec_name": "canOpenURL",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [
+        {
+          "legacy": "url: string",
+          "spec": "url: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [79, 112]
+    },
+    {
+      "legacy_name": "openURL",
+      "spec_name": "openURL",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "url: string",
+          "spec": "url: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [115, 142]
+    }
+  ],
+  "diagnostics": []
+}

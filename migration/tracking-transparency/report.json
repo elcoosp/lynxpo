@@ -1,0 +1,40 @@
+{
+  "module": "tracking-transparency",
+  "package_name": "@lynxpo/mods-tracking-transparency",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "TrackingTransparencySpec",
+  "spec": "/**\n * @module tracking-transparency\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.trackingtransparency\n * @native TrackingTransparency\n *\n * OS-API shim module (App Tracking Transparency). Both methods are\n * synchronous string reads in the legacy facade; `requestAuthorization`\n * presents the ATT prompt and carries the frozen-data-backed\n * `@permission ios:NSUserTrackingUsageDescription` annotation (the\n * raw iOS permissions doc lists the key; Android has no ATT prompt).\n */\nexport interface TrackingTransparencySpec {\n  /** @thread js @sync */\n  getAuthorizationStatus(): string;\n\n  /** @thread js @sync @permission ios:NSUserTrackingUsageDescription */\n  requestAuthorization(): string;\n}\n",
+  "source": {
+    "types": "./packages/modules/tracking-transparency/types/index.d.ts",
+    "manifest": "./packages/modules/tracking-transparency/lynx.lib.json",
+    "facade": "./packages/modules/tracking-transparency/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getAuthorizationStatus",
+      "spec_name": "getAuthorizationStatus",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [65, 98]
+    },
+    {
+      "legacy_name": "requestAuthorization",
+      "spec_name": "requestAuthorization",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [101, 132]
+    }
+  ],
+  "diagnostics": []
+}

@@ -1,0 +1,136 @@
+{
+  "module": "cellular",
+  "package_name": "@lynxpo/mods-cellular",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "CellularModuleSpec",
+  "spec": "/**\n * @module cellular\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.cellular\n *\n * OS-API shim module (TelephonyManager / CoreTelephony). Async getter\n * returns follow the legacy facade typings (`Promise<number>` /\n * `Promise<string>` \u2014 the codemod's Record fallbacks are corrected\n * here).\n */\nexport interface CellularModuleSpec {\n  /** @thread js @sync */\n  getCellularGeneration(): number;\n\n  /** @thread js @sync */\n  getIsoCountryCode(): string | null;\n\n  /** @thread js @sync */\n  getCarrierName(): string | null;\n\n  /** @thread js @sync */\n  getMobileCountryCode(): string | null;\n\n  /** @thread js @sync */\n  getMobileNetworkCode(): string | null;\n\n  /** @thread js @async */\n  getCellularGenerationAsync(): Promise<number>;\n\n  /** @thread js @async */\n  getIsoCountryCodeAsync(): Promise<string>;\n\n  /** @thread js @async */\n  getCarrierNameAsync(): Promise<string>;\n\n  /** @thread js @async */\n  getMobileCountryCodeAsync(): Promise<string>;\n\n  /** @thread js @async */\n  getMobileNetworkCodeAsync(): Promise<string>;\n}\n",
+  "source": {
+    "types": "./packages/modules/cellular/types/index.d.ts",
+    "manifest": "./packages/modules/cellular/lynx.lib.json",
+    "facade": "./packages/modules/cellular/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getCellularGeneration",
+      "spec_name": "getCellularGeneration",
+      "legacy_return": "number",
+      "spec_return": "number",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [59, 91]
+    },
+    {
+      "legacy_name": "getIsoCountryCode",
+      "spec_name": "getIsoCountryCode",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [94, 129]
+    },
+    {
+      "legacy_name": "getCarrierName",
+      "spec_name": "getCarrierName",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [132, 164]
+    },
+    {
+      "legacy_name": "getMobileCountryCode",
+      "spec_name": "getMobileCountryCode",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [167, 205]
+    },
+    {
+      "legacy_name": "getMobileNetworkCode",
+      "spec_name": "getMobileNetworkCode",
+      "legacy_return": "string | null",
+      "spec_return": "string | null",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "union members mapped recursively; no async evidence",
+      "span": [208, 246]
+    },
+    {
+      "legacy_name": "getCellularGenerationAsync",
+      "spec_name": "getCellularGenerationAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<number>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<number> (lift Record fallback corrected)",
+      "span": [249, 283]
+    },
+    {
+      "legacy_name": "getIsoCountryCodeAsync",
+      "spec_name": "getIsoCountryCodeAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [286, 316]
+    },
+    {
+      "legacy_name": "getCarrierNameAsync",
+      "spec_name": "getCarrierNameAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [319, 346]
+    },
+    {
+      "legacy_name": "getMobileCountryCodeAsync",
+      "spec_name": "getMobileCountryCodeAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [349, 382]
+    },
+    {
+      "legacy_name": "getMobileNetworkCodeAsync",
+      "spec_name": "getMobileNetworkCodeAsync",
+      "legacy_return": "any",
+      "spec_return": "Promise<string>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Promise<string> (lift Record fallback corrected)",
+      "span": [385, 418]
+    }
+  ],
+  "diagnostics": []
+}

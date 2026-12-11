@@ -1,0 +1,95 @@
+{
+  "module": "mail-composer",
+  "package_name": "@lynxpo/mods-mail-composer",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "MailComposerModuleSpec",
+  "spec": "/**\n * @module mail-composer\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.mailcomposer\n *\n * OS-API shim module (MFMailComposeViewController / ACTION_SENDTO).\n * Client lists resolve to `string[]` per the legacy facade (codemod\n * Record fallbacks corrected here). `composeAsync` is part of the\n * intended surface (both native twins + legacy facade + playground)\n * even though legacy `types/` omitted it \u2014 same drift correction as\n * image-manipulator's `manipulateAsync`.\n */\nexport interface MailComposerModuleSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @sync */\n  getClients(): string[];\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  getClientsAsync(): Promise<string[]>;\n\n  /** @thread main @async */\n  composeAsync(\n    subject: string,\n    body: string,\n    recipients: string,\n  ): Promise<void>;\n}\n",
+  "source": {
+    "types": "./packages/modules/mail-composer/types/index.d.ts",
+    "manifest": "./packages/modules/mail-composer/lynx.lib.json",
+    "facade": "./packages/modules/mail-composer/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailable",
+      "spec_name": "isAvailable",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [63, 86]
+    },
+    {
+      "legacy_name": "getClients",
+      "spec_name": "getClients",
+      "legacy_return": "any",
+      "spec_return": "string[]",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed string[] (lift Record fallback corrected)",
+      "span": [89, 107]
+    },
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "Promise<boolean>",
+      "spec_return": "Promise<boolean>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "type preserved",
+      "span": [110, 147]
+    },
+    {
+      "legacy_name": "getClientsAsync",
+      "spec_name": "getClientsAsync",
+      "legacy_return": "Promise<any>",
+      "spec_return": "Promise<string[]>",
+      "params": [],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed string[] (lift Record fallback corrected)",
+      "span": [150, 182]
+    },
+    {
+      "legacy_name": "composeAsync",
+      "spec_name": "composeAsync",
+      "legacy_return": "(undeclared in types/)",
+      "spec_return": "Promise<void>",
+      "params": [
+        {
+          "legacy": "subject: string (both twins + legacy facade)",
+          "spec": "subject: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        },
+        {
+          "legacy": "body: string (both twins + legacy facade)",
+          "spec": "body: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        },
+        {
+          "legacy": "recipients: string (both twins + legacy facade)",
+          "spec": "recipients: string",
+          "status": "mapped",
+          "reason": "surface drift correction"
+        }
+      ],
+      "thread": "main",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "present in both native twins, legacy src/index.ts facade, and playground; omitted from legacy types/",
+      "span": [0, 0]
+    }
+  ],
+  "diagnostics": []
+}

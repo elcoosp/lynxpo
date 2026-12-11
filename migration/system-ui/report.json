@@ -1,0 +1,66 @@
+{
+  "module": "system-ui",
+  "package_name": "@strata/system-ui",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "SystemUiSpec",
+  "spec": "/**\n * @module system-ui\n * @platforms android,ios\n * @class B\n *\n * Lifted from legacy types/index.d.ts. Review migration/system-ui/report.json.\n */\nexport interface SystemUiSpec {\n  /** @thread main @sync */\n  getBackgroundColor(): string;\n  /** @thread main @sync */\n  setBackgroundColor(color: string): void;\n  /** @thread main @sync */\n  setStatusBarBackgroundColor(color: string): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/system-ui/types/index.d.ts",
+    "manifest": "./packages/modules/system-ui/lynx.lib.json",
+    "facade": "./packages/modules/system-ui/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getBackgroundColor",
+      "spec_name": "getBackgroundColor",
+      "legacy_return": "string",
+      "spec_return": "string",
+      "params": [],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [53, 82]
+    },
+    {
+      "legacy_name": "setBackgroundColor",
+      "spec_name": "setBackgroundColor",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "color: string",
+          "spec": "color: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [85, 125]
+    },
+    {
+      "legacy_name": "setStatusBarBackgroundColor",
+      "spec_name": "setStatusBarBackgroundColor",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "color: string",
+          "spec": "color: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "main",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [128, 177]
+    }
+  ],
+  "diagnostics": []
+}

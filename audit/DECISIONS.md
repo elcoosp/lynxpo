@@ -240,7 +240,1371 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Why shared Java custody class:** avoids duplicated Keystore logic between
   the Lynx (`SecureStoreModule`) and Nitro (`HybridSecureStoreModule`) routes.
   JNI symbols force the `com.strata.securestore.SecureStoreBridge` name, so
-  Kotlin delegates to the same package-private `SecureStoreStore`.
+  Kotlin delegates to the generated `SecureStoreStore` (public custody helper).
 - **Honest limit:** compile/type proof only. Real Keychain/Keystore runtime
   linkage and host registration (pods/Gradle, T1.5) remain pending, as does an
   on-device secure-store round-trip test.
+
+
+## [D-11] T1.5 Nitro host runtime proof (iOS + Android) — RECORDED (M1)
+
+- **iOS:** build with the normal simulator ad-hoc identity (`Sign to Run
+  Locally`, `CODE_SIGN_IDENTITY=-`), not `CODE_SIGNING_ALLOWED=NO`. Installing
+  the linker-only unsigned app lets haptics boot but Keychain writes fail with
+  `SecureStoreError.crypto`; ad-hoc signing fixes it. Boot probe calls
+  `supportsHaptics`, secure-store `isAvailable`, `setItem`, `getItem`, and
+  `deleteItem`, then fires selection/impact/notification haptics. Screenshot
+  shows `boot: true`. Evidence: `/tmp/strata-ios.png`.
+- **Android:** the emulator AVD `flux_arm` is `arm64-v8a`, so the proof build
+  must target `arm64-v8a`, not only `x86_64`. Built
+  `libstrata_m_secure_store.so` for `aarch64-linux-android` with NDK
+  `27.1.12297006` and copied it to the package `jniLibs/arm64-v8a`; then
+  `./gradlew :app:assembleDebug -PreactNativeArchitectures=arm64-v8a`.
+  Installed/launched `com.nitrohost/.MainActivity`; screenshot shows
+  `boot: true`. Evidence: `/tmp/strata-android.png`, `/tmp/strata-android.log`.
+- **Nitro Android registration constraints found and fixed:**
+  - Nitrogen's generated JNI descriptor hardcodes the implementation class to
+    `com.margelo.nitro.<cxxNamespace>.Hybrid<Name>`. Generated Kotlin
+    implementations must live in that package, not the human-facing
+    `com.strata.*` package. Codegen was updated accordingly.
+  - The module `.so` must export `JNI_OnLoad` and call the generated
+    `registerAllNatives()`. Codegen now emits `glue/android/cpp-adapter.cpp`;
+    the package CMake target compiles `android/src/main/cpp/cpp-adapter.cpp`.
+  - The autolinked `ReactPackage` must call
+    `System.loadLibrary("<androidCxxLibName>")` in `init` so `JNI_OnLoad` runs.
+    The generated `*OnLoad.kt` is `internal` and is not callable from the
+    package class; loading the library directly triggers registration.
+  - JNI-facing Java custody helpers must be `public` (cross-package Kotlin
+    callers), not package-private.
+  - Android haptics needs `<uses-permission android:name="android.permission.VIBRATE" />`
+    in the module manifest; without it `Vibrator.vibrate` throws from the Nitro
+    call site. M2 permission generation should own this instead of a literal.
+- **Reproduction:** `scripts/build-nitro-secure-store.sh` rebuilds the iOS
+  universal archive and both Android ABIs. The binaries are ignored because
+  the iOS archive is ~36 MB; run the script before building the host.
+- **Honest limit:** haptic actuation itself was not physically observable on
+  the headless emulator, but both module calls execute without errors and the
+  secure-store round-trip returns `true`. Real device actuation remains
+  device-verification.
+
+## [D-12] T1.6 host wiring target (Nitro host seed) — RECORDED (M1)
+
+- **Question:** the plan names `LynxpoHost` (iOS + Android) as the T1.6 target,
+  but the repository only contains an iOS Lynx host; there is no Android
+  `LynxpoHost` app.
+- **Decision:** for M1, T1.6 is satisfied by the Nitro new-architecture host at
+  `apps/nitro-host`, which already links both spike modules. Root commands
+  `pnpm host:nitro:ios` and `pnpm host:nitro:android` build the Rust libraries,
+  build a Release app with the JS bundle embedded (no Metro), install, and
+  launch. Both were re-verified on 2026-12-07 against the iOS 26.4 simulator
+  (`/tmp/strata-host-ios-release.png`) and the arm64 Android emulator
+  (`/tmp/strata-host-android-release.png`); both show `boot: true`.
+- **iOS:** Release avoids Metro and keeps the normal ad-hoc simulator identity
+  required for Keychain writes. If `ios/.xcode.env.local` is stale (it is
+  gitignored), update its `NODE_BINARY` to `command -v node`.
+- **Android:** `apps/nitro-host/android/app/build.gradle` resolves
+  `hermes-compiler` through `react-native` for Release JS bundling under pnpm's
+  strict layout. Release uses the template debug keystore.
+- **Deviation:** the iOS `LynxpoHost` remains on the legacy Lynx module set and
+  was not replaced; the plan's Android `LynxpoHost` never existed in this repo.
+  The M7 `apps/go` dual-engine host is the merge point for both engines.
+
+## [D-13] T1.7 main-hop counter (`apps/bench`) — RECORDED (M1)
+
+- **Question:** T1.7 requires an `apps/bench` harness and a main-hop counter,
+  but no runtime device bench host exists in M1 (the M7 `apps/go` host is the
+  later home for the live perf gate).
+- **Decision:** `apps/bench` orchestrates the existing Rust/C-ABI bench and adds
+  a static `@thread js` main-hop check. `pnpm bench:baseline` now runs it and
+  passes the resulting count to `crates/strata-bench --main-hop`, so
+  `bench/baseline.json` carries `main_hop: { unit: "hops", value: 0,
+  kind: "static-scan" }`.
+- **Check:** for each `@thread js` method in `packages/**/spec/*.spec.ts`, the
+  matching `packages/strata-nitro-*` Swift/Kotlin implementation body is
+  scanned for `DispatchQueue.main`, `.main.async/sync`, `MainScope`,
+  `runOnUiThread`, `Looper.getMainLooper`, and `Dispatchers.Main`. A missing
+  implementation fails the run; any dispatch site increments the counter.
+- **Result:** 0 hops for haptics `supportsHaptics` and secure-store
+  `setItem`/`getItem`/`deleteItem`/`isAvailable`.
+- **Honest limit:** this is a source-level counter, not a runtime sample. It
+  proves the generated shims contain no main-thread dispatch for `@thread js`;
+  G9's runtime device counter lands with the M7 `apps/go` bench. The metric
+  name/unit stay stable; only `kind` changes to `runtime-device` later.
+- **Baseline:** regenerated on the router machine (macOS arm64) with the same
+  schema and no timestamp.
+
+## [D-14] M2 `strata-codegen` v1 compiler surface — RECORDED (M2)
+
+- **Annotation grammar:** interface docs accept `@module`, `@platforms`,
+  `@class`, `@view`, `@core`, `@permission`; method docs accept `@thread`,
+  `@sync`, `@async`, `@hot`, `@permission`. Unknown or duplicate annotations
+  are spanned diagnostics. `@permission` now collects every following value
+  (`android:<permission.id>` / `ios:<Info.plist key>`) and rejects malformed
+  entries.
+- **Validation:** duplicate methods, view properties on non-`@class C` specs,
+  invalid view element names, and unsupported view property types all return
+  diagnostics instead of panicking. Parser syntax diagnostics now use the
+  first oxc label span instead of `0:0`.
+- **New generators:** per module, emit `contract/<module>.contract.test.ts`
+  (one parity suite run against both facades with mocked natives),
+  `demo/<module>.demo.ts`, `demo/registry-entry.json`, plus `spec.ir.json`.
+  Class-C `@view` specs additionally emit Swift/Kotlin subclass skeletons and
+  `view/registration.json` with Lynx + NitroUI keys.
+- **CLI:** `generate <spec> --out <dir> [--check]`, `generate --all [--root]
+  [--out] [--check]`, and `doctor [--root]`. `generate --all --check` compares
+  against committed golden files and re-emits in memory to prove idempotency;
+  `doctor` checks `audit/PINS.json`, `package.json` packageManager alignment,
+  `Cargo.toml`, and every spec. The package script is `pnpm codegen:doctor`
+  because pnpm reserves the bare `doctor` command for its built-in.
+- **Gates:** `crates/strata-codegen/tests/golden/` holds the full haptics and
+  secure-store golden trees; `tests/golden.rs` compares and checks idempotency.
+  `scripts/check-codegen.mjs` now also runs the v1 golden check, so
+  `pnpm check:codegen` covers G4. `vitest.config.ts` includes the generated
+  golden contract suites, so `pnpm test` executes the emitted parity tests
+  against both facades (851 tests total) instead of only snapshotting them.
+- **Known limit:** the M1 haptics/secure-store native shim templates are still
+  per-module. Generalizing arbitrary Class-B OS logic is not possible without a
+  port brief; M3 will emit binding skeletons around the authored thin shim and
+  add `migration/<module>/PORT.md`. The M2 compiler emits all non-glue outputs
+  for every spec.
+
+## [D-15] M2 view-spec syntax — RECORDED (M2)
+
+- **Syntax:** a Class-C spec is a normal spec with `@class C` and
+  `@view <ElementName>` on the interface doc. Property signatures are props;
+  method signatures remain events.
+- **Types:** props allow `string`, `number`, `boolean`, string-literal unions,
+  `null` unions, and arrays of the three primitives. Unknown property types are
+  rejected with spans.
+- **Emission:** the view subclass contains only stored props with platform
+  defaults; rendering wiring stays authored per plan §3.4. `registration.json`
+  describes both the Lynx element name (`strata-<module>-view`) and the NitroUI
+  view key for M3/M4 registrations.
+
+## [D-16] M3 codegen v2 type matrix — RECORDED (M3)
+
+- **Evidence (measured, not asserted):**
+  - `@lynx-js/autolink-codegen@0.6.0` accepts primitives, arrays, `Record`, `Map`,
+    `unknown`, `object`, `Promise<T>`, and top-level `T | null`. It rejects a
+    union nested inside a generic because its parser splits on `|` before
+    reading the generic (e.g. `Promise<Record<string, unknown> | null>`).
+  - `nitrogen@0.37.2` rejects `unknown`, `object`, `any`, and bare `Map<K, V>`.
+    It accepts `Record<K, V>` when `V` is a primitive or an inline variant union
+    (`Record<string, string | number | boolean | null>`), `Promise<T | null>`,
+    and named string-literal unions. A named alias that itself contains `null`
+    is rejected; the nullable form must be written as `Alias | null`.
+- **Decision:** keep one authoring spec and make route-specific widenings
+  explicit in emitters:
+  - IR and both TS facades preserve the precise type.
+  - Lynx `types/index.d.ts` widens a union nested inside a generic to
+    `Promise<any>` (or `any[]` for arrays). Top-level `T | null` and string
+    literal unions stay widened to `string` as in [D-3].
+  - Nitro specs map `unknown`/`object` to
+    `Record<string, string | number | boolean | null>`, map `Map<K, V>` to
+    `Record<K, V>`, and hoist string-literal unions to named aliases with
+    `| null` kept at the use site.
+- **Gate:** `pnpm check:types` builds a fixture spec through `strata-codegen`,
+  then runs both pinned official generators and asserts the emitted shapes.
+  `strata-codemod` continues to mark inferred `any` methods `needs_review` so
+  the widening is visible in `migration/<module>/report.json`.
+
+## [D-17] M3 `appearance` TS/package tracer cutover — RECORDED (M3)
+
+- **Question:** can one W1 module ship the generated dual-engine facade from its
+  package while the native envelope is still legacy?
+- **Implemented (TS/package level):**
+  - `packages/modules/appearance` now ships the generated `facade/`, `nitro/`,
+    `nitro.json`, `contract/`, `demo/`, and `spec.ir.json`; legacy
+    `src/index.ts` and the stale root `generated/` copy are removed. The
+    autolink `src/generated/` output is retained as the `check-codegen` fixture.
+  - `rslib.config.ts` runs two bundleless libs: `dist/lynx/index.js` and
+    `dist/nitro/index.js`; declarations are emitted beside their facades
+    (`dist/lynx/facade/lynx.d.ts`). `exports["."]` has only `types`,
+    `strata:lynx`, `strata:nitro` — no `default`.
+  - The playground opts in with `tools.rspack.resolve.conditionNames:
+    ['strata:lynx']` (the merge behavior recorded in [D-0] Q-L5).
+  - `module-facades` detects a dual-engine package from its `exports` and loads
+    `facade/lynx.ts`; contract tests are discovered from
+    `packages/modules/*/contract/**`.
+- **Gates:** `pnpm build`, `pnpm typecheck`, `pnpm test` (921), `pnpm
+  check:codegen` (66 modules), `pnpm check:types`, and `pnpm biome ci .` pass.
+- **Known gap before native cutover:** generated Lynx facades bind
+  `NativeModules.AppearanceModule`, while the legacy Android/iOS twins register
+  `Appearance`; generated `lynx.lib.json` also says `com.strata.appearance`
+  while the native package remains `com.lynxpo.appearance` /
+  `com.lynx.explorer.modules`. Do not overwrite the package `lynx.lib.json` or
+  claim device runtime parity until the native envelope + module-name mapping
+  are generated. Scale to the rest of W1 only after that mapping is decided.
+
+## [D-18] M3 Lynx native-name override (`@native`) — RECORDED (M3)
+
+- **Question:** how does a generated Lynx facade bind the legacy registered
+  native module while the Nitro hybrid keeps its new `<Pascal>Module` name?
+- **Implemented:** optional `@native <PascalCase>` on the spec interface. The
+  default remains `<Pascal>Module` (so existing haptics/secure-store output is
+  unchanged); `appearance` declares `@native Appearance`. `strata-codegen` now
+  uses the override for:
+  - `facade/lynx.ts` (`NativeModules.Appearance`),
+  - the generated contract test's Lynx native map,
+  - the generated registry row key.
+  Nitro still emits `AppearanceModule` / `HybridAppearanceModule`.
+- **Gates:** `cargo test -p strata-codegen`, `pnpm --filter @strata/appearance
+  build`, `pnpm check:codegen`, and the appearance contract +
+  `module-facades` suites pass.
+- **Remaining gap (unchanged):** the package `lynx.lib.json` stays at
+  `com.lynxpo.appearance` until the native package/Android namespace rename is
+  generated; do not copy the golden `com.strata.appearance` manifest yet.
+
+## [D-19] M3 W1 package cutover — RECORDED (M3)
+
+- **Question:** after [D-18] supplied the Lynx native-name mapping, should the
+  remaining W1 packages adopt the dual-engine TS/package contract?
+- **Decision:** yes. All 15 W1 packages now use the [D-17] layout: generated
+  `facade/`, `contract/`, `demo/`, `nitro/`, `nitro.json`, `spec.ir.json`, and
+  `types/`; `dist/lynx/index.js` + `dist/nitro/index.js`; exports are
+  `types` / `strata:lynx` / `strata:nitro` only. Legacy `src/index.ts` and the
+  stale root `generated/` copies are removed; `src/generated/` stays for
+  `check-codegen`.
+- **Consumer migration:** playground info hooks and `host-sync` now call the
+  generated per-module instances; `ModsShowcase` uses a local
+  `useNetworkStateAsync` hook around `network.getNetworkStateAsync()`.
+  `device.supportedCpuArchitectures()` is dropped because the pinned Lynx
+  autolink codegen still cannot express the array mapping; `deviceInfo` keeps
+  the field as `undefined`.
+- **Gates:** `pnpm build`, `pnpm typecheck`, `pnpm test` (986),
+  `pnpm check:codegen` (66), `pnpm check:types`, `pnpm biome ci .`, and
+  `cargo fmt/clippy/test --workspace` pass.
+- **Remaining gap (unchanged):** package `lynx.lib.json` / Android namespace
+  rename (`com.strata.*`) is still not generated; do not claim device runtime
+  parity for the W1 native twins yet.
+
+## [D-20] M3 generated Lynx manifest + native class names — RECORDED (M3)
+
+- **Question:** how can W1 packages ship generated `lynx.lib.json` and
+  `types/index.d.ts` while their legacy Android/iOS twins still register the
+  `com.lynxpo.*` package and the autolink `src/generated/` fixture must stay
+  byte-stable?
+- **Implemented:** optional `@native-package <dotted.package>` on the spec
+  interface. It overrides the generated manifest name/Android package; absent,
+  the default stays `com.strata.<module>`. All 15 W1 specs pin the current
+  legacy package (for example `com.lynxpo.appearance`), so their package
+  `lynx.lib.json` files are now generated artifacts with no runtime change.
+- **Type-name alignment:** `types/index.d.ts` now uses the `@native` override
+  for its class name (default `<Pascal>Module`). This reproduces legacy names
+  such as `ApplicationModule`, `Appearance`, and `Linking`.
+- **Remaining drift:** five W1 specs (`clipboard`, `env-info`,
+  `intent-launcher`, `network`, `splash-screen`) still emit precise
+  `Promise<T>`/`Record` types where the legacy autolink types used `any` or
+  non-promise returns. Their package `types/index.d.ts` stay on the legacy
+  shape until the native envelope is regenerated; the other ten are generated.
+- **Gates:** `cargo test --workspace`, `pnpm build`, `pnpm typecheck`,
+  `pnpm test` (986), `pnpm check:codegen` (66), `pnpm check:types`, and
+  `pnpm biome ci .` pass. Package `lynx.lib.json` / `nitro.json` are formatter-
+  exempt generated JSON, like `spec.ir.json`.
+
+## [D-21] M3 W2 secure-store dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `secure-store` over to the W1 dual-engine shape
+  while its legacy public API is async (`setItemAsync` / `getItemAsync`)?
+- **Implemented:** the M1 spec is reconciled to the legacy public surface:
+  sync `isAvailable(): boolean`, async `setItemAsync(key, value): Promise<void>`,
+  `getItemAsync(key): Promise<string | null>`, `deleteItemAsync(key): Promise<void>`,
+  and `isAvailableAsync(): Promise<boolean>`. The spec keeps
+  `@native-package com.lynxpo.securestore` so `lynx.lib.json` retains the legacy
+  native package while the package cutover happens.
+- **Package cutover:** `@strata/secure-store` now ships generated `facade/`,
+  `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, dual-engine exports,
+  and the W1 `rslib.config.ts` / `tsconfig.json`. Legacy `src/index.ts` and the
+  root `generated/` copies are removed; `src/generated/` stays for
+  `check-codegen`. Native integration and `com.strata.*` namespace cutover are
+  intentionally deferred.
+- **Glue:** secure-store glue (`crates/strata-codegen/src/glue_secure_store.rs`)
+  and `scripts/check-glue.mjs` now compile against `SecureStoreModuleSpec` with
+  async selectors. While doing so, the stale haptics glue was aligned with
+  D-20's `HapticsModuleSpec` name and void Java/ObjC returns; secure-store's
+  `isAvailable` ObjC glue now returns `BOOL`.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:glue`,
+  `pnpm build`, `pnpm typecheck`, `pnpm test` (992), `pnpm check:codegen` (66),
+  `pnpm check:types`, and `pnpm biome ci .` pass.
+
+## [D-22] M3 W2 sqlite portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `sqlite` over to the dual-engine shape while
+  replacing the legacy in-memory Android/iOS mirrors with a portable core?
+- **Implemented:** the spec exposes the legacy surface (`openDatabase`,
+  `execSync`, `getAllSync`) as typed row arrays, keeps
+  `@native-package com.lynxpo.sqlite`, and ships generated `facade/`, `types/`,
+  `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and
+  `nitro.json`.
+- **Rust core:** `crates/strata-m-sqlite` pins `rusqlite` 0.32.1 (bundled
+  libsqlite3). It owns open/exec/query decoding, returns typed `Value` rows, and
+  never panics. Tests cover in-memory round-trips, file persistence, the
+  `SQLite format 3\0` header, and non-result statements.
+- **Package cutover:** `@strata/sqlite` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and publish-readiness
+  now consume `@strata/sqlite`. Native shims/namespace cutover are intentionally
+  deferred like W1 and secure-store.
+- **DB compatibility:** the W2 file-format gate is represented by the core's
+  file round-trip test and pinned engine page format; legacy DB fixtures are
+  still required before native integration is declared complete.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 18 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (998),
+  `pnpm check:types`, and `pnpm biome ci .` pass.
+
+## [D-23] M3 W2 crypto portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `crypto` over to the dual-engine shape while
+  replacing the CommonCrypto/JCA twins with a portable core?
+- **Implemented:** the spec exposes the legacy surface (`getRandomBytes`,
+  `randomUUID`, `getRandomBytesAsync`, `digestString`, `digestStringAsync`),
+  keeps `@native-package com.lynxpo.crypto`, and ships generated `facade/`,
+  `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
+  and `nitro.json`. The legacy `any` async returns resolve to
+  `Promise<string | null>` from native evidence (both twins return the sync
+  result directly, `null` on failure).
+- **Rust core:** `crates/strata-m-crypto` pins RustCrypto `sha1`/`sha2`/
+  `md-5` 0.10, `base64` 0.22, `rand` 0.8 (OsRng). It owns digest/encoding
+  semantics (HEX default, case-insensitive algorithms incl. `SHA-256`
+  spelling), the `1..=1024` random-bytes bound, and lowercase UUID v4
+  formatting; typed errors, never panics. Tests are known-answer vectors
+  for MD5/SHA1/SHA256/SHA384/SHA512 plus bounds and UUID-shape checks.
+- **Package cutover:** `@strata/crypto` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/crypto`. Native shims/namespace
+  cutover are intentionally deferred like W1, secure-store, and sqlite.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 19 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1008),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-24] M3 W2 contacts portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `contacts` over to the dual-engine shape while
+  unifying the divergent CNContactStore/ContactsContract permission and
+  counting logic in a portable core?
+- **Implemented:** the spec exposes the legacy surface (`permissionsAsync`,
+  `requestPermission`, `contactCount`, `containerCount`), keeps
+  `@native-package com.lynxpo.contacts`, and ships generated `facade/`,
+  `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
+  and `nitro.json`. The legacy `any` permission return resolves to
+  `Promise<Record<string, unknown>>` from native evidence (`{status,
+  granted}` on both twins).
+- **Rust core:** `crates/strata-m-contacts` (no external crates) owns
+  permission-status normalization (`from_ios_authorization` maps
+  CNAuthorizationStatus 3→granted, 2→denied, everything else→undetermined,
+  matching the legacy ternary; `from_android_permission` maps the boolean
+  self-permission), the `{status, granted}` snapshot, and gated counting
+  (identifiers deduped, empties dropped, counts `0` unless granted — the
+  Android early-return and the iOS enumeration failure agree). Tests cover
+  both platform mappings, string round-trips, and the count gate.
+- **Package cutover:** `@strata/contacts` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/contacts`. `requestPermission`
+  remains a pure OS shim (system dialog); native integration and the
+  `com.strata.*` namespace cutover are intentionally deferred like prior
+  waves.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 20 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1016),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-25] M3 W2 file-system portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `file-system` over to the dual-engine shape while
+  replacing the NSFileManager/java.io.File sandbox twins with a portable core?
+- **Implemented:** the spec exposes the legacy surface (`writeAsStringAsync`,
+  `readAsStringAsync`, `getInfoAsync`, `makeDirectoryAsync`, `deleteAsync`),
+  keeps `@native-package com.lynxpo.filesystem`, and ships generated
+  `facade/`, `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`,
+  `lynx.lib.json`, and `nitro.json`. The five legacy `any` returns resolve
+  to `Promise<void>` / `Promise<string>` /
+  `Promise<Record<string, unknown>>` / `Promise<boolean>` /
+  `Promise<boolean | null>` from native + legacy-facade evidence (the
+  codemod's Record/void fallbacks for mkdir/delete were corrected).
+- **Rust core:** `crates/strata-m-file-system` (std only) owns sandbox
+  resolution (empty rejected, one leading `/` stripped, any `..`
+  substring rejected — the exact legacy rule), UTF-8 read/write with
+  parent creation, info snapshots, mkdir, and recursive delete under a
+  shim-supplied root. Typed errors (`EmptyPath`, `EscapesSandbox`, `Io`),
+  never panics. Documented divergences: strict UTF-8 decoding (Android
+  lossy-replaces), directory size `0` (iOS reports directory bytes),
+  non-atomic writes (iOS `atomically:YES`).
+- **Package cutover:** `@strata/file-system` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/file-system`. Native integration
+  and the `com.strata.*` namespace cutover are intentionally deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 21 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1026),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-26] M3 W2 image portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `image` over when both legacy twins are pure
+  stubs (every method a no-op returning `0`/`false`)?
+- **Implemented:** the spec exposes the legacy surface (`getCacheSize`,
+  `clearCache`, `prefetch`, `isImageLoading`, `cancelLoading`), keeps
+  `@native-package com.lynxpo.image`, and adds `@native Image` because the
+  legacy Lynx registration name is `Image`, not `ImageModule`. Generated
+  `facade/`, `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`,
+  `lynx.lib.json`, and `nitro.json` ship as usual.
+- **Rust core:** `crates/strata-m-image` (std only) implements the intended
+  Expo semantics the stubs never had: `ImageCache` tracks in-flight URIs
+  and cached byte sizes (`prefetch` starts only non-empty, uncached,
+  not-loading URIs; `complete_prefetch` records the size; `clear_cache`
+  evicts entries but keeps in-flight loads). No panics.
+- **Package cutover:** `@strata/image` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/image`. Actual image fetching
+  remains a native-shim duty (reporting completion into the core); native
+  integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 22 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1036),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-27] M3 W2 image-manipulator portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `image-manipulator` over given the legacy
+  surface drift (`manipulateAsync` in the Android twin + facade but absent
+  from legacy `types/` and the iOS twin)?
+- **Implemented:** the spec carries the full intended surface
+  (`manipulateAsync`, `isAvailableAsync`), keeps
+  `@native-package com.lynxpo.imagemanipulator`, and adds
+  `@native ImageManipulator`. Generated `facade/`, `types/`, `contract/`,
+  `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and `nitro.json` ship
+  as usual; autolink regeneration now includes `manipulateAsync` in the
+  Android/iOS generated specs.
+- **Rust core:** `crates/strata-m-image-manipulator` (serde_json 1.x) owns
+  availability (`is_available(uri, exists)`) and plan parsing: string and
+  Expo-object actions (resize/rotate/flip/crop, unknown actions preserved)
+  plus save options (`compress` ∈ 0..=1, format jpeg/png/webp). Typed
+  errors, never panics. Native shims execute the validated plan — the iOS
+  twin must grow a real `manipulateAsync` during native integration.
+- **Package cutover:** `@strata/image-manipulator` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume `@strata/image-manipulator`.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 23 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1040),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-28] M3 W2 standard-web-crypto portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `standard-web-crypto` over, reusing the W2
+  crypto core without duplicating digest/random logic?
+- **Implemented:** the spec exposes the legacy surface (`isAvailableAsync`,
+  `randomBytesAsync`, `digestAsync`), keeps
+  `@native-package com.lynxpo.standardwebcrypto`, and adds
+  `@native StandardWebCrypto`. Generated `facade/`, `types/`, `contract/`,
+  `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and `nitro.json` ship
+  as usual.
+- **Rust core:** `crates/strata-m-standard-web-crypto` depends on
+  `strata-m-crypto` and owns only the WebCrypto-specific layer:
+  substring algorithm resolution with SHA-256 default, empty-data → `""`
+  (Android twins' rule), and legacy string-length parsing (trim + strict
+  integer; unparsable/non-positive → `""`). One deliberate divergence:
+  lengths cap at 1024 bytes instead of the legacy unbounded allocation
+  (the iOS twin stack-allocates). Typed errors, never panics.
+- **Package cutover:** `@strata/standard-web-crypto` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume
+  `@strata/standard-web-crypto`. Native integration and the `com.strata.*`
+  cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 24 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1046),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-29] M3 W2 blob portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `blob` over, replacing the twin in-memory
+  stores and the hand-written JS `Blob` class with generated artifacts?
+- **Implemented:** the spec keeps the legacy signatures verbatim
+  (`create`, `size`, `type`, `slice`, `bytes`, `text`, `arrayBuffer`),
+  `@native-package com.lynxpo.blob`, and generated `facade/`, `types/`,
+  `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
+  `nitro.json`.
+- **Rust core:** `crates/strata-m-blob` (base64 0.22, shared
+  `strata-m-crypto` UUID v4) owns the process-scoped registry and the
+  legacy semantics: missing-id defaults (0/`""`/`null`), slice clamping
+  (`s<0→0`, `e>len||e<0→len`, `s>e→s=e` after double truncation — note
+  `e<0` means `len`, not Web-Blob relative indexing), strict base64
+  decode with invalid→empty (Android rule; iOS ignore-unknown is the
+  documented divergence), strict UTF-8 `text`. No panics.
+- **Package cutover:** `@strata/blob` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` (including the hand-written JS
+  `Blob` class) and root `generated/` are removed, `src/generated/`
+  stays for `check-codegen`. There is no playground showcase hook for
+  this module; only the workspace dependency changed. publish-readiness
+  now consumes `@strata/blob`. Native integration and the `com.strata.*`
+  cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 25 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1060),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-30] M3 W2 calendar portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `calendar` over when the legacy twins are
+  mostly stubs (Android empty lists, iOS hardcoded permissions)?
+- **Implemented:** the spec exposes the legacy surface (`getCalendars`,
+  `getEvents`, `requestPermissions`, `getPermissions`, `createEvent`),
+  keeps `@native-package com.lynxpo.calendar`, adds `@native Calendar`,
+  and resolves the legacy `any` returns to typed arrays/records from the
+  legacy facade's own typings. Generated artifacts ship as usual.
+- **Rust core:** `crates/strata-m-calendar` (std + shared
+  `strata-m-contacts`) owns calendar parsing (missing fields → `""`),
+  ISO range validation/filtering (lexicographic overlap), draft
+  validation (non-empty title, end strictly after start), and
+  `event-<millis>` id shaping. Permission snapshots reuse the contacts
+  core. Typed errors, never panics. Native shims still read
+  EventKit/the Android provider and write events.
+- **Package cutover:** `@strata/calendar` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/calendar`. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 26 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1070),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-31] M3 W2 media-library portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `media-library` over, unifying the Photos and
+  MediaStore permission/album logic?
+- **Implemented:** the spec exposes the legacy surface (`permissionsAsync`,
+  `requestPermission`, `albumsAsync`, `assetsAsync`), keeps
+  `@native-package com.lynxpo.medialibrary`, and resolves returns to
+  Promise<Record>/Promise<Array<Record>> from native + legacy-facade
+  evidence (codemod Record fallback for `albumsAsync` corrected).
+- **Rust core:** `crates/strata-m-media-library` (std + shared
+  `strata-m-contacts`) owns PH authorization mapping (raw values match
+  CN), permission-gated album grouping (title-keyed, counts summed,
+  first-seen order), and asset pagination summaries with saturating
+  arithmetic. Typed values only, never panics. The Android twin's
+  `assetCount: 0` limitation stays a shim gap.
+- **Package cutover:** `@strata/media-library` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume `@strata/media-library`.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 27 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1078),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-32] M3 W2 music-library portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `music-library` (a retained LynxPo original
+  with no upstream Expo module) over to the dual-engine shape?
+- **Implemented:** the spec exposes the legacy surface verbatim
+  (`getAlbums`, `getSongs`, `requestPermissions`, `getPermissions`),
+  keeps `@native-package com.lynxpo.musiclibrary`, adds
+  `@native MusicLibrary`, and resolves list returns to typed arrays from
+  the legacy facade's typings (codemod Record fallback corrected).
+- **Rust core:** `crates/strata-m-music-library` (std + shared
+  `strata-m-contacts`) owns album/song parsing (missing strings → `""`,
+  negative durations → `0`), per-album filtering (empty albumId returns
+  all songs — legacy `getSongs('')` behavior), and saturating duration
+  totals. No panics. The Android demo-track stub stays a shim gap.
+- **Package cutover:** `@strata/music-library` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume `@strata/music-library`.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 28 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1086),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-33] M3 W2 health portable core + dual-engine cutover — RECORDED (M3)
+
+- **Question:** how do we cut `health` (no upstream Expo module; iOS stub
+  vs Android hard-coded maps) over to a portable core?
+- **Implemented:** the spec exposes the legacy surface (`isAvailableAsync`,
+  `permissionsAsync`, `requestPermissionsAsync`, `recordsAsync`,
+  `writeRecordsAsync`), keeps `@native-package com.lynxpo.health`, adds
+  `@native Health`, and resolves returns per the legacy facade types
+  (codemod `void` fallback for `writeRecordsAsync` corrected; the iOS
+  bare-array `recordsAsync` stub is a documented divergence).
+- **Rust core:** `crates/strata-m-health` (serde_json + shared
+  `strata-m-contacts`/`strata-m-calendar`) owns availability passthrough,
+  permission snapshots, permission-request parsing (JSON array or comma
+  list, deduped), record query parsing/filtering (kind + ISO overlap +
+  limit), and write-record validation (shared range check, finite
+  values). Typed errors, never panics.
+- **Package cutover:** `@strata/health` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/health`. Native integration and
+  the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 29 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1096),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-34] M3 W3 camera Class-B cutover + `@permission` pilot — RECORDED (M3)
+
+- **Question:** how do we start W3 (camera + permission-heavy modules)
+  while proving the `@permission` annotation flow end-to-end?
+- **Implemented:** the spec is Class B (no Rust core; AVFoundation /
+  Camera2 shims keep the logic), keeps `@native-package com.lynxpo.camera`,
+  and annotates permission methods from the frozen `docs/permissions/`
+  data: CAMERA/`NSCameraUsageDescription` on camera reads+request,
+  RECORD_AUDIO/`NSMicrophoneUsageDescription` on microphone reads.
+  Permissions land in `spec.ir.json` (verified). List/permission returns
+  resolve to `string[]` / `Promise<Record<...>>` from the legacy facade
+  (codemod boolean fallback corrected).
+- **Package cutover:** `@strata/camera` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/camera`. Native integration and
+  the `com.strata.*` cutover are deferred. The 13 host views remain in
+  the playground host pending the apps/go dual-registration pass.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 30 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1118),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-35] M3 W3 location Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut `location` over following the camera
+  `@permission` pilot?
+- **Implemented:** Class-B spec (no Rust core) with
+  `@native-package com.lynxpo.location` and per-method `@permission`
+  annotations from frozen `docs/permissions/` data (foreground:
+  `ACCESS_FINE_LOCATION` / `NSLocationWhenInUseUsageDescription`).
+  Returns resolve to records per the legacy facade typings. Generated
+  artifacts ship as usual.
+- **Package cutover:** `@strata/location` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/location`. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 31 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1126),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-36] M3 W3 notifications Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we annotate notification permissions when iOS has
+  no Info.plist usage key?
+- **Implemented:** Class-B spec with `@native-package
+  com.lynxpo.notifications` and Android-only `@permission
+  android:android.permission.POST_NOTIFICATIONS` annotations from the
+  frozen `docs/permissions/` data (verified in `spec.ir.json`); no iOS
+  target invented. Returns resolve per the legacy facade typings.
+- **Package cutover:** `@strata/notifications` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume `@strata/notifications`.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 32 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1136),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-37] M3 W3 image-picker Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut `image-picker` over given its legacy
+  callback-style `*Async(cb)` surface?
+- **Implemented:** Class-B spec with `@native-package
+  com.lynxpo.imagepicker`; callback forms resolve to Promises (the
+  legacy facade already wrapped them that way); launches are
+  `@thread main @async` (picker presentation), reads `@thread js`;
+  `@permission` annotations from frozen data (CAMERA, READ_MEDIA_IMAGES
+  + NSPhotoLibraryUsageDescription). No Rust core.
+- **Package cutover:** `@strata/image-picker` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume `@strata/image-picker`.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 33 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1148),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-38] M3 W3 local-authentication Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut `local-authentication` over given its
+  callback-style `authenticateAsync` and sync/async getter pairs?
+- **Implemented:** Class-B spec with `@native-package
+  com.lynxpo.localauthentication`; async getters are Promises per the
+  legacy facade typings (codemod number/Record fallbacks corrected);
+  `authenticateAsync` is `@thread main @async` with the biometrics
+  `@permission` annotation from frozen data. No Rust core.
+- **Package cutover:** `@strata/local-authentication` uses the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume
+  `@strata/local-authentication`. Native integration and the
+  `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 34 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1166),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-39] M3 W3 speech Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut the tiny TTS status surface `speech` over?
+- **Implemented:** Class-B spec with `@native-package com.lynxpo.speech`;
+  `voices()` resolves to a typed record array (codemod Record fallback
+  corrected); no `@permission` annotation (playback-only, no recording).
+  No Rust core.
+- **Package cutover:** `@strata/speech` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/speech`. Native integration and
+  the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 35 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1172),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-40] M3 W3 sensors Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut `sensors` over, restoring the nullable
+  sync-getter union the codemod dropped?
+- **Implemented:** Class-B spec with `@native-package com.lynxpo.sensors`;
+  sync getters `Record<string, unknown> | null`, async getters
+  `Promise<Record<string, unknown>>`, per the legacy facade's
+  `SensorReading` typings. No Rust core, no permission annotations.
+- **Package cutover:** `@strata/sensors` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/sensors`. Native integration and
+  the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 36 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1184),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-41] M3 W3 audio Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut the playback-only `audio` surface over?
+- **Implemented:** Class-B spec with `@native-package com.lynxpo.audio`
+  and `@native Audio` (legacy registration name); `getStatus` resolves
+  to a record per the legacy facade; no `@permission` annotation
+  (playback only). No Rust core.
+- **Package cutover:** `@strata/audio` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/audio`. Native integration and
+  the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 37 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1194),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-42] M3 W3 brightness + screen-orientation Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the two simple OS-config modules over,
+  following the facade's async return typings where codemod fell back?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.brightness` / `com.lynxpo.screenorientation`; async
+  returns per legacy facade (brightness reads `Promise<string>`;
+  orientation getters `Promise<number>`/`Promise<boolean>`, codemod
+  fallbacks corrected). No Rust cores.
+- **Package cutover:** `@strata/brightness` and
+  `@strata/screen-orientation` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume both. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 39 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1238),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-43] M3 W3 haptics package cutover — RECORDED (M3)
+
+- **Question:** how do we finish the M1 haptics pilot as a W3 package
+  cutover?
+- **Implemented:** the pre-existing pilot spec (Class B, `@thread main`
+  sync commands) now generates the full dual-engine package:
+  `@strata/haptics` with generated `facade/`, `types/`, `contract/`,
+  `demo/`, `glue/`, `nitro/`, `spec.ir.json`. Legacy numeric
+  `*Async(number)` surface is superseded by the pilot API (breaking
+  change authorized by the plan).
+- **Package cutover:** W1 `rslib.config.ts` / `tsconfig.json`; legacy
+  `src/index.ts` and root `generated/` are removed, `src/generated/`
+  stays for `check-codegen`. The playground showcase makes no native
+  calls; only its workspace dependency changed. Native integration and
+  the `com.strata.*` cutover are deferred (pilot glue already emitted).
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 39 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test`,
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-44] M3 W3 cellular Class-B cutover — RECORDED (M3)
+
+- **Question:** how do we cut `cellular` over, following the legacy
+  facade's async return typings where the codemod fell back to Record?
+- **Implemented:** Class-B spec with `@native-package com.lynxpo.cellular`;
+  async getters `Promise<number>`/`Promise<string>` per facade. No Rust
+  core, no permission annotations.
+- **Package cutover:** `@strata/cellular` uses the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are removed,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume `@strata/cellular`. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 40 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1262),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-45] M3 W3 constants + font Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut `constants` and `font` over, following
+  facade evidence where the codemod fell back?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.constants` / `com.lynxpo.font`; `systemFonts`/`loadedFonts`
+  resolve to `string[]` per facade; font `loadAsync` stays synchronous
+  void per facade despite its name. No Rust cores.
+- **Package cutover:** `@strata/constants` and `@strata/font` use the W1
+  `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and root
+  `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 42 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1286),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-46] M3 W3 asset + localization Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut `asset` and `localization` over, following
+  facade evidence where Async names/codemod fallbacks diverged?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.asset` (+ `@native Asset`) / `com.lynxpo.localization`;
+  asset methods stay synchronous per facade+natives despite `Async`
+  names; localization lists resolve to typed arrays. No Rust cores.
+- **Package cutover:** `@strata/asset` and `@strata/localization` use
+  the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and
+  root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 44 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1296),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-47] M3 W3 app-integrity + auth-session Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut `app-integrity` and `auth-session` over,
+  following facade evidence where Async names mislead?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.appintegrity` / `com.lynxpo.authsession` and `@native`
+  legacy names; sync/Promise shapes per legacy facade (app-integrity
+  token callback → Promise; auth-session all sync). No Rust cores.
+- **Package cutover:** `@strata/app-integrity` and `@strata/auth-session`
+  use the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts`
+  and root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 46 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1308),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-48] M3 W3 background-fetch + background-task Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the background-scheduling pair over,
+  following facade evidence where Async names mislead?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.backgroundfetch` / `com.lynxpo.backgroundtask` and
+  `@native` legacy names; all methods synchronous per facade (codemod
+  Promise lifts corrected); background-fetch register/unregister carry
+  the frozen-data `@permission ios:UIBackgroundModes` declaration
+  (Android implicit). No Rust cores.
+- **Package cutover:** `@strata/background-fetch` and
+  `@strata/background-task` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume both. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 48 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1322),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-49] M3 W3 document-picker + screen-capture Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the picker/capture pair over, following
+  facade evidence where Async names mislead?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.documentpicker` / `com.lynxpo.screencapture` and `@native`
+  legacy names; all methods synchronous per facade (codemod Promise
+  lifts corrected); document presentation `@thread main`. No Rust
+  cores, no permission annotations (system pickers / secure-window
+  toggles need none).
+- **Package cutover:** `@strata/document-picker` and
+  `@strata/screen-capture` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground and publish-readiness now consume both. Native integration
+  and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 50 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1336),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-50] M3 W3 mail-composer + sharing Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the composer/share pair over, including
+  mail-composer's types-omitted `composeAsync`?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.mailcomposer` / `com.lynxpo.sharing` (+ `@native Sharing`);
+  client lists `string[]` per facade; `composeAsync` added from
+  twin+facade+playground evidence (`@thread main @async`); sharing
+  stays `@sync` per facade. No Rust cores.
+- **Package cutover:** `@strata/mail-composer` and `@strata/sharing`
+  use the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts`
+  and root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 52 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1350),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-51] M3 W3 navigation-bar + print Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the bar-styling/print pair over?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.navigationbar` / `com.lynxpo.print` and `@native` legacy
+  names; print `printAsync` stays `@thread main @sync` per facade
+  (codemod Promise lift corrected). No Rust cores.
+- **Package cutover:** `@strata/navigation-bar` and `@strata/print` use
+  the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and
+  root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 54 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1364),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-52] M3 W3 quick-actions + sms Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the shortcuts/composer pair over?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.quickactions` / `com.lynxpo.sms` (+ `@native Sms`);
+  shortcut lists resolve to typed record arrays (codemod fallbacks
+  corrected); `sendSMS` is `@thread main @sync` with the Android-only
+  frozen `@permission` annotation. No Rust cores.
+- **Package cutover:** `@strata/quick-actions` and `@strata/sms` use
+  the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts` and
+  root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground (sms hook + deps) and publish-readiness
+  now consume both. Native integration and the `com.strata.*` cutover
+  are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 56 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1376),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-53] M3 W3 link-preview + network-addons Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the metadata/network-addons pair over?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.linkpreview` / `com.lynxpo.networkaddons` (+ `@native
+  NetworkAddons`); network-addons stays synchronous per facade
+  (codemod Promise lifts corrected). No Rust cores.
+- **Package cutover:** `@strata/link-preview` and
+  `@strata/network-addons` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground (network-addons hook + deps) and publish-readiness now
+  consume both. Native integration and the `com.strata.*` cutover are
+  deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 58 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1384),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-54] M3 W3 receive-sharing + task-manager Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the intent-delivery/task-registry pair over?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.receivesharing` / `com.lynxpo.taskmanager` (+ `@native
+  TaskManager`); shapes per legacy facade (receive-sharing intent/
+  listener Promise forms, sync has-intent boolean; task-manager all
+  sync, `string[]` task list). No Rust cores.
+- **Package cutover:** `@strata/receive-sharing` and
+  `@strata/task-manager` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground (task-manager hook + deps) and publish-readiness now
+  consume both. Native integration and the `com.strata.*` cutover are
+  deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 60 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1396),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-55] M3 W3 updates + tracking-transparency Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the OTA/ATT pair over?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.updates` / `com.lynxpo.trackingtransparency` (+ `@native
+  TrackingTransparency`); updates async records per types/facade;
+  tracking request annotated `@permission
+  ios:NSUserTrackingUsageDescription` from frozen raw iOS docs. No
+  Rust cores.
+- **Package cutover:** `@strata/updates` and
+  `@strata/tracking-transparency` use the W1 `rslib.config.ts` /
+  `tsconfig.json`; legacy `src/index.ts` and root `generated/` are
+  removed in both, `src/generated/` stays for `check-codegen`.
+  Playground (tracking hook + deps) and publish-readiness now consume
+  both. Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 62 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1410),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-56] M3 W3 video + video-thumbnails Class-B cutovers — RECORDED (M3)
+
+- **Question:** how do we cut the player/thumbnail pair over?
+- **Implemented:** Class-B specs with `@native-package com.lynxpo.video`
+  / `com.lynxpo.videothumbnails` and `@native` legacy names; all
+  methods synchronous per facade (video-thumbnails codemod Promise
+  lifts corrected). No Rust cores.
+- **Package cutover:** `@strata/video` and `@strata/video-thumbnails`
+  use the W1 `rslib.config.ts` / `tsconfig.json`; legacy `src/index.ts`
+  and root `generated/` are removed in both, `src/generated/` stays for
+  `check-codegen`. Playground and publish-readiness now consume both.
+  Native integration and the `com.strata.*` cutover are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 64 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1424),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-57] M3 W4 apple-authentication + live-photo Class-B cutovers (final modules) — RECORDED (M3)
+
+- **Question:** how do we finish the 66-module migration with the two
+  remaining iOS-leaning modules?
+- **Implemented:** Class-B specs with `@native-package
+  com.lynxpo.appleauthentication` / `com.lynxpo.livephoto` and
+  `@native` legacy names; shapes per legacy facade (apple availability
+  sync, credential callbacks → Promises; live-photo async booleans).
+  Manifests keep both platforms (legacy twins exist on both; Android
+  remains an honest unavailable stub until native integration). No
+  Rust cores.
+- **Package cutover:** `@strata/apple-authentication` and
+  `@strata/live-photo` use the W1 `rslib.config.ts` / `tsconfig.json`;
+  legacy `src/index.ts` and root `generated/` are removed in both,
+  `src/generated/` stays for `check-codegen`. Playground and
+  publish-readiness now consume both; the dual-engine set now covers
+  all 66 modules. Native integration and the `com.strata.*` cutover
+  are deferred.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 66 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1436),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-58] M3 W3/W4 host-view Class-C skeletons — RECORDED (M3)
+
+- **Question:** how do we bring the 13 ObjC host views into the
+  spec-driven pipeline without pretending rendering is ported?
+- **Implemented:** 13 Class-C specs under
+  `packages/playground/views/spec/` (`@module view-*`, `@class C`,
+  `@view Strata*View`) with props lifted from the `LYNX_PROP_SETTER`
+  signatures (hyphenated legacy names → camelCase identifiers).
+  Generated per-view Swift/Kotlin prop skeletons +
+  `registration.json` dual-engine maps live in
+  `packages/playground/views/<module>/`; golden coverage via
+  `generate --all` (79 modules). All 13 Swift skeletons pass
+  `swiftc -typecheck`; Kotlin skeletons compile against android.jar.
+  Generator fix: props colliding with UIView owners (`tintColor`,
+  `backgroundColor`) emit suffixed Swift names (`*Value`), unit-tested;
+  Record props skeletonize as String (documented limitation).
+- **Deferred:** rendering-logic port from the ObjC views, Lynx-side
+  kebab prop aliasing, and Strata Go dual registration (M4 parity
+  hardening + M7). Host ObjC views remain the live rendering path;
+  playground bundle unchanged.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 79 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1443),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-59] M4 @strata/react core + generated docs + gradient rendering pilot — RECORDED (M4)
+
+- **Question:** what is the first verifiable M4 slice (view parity +
+  `@strata/react` + docs skeleton) achievable in this environment?
+- **Implemented:**
+  - `@strata/react` (`packages/react`): hand-written helper layer —
+    `useResource(load, deps)` returning `{value, loading, error}` for
+    sync and async facade calls alike, plus Suspense-shaped
+    `createResource` (`read()` throws the in-flight Promise). Tests
+    mock `@lynx-js/react` hooks (same pattern as module-facades).
+    Per-module generated hooks remain future codegen work; the helper
+    layer is the shared contract they will sit on.
+  - `strata-codegen` now emits `docs/<module>.md` API pages per spec
+    (methods/props tables, permissions); `scripts/gen-docs.mjs`
+    collects golden pages into the `apps/docs/` skeleton (79 pages +
+    index, biome-excluded as generated).
+  - Linear-gradient rendering pilot: generator templates keyed on
+    `StrataLinearGradientView` port the ObjC logic (CAGradientLayer
+    colors/locations/start/end + hex parsing; Kotlin GradientDrawable
+    colors). Swift verified with `swiftc -typecheck`, Kotlin compiles
+    against android.jar; unit-tested. Other 12 views remain prop-only
+    skeletons (record props skeletonize as String) until templated.
+  - Generator fix: Class-C specs no longer emit empty contract suites
+    (vitest "No test found" failures); golden byte-comparison remains
+    the view gate. Playground tsconfig excludes the views tree.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 79 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1443),
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass;
+  Swift/Kotlin view skeletons compile-check locally.
+
+## [D-60] M5 strata-prebuild + D-5 SPM-first — RECORDED (M5)
+
+- **Question:** how do we emit native project configuration from specs
+  without hardcoding permission data, and which iOS distribution shape
+  do we target?
+- **D-5 outcome:** SPM-first. `strata-prebuild` generates a
+  `Package.swift` skeleton (products/targets land with the Go host in
+  M7); the Lynx dev-pod path remains the documented fallback. Rationale
+  per RFC §2.1/§5.M5: CocoaPods trunk no longer accepts new podspecs,
+  while local dev-pods (Lynx gem) are unaffected.
+- **Implemented:** new `crates/strata-prebuild` crate + binary
+  (`generate`/`check`). Permissions flow only from spec `@permission`
+  annotations (collected from `spec.ir.json`) validated against frozen
+  `docs/permissions/` data (perms.json constantValues; id-map table +
+  raw iOS doc descriptions; `UIBackgroundModes` → `["fetch"]` from the
+  frozen background-fetch row). Outputs merge idempotently into
+  `apps/prebuild/` (plist sorted rebuild preserving existing keys;
+  manifest textual merge preserving comments/content, validated via
+  quick-xml). `strata.config.json` is the machine layer; the valibot
+  `strata.config.ts` compiler is future CLI work alongside M6.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm build`, `pnpm typecheck`, `pnpm test`,
+  `pnpm check:types`, `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-61] M6 strata-router + strata-cli — RECORDED (M6)
+
+- **Question:** how do we land static routing and a unified CLI without
+  runtime route resolution or new runtime surface?
+- **Implemented:** `crates/strata-router` compiles `app/` trees to a
+  sorted `routes.manifest.json` + typed `strata:routes` declarations
+  (`navigate<Path>(path, params?)`, params incl. catch-all `string[]`);
+  duplicate paths and malformed segments are hard errors. Bundler
+  plugin adapters (rspeedy/Rolldown) remain follow-up JS work — the
+  manifest is the contract they compile against.
+  `crates/strata-cli` provides `generate` (golden fixtures via
+  strata-codegen lib, `--check` drift mode), `migrate` (codemod lift),
+  `prebuild` (delegation), `routes`, and `doctor` (Lynx 4.2.x / TS
+  ^6.0.3 / Nitro exact-pin checks + baseline cleanliness); `go` is an
+  explicit M7 stub. Committed example app under `apps/router-example/`
+  dogfoods the routes gate (`pnpm check:routes`, `pnpm doctor`).
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm check:routes`, `pnpm doctor`, `pnpm build`,
+  `pnpm typecheck`, `pnpm test`, `pnpm check:types`, `pnpm check:glue`,
+  and `pnpm biome ci .` pass.
+
+## [D-62] M4 host-view rendering templates (13/13) — RECORDED (M4)
+
+- **Question:** how do we port the ObjC host-view rendering into the
+  generator-keyed templates without falsely claiming parity?
+- **Implemented:** per-element Swift templates port the ObjC logic
+  (blur CoreImage pipeline over a synthesized source, glass
+  visual-effect with runtime UIGlassEffect lookup, checkbox custom
+  draw, WKWebView DOM, Metal GL present loop w/ fallback, layer-
+  contents image resolution chain, mesh-gradient fallback layer,
+  SF Symbol configuration, UIButton toggle, AVPlayer surface,
+  AVCaptureSession preview w/ simulator placeholder, styled widget
+  card); Kotlin counterparts compile (GradientDrawable/WebView/
+  VideoView/custom-draw; camera/GL/symbols minimal pending native
+  integration). Generator fixes: UIView prop-collision suffixing
+  (`tintColorValue`, `backgroundColorValue`, GL `alphaValue`) and
+  Class-C contract skipping. All 13 Swift files pass
+  `swiftc -typecheck`; Kotlin compiles against android-37.1.
+  Documented divergences live in `migration/views/PORT.md` (blur
+  source synthesis, synchronous remote image loads as in ObjC,
+  record props as CGPoint, Kotlin camera/GL minimal surfaces).
+- **Deferred:** screenshot-diff parity gate (CI simulators),
+  Lynx kebab-prop aliasing, Strata Go dual registration (M7). Host
+  ObjC views remain the live rendering path until integration.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 79 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test`,
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm doctor`, and `pnpm biome ci .` pass;
+  Swift/Kotlin view templates compile-check locally.
+
+## [D-63] M7 Strata Go shell baseline (`strata go`) — RECORDED (M7)
+
+- **Question:** how do we seed the dual-engine Go host from the
+  playground LynxpoHost + nitro-host assets without faking a full
+  native project generation?
+- **Implemented:** `strata go init/--check` in `strata-cli` generates
+  the `apps/go/` baseline: `go.manifest.json` (Lynx 4.2.0 / Nitro
+  0.37.2 pins from `audit/PINS.json`, 66 modules + 13 views from spec
+  IRs), merged `ios/Info.plist` (CFBundleName scaffold + frozen usage
+  descriptions) and `android/AndroidManifest.xml` via the prebuild
+  pipeline, SPM-first `Package.swift` skeleton (D-5), and Gradle
+  settings with per-module includes. Generation is additive over
+  handwritten host sources. `doctor` gained a `go:baseline` check
+  (6 checks, all PASS). `apps/go/README.md` documents flows and the
+  honest status: full Xcode/Gradle projects, CI release artifacts,
+  dual-engine QR dev-server, in-app bench, and panic telemetry are
+  M7 integration follow-ups; legacy shells remain runnable via
+  `host:ios` / `host:nitro:*`.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`,
+  `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm check:types`,
+  `pnpm check:glue`, and `pnpm biome ci .` pass.
+
+## [D-64] M8 barometer new module (authoring-cost proof) — RECORDED (M8)
+
+- **Question:** per M8 T8.1/T8.2, which Expo gaps do we close first and
+  does the ≤2-authored-files gate hold for a brand-new module?
+- **Implemented:** diffed the live Expo SDK 58 list (fetched
+  2026-12-11) against our 66; first tranche is the expo-sensors family
+  (barometer here; pedometer/magnetometer/light-sensor/device-motion
+  following) — portable cores, no legacy twins to port. `barometer`:
+  Class-A spec (`@native-package com.lynxpo.barometer`) +
+  `crates/strata-m-barometer` (kPa→hPa normalization, hypsometric
+  altitude, sanitization) as the only authored files; package,
+  bindings, contracts, docs, golden all generated. Native sensor
+  shims land at integration time (generated bindings exist now).
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (66 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1465),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-65] M8 pedometer new module — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 Pedometer surface as Class-A module
+  `@strata/pedometer`: spec (`@native-package com.lynxpo.pedometer`,
+  Android-only ACTIVITY_RECOGNITION annotations from frozen data) +
+  `crates/strata-m-pedometer` (ISO-range step aggregation via shared
+  calendar validation, stride distance estimation with defaults/clamps,
+  shared contacts permission snapshot). Generated package/bindings/
+  contract/docs/golden; registry entry hand-added (generator absent).
+  Native sensor shims land at integration time.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (67 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1489),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-66] M8 magnetometer new module — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 Magnetometer surface as Class-A module
+  `@strata/magnetometer`: spec (`@native-package
+  com.lynxpo.magnetometer`) + `crates/strata-m-magnetometer`
+  (sanitization, Euclidean strength, atan2 heading, shared contacts
+  snapshot). Generated package/bindings/contract/docs/golden;
+  registry entry hand-added. Native sensor shims land at integration.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (68 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1511),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-67] M8 light-sensor + device-motion new modules (sensor family complete) — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 LightSensor + DeviceMotion as Class-A
+  modules `@strata/light-sensor` / `@strata/device-motion`: specs with
+  `@native-package com.lynxpo.lightsensor` / `com.lynxpo.devicemotion`
+  + portable cores (`strata-m-light-sensor` lux normalization/buckets;
+  `strata-m-device-motion` vector/quaternion/pitch-roll math), shared
+  contacts permission snapshots. Generated packages/bindings/
+  contracts/docs/golden; registry entries hand-added. Native sensor
+  shims land at integration time. This closes the expo-sensors family
+  (accelerometer/gyroscope in `sensors`, barometer, pedometer,
+  magnetometer, light-sensor, device-motion).
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (71 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1555),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-68] M8 local-notifications scheduling core — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 notifications scheduling surface as
+  Class-A module `@strata/local-notifications`: spec
+  (`@native-package com.lynxpo.localnotifications`, Android-only
+  POST_NOTIFICATIONS annotation) + `crates/strata-m-local-notifications`
+  (trigger parsing for timeInterval/date/daily/weekly/monthly/yearly
+  incl. legacy bare-seconds form, UTC next-fire civil-date math,
+  scheduling registry, badge state). Push tokens/channels/permission
+  prompts stay with `@strata/notifications` + native integration;
+  documented UTC-only simplification (shims convert local wall-clock).
+  Generated package/bindings/contract/docs/golden; registry entry
+  hand-added.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (72 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1581),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-69] M8 audio-recorder new module — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 expo-audio recorder surface as Class-A
+  module `@strata/audio-recorder`: spec (`@native-package
+  com.lynxpo.audiorecorder`, RECORD_AUDIO/NSMicrophoneUsageDescription
+  annotations from frozen data) + `crates/strata-m-audio-recorder`
+  (options validation, idle/recording/paused/stopped machine with
+  pause-excluded elapsed, linear↔dBFS metering). Playback stays in
+  `@strata/audio`. Generated package/bindings/contract/docs/golden;
+  registry entry hand-added. Native recorder shims land at
+  integration time.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (72 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1609),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-70] M8 age-range + hinge new modules — RECORDED (M8)
+
+- **Implemented:** Expo SDK 58 AgeRange + Hinge surfaces as Class-A
+  modules `@strata/age-range` / `@strata/hinge`: specs
+  (`@native-package` per manifest) + portable cores
+  (`strata-m-age-range` threshold spacing validation, response
+  normalization, threshold checks, fake-signals conflict detection;
+  `strata-m-hinge` angle clamping, status parsing, Android
+  closed→unknown coercion, derived-status thresholds). Generated
+  packages/bindings/contracts/docs/golden; registry entries
+  hand-added. Native OS flows land at integration time.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`
+  (74 + 80 golden modules), `pnpm build`, `pnpm typecheck`, `pnpm test` (1653),
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:prebuild`,
+  `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`, `pnpm biome ci .` pass.
+
+## [D-71] M8 thresholds + publish staging (M8 close-out) — RECORDED (M8)
+
+- **Implemented:** Vitest coverage thresholds raised 60/60/60/50 →
+  80/80/80/80 after measuring actuals (90.1 statements / 92 branches /
+  87.5 functions / 89.7 lines via `pnpm test:cov`). Publish train
+  remains staged in `.changeset/release-readiness-bindings.md` (now
+  covering all 75 `@strata/*` packages); execution deliberately not
+  performed: `npm view @strata/react` returns 404 (package does not
+  exist yet) but scope ownership is unverified and publishing needs
+  owner credentials. `ship.toml` records milestone scoreboard, gates,
+  deferrals, and the launch narrative. Remaining Expo gaps (Maps,
+  Widgets, AppIntents — heavy native surfaces) are deferred to the
+  post-1.0/native-integration tranche rather than stubbed dishonestly.
+- **Gates:** full local suite green incl. `pnpm test:cov` at the new
+  thresholds (see ship.toml).

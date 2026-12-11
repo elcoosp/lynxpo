@@ -1,0 +1,90 @@
+{
+  "module": "video",
+  "package_name": "@lynxpo/mods-video",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "VideoSpec",
+  "spec": "/**\n * @module video\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.video\n * @native Video\n *\n * OS-API shim module (AVPlayer / MediaPlayer video surface).\n * `getStatus` resolves to a record per the legacy facade typing.\n */\nexport interface VideoSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  play(): void;\n\n  /** @thread js @sync */\n  pause(): void;\n\n  /** @thread js @sync */\n  setVolume(volume: number): void;\n\n  /** @thread js @sync */\n  setMuted(muted: boolean): void;\n}\n",
+  "source": {
+    "types": "./packages/modules/video/types/index.d.ts",
+    "manifest": "./packages/modules/video/lynx.lib.json",
+    "facade": "./packages/modules/video/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "getStatus",
+      "spec_name": "getStatus",
+      "legacy_return": "any",
+      "spec_return": "Record<string, unknown>",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "legacy `any` resolved from facade evidence: legacy facade typed Record<string, any>",
+      "span": [50, 67]
+    },
+    {
+      "legacy_name": "play",
+      "spec_name": "play",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [70, 83]
+    },
+    {
+      "legacy_name": "pause",
+      "spec_name": "pause",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [86, 100]
+    },
+    {
+      "legacy_name": "setVolume",
+      "spec_name": "setVolume",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "volume: number",
+          "spec": "volume: number",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [103, 135]
+    },
+    {
+      "legacy_name": "setMuted",
+      "spec_name": "setMuted",
+      "legacy_return": "void",
+      "spec_return": "void",
+      "params": [
+        {
+          "legacy": "muted: boolean",
+          "spec": "muted: boolean",
+          "status": "mapped",
+          "reason": "type preserved"
+        }
+      ],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "type preserved; no async evidence",
+      "span": [138, 169]
+    }
+  ],
+  "diagnostics": []
+}

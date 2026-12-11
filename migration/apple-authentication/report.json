@@ -1,0 +1,78 @@
+{
+  "module": "apple-authentication",
+  "package_name": "@lynxpo/mods-apple-authentication",
+  "class": "B",
+  "platforms": ["android", "ios"],
+  "interface_name": "AppleAuthenticationSpec",
+  "spec": "/**\n * @module apple-authentication\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.appleauthentication\n * @native AppleAuthentication\n *\n * OS-API shim module (Sign in with Apple / ASAuthorization). Despite\n * its `Async` name, `isAvailableAsync` is a synchronous boolean in\n * the legacy facade (codemod Promise lift corrected here); the two\n * callback forms resolve to Promises per the legacy facade typings.\n */\nexport interface AppleAuthenticationSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @async */\n  credentialAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  credentialStateAsync(user: string): Promise<string>;\n}\n",
+  "source": {
+    "types": "./packages/modules/apple-authentication/types/index.d.ts",
+    "manifest": "./packages/modules/apple-authentication/lynx.lib.json",
+    "facade": "./packages/modules/apple-authentication/src/index.ts"
+  },
+  "methods": [
+    {
+      "legacy_name": "isAvailableAsync",
+      "spec_name": "isAvailableAsync",
+      "legacy_return": "boolean",
+      "spec_return": "boolean",
+      "params": [],
+      "thread": "js",
+      "is_async": false,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy facade returns boolean synchronously despite the Async name (lift Promise<boolean> corrected)",
+      "span": [64, 92]
+    },
+    {
+      "legacy_name": "credentialAsync",
+      "spec_name": "credentialAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<Record<string, unknown>>",
+      "params": [
+        {
+          "legacy": "options: string",
+          "spec": "options: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "cb: (result: Record<string, any>) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy callback form wrapped as Promise by the legacy facade",
+      "span": [95, 190]
+    },
+    {
+      "legacy_name": "credentialStateAsync",
+      "spec_name": "credentialStateAsync",
+      "legacy_return": "void",
+      "spec_return": "Promise<string>",
+      "params": [
+        {
+          "legacy": "user: string",
+          "spec": "user: string",
+          "status": "mapped",
+          "reason": "type preserved"
+        },
+        {
+          "legacy": "cb: (result: string) => void",
+          "spec": "",
+          "status": "mapped",
+          "reason": "callback parameter becomes the Promise result"
+        }
+      ],
+      "thread": "js",
+      "is_async": true,
+      "status": "mapped",
+      "reason": "resolved from facade/native evidence: legacy callback form wrapped as Promise<string> by the legacy facade",
+      "span": [193, 264]
+    }
+  ],
+  "diagnostics": []
+}
