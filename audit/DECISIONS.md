@@ -1689,3 +1689,20 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `pnpm check:glue`, `pnpm check:config`, `pnpm check:android-libs`,
   `pnpm biome ci .`, plus `gradlew :app:assembleDebug` and Swift
   typecheck of the generated iOS sources.
+
+## [D-77] M7 Strata Go dev server (QR bundle flows) — RECORDED (M7)
+
+- **Implemented:** new private workspace package `@strata/go-server`
+  (Node stdlib http + `qrcode`): serves playground bundles from
+  `packages/playground/dist` (basename-only, traversal rejected),
+  `/health` + `/manifest` from the generated Go baseline, and QR
+  landing pages — Lynx encodes the bundle URL with
+  `?fullscreen=true&enable_napi_addon=true` preserved; Nitro encodes
+  the Metro origin (NitroUI bundle URLs remain Q-U3-gated, stated on
+  the page). `pnpm go:dev` entrypoint prints LAN + localhost URLs.
+  Verified by vitest endpoint tests (health/manifest/QR pages/404s)
+  and a live smoke run against the real entrypoint.
+- **Gates:** full local suite incl. `pnpm check:go`, `pnpm doctor`,
+  `pnpm check:codegen`, `pnpm check:prebuild`, `pnpm check:routes`,
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:config`,
+  `pnpm check:android-libs`, `pnpm biome ci .` pass.

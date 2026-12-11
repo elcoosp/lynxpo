@@ -640,3 +640,11 @@ No test was removed.
 | No Xcode project                                   | Deferred to CI (SPM-first per D-5; no simulator runtime locally) — documented, not stubbed silently                                                                  | Deferred (CI) |
 
 No test was removed.
+
+## M7 — Strata Go dev server (bundle + QR flows)
+
+| Legacy coverage                                       | Strata replacement                                                                                                                                                                                                      | Disposition |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Ad-hoc host bundle copying + manual QR-less URL entry | `@strata/go-server`: HTTP dev server (`/health`, `/manifest`, `/bundles/*` from playground dist, `/lynx` QR with fullscreen/napi params, `/nitro` Metro QR), unit-tested incl. traversal rejection; live smoke-verified | Added       |
+
+No test was removed; the suite gained go-server endpoint tests.

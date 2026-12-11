@@ -23,6 +23,9 @@ overwrites files it does not own (plist/manifest merges are additive).
 ## Commands
 
 ```sh
+# Dev server: bundle + QR flows for both engines (PORT env overrides 8787)
+pnpm go:dev         # http://<lan-ip>:8787/{lynx,nitro,health,manifest}
+
 # (Re)generate the shell baseline from specs + frozen permission data
 cargo run -p strata-cli -- go
 pnpm go:init        # same, via package script
@@ -49,9 +52,13 @@ pnpm doctor
 
 Verified locally: `gradlew :app:assembleDebug` builds
 `app-debug.apk`; Swift sources pass `swiftc -typecheck` against the
-iOS 26.4 simulator SDK. Still deferred (not claimed): a full Xcode
-project (SPM-first per D-5; no simulator runtime in this
-environment to build against), CI release artifacts, dev-server QR
-for both engines, in-app bench harness, and FFI panic telemetry.
+iOS 26.4 simulator SDK; the dev server (`pnpm go:dev`,
+`@strata/go-server`) serves `/health`, `/manifest`, playground
+bundles, and QR landing pages for both engine flows (Lynx bundle URL
+with `?fullscreen=true&enable_napi_addon=true`; Nitro via the Metro
+origin, NitroUI bundle URLs still Q-U3-gated). Still deferred (not
+claimed): a full Xcode project (SPM-first per D-5; no simulator
+runtime in this environment to build against), CI release
+artifacts, in-app bench harness, and FFI panic telemetry.
 Build the legacy shells today via `pnpm host:ios` (Lynx) and
 `pnpm host:nitro:ios` / `pnpm host:nitro:android` (Nitro).
