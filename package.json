@@ -1,16 +1,12 @@
 {
   "name": "@lynxpo/root",
   "version": "1.0.0",
-  "type": "module",
-  "engines": {
-    "node": ">=20.11"
-  },
-  "packageManager": "pnpm@12.16.1",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "turbo run build",
     "check": "turbo run check",
-    "lint": "turbo run lint",
+    "lint": "oxlint --deny-warnings .",
     "fmt": "turbo run fmt",
     "test": "vitest run",
     "test:cov": "vitest run --coverage",
@@ -46,19 +42,26 @@
     "check:android-libs": "node scripts/android-libs.mjs check",
     "go:dev": "node packages/go-server/src/server.mjs",
     "bench:check": "node apps/bench/run.mjs --check",
-    "check:screenshots": "node scripts/screenshot-check.mjs"
+    "check:screenshots": "node scripts/screenshot-check.mjs",
+    "format": "oxfmt .",
+    "format:check": "oxfmt --check ."
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.8",
     "@changesets/cli": "^3.0.3",
     "@lynx-js/autolink-codegen": "0.6.0",
     "@lynx-js/rspeedy": "^0.19.0",
     "@rsbuild/core": "^2.3.3",
     "@rslib/core": "^1.0.7",
     "@vitest/coverage-v8": "^5.1.1",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
     "turbo": "^2.11.13",
     "typescript": "^6.0.3",
     "valibot": "^1.6.0",
     "vitest": "^5.1.1"
-  }
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "packageManager": "pnpm@12.16.1"
 }

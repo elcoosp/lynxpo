@@ -1,0 +1,61 @@
+{
+  "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "**/generated/**",
+    "**/dist/**",
+    "**/node_modules/**",
+    "**/Pods/**",
+    "**/build/**",
+    "**/.turbo/**",
+    "crates/strata-codegen/tests/golden/**",
+    "audit/**",
+    "apps/docs/**",
+    "apps/nitro-host/ios/**",
+    "apps/nitro-host/android/**",
+    "packages/strata-nitro-*/ios/**",
+    "packages/strata-nitro-*/android/**",
+    "packages/strata-nitro-*/nitro/**",
+    ".changeset/**"
+  ],
+  "overrides": [
+    {
+      "files": ["packages/modules/device/src/index.ts"],
+      "rules": {
+        "typescript/no-explicit-any": "off",
+        "import/consistent-type-specifier-style": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/modules/*/src/**",
+        "packages/modules/*/types/**",
+        "packages/modules/*/facade/**",
+        "packages/modules/*/contract/**",
+        "packages/modules/*/demo/**",
+        "packages/modules/*/react/**"
+      ],
+      "rules": {
+        "typescript/no-explicit-any": "off"
+      }
+    },
+    {
+      "files": [
+        "packages/playground/views/*/facade/**",
+        "packages/playground/views/*/demo/**",
+        "packages/playground/views/*/nitro/**",
+        "packages/playground/views/*/types/**",
+        "packages/playground/views/*/view/**"
+      ],
+      "rules": {
+        "typescript/no-explicit-any": "off",
+        "eslint/no-unused-vars": "off"
+      }
+    },
+    {
+      "files": ["apps/router-example/**"],
+      "rules": {
+        "unicorn/no-empty-file": "off"
+      }
+    }
+  ]
+}

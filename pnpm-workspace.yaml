@@ -1,13 +1,13 @@
 packages:
-  - "packages/*"
-  - "packages/modules/*"
-  - "apps/*"
+  - 'packages/*'
+  - 'packages/modules/*'
+  - 'apps/*'
 
 overrides:
-  esbuild: ">=0.25.0"
-  fast-uri: ">=3.1.9"
-  postcss-selector-parser: ">=7.1.6"
-  source-map-js: ">=1.2.2"
+  esbuild: '>=0.25.0'
+  fast-uri: '>=3.1.9'
+  postcss-selector-parser: '>=7.1.6'
+  source-map-js: '>=1.2.2'
 
 allowBuilds:
   core-js: false
@@ -15,15 +15,14 @@ allowBuilds:
   protobufjs: false
 
 minimumReleaseAgeExclude:
-  - "@babel/types@8.1.0"
-  - "@vitest/coverage-v8@5.1.0"
-  - "@vitest/mocker@5.1.0"
-  - "@vitest/spy@5.1.0"
+  - '@babel/types@8.1.0'
+  - '@vitest/coverage-v8@5.1.0'
+  - '@vitest/mocker@5.1.0'
+  - '@vitest/spy@5.1.0'
   - vitest@5.1.0
-  - "@rslib/core@1.0.6"
+  - '@rslib/core@1.0.6'
   - rsbuild-plugin-dts@1.0.6
 
 onlyBuiltDependencies:
-  - "@biomejs/biome"
-  - "@swc/core"
+  - '@swc/core'
   - esbuild

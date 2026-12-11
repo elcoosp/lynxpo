@@ -63,7 +63,7 @@ audit/                           M0 ground truth (modules.json, ANSWERS.md, PINS
 | Purpose                       | Command                                                                                                         |
 | ----------------------------- | --------------------------------------------------------------------------------------------------------------- |
 | Baseline gate (order matters) | `pnpm build && pnpm typecheck && pnpm test && pnpm check:codegen`                                               |
-| Format check                  | `pnpm biome ci .`                                                                                               |
+| Format check                  | `pnpm lint && pnpm format:check`                                                                                |
 | Rust local gate               | `cargo fmt --all -- --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace` |
 | Rust cross-check              | `cargo check --workspace --target aarch64-apple-ios-sim` (etc.)                                                 |
 | Module audit                  | `node scripts/audit.ts`                                                                                         |
