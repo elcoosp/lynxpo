@@ -1706,3 +1706,26 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `pnpm check:codegen`, `pnpm check:prebuild`, `pnpm check:routes`,
   `pnpm check:types`, `pnpm check:glue`, `pnpm check:config`,
   `pnpm check:android-libs`, `pnpm biome ci .` pass.
+
+## [D-78] M7 bench regression gate + in-Go bench endpoint — RECORDED (M7)
+
+- **Implemented:** `apps/bench/run.mjs` gained `--check` mode
+  (regenerate to temp, compare vs committed `bench/baseline.json`:
+  fail on >20% growth per metric, `main_hop` must stay 0 — the G9
+  rule, now executable locally) and its static main-hop scan was
+  repaired for the post-migration layout (impls under
+  `packages/modules/<m>/glue|ios|android` + nitro reference pkgs;
+  skip only when no impl sources exist; missing method in an
+  implemented module still fails). All current metrics measure
+  *faster* than baseline. `@strata/go-server` gained `GET /bench`
+  reporting facade dispatch timings in the dev-server process
+  (mock natives; labeled as host-process numbers — on-device numbers
+  remain the `apps/bench` CI gate). `pnpm bench:check` wired.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`,
+  `pnpm bench:check`, `pnpm build`, `pnpm typecheck`, `pnpm test`,
+  `pnpm check:types`, `pnpm check:glue`, `pnpm check:config`,
+  `pnpm check:android-libs`, and `pnpm biome ci .` pass.
+  (Regression rule: >20% relative growth with a >1ns/op absolute
+  noise floor — sub-nanosecond metrics are timer-noise dominated.)

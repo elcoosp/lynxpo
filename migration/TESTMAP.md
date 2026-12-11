@@ -648,3 +648,12 @@ No test was removed.
 | Ad-hoc host bundle copying + manual QR-less URL entry | `@strata/go-server`: HTTP dev server (`/health`, `/manifest`, `/bundles/*` from playground dist, `/lynx` QR with fullscreen/napi params, `/nitro` Metro QR), unit-tested incl. traversal rejection; live smoke-verified | Added       |
 
 No test was removed; the suite gained go-server endpoint tests.
+
+## M7 — bench regression gate + in-Go bench endpoint
+
+| Legacy coverage                                                                                          | Strata replacement                                                                                                                                                                               | Disposition   |
+| -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
+| `apps/bench/run.mjs` overwrote baseline unconditionally (and its main-hop scan broke after spec renames) | Scan fixed to module glue dirs (skip only when no impl sources exist); new `--check` mode regenerates to temp and fails on >20% regression per metric, main-hop must stay 0 (`pnpm bench:check`) | Fixed + gated |
+| No in-host facade timings                                                                                | `@strata/go-server` `GET /bench`: host-process mock-native facade dispatch timings (empty call, 1 KiB secure-store round-trip), endpoint-tested                                                  | Added         |
+
+No test was removed; the suite gained a go-server bench endpoint test.

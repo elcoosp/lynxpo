@@ -24,7 +24,7 @@ overwrites files it does not own (plist/manifest merges are additive).
 
 ```sh
 # Dev server: bundle + QR flows for both engines (PORT env overrides 8787)
-pnpm go:dev         # http://<lan-ip>:8787/{lynx,nitro,health,manifest}
+pnpm go:dev         # http://<lan-ip>:8787/{lynx,nitro,health,manifest,bench}
 
 # (Re)generate the shell baseline from specs + frozen permission data
 cargo run -p strata-cli -- go
