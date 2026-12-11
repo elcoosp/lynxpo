@@ -535,6 +535,233 @@ fn following_class_name(window: &str) -> Option<String> {
     None
 }
 
+/// Legacy element names for the Class-C views, as registered by
+/// the iOS playground host (`LYNX_LAZY_REGISTER_UI` macros) and
+/// referenced by the showcase bundle.
+fn view_element_name(dir: &str) -> Option<&'static str> {
+    Some(match dir {
+        "view-linear-gradient" => "linear-gradient",
+        "view-blur" => "lynxpo-blur",
+        "view-camera" => "lynxpo-camera",
+        "view-checkbox" => "lynxpo-checkbox",
+        "view-dom" => "lynxpo-dom",
+        "view-gl" => "lynxpo-gl",
+        "view-glass-effect" => "lynxpo-glass-effect",
+        "view-image" => "lynxpo-image",
+        "view-mesh-gradient" => "lynxpo-mesh-gradient",
+        "view-symbols" => "lynxpo-symbols",
+        "view-ui-button" => "lynxpo-ui-button",
+        "view-video" => "lynxpo-video",
+        "view-widget-card" => "lynxpo-widget-card",
+        _ => return None,
+    })
+}
+
+struct ViewProp {
+    js_name: String,
+    var_name: String,
+    ty: String,
+}
+
+struct ViewInfo {
+    dir: String,
+    element: String,
+    class_name: String,
+    fqn: String,
+    props: Vec<ViewProp>,
+}
+
+/// Scan Class-C view templates under `packages/playground/views`:
+/// the spec IR supplies prop names/types, the Kotlin template
+/// supplies the View class and its backing vars (a var may carry
+/// a `Value` suffix the codegen added, e.g. `tintColorValue` for
+/// the `tintColor` prop).
+fn scan_views(root: &Path) -> Result<Vec<ViewInfo>, String> {
+    let views_root = root.join("packages/playground/views");
+    let mut dirs: Vec<(String, PathBuf)> = Vec::new();
+    if let Ok(entries) = std::fs::read_dir(&views_root) {
+        for entry in entries.filter_map(Result::ok) {
+            let dir = entry.file_name().to_string_lossy().to_string();
+            if view_element_name(&dir).is_some() {
+                dirs.push((dir, entry.path()));
+            }
+        }
+    }
+    dirs.sort();
+    let mut views = Vec::new();
+    for (dir, path) in dirs {
+        let element = view_element_name(&dir)
+            .ok_or_else(|| format!("view {dir}: no element name mapping"))?
+            .to_string();
+        let ir_text = std::fs::read_to_string(path.join("spec.ir.json"))
+            .map_err(|error| format!("{dir}/spec.ir.json: {error}"))?;
+        let ir: serde_json::Value =
+            serde_json::from_str(&ir_text).map_err(|error| error.to_string())?;
+        let ir_props = ir
+            .get("view")
+            .and_then(|view| view.get("props"))
+            .and_then(|props| props.as_array())
+            .ok_or_else(|| format!("{dir}: spec.ir.json has no view.props"))?;
+        let view_dir = path.join("view");
+        let mut kt_files: Vec<PathBuf> = Vec::new();
+        if let Ok(entries) = std::fs::read_dir(&view_dir) {
+            for entry in entries.filter_map(Result::ok) {
+                let file = entry.path();
+                if file.extension().is_some_and(|ext| ext == "kt") {
+                    kt_files.push(file);
+                }
+            }
+        }
+        kt_files.sort();
+        let mut found = None;
+        for file in &kt_files {
+            let text = std::fs::read_to_string(file)
+                .map_err(|error| format!("{}: {error}", file.display()))?;
+            let Some(class_name) = following_class_name(&text) else {
+                continue;
+            };
+            let package = text
+                .lines()
+                .find_map(|line| line.trim().strip_prefix("package "))
+                .map(|line| line.trim().to_string())
+                .ok_or_else(|| format!("{}: missing package", file.display()))?;
+            let mut vars: Vec<String> = Vec::new();
+            for line in text.lines() {
+                let trimmed = line.trim();
+                if let Some(rest) = trimmed.strip_prefix("var ") {
+                    if let Some(name) = rest.split(':').next() {
+                        vars.push(name.trim().to_string());
+                    }
+                }
+            }
+            let mut props = Vec::new();
+            for prop in ir_props {
+                let js_name = prop
+                    .get("name")
+                    .and_then(|value| value.as_str())
+                    .ok_or_else(|| format!("{dir}: prop without name"))?
+                    .to_string();
+                let ty = prop
+                    .get("ty")
+                    .and_then(|value| value.as_str())
+                    .unwrap_or_default()
+                    .to_string();
+                let var_name = if vars.contains(&js_name) {
+                    js_name.clone()
+                } else if vars.contains(&format!("{js_name}Value")) {
+                    format!("{js_name}Value")
+                } else {
+                    return Err(format!(
+                        "{dir}: no template var for prop {js_name} (vars: {vars:?})"
+                    ));
+                };
+                props.push(ViewProp {
+                    js_name,
+                    var_name,
+                    ty,
+                });
+            }
+            found = Some(ViewInfo {
+                dir: dir.clone(),
+                element,
+                class_name: class_name.clone(),
+                fqn: format!("{package}.{class_name}"),
+                props,
+            });
+            break;
+        }
+        match found {
+            Some(view) => views.push(view),
+            None => return Err(format!("{dir}: no Kotlin view template found")),
+        }
+    }
+    Ok(views)
+}
+
+/// Generated Kotlin registering every Class-C element with a
+/// `Behavior` + `LynxUI` wrapper around its template View.
+fn render_view_behaviors(views: &[ViewInfo]) -> String {
+    let out = String::from(
+        "// @generated by strata-cli. Do not edit.\npackage com.strata.go\n\nimport android.content.Context\nimport com.lynx.react.bridge.ReadableArray\nimport com.lynx.react.bridge.ReadableMap\nimport com.lynx.tasm.LynxViewBuilder\nimport com.lynx.tasm.behavior.Behavior\nimport com.lynx.tasm.behavior.LynxContext\nimport com.lynx.tasm.behavior.LynxProp\nimport com.lynx.tasm.behavior.ui.LynxUI\n{imports}\n",
+    );
+    let imports = views
+        .iter()
+        .map(|view| format!("import {}\n", view.fqn))
+        .collect::<String>();
+    let mut out = out.replace("{imports}", &imports);
+    for view in views {
+        let ui_name = format!("{}UI", view.class_name);
+        let behavior_name = format!("{}Behavior", view.class_name);
+        out.push_str(&format!(
+            "class {behavior_name} : Behavior(\"{}\") {{\n    override fun createUI(context: LynxContext): LynxUI<*> = {ui_name}(context)\n}}\n\n",
+            view.element
+        ));
+        out.push_str(&format!(
+            "class {ui_name}(context: LynxContext) : LynxUI<{}>(context) {{\n    override fun createView(context: Context): {} = {}(context)\n",
+            view.class_name, view.class_name, view.class_name
+        ));
+        for prop in &view.props {
+            let setter = match prop.ty.as_str() {
+                "string" => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: String) {{ view.{} = value }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+                "boolean" => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: Boolean) {{ view.{} = value }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+                "number" => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: Double) {{ view.{} = value }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+                "string[]" => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: ReadableArray) {{ view.{} = (0 until value.size()).map {{ value.getString(it) ?: \"\" }} }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+                "number[]" => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: ReadableArray) {{ view.{} = (0 until value.size()).map {{ value.getDouble(it) }} }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+                _ => format!(
+                    "    @LynxProp(name = \"{}\")\n    fun setProp{}(value: ReadableMap) {{ view.{} = value.toString() }}\n",
+                    prop.js_name,
+                    cap_name(&prop.js_name),
+                    prop.var_name
+                ),
+            };
+            out.push_str(&setter);
+        }
+        out.push_str("}\n\n");
+    }
+    out.push_str("object StrataViewBehaviors {\n    fun registerAll(builder: LynxViewBuilder) {\n");
+    for view in views {
+        out.push_str(&format!(
+            "        builder.addBehavior({}Behavior())\n",
+            view.class_name
+        ));
+    }
+    out.push_str("    }\n}\n");
+    out
+}
+
+fn cap_name(js_name: &str) -> String {
+    let mut chars = js_name.chars();
+    match chars.next() {
+        Some(first) => first.to_ascii_uppercase().to_string() + chars.as_str(),
+        None => String::new(),
+    }
+}
+
 /// Compute the Strata Go shell baseline (M7): engine pins from
 /// `audit/PINS.json`, module/view inventory from spec IRs, and merged
 /// plist/manifest via the prebuild permission pipeline. Existing
@@ -638,6 +865,18 @@ fn go_plan(
         // registers each @LynxNativeModule class with the
         // LynxViewBuilder at startup.
         let registry = scan_android_registry(root, &modules)?;
+        let view_templates = scan_views(root)?;
+        let mut view_src_dirs = String::new();
+        for view in &view_templates {
+            view_src_dirs.push_str(&format!(
+                "            kotlin.srcDirs(\"$rootDir/../../../packages/playground/views/{}/view\")\n",
+                view.dir
+            ));
+            view_src_dirs.push_str(&format!(
+                "            java.srcDirs(\"$rootDir/../../../packages/playground/views/{}/view\")\n",
+                view.dir
+            ));
+        }
         for module in &modules {
             let package = android_native_package(root, module);
             outputs.push((
@@ -660,14 +899,18 @@ fn go_plan(
             ));
         }
         outputs.push((
+            PathBuf::from("android/app/src/main/java/com/strata/go/StrataViewBehaviors.kt"),
+            render_view_behaviors(&view_templates),
+        ));
+        outputs.push((
             PathBuf::from("android/app/build.gradle.kts"),
             format!(
-                "// @generated by strata-cli. Do not edit.\nplugins {{\n    id(\"com.android.application\")\n}}\n\nandroid {{\n    namespace = \"com.strata.go\"\n    compileSdk = 37\n\n    defaultConfig {{\n        applicationId = \"com.strata.go\"\n        minSdk = 24\n        targetSdk = 37\n        versionCode = 1\n        versionName = \"0.1.0\"\n    }}\n}}\n\ndependencies {{\n{app_deps}}}\n"
+                "// @generated by strata-cli. Do not edit.\nplugins {{\n    id(\"com.android.application\")\n}}\n\nandroid {{\n    namespace = \"com.strata.go\"\n    compileSdk = 37\n\n    defaultConfig {{\n        applicationId = \"com.strata.go\"\n        minSdk = 24\n        targetSdk = 37\n        versionCode = 1\n        versionName = \"0.1.0\"\n    }}\n\n    sourceSets {{\n        getByName(\"main\") {{\n{view_src_dirs}        }}\n    }}\n}}\n\ndependencies {{\n{app_deps}}}\n"
             ),
         ));
         outputs.push((
             PathBuf::from("android/app/src/main/java/com/strata/go/MainActivity.kt"),
-            "// @generated by strata-cli. Do not edit.\npackage com.strata.go\n\nimport android.app.Activity\nimport android.os.Bundle\nimport android.util.Log\nimport com.lynx.tasm.LynxLoadMeta\nimport com.lynx.tasm.LynxView\nimport com.lynx.tasm.LynxViewBuilder\n\n/**\n * Strata Go dual-engine host entry. Registers every generated\n * module twin with the LynxViewBuilder, then loads the Lynx\n * bundle from the dev server (lynx_url intent extra overrides\n * the default emulator loopback URL).\n */\nclass MainActivity : Activity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        val url = intent?.getStringExtra(\"lynx_url\") ?: DEFAULT_URL\n        Log.d(\"StrataGo\", \"onCreate url=$url\")\n        val builder = LynxViewBuilder(this)\n        StrataModuleRegistry.registerAll(builder)\n        Log.d(\"StrataGo\", \"registered\")\n        val lynxView = LynxView(this, builder)\n        Log.d(\"StrataGo\", \"view created\")\n        val meta = LynxLoadMeta.Builder().apply { setUrl(url) }.build()\n        lynxView.loadTemplate(meta)\n        Log.d(\"StrataGo\", \"loadTemplate called\")\n        setContentView(lynxView)\n    }\n\n    companion object {\n        const val DEFAULT_URL = \"http://10.0.2.2:8787/bundles/hostshowcase.lynx.bundle?fullscreen=true&enable_napi_addon=true\"\n    }\n}\n".to_string(),
+            "// @generated by strata-cli. Do not edit.\npackage com.strata.go\n\nimport android.app.Activity\nimport android.os.Bundle\nimport android.util.Log\nimport com.lynx.tasm.LynxLoadMeta\nimport com.lynx.tasm.LynxView\nimport com.lynx.tasm.LynxViewBuilder\n\n/**\n * Strata Go dual-engine host entry. Registers every generated\n * module twin with the LynxViewBuilder, then loads the Lynx\n * bundle from the dev server (lynx_url intent extra overrides\n * the default emulator loopback URL).\n */\nclass MainActivity : Activity() {\n    override fun onCreate(savedInstanceState: Bundle?) {\n        super.onCreate(savedInstanceState)\n        val url = intent?.getStringExtra(\"lynx_url\") ?: DEFAULT_URL\n        Log.d(\"StrataGo\", \"onCreate url=$url\")\n        val builder = LynxViewBuilder(this)\n        StrataModuleRegistry.registerAll(builder)\n        StrataViewBehaviors.registerAll(builder)\n        Log.d(\"StrataGo\", \"registered\")\n        val lynxView = LynxView(this, builder)\n        Log.d(\"StrataGo\", \"view created\")\n        val meta = LynxLoadMeta.Builder().apply { setUrl(url) }.build()\n        lynxView.loadTemplate(meta)\n        Log.d(\"StrataGo\", \"loadTemplate called\")\n        setContentView(lynxView)\n    }\n\n    companion object {\n        const val DEFAULT_URL = \"http://10.0.2.2:8787/bundles/hostshowcase.lynx.bundle?fullscreen=true&enable_napi_addon=true\"\n    }\n}\n".to_string(),
         ));
         outputs.push((
             PathBuf::from("android/app/src/main/java/com/strata/go/StrataGoApplication.kt"),
@@ -707,6 +950,80 @@ fn go_plan(
                 "// @generated by strata-cli. Do not edit.\nimport Foundation\n\n/// Engine pins + module/view inventory for the Strata Go shell.\npublic enum StrataGoManifest {{\n  public static let lynxEngineVersion = \"{lynx}\"\n  public static let nitroVersion = \"{nitro}\"\n  public static let modules: [String] = [{module_literals}]\n  public static let views: [String] = [{view_literals}]\n}}\n"
             ),
         ));
+        // Full iOS host: the playground LynxpoHost app (Podfile,
+        // xcodeproj, app sources incl. the 13 lazy-registered UI
+        // components) transformed LynxpoHost -> StrataGo. Template
+        // absence (unit fixtures) skips emission.
+        let host_root = root.join("packages/playground/src/host");
+        let host_app = host_root.join("LynxpoHost");
+        if host_root.join("Podfile").is_file() {
+            let transform = |text: &str| -> String {
+                text.replace("org.lynxpo.host", "com.strata.go")
+                    .replace("LynxpoHost", "StrataGo")
+                    .replace("Lynxpo", "StrataGo")
+                    .replace("The StrataGo Authors", "The Lynxpo Authors")
+            };
+            let read_transformed = |path: &Path| -> Result<String, String> {
+                let text = std::fs::read_to_string(path)
+                    .map_err(|error| format!("{}: {error}", path.display()))?;
+                Ok(transform(&text))
+            };
+            outputs.push((
+                PathBuf::from("ios/Podfile"),
+                read_transformed(&host_root.join("Podfile"))?,
+            ));
+            outputs.push((
+                PathBuf::from("ios/StrataGo.xcodeproj/project.pbxproj"),
+                read_transformed(&host_root.join("LynxpoHost.xcodeproj/project.pbxproj"))?,
+            ));
+            outputs.push((
+                PathBuf::from("ios/StrataGo.xcworkspace/contents.xcworkspacedata"),
+                read_transformed(
+                    &host_root.join("LynxpoHost.xcworkspace/contents.xcworkspacedata"),
+                )?,
+            ));
+            let mut app_files: Vec<PathBuf> = Vec::new();
+            if let Ok(entries) = std::fs::read_dir(&host_app) {
+                for entry in entries.filter_map(Result::ok) {
+                    let file = entry.path();
+                    let ext_ok = file
+                        .extension()
+                        .is_some_and(|ext| ext == "h" || ext == "m" || ext == "plist");
+                    let name_ok = file
+                        .file_name()
+                        .is_some_and(|name| name == "Host.entitlements");
+                    if file.is_file() && (ext_ok || name_ok) {
+                        app_files.push(file);
+                    }
+                }
+            }
+            app_files.sort();
+            for file in app_files {
+                let renamed = file
+                    .file_name()
+                    .map(|name| name.to_string_lossy().replace("Lynxpo", "StrataGo"))
+                    .unwrap_or_default();
+                outputs.push((
+                    PathBuf::from(format!("ios/StrataGo/{renamed}")),
+                    read_transformed(&file)?,
+                ));
+            }
+            outputs.push((
+                PathBuf::from("ios/.gitignore"),
+                "Pods/\nbuild/\nxcuserdata/\n*.xcuserdatad/\n*.moved-aside\n*.hmap\n".to_string(),
+            ));
+            let deps = modules
+                .iter()
+                .map(|module| format!("    \"@strata/{module}\": \"workspace:*\""))
+                .collect::<Vec<_>>()
+                .join(",\n");
+            outputs.push((
+                PathBuf::from("package.json"),
+                format!(
+                    "{{\n  \"name\": \"@strata/go\",\n  \"version\": \"0.1.0\",\n  \"private\": true,\n  \"description\": \"Strata Go dual-engine host app\",\n  \"dependencies\": {{\n{deps}\n  }}\n}}\n"
+                ),
+            ));
+        }
     }
     Ok(outputs)
 }
@@ -752,6 +1069,45 @@ fn cmd_go(root: &Path, options: &Options) -> Result<String, String> {
             }
             std::fs::write(&path, content)
                 .map_err(|error| format!("{}: {error}", path.display()))?;
+        }
+        // Binary iOS host assets the text plan cannot carry: the
+        // showcase bundle, the sample video, and the asset catalog
+        // copied verbatim from the playground host. Missing sources
+        // (fresh clone before `pnpm build`) are skipped; the host
+        // build then fails loudly on the missing resource.
+        if config.ios {
+            let bundle_src = root.join("packages/playground/dist/hostshowcase.lynx.bundle");
+            if bundle_src.is_file() {
+                std::fs::copy(&bundle_src, out_dir.join("ios/StrataGo/host.lynx.bundle"))
+                    .map_err(|error| format!("host.lynx.bundle copy: {error}"))?;
+            }
+            let host_app = root.join("packages/playground/src/host/LynxpoHost");
+            let sample_src = host_app.join("sample.mp4");
+            if sample_src.is_file() {
+                std::fs::copy(&sample_src, out_dir.join("ios/StrataGo/sample.mp4"))
+                    .map_err(|error| format!("sample.mp4 copy: {error}"))?;
+            }
+            fn copy_dir(src: &Path, dst: &Path) -> Result<(), String> {
+                std::fs::create_dir_all(dst)
+                    .map_err(|error| format!("{}: {error}", dst.display()))?;
+                if let Ok(entries) = std::fs::read_dir(src) {
+                    for entry in entries.filter_map(Result::ok) {
+                        let from = entry.path();
+                        let to = dst.join(entry.file_name());
+                        if from.is_dir() {
+                            copy_dir(&from, &to)?;
+                        } else {
+                            std::fs::copy(&from, &to)
+                                .map_err(|error| format!("{}: {error}", to.display()))?;
+                        }
+                    }
+                }
+                Ok(())
+            }
+            let assets_src = host_app.join("Assets.xcassets");
+            if assets_src.is_dir() {
+                copy_dir(&assets_src, &out_dir.join("ios/StrataGo/Assets.xcassets"))?;
+            }
         }
         Ok(format!(
             "strata go: wrote {} file(s) to {}",
@@ -883,8 +1239,33 @@ mod tests {
         );
         write(
             &root,
+            "packages/playground/src/host/Podfile",
+            "project './LynxpoHost.xcodeproj'\n  target 'LynxpoHost' do\n",
+        );
+        write(
+            &root,
+            "packages/playground/src/host/LynxpoHost.xcodeproj/project.pbxproj",
+            "LynxpoHost org.lynxpo.host LynxpoGL.m\n",
+        );
+        write(
+            &root,
+            "packages/playground/src/host/LynxpoHost.xcworkspace/contents.xcworkspacedata",
+            "group:LynxpoHost.xcodeproj\n",
+        );
+        write(
+            &root,
+            "packages/playground/src/host/LynxpoHost/main.m",
+            "#import \"LynxpoGL.h\"\n// org.lynxpo.host\n",
+        );
+        write(
+            &root,
             "packages/playground/views/view-blur/spec.ir.json",
-            r#"{"module": "view-blur", "methods": []}"#,
+            r#"{"module": "view-blur", "methods": [], "view": {"element": "StrataBlurView", "props": [{"name": "intensity", "ty": "number"}]}}"#,
+        );
+        write(
+            &root,
+            "packages/playground/views/view-blur/view/StrataBlurView.kt",
+            "package com.strata.viewblur\n\nclass StrataBlurView(context: Context) : View(context) {\n  var intensity: Double = 0.0\n}\n",
         );
 
         let config = strata_prebuild::Config {
@@ -896,7 +1277,7 @@ mod tests {
             .iter()
             .map(|(path, _)| path.display().to_string())
             .collect();
-        assert_eq!(names.len(), 13);
+        assert_eq!(names.len(), 20);
         for expected in [
             "go.manifest.json",
             "ios/Info.plist",
@@ -908,6 +1289,12 @@ mod tests {
             "android/app/src/main/java/com/strata/go/MainActivity.kt",
             "ios/Sources/StrataModules/StrataModules.swift",
             "ios/Sources/StrataGo/StrataGoManifest.swift",
+            "ios/Podfile",
+            "ios/StrataGo.xcodeproj/project.pbxproj",
+            "ios/StrataGo.xcworkspace/contents.xcworkspacedata",
+            "ios/StrataGo/main.m",
+            "ios/.gitignore",
+            "package.json",
             "android/modules/camera/build.gradle.kts",
             "android/app/src/main/java/com/strata/go/StrataModuleRegistry.kt",
         ] {
