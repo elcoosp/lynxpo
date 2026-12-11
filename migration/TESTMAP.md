@@ -858,3 +858,11 @@ No test was removed.
 | CI on feat/strata                                    | CI triggers on `main` pushes + PRs only (by workflow design); main has been red since 2026-11-24 on a legacy biome error in `packages/modules/image` (pre-migration code). Opening the feat/strata PR runs the full suite against this tree                                                                                                                                                                                                          | Deferred (PR) |
 
 No test was removed.
+
+## Tooling migration — Biome → oxlint/oxfmt
+
+| Legacy coverage                                | Strata replacement                                                                                                                                                                                        | Disposition |
+| ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Biome 2.6.8 (lint + format + organize imports) | oxlint 1.97.0 (`pnpm lint`, per-package `check` scripts) + oxfmt 0.82.0 (`pnpm format`/`format:check`); configs mirror the Biome ruleset incl. generated-path exclusions; one-time oxfmt sweep (93 files) | Migrated    |
+
+No test was removed.

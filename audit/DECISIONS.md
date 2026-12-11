@@ -2165,3 +2165,26 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Gates:** `pnpm check:go` clean, cargo tests ✅, Android
   emulator render ✅, iOS Go build + simulator render ✅, full
   local suite at recording time.
+
+## [D-101] Tooling: Biome → oxlint 1.97.0 + oxfmt 0.82.0 — RECORDED
+
+- **Implemented:** `@biomejs/biome` ^2.6.8 replaced by
+  `oxlint@^1.97.0` + `oxfmt@^0.82.0` (latest at migration time).
+  `.oxlintrc.json` mirrors the Biome ruleset (recommended-equivalent
+  defaults, `typescript/no-explicit-any` off for module sources
+  and views, unused-vars off for view templates, empty-file off
+  for the intentional router-example fixtures; generated/dist/
+  golden/audit exclusions carried over). `.oxfmtrc.json` mirrors
+  the formatter (single quotes, semicolons, trailing commas all,
+  width 80; generated dirs and formatter-disabled paths carried
+  over from biome.json overrides). All 78 per-package `check`
+  scripts now run `oxlint --deny-warnings . && oxfmt --check .`;
+  root gains `lint`/`format`/`format:check`; AGENTS.md command
+  table updated. One-time `oxfmt` sweep reformatted 93 files
+  (mostly package.json array collapsing + yaml quote style);
+  two lint warnings fixed in code (`scripts/audit.ts` endsWith,
+  useless spread fallback in a migrate script). `biome.json`
+  deleted. Turbo `pnpm check` (78 tasks) green.
+- **Gates:** `pnpm lint && pnpm format:check` ✅, `pnpm check`
+  (turbo, 78) ✅, build/typecheck/1659 tests/check:codegen/
+  check:licenses/check:go/module audit all green at recording.
