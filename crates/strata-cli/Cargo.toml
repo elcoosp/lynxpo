@@ -1,0 +1,23 @@
+[package]
+name = "strata-cli"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "The `strata` binary: generate | migrate | prebuild | routes | doctor | go over the Strata compiler crates."
+
+[[bin]]
+name = "strata"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+serde_json = "1"
+strata-codegen = { path = "../strata-codegen" }
+strata-codemod = { path = "../strata-codemod" }
+strata-prebuild = { path = "../strata-prebuild" }
+strata-router = { path = "../strata-router" }
