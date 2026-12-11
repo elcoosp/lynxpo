@@ -1875,3 +1875,17 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   follows its completion.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-88] Native-integration batch 7: appearance/music-library/background-task/video/image Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  appearance (system trait scheme, no-op setter), music-library
+  (empty lists, undetermined permissions), background-task
+  (unavailable, empty status), video (stub status, no-op controls),
+  and image (zero cache, no prefetch), matching generated specs 1:1
+  with `@objc` registration names preserved. Verified via
+  `swiftc -typecheck` against protocol mirrors; Android twins
+  already conformed and are unchanged. The iOS 26.4 platform
+  download retry is still in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.

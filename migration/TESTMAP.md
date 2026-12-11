@@ -738,3 +738,12 @@ No test was removed.
 | Shim verification                           | Swift: `swiftc -typecheck` vs protocol mirrors (5/5). Android aggregate build untouched/green                                         | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 7 (appearance, music-library, background-task, video, image)
+
+| Legacy coverage                        | Strata replacement                                                                                                               | Disposition |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the five modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming | Replaced    |
+| Shim verification                      | Swift: `swiftc -typecheck` vs protocol mirrors (5/5). Android aggregate build untouched/green                                    | Verified    |
+
+No test was removed.
