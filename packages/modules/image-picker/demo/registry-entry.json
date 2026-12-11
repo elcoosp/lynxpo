@@ -1,0 +1,32 @@
+{
+  "key": "ImagePickerModule",
+  "label": "Image Picker",
+  "methods": [
+    {
+      "name": "getCameraPermissions",
+      "zeroArg": true
+    },
+    {
+      "name": "getMediaLibraryPermissions",
+      "zeroArg": true
+    },
+    {
+      "name": "getCameraPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getMediaLibraryPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "launchImageLibraryAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "launchCameraAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "imagePicker",
+  "pkg": "image-picker"
+}

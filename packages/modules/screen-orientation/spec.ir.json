@@ -1,0 +1,130 @@
+{
+  "module": "screen-orientation",
+  "interface_name": "ScreenOrientationModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.screenorientation",
+  "methods": [
+    {
+      "name": "getOrientation",
+      "params": [],
+      "return_type": "number",
+      "signature": "getOrientation(): number;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getOrientationLock",
+      "params": [],
+      "return_type": "number",
+      "signature": "getOrientationLock(): number;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supportsOrientationLock",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "supportsOrientationLock(): boolean;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getOrientationAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "getOrientationAsync(): Promise<number>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getOrientationLockAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "getOrientationLockAsync(): Promise<number>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "lockAsync",
+      "params": [
+        "orientation: number"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "lockAsync(orientation: number): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "unlockAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "unlockAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "lockPlatformAsync",
+      "params": [
+        "orientation: number"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "lockPlatformAsync(orientation: number): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supportsOrientationLockAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "supportsOrientationLockAsync(): Promise<boolean>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "eventName: string"
+      ],
+      "return_type": "void",
+      "signature": "addListener(eventName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "removeListeners",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "void",
+      "signature": "removeListeners(count: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

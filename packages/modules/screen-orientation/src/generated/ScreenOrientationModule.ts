@@ -6,12 +6,12 @@ export interface ScreenOrientationModuleSpec {
   getOrientation(): number;
   getOrientationLock(): number;
   supportsOrientationLock(): boolean;
-  getOrientationAsync(): Promise<void>;
-  getOrientationLockAsync(): Promise<void>;
+  getOrientationAsync(): Promise<number>;
+  getOrientationLockAsync(): Promise<number>;
   lockAsync(orientation: number): Promise<void>;
   unlockAsync(): Promise<void>;
   lockPlatformAsync(orientation: number): Promise<void>;
-  supportsOrientationLockAsync(): Promise<void>;
+  supportsOrientationLockAsync(): Promise<boolean>;
   addListener(eventName: string): void;
   removeListeners(count: number): void;
 }

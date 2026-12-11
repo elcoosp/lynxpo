@@ -1,0 +1,36 @@
+{
+  "key": "ApplicationModule",
+  "label": "Application",
+  "methods": [
+    {
+      "name": "applicationName",
+      "zeroArg": true
+    },
+    {
+      "name": "applicationId",
+      "zeroArg": true
+    },
+    {
+      "name": "nativeApplicationVersion",
+      "zeroArg": true
+    },
+    {
+      "name": "nativeBuildVersion",
+      "zeroArg": true
+    },
+    {
+      "name": "androidId",
+      "zeroArg": true
+    },
+    {
+      "name": "getInstallationTime",
+      "zeroArg": true
+    },
+    {
+      "name": "getLastUpdateTime",
+      "zeroArg": true
+    }
+  ],
+  "name": "application",
+  "pkg": "application"
+}

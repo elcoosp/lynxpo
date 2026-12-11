@@ -1,0 +1,76 @@
+{
+  "module": "network",
+  "interface_name": "NetworkModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.network",
+  "methods": [
+    {
+      "name": "getIpAddress",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getIpAddress(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getNetworkState",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getNetworkState(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getIpAddressAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getIpAddressAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getNetworkStateAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getNetworkStateAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "eventName: string"
+      ],
+      "return_type": "void",
+      "signature": "addListener(eventName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "removeListeners",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "void",
+      "signature": "removeListeners(count: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

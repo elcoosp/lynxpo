@@ -8,7 +8,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 - (id)getInitialIntentAsync;
 - (BOOL)hasIntentAsync;
-- (void)addListener:(NSString *)event;
+- (id)addListener:(NSString *)event;
 
 @end
 

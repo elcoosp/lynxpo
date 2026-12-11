@@ -1,0 +1,42 @@
+{
+  "module": "speech",
+  "interface_name": "SpeechModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.speech",
+  "methods": [
+    {
+      "name": "isSpeaking",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isSpeaking(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supported",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "supported(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "voices",
+      "params": [],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "voices(): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -1,12 +1,7 @@
 {
   "name": "com.lynxpo.backgroundfetch",
   "platforms": {
-    "android": {
-      "packageName": "com.lynxpo.backgroundfetch",
-      "sourceDir": "android"
-    },
-    "ios": {
-      "sourceDir": "ios"
-    }
+    "android": { "packageName": "com.lynxpo.backgroundfetch", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
   }
 }

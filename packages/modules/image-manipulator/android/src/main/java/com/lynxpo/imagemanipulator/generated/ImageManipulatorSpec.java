@@ -12,5 +12,8 @@ public abstract class ImageManipulatorSpec extends LynxContextModule {
   }
 
   @LynxMethod
-  public abstract boolean isAvailableAsync(String uri);
+  public abstract Object manipulateAsync(String uri, String actions, String saveOptions);
+
+  @LynxMethod
+  public abstract Object isAvailableAsync(String uri);
 }

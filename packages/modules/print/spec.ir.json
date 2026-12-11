@@ -1,0 +1,45 @@
+{
+  "module": "print",
+  "interface_name": "PrintSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Print",
+  "native_package": "com.lynxpo.print",
+  "methods": [
+    {
+      "name": "printAsync",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "void",
+      "signature": "printAsync(uri: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "selectPrinter",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "selectPrinter(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

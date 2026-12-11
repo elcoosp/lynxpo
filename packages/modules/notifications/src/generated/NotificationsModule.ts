@@ -3,11 +3,11 @@
 const ADDON_NAME = "NotificationsModule";
 
 export interface NotificationsModuleSpec {
-  permissionsAsync(): any;
+  permissionsAsync(): Promise<Record<string, unknown>>;
   requestPermission(): void;
   isDeviceRegisteredForRemoteMessages(): boolean;
-  badgeCountAsync(): number;
-  devicePushTokenAsync(): any;
+  badgeCountAsync(): Promise<number>;
+  devicePushTokenAsync(): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

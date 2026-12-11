@@ -4,7 +4,7 @@ const ADDON_NAME = "Print";
 
 export interface PrintSpec {
   printAsync(uri: string): void;
-  selectPrinter(): any;
+  selectPrinter(): Record<string, unknown>;
   isAvailable(): boolean;
 }
 

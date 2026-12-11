@@ -1,0 +1,47 @@
+{
+  "module": "asset",
+  "interface_name": "AssetSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Asset",
+  "native_package": "com.lynxpo.asset",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "assetInfoAsync",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "Record<string, unknown>",
+      "signature": "assetInfoAsync(uri: string): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "localUriAsync",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "string",
+      "signature": "localUriAsync(uri: string): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

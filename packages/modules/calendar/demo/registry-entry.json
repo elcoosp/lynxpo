@@ -1,0 +1,28 @@
+{
+  "key": "Calendar",
+  "label": "Calendar",
+  "methods": [
+    {
+      "name": "getCalendars",
+      "zeroArg": true
+    },
+    {
+      "name": "getEvents",
+      "zeroArg": false
+    },
+    {
+      "name": "requestPermissions",
+      "zeroArg": true
+    },
+    {
+      "name": "getPermissions",
+      "zeroArg": true
+    },
+    {
+      "name": "createEvent",
+      "zeroArg": false
+    }
+  ],
+  "name": "calendar",
+  "pkg": "calendar"
+}

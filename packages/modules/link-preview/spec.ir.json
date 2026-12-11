@@ -1,0 +1,24 @@
+{
+  "module": "link-preview",
+  "interface_name": "LinkPreviewModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.linkpreview",
+  "methods": [
+    {
+      "name": "generateLinkPreviewAsync",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "generateLinkPreviewAsync(url: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "module": "appearance",
+  "interface_name": "AppearanceSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Appearance",
+  "native_package": "com.lynxpo.appearance",
+  "methods": [
+    {
+      "name": "getColorScheme",
+      "params": [],
+      "return_type": "string",
+      "signature": "getColorScheme(): string;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setColorScheme",
+      "params": [
+        "scheme: string"
+      ],
+      "return_type": "void",
+      "signature": "setColorScheme(scheme: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -9,7 +9,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (id)permissionsAsync;
 - (void)requestPermission;
 - (BOOL)isDeviceRegisteredForRemoteMessages;
-- (double)badgeCountAsync;
+- (id)badgeCountAsync;
 - (id)devicePushTokenAsync;
 
 @end

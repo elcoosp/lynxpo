@@ -3,10 +3,10 @@
 const ADDON_NAME = "MediaLibraryModule";
 
 export interface MediaLibraryModuleSpec {
-  permissionsAsync(): any;
+  permissionsAsync(): Promise<Record<string, unknown>>;
   requestPermission(): void;
-  albumsAsync(): any;
-  assetsAsync(): any;
+  albumsAsync(): Promise<Array<Record<string, unknown>>>;
+  assetsAsync(): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

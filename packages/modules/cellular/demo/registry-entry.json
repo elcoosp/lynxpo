@@ -1,0 +1,48 @@
+{
+  "key": "CellularModule",
+  "label": "Cellular",
+  "methods": [
+    {
+      "name": "getCellularGeneration",
+      "zeroArg": true
+    },
+    {
+      "name": "getIsoCountryCode",
+      "zeroArg": true
+    },
+    {
+      "name": "getCarrierName",
+      "zeroArg": true
+    },
+    {
+      "name": "getMobileCountryCode",
+      "zeroArg": true
+    },
+    {
+      "name": "getMobileNetworkCode",
+      "zeroArg": true
+    },
+    {
+      "name": "getCellularGenerationAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getIsoCountryCodeAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getCarrierNameAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getMobileCountryCodeAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getMobileNetworkCodeAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "cellular",
+  "pkg": "cellular"
+}

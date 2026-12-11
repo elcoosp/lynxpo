@@ -17,7 +17,7 @@ import com.lynx.jsbridge.Promise;
  * to JS via {@code NativeModules.KeepAwakeModule}, faithfully porting the
  * native method surface of Expo's {@code expo-keep-awake} (latest) module.
  * Method names MUST match the iOS methodLookup keys so the shared {@code
- * @lynxpo/mods-keep-awake} accessors resolve on both platforms.
+ * @strata/keep-awake} accessors resolve on both platforms.
  *
  * <p>Expo wraps these in async TS helpers; the underlying native calls are
  * synchronous commands, so they are exposed here as synchronous {@link

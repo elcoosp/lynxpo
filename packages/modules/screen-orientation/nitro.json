@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "screen_orientation"],
+  "ios": { "iosModuleName": "StrataScreenOrientation" },
+  "android": { "androidNamespace": ["strata", "screen_orientation"], "androidCxxLibName": "strata_screen_orientation" },
+  "autolinking": {
+    "ScreenOrientationModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridScreenOrientationModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridScreenOrientationModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

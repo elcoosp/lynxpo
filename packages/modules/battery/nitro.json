@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "battery"],
+  "ios": { "iosModuleName": "StrataBattery" },
+  "android": { "androidNamespace": ["strata", "battery"], "androidCxxLibName": "strata_battery" },
+  "autolinking": {
+    "BatteryModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridBatteryModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridBatteryModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,0 +1,24 @@
+{
+  "key": "StatusBar",
+  "label": "Status Bar",
+  "methods": [
+    {
+      "name": "setStyle",
+      "zeroArg": false
+    },
+    {
+      "name": "setHidden",
+      "zeroArg": false
+    },
+    {
+      "name": "setNetworkActivityIndicatorVisible",
+      "zeroArg": false
+    },
+    {
+      "name": "setBackgroundColor",
+      "zeroArg": false
+    }
+  ],
+  "name": "statusBar",
+  "pkg": "status-bar"
+}

@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.agerange",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.agerange", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

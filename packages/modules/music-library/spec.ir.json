@@ -1,0 +1,55 @@
+{
+  "module": "music-library",
+  "interface_name": "MusicLibrarySpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "MusicLibrary",
+  "native_package": "com.lynxpo.musiclibrary",
+  "methods": [
+    {
+      "name": "getAlbums",
+      "params": [],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getAlbums(): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getSongs",
+      "params": [
+        "albumId: string"
+      ],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getSongs(albumId: string): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "requestPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

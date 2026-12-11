@@ -1,0 +1,47 @@
+{
+  "module": "apple-authentication",
+  "interface_name": "AppleAuthenticationSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "AppleAuthentication",
+  "native_package": "com.lynxpo.appleauthentication",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "credentialAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "credentialAsync(options: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "credentialStateAsync",
+      "params": [
+        "user: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "credentialStateAsync(user: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

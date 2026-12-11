@@ -8,11 +8,11 @@ export interface CellularModuleSpec {
   getCarrierName(): string | null;
   getMobileCountryCode(): string | null;
   getMobileNetworkCode(): string | null;
-  getCellularGenerationAsync(): any;
-  getIsoCountryCodeAsync(): any;
-  getCarrierNameAsync(): any;
-  getMobileCountryCodeAsync(): any;
-  getMobileNetworkCodeAsync(): any;
+  getCellularGenerationAsync(): Promise<number>;
+  getIsoCountryCodeAsync(): Promise<string>;
+  getCarrierNameAsync(): Promise<string>;
+  getMobileCountryCodeAsync(): Promise<string>;
+  getMobileNetworkCodeAsync(): Promise<string>;
 }
 
 type AddonExports = Record<string, unknown>;

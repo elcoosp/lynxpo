@@ -3,11 +3,11 @@
 const ADDON_NAME = "CameraModule";
 
 export interface CameraModuleSpec {
-  cameraPermissionsAsync(): any;
+  cameraPermissionsAsync(): Promise<Record<string, unknown>>;
   requestCameraPermission(): void;
-  microphonePermissionsAsync(): any;
-  availableCameraTypes(): any;
-  availableVideoCodecs(): any;
+  microphonePermissionsAsync(): Promise<Record<string, unknown>>;
+  availableCameraTypes(): string[];
+  availableVideoCodecs(): string[];
   startCamera(): boolean;
   stopCamera(): void;
   flipCamera(): void;

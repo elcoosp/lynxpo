@@ -4,9 +4,10 @@ const ADDON_NAME = "MailComposerModule";
 
 export interface MailComposerModuleSpec {
   isAvailable(): boolean;
-  getClients(): any;
+  getClients(): string[];
   isAvailableAsync(): Promise<boolean>;
-  getClientsAsync(): Promise<any>;
+  getClientsAsync(): Promise<string[]>;
+  composeAsync(subject: string, body: string, recipients: string): Promise<void>;
 }
 
 type AddonExports = Record<string, unknown>;

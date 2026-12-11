@@ -18,5 +18,5 @@ public abstract class ReceiveSharingModuleSpec extends LynxContextModule {
   public abstract boolean hasIntentAsync();
 
   @LynxMethod
-  public abstract void addListener(String event);
+  public abstract Object addListener(String event);
 }

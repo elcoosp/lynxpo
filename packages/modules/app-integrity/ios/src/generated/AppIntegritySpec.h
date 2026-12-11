@@ -7,7 +7,7 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol AppIntegritySpec <LynxModule>
 
 - (BOOL)isAvailableAsync;
-- (void)integrityTokenAsync:(NSString *)options cb:(id)cb;
+- (id)integrityTokenAsync:(NSString *)options;
 - (id)codeHashAsync;
 
 @end

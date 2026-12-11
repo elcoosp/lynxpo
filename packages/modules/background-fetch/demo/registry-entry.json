@@ -1,0 +1,20 @@
+{
+  "key": "BackgroundFetch",
+  "label": "Background Fetch",
+  "methods": [
+    {
+      "name": "getStatus",
+      "zeroArg": true
+    },
+    {
+      "name": "registerTaskAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "backgroundFetch",
+  "pkg": "background-fetch"
+}

@@ -12,11 +12,11 @@ public abstract class StandardWebCryptoSpec extends LynxContextModule {
   }
 
   @LynxMethod
-  public abstract boolean isAvailableAsync();
+  public abstract Object isAvailableAsync();
 
   @LynxMethod
-  public abstract String randomBytesAsync(String length);
+  public abstract Object randomBytesAsync(String length);
 
   @LynxMethod
-  public abstract String digestAsync(String algorithm, String data);
+  public abstract Object digestAsync(String algorithm, String data);
 }

@@ -1,0 +1,107 @@
+{
+  "module": "local-authentication",
+  "interface_name": "LocalAuthenticationModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.localauthentication",
+  "methods": [
+    {
+      "name": "hasHardware",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "hasHardware(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isEnrolled",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isEnrolled(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getEnrolledLevel",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getEnrolledLevel(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supportedAuthenticationTypes",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "supportedAuthenticationTypes(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "hasHardwareAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "hasHardwareAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isEnrolledAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isEnrolledAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getEnrolledLevelAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getEnrolledLevelAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supportedAuthenticationTypesAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "supportedAuthenticationTypesAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "authenticateAsync",
+      "params": [
+        "prompt: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "authenticateAsync(prompt: string): Promise<Record<string, unknown>>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.USE_BIOMETRIC",
+        "ios:NSFaceIDUsageDescription"
+      ]
+    }
+  ]
+}

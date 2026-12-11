@@ -1,0 +1,47 @@
+{
+  "module": "linking",
+  "interface_name": "LinkingSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Linking",
+  "native_package": "com.lynxpo.linking",
+  "methods": [
+    {
+      "name": "getInitialURL",
+      "params": [],
+      "return_type": "string",
+      "signature": "getInitialURL(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "canOpenURL",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "boolean",
+      "signature": "canOpenURL(url: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "openURL",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "void",
+      "signature": "openURL(url: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

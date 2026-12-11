@@ -6,8 +6,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol SensorsModuleSpec <LynxModule>
 
-- (id)getAccelerometer;
-- (id)getGyroscope;
+- (nullable id)getAccelerometer;
+- (nullable id)getGyroscope;
 - (BOOL)isAvailable;
 - (id)getAccelerometerAsync;
 - (id)getGyroscopeAsync;

@@ -1,0 +1,32 @@
+{
+  "module": "localization",
+  "interface_name": "LocalizationModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.localization",
+  "methods": [
+    {
+      "name": "getLocales",
+      "params": [],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getLocales(): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getCalendars",
+      "params": [],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getCalendars(): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

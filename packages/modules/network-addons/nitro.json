@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "network_addons"],
+  "ios": { "iosModuleName": "StrataNetworkAddons" },
+  "android": { "androidNamespace": ["strata", "network_addons"], "androidCxxLibName": "strata_network_addons" },
+  "autolinking": {
+    "NetworkAddonsModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridNetworkAddonsModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridNetworkAddonsModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

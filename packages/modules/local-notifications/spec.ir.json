@@ -1,0 +1,92 @@
+{
+  "module": "local-notifications",
+  "interface_name": "LocalNotificationsSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.localnotifications",
+  "methods": [
+    {
+      "name": "scheduleNotificationAsync",
+      "params": [
+        "request: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "scheduleNotificationAsync(request: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    {
+      "name": "cancelScheduledNotificationAsync",
+      "params": [
+        "identifier: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "cancelScheduledNotificationAsync(identifier: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "cancelAllScheduledNotificationsAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "cancelAllScheduledNotificationsAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getAllScheduledNotificationsAsync",
+      "params": [],
+      "return_type": "Promise<Array<Record<string, unknown>>>",
+      "signature": "getAllScheduledNotificationsAsync(): Promise<Array<Record<string, unknown>>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getNextTriggerDateAsync",
+      "params": [
+        "trigger: string"
+      ],
+      "return_type": "Promise<string | null>",
+      "signature": "getNextTriggerDateAsync(trigger: string): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getBadgeCountAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "getBadgeCountAsync(): Promise<number>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setBadgeCountAsync",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "Promise<boolean>",
+      "signature": "setBadgeCountAsync(count: number): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

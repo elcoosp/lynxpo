@@ -15,7 +15,7 @@ public abstract class AppIntegritySpec extends LynxContextModule {
   public abstract boolean isAvailableAsync();
 
   @LynxMethod
-  public abstract void integrityTokenAsync(String options, Object cb);
+  public abstract Object integrityTokenAsync(String options);
 
   @LynxMethod
   public abstract Object codeHashAsync();

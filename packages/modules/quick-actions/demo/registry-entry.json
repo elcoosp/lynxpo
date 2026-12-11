@@ -1,0 +1,24 @@
+{
+  "key": "QuickActionsModule",
+  "label": "Quick Actions",
+  "methods": [
+    {
+      "name": "getShortcutItemsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "setShortcutItemsAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "clearShortcutItemsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "initialActionAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "quickActions",
+  "pkg": "quick-actions"
+}

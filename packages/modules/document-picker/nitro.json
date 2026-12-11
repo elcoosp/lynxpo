@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "document_picker"],
+  "ios": { "iosModuleName": "StrataDocumentPicker" },
+  "android": { "androidNamespace": ["strata", "document_picker"], "androidCxxLibName": "strata_document_picker" },
+  "autolinking": {
+    "DocumentPickerModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridDocumentPickerModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridDocumentPickerModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

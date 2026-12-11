@@ -1,0 +1,70 @@
+{
+  "module": "calendar",
+  "interface_name": "CalendarSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "Calendar",
+  "native_package": "com.lynxpo.calendar",
+  "methods": [
+    {
+      "name": "getCalendars",
+      "params": [],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getCalendars(): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getEvents",
+      "params": [
+        "startDate: string",
+        "endDate: string"
+      ],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getEvents(startDate: string, endDate: string): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "requestPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "createEvent",
+      "params": [
+        "title: string",
+        "startDate: string",
+        "endDate: string"
+      ],
+      "return_type": "string",
+      "signature": "createEvent(title: string, startDate: string, endDate: string): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

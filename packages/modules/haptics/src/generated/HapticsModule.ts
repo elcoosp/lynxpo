@@ -3,9 +3,10 @@
 const ADDON_NAME = "HapticsModule";
 
 export interface HapticsModuleSpec {
-  impactAsync(style: number): any;
-  notificationAsync(type: number): any;
-  selectionAsync(): any;
+  impact(style: string): void;
+  notification(kind: string): void;
+  selection(): void;
+  supportsHaptics(): Promise<boolean>;
 }
 
 type AddonExports = Record<string, unknown>;

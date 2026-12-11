@@ -4,8 +4,8 @@ const ADDON_NAME = "SqliteModule";
 
 export interface SqliteModuleSpec {
   openDatabase(name: string): void;
-  execSync(query: string): any;
-  getAllSync(query: string): any;
+  execSync(query: string): Array<Record<string, unknown>>;
+  getAllSync(query: string): Array<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

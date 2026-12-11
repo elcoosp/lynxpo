@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "brightness"],
+  "ios": { "iosModuleName": "StrataBrightness" },
+  "android": { "androidNamespace": ["strata", "brightness"], "androidCxxLibName": "strata_brightness" },
+  "autolinking": {
+    "BrightnessModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridBrightnessModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridBrightnessModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

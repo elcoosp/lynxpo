@@ -1,0 +1,44 @@
+{
+  "module": "receive-sharing",
+  "interface_name": "ReceiveSharingModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.receivesharing",
+  "methods": [
+    {
+      "name": "getInitialIntentAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getInitialIntentAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "hasIntentAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "hasIntentAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "event: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "addListener(event: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "speech"],
+  "ios": { "iosModuleName": "StrataSpeech" },
+  "android": { "androidNamespace": ["strata", "speech"], "androidCxxLibName": "strata_speech" },
+  "autolinking": {
+    "SpeechModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSpeechModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSpeechModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

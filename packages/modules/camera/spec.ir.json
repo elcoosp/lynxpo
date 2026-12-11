@@ -1,0 +1,133 @@
+{
+  "module": "camera",
+  "interface_name": "CameraModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.camera",
+  "methods": [
+    {
+      "name": "cameraPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "cameraPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.CAMERA",
+        "ios:NSCameraUsageDescription"
+      ]
+    },
+    {
+      "name": "requestCameraPermission",
+      "params": [],
+      "return_type": "void",
+      "signature": "requestCameraPermission(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.CAMERA",
+        "ios:NSCameraUsageDescription"
+      ]
+    },
+    {
+      "name": "microphonePermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "microphonePermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.RECORD_AUDIO",
+        "ios:NSMicrophoneUsageDescription"
+      ]
+    },
+    {
+      "name": "availableCameraTypes",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "availableCameraTypes(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "availableVideoCodecs",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "availableVideoCodecs(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "startCamera",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "startCamera(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "stopCamera",
+      "params": [],
+      "return_type": "void",
+      "signature": "stopCamera(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "flipCamera",
+      "params": [],
+      "return_type": "void",
+      "signature": "flipCamera(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setTorch",
+      "params": [
+        "enabled: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setTorch(enabled: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isTorchAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isTorchAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "captureFrame",
+      "params": [],
+      "return_type": "string",
+      "signature": "captureFrame(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

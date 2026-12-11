@@ -3,12 +3,12 @@
 const ADDON_NAME = "ImagePickerModule";
 
 export interface ImagePickerModuleSpec {
-  getCameraPermissions(): any;
-  getMediaLibraryPermissions(): any;
-  getCameraPermissionsAsync(cb: (result: Record<string, any>) => void): void;
-  getMediaLibraryPermissionsAsync(cb: (result: Record<string, any>) => void): void;
-  launchImageLibraryAsync(cb: (result: Record<string, any>) => void): void;
-  launchCameraAsync(cb: (result: Record<string, any>) => void): void;
+  getCameraPermissions(): Record<string, unknown>;
+  getMediaLibraryPermissions(): Record<string, unknown>;
+  getCameraPermissionsAsync(): Promise<Record<string, unknown>>;
+  getMediaLibraryPermissionsAsync(): Promise<Record<string, unknown>>;
+  launchImageLibraryAsync(): Promise<Record<string, unknown>>;
+  launchCameraAsync(): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

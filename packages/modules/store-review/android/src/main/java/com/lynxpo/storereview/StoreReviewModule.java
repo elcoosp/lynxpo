@@ -19,7 +19,7 @@ import com.lynx.jsbridge.Promise;
  * review to JS via {@code NativeModules.StoreReviewModule}, faithfully porting
  * the native method surface of Expo's {@code expo-store-review} (latest)
  * module. Method names MUST match the iOS methodLookup keys so the shared
- * {@code @lynxpo/mods-store-review} accessors resolve on both platforms.
+ * {@code @strata/store-review} accessors resolve on both platforms.
  */
 @LynxNativeModule(name = "StoreReviewModule")
 public class StoreReviewModule extends StoreReviewModuleSpec {

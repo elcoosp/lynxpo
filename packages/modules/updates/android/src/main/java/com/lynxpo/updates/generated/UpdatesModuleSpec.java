@@ -21,8 +21,8 @@ public abstract class UpdatesModuleSpec extends LynxContextModule {
   public abstract Object fetchUpdateAsync();
 
   @LynxMethod
-  public abstract boolean isUpdateAvailableAsync();
+  public abstract Object isUpdateAvailableAsync();
 
   @LynxMethod
-  public abstract void reloadAsync();
+  public abstract Object reloadAsync();
 }

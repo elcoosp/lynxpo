@@ -1,0 +1,48 @@
+{
+  "module": "standard-web-crypto",
+  "interface_name": "StandardWebCryptoSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "StandardWebCrypto",
+  "native_package": "com.lynxpo.standardwebcrypto",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "randomBytesAsync",
+      "params": [
+        "length: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "randomBytesAsync(length: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "digestAsync",
+      "params": [
+        "algorithm: string",
+        "data: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "digestAsync(algorithm: string, data: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

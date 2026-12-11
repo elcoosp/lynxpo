@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "task_manager"],
+  "ios": { "iosModuleName": "StrataTaskManager" },
+  "android": { "androidNamespace": ["strata", "task_manager"], "androidCxxLibName": "strata_task_manager" },
+  "autolinking": {
+    "TaskManagerModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridTaskManagerModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridTaskManagerModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

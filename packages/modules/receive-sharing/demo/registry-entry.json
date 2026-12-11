@@ -1,0 +1,20 @@
+{
+  "key": "ReceiveSharingModule",
+  "label": "Receive Sharing",
+  "methods": [
+    {
+      "name": "getInitialIntentAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "hasIntentAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    }
+  ],
+  "name": "receiveSharing",
+  "pkg": "receive-sharing"
+}

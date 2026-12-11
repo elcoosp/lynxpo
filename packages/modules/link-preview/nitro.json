@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "link_preview"],
+  "ios": { "iosModuleName": "StrataLinkPreview" },
+  "android": { "androidNamespace": ["strata", "link_preview"], "androidCxxLibName": "strata_link_preview" },
+  "autolinking": {
+    "LinkPreviewModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridLinkPreviewModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridLinkPreviewModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

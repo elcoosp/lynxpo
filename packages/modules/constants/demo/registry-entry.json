@@ -1,0 +1,40 @@
+{
+  "key": "ConstantsModule",
+  "label": "Constants",
+  "methods": [
+    {
+      "name": "appOwnership",
+      "zeroArg": true
+    },
+    {
+      "name": "platform",
+      "zeroArg": true
+    },
+    {
+      "name": "executionEnvironment",
+      "zeroArg": true
+    },
+    {
+      "name": "sessionId",
+      "zeroArg": true
+    },
+    {
+      "name": "installationId",
+      "zeroArg": true
+    },
+    {
+      "name": "isHeadless",
+      "zeroArg": true
+    },
+    {
+      "name": "systemFonts",
+      "zeroArg": true
+    },
+    {
+      "name": "version",
+      "zeroArg": true
+    }
+  ],
+  "name": "constants",
+  "pkg": "constants"
+}

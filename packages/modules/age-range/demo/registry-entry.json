@@ -1,0 +1,32 @@
+{
+  "key": "AgeRangeModule",
+  "label": "Age Range",
+  "methods": [
+    {
+      "name": "requestAgeRangeAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "requestAgeSignalsAccessAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isEligibleForAgeFeaturesAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getRequiredRegulatoryFeaturesAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "showSignificantUpdateAcknowledgmentAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "setFakeAgeSignals",
+      "zeroArg": false
+    }
+  ],
+  "name": "ageRange",
+  "pkg": "age-range"
+}

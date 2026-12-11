@@ -3,7 +3,7 @@
 const ADDON_NAME = "LinkPreviewModule";
 
 export interface LinkPreviewModuleSpec {
-  generateLinkPreviewAsync(url: string): any;
+  generateLinkPreviewAsync(url: string): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

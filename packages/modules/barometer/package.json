@@ -1,0 +1,77 @@
+{
+  "name": "@strata/barometer",
+  "author": "elcoosp <elcoosp@gmail.com>",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Barometer native module for Lynx (ports expo-sensors Barometer)",
+  "main": "./dist/lynx/index.js",
+  "exports": {
+    ".": {
+      "types": "./dist/lynx/facade/lynx.d.ts",
+      "strata:lynx": "./dist/lynx/index.js",
+      "strata:nitro": "./dist/nitro/index.js"
+    }
+  },
+  "module": "./dist/lynx/index.js",
+  "types": "./dist/lynx/facade/lynx.d.ts",
+  "files": [
+    "android",
+    "contract",
+    "demo",
+    "dist",
+    "facade",
+    "ios",
+    "lynx.lib.json",
+    "nitro",
+    "nitro.json",
+    "spec",
+    "spec.ir.json",
+    "types"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rslib build",
+    "dev": "rslib build --watch",
+    "check": "biome check --error-on-warnings",
+    "fmt": "biome format --write",
+    "check:fix": "biome check --write --unsafe"
+  },
+  "devDependencies": {
+    "@elcoosp-configs/rslib": "~2.1.0",
+    "@lynx-js/react": "^0.129.4",
+    "@lynx-js/types": "^4.4.2",
+    "@rslib/core": "^1.0.7",
+    "react-native-nitro-modules": "0.37.2"
+  },
+  "peerDependencies": {
+    "@lynx-js/react": ">=0.129.1 <1",
+    "react-native-nitro-modules": "0.37.2"
+  },
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/elcoosp/lynxpo.git",
+    "directory": "packages/modules/barometer"
+  },
+  "bugs": {
+    "url": "https://github.com/elcoosp/lynxpo/issues"
+  },
+  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/modules/barometer#readme",
+  "keywords": [
+    "autolink",
+    "barometer",
+    "expo",
+    "lynx",
+    "lynxjs",
+    "react-lynx",
+    "sensors"
+  ],
+  "peerDependenciesMeta": {
+    "react-native-nitro-modules": {
+      "optional": true
+    }
+  }
+}

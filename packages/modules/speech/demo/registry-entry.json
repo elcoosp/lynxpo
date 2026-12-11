@@ -1,0 +1,20 @@
+{
+  "key": "SpeechModule",
+  "label": "Speech",
+  "methods": [
+    {
+      "name": "isSpeaking",
+      "zeroArg": true
+    },
+    {
+      "name": "supported",
+      "zeroArg": true
+    },
+    {
+      "name": "voices",
+      "zeroArg": true
+    }
+  ],
+  "name": "speech",
+  "pkg": "speech"
+}

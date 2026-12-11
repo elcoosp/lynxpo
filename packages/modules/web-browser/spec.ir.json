@@ -1,0 +1,32 @@
+{
+  "module": "web-browser",
+  "interface_name": "WebBrowserModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.webbrowser",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "initialURL",
+      "params": [],
+      "return_type": "string",
+      "signature": "initialURL(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

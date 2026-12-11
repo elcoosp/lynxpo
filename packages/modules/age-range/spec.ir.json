@@ -1,0 +1,78 @@
+{
+  "module": "age-range",
+  "interface_name": "AgeRangeSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.agerange",
+  "methods": [
+    {
+      "name": "requestAgeRangeAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "requestAgeRangeAsync(options: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestAgeSignalsAccessAsync",
+      "params": [],
+      "return_type": "Promise<string | null>",
+      "signature": "requestAgeSignalsAccessAsync(): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isEligibleForAgeFeaturesAsync",
+      "params": [],
+      "return_type": "Promise<boolean | null>",
+      "signature": "isEligibleForAgeFeaturesAsync(): Promise<boolean | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getRequiredRegulatoryFeaturesAsync",
+      "params": [],
+      "return_type": "Promise<Array<string> | null>",
+      "signature": "getRequiredRegulatoryFeaturesAsync(): Promise<Array<string> | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "showSignificantUpdateAcknowledgmentAsync",
+      "params": [
+        "updateDescription: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "showSignificantUpdateAcknowledgmentAsync(\n    updateDescription: string,\n  ): Promise<void>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setFakeAgeSignals",
+      "params": [
+        "fake: string"
+      ],
+      "return_type": "void",
+      "signature": "setFakeAgeSignals(fake: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

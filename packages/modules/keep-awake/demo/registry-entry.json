@@ -1,0 +1,24 @@
+{
+  "key": "KeepAwakeModule",
+  "label": "Keep Awake",
+  "methods": [
+    {
+      "name": "isActivated",
+      "zeroArg": true
+    },
+    {
+      "name": "activateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "deactivateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isActivatedAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "keepAwake",
+  "pkg": "keep-awake"
+}

@@ -1,0 +1,106 @@
+{
+  "module": "audio-recorder",
+  "interface_name": "AudioRecorderSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.audiorecorder",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.RECORD_AUDIO",
+        "ios:NSMicrophoneUsageDescription"
+      ]
+    },
+    {
+      "name": "getPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.RECORD_AUDIO",
+        "ios:NSMicrophoneUsageDescription"
+      ]
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "requestPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.RECORD_AUDIO",
+        "ios:NSMicrophoneUsageDescription"
+      ]
+    },
+    {
+      "name": "startRecordingAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "startRecordingAsync(options: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.RECORD_AUDIO",
+        "ios:NSMicrophoneUsageDescription"
+      ]
+    },
+    {
+      "name": "pauseRecordingAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "pauseRecordingAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "resumeRecordingAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "resumeRecordingAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "stopRecordingAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "stopRecordingAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getStatusAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getStatusAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

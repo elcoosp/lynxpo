@@ -7,11 +7,11 @@ export interface LocalAuthenticationModuleSpec {
   isEnrolled(): boolean;
   getEnrolledLevel(): string | null;
   supportedAuthenticationTypes(): string | null;
-  hasHardwareAsync(): any;
-  isEnrolledAsync(): any;
-  getEnrolledLevelAsync(): any;
-  supportedAuthenticationTypesAsync(): any;
-  authenticateAsync(prompt: string, cb: (result: Record<string, any>) => void): void;
+  hasHardwareAsync(): Promise<boolean>;
+  isEnrolledAsync(): Promise<boolean>;
+  getEnrolledLevelAsync(): Promise<string>;
+  supportedAuthenticationTypesAsync(): Promise<string>;
+  authenticateAsync(prompt: string): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

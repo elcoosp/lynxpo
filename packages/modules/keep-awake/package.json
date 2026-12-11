@@ -1,25 +1,32 @@
 {
-  "name": "@lynxpo/mods-keep-awake",
+  "name": "@strata/keep-awake",
   "author": "elcoosp <elcoosp@gmail.com>",
   "version": "0.1.0",
   "type": "module",
   "description": "KeepAwake native module for Lynx (ports expo-keep-awake)",
-  "main": "./dist/cjs/index.cjs",
+  "main": "./dist/lynx/index.js",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/cjs/index.cjs"
+      "types": "./dist/lynx/facade/lynx.d.ts",
+      "strata:lynx": "./dist/lynx/index.js",
+      "strata:nitro": "./dist/nitro/index.js"
     }
   },
-  "module": "./dist/index.js",
-  "types": "./dist/index.d.ts",
+  "module": "./dist/lynx/index.js",
+  "types": "./dist/lynx/facade/lynx.d.ts",
   "files": [
     "android",
     "dist",
     "ios",
     "lynx.lib.json",
-    "types"
+    "types",
+    "contract",
+    "demo",
+    "facade",
+    "nitro",
+    "nitro.json",
+    "spec",
+    "spec.ir.json"
   ],
   "publishConfig": {
     "access": "public"
@@ -35,10 +42,12 @@
     "@elcoosp-configs/rslib": "~2.1.0",
     "@lynx-js/react": "^0.129.4",
     "@lynx-js/types": "^4.4.2",
-    "@rslib/core": "^1.0.7"
+    "@rslib/core": "^1.0.7",
+    "react-native-nitro-modules": "0.37.2"
   },
   "peerDependencies": {
-    "@lynx-js/react": ">=0.129.1 <1"
+    "@lynx-js/react": ">=0.129.1 <1",
+    "react-native-nitro-modules": "0.37.2"
   },
   "license": "Apache-2.0",
   "sideEffects": false,
@@ -58,5 +67,10 @@
     "lynx",
     "lynxjs",
     "react-lynx"
-  ]
+  ],
+  "peerDependenciesMeta": {
+    "react-native-nitro-modules": {
+      "optional": true
+    }
+  }
 }

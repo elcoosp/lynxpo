@@ -19,7 +19,7 @@ import com.lynxpo.application.generated.ApplicationModuleSpec;
  * to JS via {@code NativeModules.ApplicationModule}, faithfully porting the
  * native method surface of Expo's {@code expo-application} (v57) module. Method
  * names MUST match the iOS methodLookup keys so the shared
- * {@code @lynxpo/mods-application} accessors resolve on both platforms.
+ * {@code @strata/application} accessors resolve on both platforms.
  *
  * <p>Expo wraps several of these in async TS helpers; the underlying native
  * calls are synchronous, so they are exposed here as synchronous {@link

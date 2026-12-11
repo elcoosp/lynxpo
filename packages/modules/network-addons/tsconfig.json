@@ -2,17 +2,15 @@
   "compilerOptions": {
     "lib": ["ES2021"],
     "module": "ESNext",
-    "rootDir": "src",
+    "rootDir": ".",
     "noEmit": true,
     "strict": true,
-    "esModuleInterop": true,
     "skipLibCheck": true,
-    "forceConsistentCasingInFileNames": true,
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
     "isolatedModules": true,
+    "resolveJsonModule": true,
+    "moduleResolution": "bundler",
     "useDefineForClassFields": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src"]
+  "include": ["src", "facade", "nitro", "contract"]
 }

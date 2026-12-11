@@ -1,0 +1,24 @@
+{
+  "key": "NavigationBar",
+  "label": "Navigation Bar",
+  "methods": [
+    {
+      "name": "setBackgroundColor",
+      "zeroArg": false
+    },
+    {
+      "name": "setButtonStyle",
+      "zeroArg": false
+    },
+    {
+      "name": "setVisibility",
+      "zeroArg": false
+    },
+    {
+      "name": "getVisibility",
+      "zeroArg": true
+    }
+  ],
+  "name": "navigationBar",
+  "pkg": "navigation-bar"
+}

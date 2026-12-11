@@ -7,8 +7,8 @@ NS_ASSUME_NONNULL_BEGIN
 @protocol AppleAuthenticationSpec <LynxModule>
 
 - (BOOL)isAvailableAsync;
-- (void)credentialAsync:(NSString *)options cb:(id)cb;
-- (void)credentialStateAsync:(NSString *)user cb:(id)cb;
+- (id)credentialAsync:(NSString *)options;
+- (id)credentialStateAsync:(NSString *)user;
 
 @end
 

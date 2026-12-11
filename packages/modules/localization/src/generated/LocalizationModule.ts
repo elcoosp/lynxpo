@@ -3,8 +3,8 @@
 const ADDON_NAME = "LocalizationModule";
 
 export interface LocalizationModuleSpec {
-  getLocales(): any;
-  getCalendars(): any;
+  getLocales(): Array<Record<string, unknown>>;
+  getCalendars(): Array<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

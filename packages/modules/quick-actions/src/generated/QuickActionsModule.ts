@@ -3,10 +3,10 @@
 const ADDON_NAME = "QuickActionsModule";
 
 export interface QuickActionsModuleSpec {
-  getShortcutItemsAsync(): Promise<any>;
-  setShortcutItemsAsync(items: any): Promise<void>;
+  getShortcutItemsAsync(): Promise<Array<Record<string, unknown>>>;
+  setShortcutItemsAsync(items: Array<Record<string, unknown>>): Promise<void>;
   clearShortcutItemsAsync(): Promise<void>;
-  initialActionAsync(): Promise<any>;
+  initialActionAsync(): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "age_range"],
+  "ios": { "iosModuleName": "StrataAgeRange" },
+  "android": { "androidNamespace": ["strata", "age_range"], "androidCxxLibName": "strata_age_range" },
+  "autolinking": {
+    "AgeRangeModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridAgeRangeModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridAgeRangeModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

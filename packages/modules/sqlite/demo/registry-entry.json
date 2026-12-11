@@ -1,0 +1,20 @@
+{
+  "key": "SqliteModule",
+  "label": "Sqlite",
+  "methods": [
+    {
+      "name": "openDatabase",
+      "zeroArg": false
+    },
+    {
+      "name": "execSync",
+      "zeroArg": false
+    },
+    {
+      "name": "getAllSync",
+      "zeroArg": false
+    }
+  ],
+  "name": "sqlite",
+  "pkg": "sqlite"
+}

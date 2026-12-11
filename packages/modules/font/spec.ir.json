@@ -1,0 +1,58 @@
+{
+  "module": "font",
+  "interface_name": "FontModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.font",
+  "methods": [
+    {
+      "name": "isLoaded",
+      "params": [
+        "fontFamily: string"
+      ],
+      "return_type": "boolean",
+      "signature": "isLoaded(fontFamily: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "loadedFonts",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "loadedFonts(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "processFontFamily",
+      "params": [
+        "fontFamily: string"
+      ],
+      "return_type": "string",
+      "signature": "processFontFamily(fontFamily: string): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "loadAsync",
+      "params": [
+        "fontFamily: string"
+      ],
+      "return_type": "void",
+      "signature": "loadAsync(fontFamily: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

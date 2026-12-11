@@ -1,4 +1,4 @@
-# @lynxpo/mods-splash-screen
+# @strata/splash-screen
 
 Splash screen native module for Lynx — a port of Expo's `expo-splash-screen`.
 

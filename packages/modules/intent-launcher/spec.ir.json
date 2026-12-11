@@ -1,0 +1,50 @@
+{
+  "module": "intent-launcher",
+  "interface_name": "IntentLauncherSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "IntentLauncher",
+  "native_package": "com.lynxpo.intentlauncher",
+  "methods": [
+    {
+      "name": "startActivity",
+      "params": [
+        "activity: string",
+        "data: string"
+      ],
+      "return_type": "string",
+      "signature": "startActivity(activity: string, data: string): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "startActivityAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "startActivityAsync(options: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "canOpenURL",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "boolean",
+      "signature": "canOpenURL(url: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

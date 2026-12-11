@@ -1,0 +1,16 @@
+{
+  "key": "WebBrowserModule",
+  "label": "Web Browser",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "initialURL",
+      "zeroArg": true
+    }
+  ],
+  "name": "webBrowser",
+  "pkg": "web-browser"
+}

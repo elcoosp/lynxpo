@@ -1,0 +1,24 @@
+{
+  "key": "FontModule",
+  "label": "Font",
+  "methods": [
+    {
+      "name": "isLoaded",
+      "zeroArg": false
+    },
+    {
+      "name": "loadedFonts",
+      "zeroArg": true
+    },
+    {
+      "name": "processFontFamily",
+      "zeroArg": false
+    },
+    {
+      "name": "loadAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "font",
+  "pkg": "font"
+}

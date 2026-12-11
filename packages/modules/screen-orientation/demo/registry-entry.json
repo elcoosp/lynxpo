@@ -1,0 +1,52 @@
+{
+  "key": "ScreenOrientationModule",
+  "label": "Screen Orientation",
+  "methods": [
+    {
+      "name": "getOrientation",
+      "zeroArg": true
+    },
+    {
+      "name": "getOrientationLock",
+      "zeroArg": true
+    },
+    {
+      "name": "supportsOrientationLock",
+      "zeroArg": true
+    },
+    {
+      "name": "getOrientationAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getOrientationLockAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "lockAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "unlockAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "lockPlatformAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "supportsOrientationLockAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "screenOrientation",
+  "pkg": "screen-orientation"
+}

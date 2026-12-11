@@ -3,11 +3,11 @@
 const ADDON_NAME = "SensorsModule";
 
 export interface SensorsModuleSpec {
-  getAccelerometer(): any;
-  getGyroscope(): any;
+  getAccelerometer(): Record<string, unknown> | null;
+  getGyroscope(): Record<string, unknown> | null;
   isAvailable(): boolean;
-  getAccelerometerAsync(): Promise<any>;
-  getGyroscopeAsync(): Promise<any>;
+  getAccelerometerAsync(): Promise<Record<string, unknown>>;
+  getGyroscopeAsync(): Promise<Record<string, unknown>>;
   isAvailableAsync(): Promise<boolean>;
 }
 

@@ -18,7 +18,7 @@ import com.lynxpo.battery.generated.BatteryModuleSpec;
  * Android counterpart of the iOS {@code BatteryModule}. Exposes battery info to
  * JS via {@code NativeModules.BatteryModule}, faithfully porting the native
  * method surface of Expo's {@code expo-battery} (v57) module. Method names MUST
- * match the iOS methodLookup keys so the shared {@code @lynxpo/mods-battery}
+ * match the iOS methodLookup keys so the shared {@code @strata/battery}
  * accessors resolve on both platforms.
  *
  * <p>Expo wraps these in async TS helpers; the underlying native calls are

@@ -106,6 +106,7 @@
 + (NSDictionary<NSString *, NSString *> *)methodLookup {
   return @{
     @"deleteItemAsync" : NSStringFromSelector(@selector(deleteItemAsync)),
+    @"setItemAsync" : NSStringFromSelector(@selector(setItemAsync:value:)),
     @"getItemAsync" : NSStringFromSelector(@selector(getItemAsync)),
     @"isAvailable" : NSStringFromSelector(@selector(isAvailable)),
     @"isAvailableAsync" : NSStringFromSelector(@selector(isAvailableAsync)),

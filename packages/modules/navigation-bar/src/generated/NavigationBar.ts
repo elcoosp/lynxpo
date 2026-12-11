@@ -6,7 +6,7 @@ export interface NavigationBarSpec {
   setBackgroundColor(color: string): void;
   setButtonStyle(style: string): void;
   setVisibility(visible: boolean): void;
-  getVisibility(): any;
+  getVisibility(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

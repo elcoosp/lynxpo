@@ -1,0 +1,28 @@
+{
+  "key": "DeviceMotionModule",
+  "label": "Device Motion",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "deviceMotion",
+  "pkg": "device-motion"
+}

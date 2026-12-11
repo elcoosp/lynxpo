@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "cellular"],
+  "ios": { "iosModuleName": "StrataCellular" },
+  "android": { "androidNamespace": ["strata", "cellular"], "androidCxxLibName": "strata_cellular" },
+  "autolinking": {
+    "CellularModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridCellularModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridCellularModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

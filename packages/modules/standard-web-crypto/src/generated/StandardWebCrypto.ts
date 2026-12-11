@@ -3,9 +3,9 @@
 const ADDON_NAME = "StandardWebCrypto";
 
 export interface StandardWebCryptoSpec {
-  isAvailableAsync(): boolean;
-  randomBytesAsync(length: string): string;
-  digestAsync(algorithm: string, data: string): string;
+  isAvailableAsync(): Promise<boolean>;
+  randomBytesAsync(length: string): Promise<string>;
+  digestAsync(algorithm: string, data: string): Promise<string>;
 }
 
 type AddonExports = Record<string, unknown>;

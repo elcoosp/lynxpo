@@ -1,0 +1,28 @@
+{
+  "key": "ClipboardModule",
+  "label": "Clipboard",
+  "methods": [
+    {
+      "name": "getString",
+      "zeroArg": true
+    },
+    {
+      "name": "hasString",
+      "zeroArg": true
+    },
+    {
+      "name": "getStringAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "setStringAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "hasStringAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "clipboard",
+  "pkg": "clipboard"
+}

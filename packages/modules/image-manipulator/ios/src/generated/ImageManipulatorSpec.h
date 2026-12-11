@@ -6,7 +6,8 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol ImageManipulatorSpec <LynxModule>
 
-- (BOOL)isAvailableAsync:(NSString *)uri;
+- (id)manipulateAsync:(NSString *)uri actions:(NSString *)actions saveOptions:(NSString *)saveOptions;
+- (id)isAvailableAsync:(NSString *)uri;
 
 @end
 

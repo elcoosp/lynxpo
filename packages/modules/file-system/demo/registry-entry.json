@@ -1,0 +1,28 @@
+{
+  "key": "FileSystemModule",
+  "label": "File System",
+  "methods": [
+    {
+      "name": "writeAsStringAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "readAsStringAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getInfoAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "makeDirectoryAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "deleteAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "fileSystem",
+  "pkg": "file-system"
+}

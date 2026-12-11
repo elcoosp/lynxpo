@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.localnotifications",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.localnotifications", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

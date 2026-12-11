@@ -1,0 +1,92 @@
+{
+  "module": "constants",
+  "interface_name": "ConstantsModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.constants",
+  "methods": [
+    {
+      "name": "appOwnership",
+      "params": [],
+      "return_type": "string",
+      "signature": "appOwnership(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "platform",
+      "params": [],
+      "return_type": "string",
+      "signature": "platform(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "executionEnvironment",
+      "params": [],
+      "return_type": "string",
+      "signature": "executionEnvironment(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "sessionId",
+      "params": [],
+      "return_type": "string",
+      "signature": "sessionId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "installationId",
+      "params": [],
+      "return_type": "string",
+      "signature": "installationId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isHeadless",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isHeadless(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "systemFonts",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "systemFonts(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "version",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "version(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

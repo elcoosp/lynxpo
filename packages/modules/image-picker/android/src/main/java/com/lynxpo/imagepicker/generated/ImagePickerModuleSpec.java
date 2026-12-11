@@ -18,14 +18,14 @@ public abstract class ImagePickerModuleSpec extends LynxContextModule {
   public abstract Object getMediaLibraryPermissions();
 
   @LynxMethod
-  public abstract void getCameraPermissionsAsync(Object cb);
+  public abstract Object getCameraPermissionsAsync();
 
   @LynxMethod
-  public abstract void getMediaLibraryPermissionsAsync(Object cb);
+  public abstract Object getMediaLibraryPermissionsAsync();
 
   @LynxMethod
-  public abstract void launchImageLibraryAsync(Object cb);
+  public abstract Object launchImageLibraryAsync();
 
   @LynxMethod
-  public abstract void launchCameraAsync(Object cb);
+  public abstract Object launchCameraAsync();
 }

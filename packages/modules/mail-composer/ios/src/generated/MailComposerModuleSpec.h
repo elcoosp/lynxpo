@@ -10,6 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (id)getClients;
 - (id)isAvailableAsync;
 - (id)getClientsAsync;
+- (id)composeAsync:(NSString *)subject body:(NSString *)body recipients:(NSString *)recipients;
 
 @end
 

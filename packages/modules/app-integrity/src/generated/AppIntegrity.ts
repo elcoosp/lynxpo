@@ -4,8 +4,8 @@ const ADDON_NAME = "AppIntegrity";
 
 export interface AppIntegritySpec {
   isAvailableAsync(): boolean;
-  integrityTokenAsync(options: string, cb: (result: Record<string, any>) => void): void;
-  codeHashAsync(): any;
+  integrityTokenAsync(options: string): Promise<Record<string, unknown>>;
+  codeHashAsync(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

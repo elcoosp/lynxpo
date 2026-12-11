@@ -4,7 +4,7 @@ const ADDON_NAME = "TaskManager";
 
 export interface TaskManagerSpec {
   isTaskRegistered(taskName: string): boolean;
-  getRegisteredTasks(): any;
+  getRegisteredTasks(): string[];
   unregisterTaskAsync(taskName: string): void;
 }
 

@@ -1,0 +1,16 @@
+{
+  "key": "DocumentPicker",
+  "label": "Document Picker",
+  "methods": [
+    {
+      "name": "documentAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "documentPicker",
+  "pkg": "document-picker"
+}

@@ -3,7 +3,7 @@
 const ADDON_NAME = "VideoThumbnails";
 
 export interface VideoThumbnailsSpec {
-  thumbnailAsync(source: string, options: string): any;
+  thumbnailAsync(source: string, options: string): Record<string, unknown>;
   isAvailableAsync(): boolean;
 }
 

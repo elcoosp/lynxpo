@@ -1,0 +1,24 @@
+{
+  "key": "BatteryModule",
+  "label": "Battery",
+  "methods": [
+    {
+      "name": "getBatteryLevel",
+      "zeroArg": true
+    },
+    {
+      "name": "getBatteryState",
+      "zeroArg": true
+    },
+    {
+      "name": "isLowPowerModeEnabled",
+      "zeroArg": true
+    },
+    {
+      "name": "isBatteryOptimizationEnabled",
+      "zeroArg": true
+    }
+  ],
+  "name": "battery",
+  "pkg": "battery"
+}

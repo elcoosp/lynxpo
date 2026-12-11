@@ -1,0 +1,24 @@
+{
+  "key": "HingeModule",
+  "label": "Hinge",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "getHinge",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "hinge",
+  "pkg": "hinge"
+}

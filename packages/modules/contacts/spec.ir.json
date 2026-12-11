@@ -1,0 +1,52 @@
+{
+  "module": "contacts",
+  "interface_name": "ContactsModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.contacts",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "permissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermission",
+      "params": [],
+      "return_type": "void",
+      "signature": "requestPermission(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "contactCount",
+      "params": [],
+      "return_type": "number",
+      "signature": "contactCount(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "containerCount",
+      "params": [],
+      "return_type": "number",
+      "signature": "containerCount(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

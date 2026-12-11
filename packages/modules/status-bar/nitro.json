@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "status_bar"],
+  "ios": { "iosModuleName": "StrataStatusBar" },
+  "android": { "androidNamespace": ["strata", "status_bar"], "androidCxxLibName": "strata_status_bar" },
+  "autolinking": {
+    "StatusBarModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridStatusBarModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridStatusBarModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

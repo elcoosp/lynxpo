@@ -1,0 +1,58 @@
+{
+  "module": "background-task",
+  "interface_name": "BackgroundTaskSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "BackgroundTask",
+  "native_package": "com.lynxpo.backgroundtask",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "registerTaskAsync",
+      "params": [
+        "taskName: string",
+        "options: string"
+      ],
+      "return_type": "boolean",
+      "signature": "registerTaskAsync(taskName: string, options: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "params": [
+        "taskName: string"
+      ],
+      "return_type": "boolean",
+      "signature": "unregisterTaskAsync(taskName: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getStatus",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getStatus(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

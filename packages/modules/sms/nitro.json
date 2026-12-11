@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "sms"],
+  "ios": { "iosModuleName": "StrataSms" },
+  "android": { "androidNamespace": ["strata", "sms"], "androidCxxLibName": "strata_sms" },
+  "autolinking": {
+    "SmsModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSmsModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSmsModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

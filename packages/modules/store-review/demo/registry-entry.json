@@ -1,0 +1,20 @@
+{
+  "key": "StoreReviewModule",
+  "label": "Store Review",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestReviewAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "storeReview",
+  "pkg": "store-review"
+}

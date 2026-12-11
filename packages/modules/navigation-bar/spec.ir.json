@@ -1,0 +1,59 @@
+{
+  "module": "navigation-bar",
+  "interface_name": "NavigationBarSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "NavigationBar",
+  "native_package": "com.lynxpo.navigationbar",
+  "methods": [
+    {
+      "name": "setBackgroundColor",
+      "params": [
+        "color: string"
+      ],
+      "return_type": "void",
+      "signature": "setBackgroundColor(color: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setButtonStyle",
+      "params": [
+        "style: string"
+      ],
+      "return_type": "void",
+      "signature": "setButtonStyle(style: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setVisibility",
+      "params": [
+        "visible: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setVisibility(visible: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getVisibility",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getVisibility(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

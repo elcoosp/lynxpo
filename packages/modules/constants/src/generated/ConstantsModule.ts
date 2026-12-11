@@ -9,8 +9,8 @@ export interface ConstantsModuleSpec {
   sessionId(): string;
   installationId(): string;
   isHeadless(): boolean;
-  systemFonts(): any;
-  version(): any;
+  systemFonts(): string[];
+  version(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

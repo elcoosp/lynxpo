@@ -11,7 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// iOS counterpart of the Android `BatteryModule`. Exposes battery info to JS via
 /// `NativeModules.BatteryModule`, faithfully porting the native method surface of
 /// Expo's `expo-battery` (v57) module. Method names MUST match the Android
-/// `@LynxMethod` names so the shared `@lynxpo/mods-battery` accessors resolve on
+/// `@LynxMethod` names so the shared `@strata/battery` accessors resolve on
 /// both platforms.
 @LynxNativeModule("BatteryModule")
 @interface BatteryModule : NSObject <BatteryModuleSpec>

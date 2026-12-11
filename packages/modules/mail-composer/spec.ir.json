@@ -1,0 +1,66 @@
+{
+  "module": "mail-composer",
+  "interface_name": "MailComposerModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.mailcomposer",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getClients",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "getClients(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getClientsAsync",
+      "params": [],
+      "return_type": "Promise<string[]>",
+      "signature": "getClientsAsync(): Promise<string[]>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "composeAsync",
+      "params": [
+        "subject: string",
+        "body: string",
+        "recipients: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "composeAsync(\n    subject: string,\n    body: string,\n    recipients: string,\n  ): Promise<void>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

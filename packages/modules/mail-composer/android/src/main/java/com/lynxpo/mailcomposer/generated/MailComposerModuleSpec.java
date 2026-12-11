@@ -22,4 +22,7 @@ public abstract class MailComposerModuleSpec extends LynxContextModule {
 
   @LynxMethod
   public abstract Object getClientsAsync();
+
+  @LynxMethod
+  public abstract Object composeAsync(String subject, String body, String recipients);
 }

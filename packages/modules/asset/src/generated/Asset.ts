@@ -4,7 +4,7 @@ const ADDON_NAME = "Asset";
 
 export interface AssetSpec {
   isAvailableAsync(): boolean;
-  assetInfoAsync(uri: string): any;
+  assetInfoAsync(uri: string): Record<string, unknown>;
   localUriAsync(uri: string): string;
 }
 

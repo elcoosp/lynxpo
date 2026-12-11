@@ -1,0 +1,28 @@
+{
+  "key": "ScreenCapture",
+  "label": "Screen Capture",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "preventScreenCapture",
+      "zeroArg": true
+    },
+    {
+      "name": "allowScreenCapture",
+      "zeroArg": true
+    },
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "screenCapture",
+  "pkg": "screen-capture"
+}

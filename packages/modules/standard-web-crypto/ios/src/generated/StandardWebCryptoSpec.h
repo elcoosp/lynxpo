@@ -6,9 +6,9 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol StandardWebCryptoSpec <LynxModule>
 
-- (BOOL)isAvailableAsync;
-- (NSString *)randomBytesAsync:(NSString *)length;
-- (NSString *)digestAsync:(NSString *)algorithm data:(NSString *)data;
+- (id)isAvailableAsync;
+- (id)randomBytesAsync:(NSString *)length;
+- (id)digestAsync:(NSString *)algorithm data:(NSString *)data;
 
 @end
 

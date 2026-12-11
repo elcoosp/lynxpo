@@ -1,0 +1,69 @@
+{
+  "module": "secure-store",
+  "interface_name": "SecureStoreModuleSpec",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.securestore",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setItemAsync",
+      "params": [
+        "key: string",
+        "value: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "setItemAsync(key: string, value: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getItemAsync",
+      "params": [
+        "key: string"
+      ],
+      "return_type": "Promise<string | null>",
+      "signature": "getItemAsync(key: string): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deleteItemAsync",
+      "params": [
+        "key: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "deleteItemAsync(key: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

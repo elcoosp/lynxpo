@@ -9,7 +9,7 @@ import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for the `@lynxpo/mods-battery` package. The ktts
+ * Android source-of-truth for the `@strata/battery` package. The ktts
  * plugin reads this file and generates `src/index.ts` (the `getX`/`useX`
  * accessors). Method names mirror Expo's `expo-battery` (v57) native module
  * surface, reusing its implementation logic. The runtime twin of this module

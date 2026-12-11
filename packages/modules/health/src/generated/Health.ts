@@ -3,11 +3,11 @@
 const ADDON_NAME = "Health";
 
 export interface HealthSpec {
-  isAvailableAsync(): boolean;
-  permissionsAsync(): any;
-  requestPermissionsAsync(permissions: string): any;
-  recordsAsync(options: string): any;
-  writeRecordsAsync(records: string): any;
+  isAvailableAsync(): Promise<boolean>;
+  permissionsAsync(): Promise<Record<string, unknown>>;
+  requestPermissionsAsync(permissions: string): Promise<Record<string, unknown>>;
+  recordsAsync(options: string): Promise<Record<string, unknown>>;
+  writeRecordsAsync(records: string): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

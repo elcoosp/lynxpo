@@ -5,7 +5,7 @@ const ADDON_NAME = "SpeechModule";
 export interface SpeechModuleSpec {
   isSpeaking(): boolean;
   supported(): boolean;
-  voices(): any;
+  voices(): Array<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

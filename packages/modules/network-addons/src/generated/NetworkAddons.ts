@@ -4,7 +4,7 @@ const ADDON_NAME = "NetworkAddons";
 
 export interface NetworkAddonsSpec {
   isAvailableAsync(): boolean;
-  certificateInfoAsync(host: string): any;
+  certificateInfoAsync(host: string): Record<string, unknown>;
   addInterceptorAsync(name: string): boolean;
 }
 

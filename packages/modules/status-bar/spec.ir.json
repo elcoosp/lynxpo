@@ -1,0 +1,61 @@
+{
+  "module": "status-bar",
+  "interface_name": "StatusBarSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "StatusBar",
+  "native_package": "com.lynxpo.statusbar",
+  "methods": [
+    {
+      "name": "setStyle",
+      "params": [
+        "style: string"
+      ],
+      "return_type": "void",
+      "signature": "setStyle(style: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setHidden",
+      "params": [
+        "hidden: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setHidden(hidden: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setNetworkActivityIndicatorVisible",
+      "params": [
+        "visible: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setNetworkActivityIndicatorVisible(visible: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setBackgroundColor",
+      "params": [
+        "color: string"
+      ],
+      "return_type": "void",
+      "signature": "setBackgroundColor(color: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

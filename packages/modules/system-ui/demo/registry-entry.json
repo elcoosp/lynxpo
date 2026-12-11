@@ -1,0 +1,20 @@
+{
+  "key": "SystemUi",
+  "label": "System Ui",
+  "methods": [
+    {
+      "name": "getBackgroundColor",
+      "zeroArg": true
+    },
+    {
+      "name": "setBackgroundColor",
+      "zeroArg": false
+    },
+    {
+      "name": "setStatusBarBackgroundColor",
+      "zeroArg": false
+    }
+  ],
+  "name": "systemUi",
+  "pkg": "system-ui"
+}

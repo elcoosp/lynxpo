@@ -7,11 +7,11 @@ export interface BrightnessModuleSpec {
   getSystemBrightness(): number;
   isUsingSystemBrightness(): boolean;
   getSystemBrightnessMode(): number;
-  getBrightnessAsync(): any;
-  setBrightnessAsync(value: number): any;
-  getSystemBrightnessAsync(): any;
-  isUsingSystemBrightnessAsync(): any;
-  getSystemBrightnessModeAsync(): any;
+  getBrightnessAsync(): Promise<string>;
+  setBrightnessAsync(value: number): Promise<void>;
+  getSystemBrightnessAsync(): Promise<string>;
+  isUsingSystemBrightnessAsync(): Promise<boolean>;
+  getSystemBrightnessModeAsync(): Promise<number>;
   addListener(eventName: string): void;
   removeListeners(count: number): void;
 }

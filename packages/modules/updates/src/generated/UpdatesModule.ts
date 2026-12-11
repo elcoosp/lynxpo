@@ -3,11 +3,11 @@
 const ADDON_NAME = "UpdatesModule";
 
 export interface UpdatesModuleSpec {
-  getNativeStateAsync(): any;
-  checkForUpdateAsync(): any;
-  fetchUpdateAsync(): any;
-  isUpdateAvailableAsync(): boolean;
-  reloadAsync(): void;
+  getNativeStateAsync(): Promise<Record<string, unknown>>;
+  checkForUpdateAsync(): Promise<Record<string, unknown>>;
+  fetchUpdateAsync(): Promise<Record<string, unknown>>;
+  isUpdateAvailableAsync(): Promise<boolean>;
+  reloadAsync(): Promise<void>;
 }
 
 type AddonExports = Record<string, unknown>;

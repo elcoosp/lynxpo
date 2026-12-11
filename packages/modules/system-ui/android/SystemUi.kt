@@ -4,7 +4,7 @@ import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-system-ui`. The ktts plugin reads this file and
+ * Android source-of-truth for `@strata/system-ui`. The ktts plugin reads this file and
  * generates `src/index.ts`. Method names mirror Expo's `expo-system-ui` (latest)
  * native module surface. The runtime twin lives in the Lynx Explorer as
  * `SystemUi` (registered via nmi).

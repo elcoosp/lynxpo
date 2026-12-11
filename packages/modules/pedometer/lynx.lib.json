@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.pedometer",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.pedometer", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

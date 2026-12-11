@@ -3,11 +3,11 @@
 const ADDON_NAME = "FileSystemModule";
 
 export interface FileSystemModuleSpec {
-  writeAsStringAsync(path: string, contents: string): any;
-  readAsStringAsync(path: string): any;
-  getInfoAsync(path: string): any;
-  makeDirectoryAsync(path: string): any;
-  deleteAsync(path: string): any;
+  writeAsStringAsync(path: string, contents: string): Promise<void>;
+  readAsStringAsync(path: string): Promise<string>;
+  getInfoAsync(path: string): Promise<Record<string, unknown>>;
+  makeDirectoryAsync(path: string): Promise<boolean>;
+  deleteAsync(path: string): Promise<any>;
 }
 
 type AddonExports = Record<string, unknown>;

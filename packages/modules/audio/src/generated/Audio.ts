@@ -3,7 +3,7 @@
 const ADDON_NAME = "Audio";
 
 export interface AudioSpec {
-  getStatus(): any;
+  getStatus(): Record<string, unknown>;
   play(): void;
   pause(): void;
   setVolume(volume: number): void;

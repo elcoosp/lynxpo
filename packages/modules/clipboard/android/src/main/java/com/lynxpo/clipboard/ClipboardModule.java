@@ -18,7 +18,7 @@ import com.lynx.jsbridge.Promise;
  * access to JS via {@code NativeModules.ClipboardModule}, faithfully porting
  * the native method surface of Expo's {@code expo-clipboard} (latest) module.
  * Method names MUST match the iOS methodLookup keys so the shared {@code
- * @lynxpo/mods-clipboard} accessors resolve on both platforms.
+ * @strata/clipboard} accessors resolve on both platforms.
  *
  * <p>The image/URL members and change-event surface of expo-clipboard are
  * intentionally omitted — image handling and async event observation exceed

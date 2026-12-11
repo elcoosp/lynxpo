@@ -4,8 +4,8 @@ const ADDON_NAME = "AppleAuthentication";
 
 export interface AppleAuthenticationSpec {
   isAvailableAsync(): boolean;
-  credentialAsync(options: string, cb: (result: Record<string, any>) => void): void;
-  credentialStateAsync(user: string, cb: (result: string) => void): void;
+  credentialAsync(options: string): Promise<Record<string, unknown>>;
+  credentialStateAsync(user: string): Promise<string>;
 }
 
 type AddonExports = Record<string, unknown>;

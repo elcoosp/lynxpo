@@ -9,8 +9,8 @@ NS_ASSUME_NONNULL_BEGIN
 - (id)getNativeStateAsync;
 - (id)checkForUpdateAsync;
 - (id)fetchUpdateAsync;
-- (BOOL)isUpdateAvailableAsync;
-- (void)reloadAsync;
+- (id)isUpdateAvailableAsync;
+- (id)reloadAsync;
 
 @end
 

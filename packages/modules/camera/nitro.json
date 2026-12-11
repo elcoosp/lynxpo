@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "camera"],
+  "ios": { "iosModuleName": "StrataCamera" },
+  "android": { "androidNamespace": ["strata", "camera"], "androidCxxLibName": "strata_camera" },
+  "autolinking": {
+    "CameraModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridCameraModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridCameraModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

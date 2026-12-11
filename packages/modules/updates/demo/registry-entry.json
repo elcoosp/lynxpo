@@ -1,0 +1,28 @@
+{
+  "key": "UpdatesModule",
+  "label": "Updates",
+  "methods": [
+    {
+      "name": "getNativeStateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "checkForUpdateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "fetchUpdateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isUpdateAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "reloadAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "updates",
+  "pkg": "updates"
+}

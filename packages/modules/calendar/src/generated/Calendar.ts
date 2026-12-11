@@ -3,10 +3,10 @@
 const ADDON_NAME = "Calendar";
 
 export interface CalendarSpec {
-  getCalendars(): any;
-  getEvents(startDate: string, endDate: string): any;
-  requestPermissions(): any;
-  getPermissions(): any;
+  getCalendars(): Array<Record<string, unknown>>;
+  getEvents(startDate: string, endDate: string): Array<Record<string, unknown>>;
+  requestPermissions(): Record<string, unknown>;
+  getPermissions(): Record<string, unknown>;
   createEvent(title: string, startDate: string, endDate: string): string;
 }
 

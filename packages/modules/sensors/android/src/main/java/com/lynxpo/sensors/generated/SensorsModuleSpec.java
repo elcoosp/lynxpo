@@ -12,10 +12,10 @@ public abstract class SensorsModuleSpec extends LynxContextModule {
   }
 
   @LynxMethod
-  public abstract Object getAccelerometer();
+  public abstract @Nullable Object getAccelerometer();
 
   @LynxMethod
-  public abstract Object getGyroscope();
+  public abstract @Nullable Object getGyroscope();
 
   @LynxMethod
   public abstract boolean isAvailable();

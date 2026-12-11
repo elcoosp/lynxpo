@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "background_fetch"],
+  "ios": { "iosModuleName": "StrataBackgroundFetch" },
+  "android": { "androidNamespace": ["strata", "background_fetch"], "androidCxxLibName": "strata_background_fetch" },
+  "autolinking": {
+    "BackgroundFetchModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridBackgroundFetchModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridBackgroundFetchModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

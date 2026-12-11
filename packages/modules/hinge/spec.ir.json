@@ -1,0 +1,56 @@
+{
+  "module": "hinge",
+  "interface_name": "HingeSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.hinge",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getHinge",
+      "params": [],
+      "return_type": "Record<string, unknown> | null",
+      "signature": "getHinge(): Record<string, unknown> | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "eventName: string"
+      ],
+      "return_type": "void",
+      "signature": "addListener(eventName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "removeListeners",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "void",
+      "signature": "removeListeners(count: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

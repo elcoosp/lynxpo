@@ -1,0 +1,32 @@
+{
+  "key": "SensorsModule",
+  "label": "Sensors",
+  "methods": [
+    {
+      "name": "getAccelerometer",
+      "zeroArg": true
+    },
+    {
+      "name": "getGyroscope",
+      "zeroArg": true
+    },
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "getAccelerometerAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getGyroscopeAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "sensors",
+  "pkg": "sensors"
+}

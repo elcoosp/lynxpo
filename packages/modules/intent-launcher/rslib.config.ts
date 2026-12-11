@@ -1,9 +1,28 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
-// Licensed under the Apache License Version 2.0 that can be found in the
-// LICENSE file in the root directory of this source tree.
-import { createRsLibConfig } from '@elcoosp-configs/rslib';
 import { defineConfig } from '@rslib/core';
 
-export default defineConfig(async () => ({
-  ...(await createRsLibConfig({ preset: 'dual', bundle: false })),
-}));
+const engine = (entry: string, root: string) => ({
+  format: 'esm' as const,
+  syntax: 'es2021' as const,
+  dts: true,
+  bundle: false,
+  source: {
+    entry: {
+      index: entry,
+    },
+  },
+  output: {
+    distPath: {
+      root,
+    },
+    filename: {
+      js: 'index.js',
+    },
+  },
+});
+
+export default defineConfig({
+  lib: [
+    engine('./facade/lynx.ts', './dist/lynx'),
+    engine('./facade/nitro.ts', './dist/nitro'),
+  ],
+});

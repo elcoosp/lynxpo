@@ -6,8 +6,8 @@ export interface ScreenCaptureSpec {
   isAvailableAsync(): boolean;
   preventScreenCapture(): boolean;
   allowScreenCapture(): boolean;
-  permissionsAsync(): any;
-  requestPermissionsAsync(): any;
+  permissionsAsync(): Record<string, unknown>;
+  requestPermissionsAsync(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

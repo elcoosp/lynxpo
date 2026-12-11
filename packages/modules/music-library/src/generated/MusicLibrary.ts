@@ -3,10 +3,10 @@
 const ADDON_NAME = "MusicLibrary";
 
 export interface MusicLibrarySpec {
-  getAlbums(): any;
-  getSongs(albumId: string): any;
-  requestPermissions(): any;
-  getPermissions(): any;
+  getAlbums(): Array<Record<string, unknown>>;
+  getSongs(albumId: string): Array<Record<string, unknown>>;
+  requestPermissions(): Record<string, unknown>;
+  getPermissions(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

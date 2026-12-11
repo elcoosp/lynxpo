@@ -1,0 +1,28 @@
+{
+  "key": "Image",
+  "label": "Image",
+  "methods": [
+    {
+      "name": "getCacheSize",
+      "zeroArg": true
+    },
+    {
+      "name": "clearCache",
+      "zeroArg": true
+    },
+    {
+      "name": "prefetch",
+      "zeroArg": false
+    },
+    {
+      "name": "isImageLoading",
+      "zeroArg": false
+    },
+    {
+      "name": "cancelLoading",
+      "zeroArg": false
+    }
+  ],
+  "name": "image",
+  "pkg": "image"
+}

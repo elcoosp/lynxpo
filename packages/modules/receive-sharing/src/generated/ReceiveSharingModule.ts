@@ -3,9 +3,9 @@
 const ADDON_NAME = "ReceiveSharingModule";
 
 export interface ReceiveSharingModuleSpec {
-  getInitialIntentAsync(): any;
+  getInitialIntentAsync(): Promise<Record<string, unknown>>;
   hasIntentAsync(): boolean;
-  addListener(event: string): void;
+  addListener(event: string): Promise<void>;
 }
 
 type AddonExports = Record<string, unknown>;

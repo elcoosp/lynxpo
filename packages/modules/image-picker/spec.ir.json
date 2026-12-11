@@ -1,0 +1,90 @@
+{
+  "module": "image-picker",
+  "interface_name": "ImagePickerModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.imagepicker",
+  "methods": [
+    {
+      "name": "getCameraPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getCameraPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.CAMERA",
+        "ios:NSCameraUsageDescription"
+      ]
+    },
+    {
+      "name": "getMediaLibraryPermissions",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getMediaLibraryPermissions(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.READ_MEDIA_IMAGES",
+        "ios:NSPhotoLibraryUsageDescription"
+      ]
+    },
+    {
+      "name": "getCameraPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getCameraPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.CAMERA",
+        "ios:NSCameraUsageDescription"
+      ]
+    },
+    {
+      "name": "getMediaLibraryPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getMediaLibraryPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.READ_MEDIA_IMAGES",
+        "ios:NSPhotoLibraryUsageDescription"
+      ]
+    },
+    {
+      "name": "launchImageLibraryAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "launchImageLibraryAsync(): Promise<Record<string, unknown>>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.READ_MEDIA_IMAGES",
+        "ios:NSPhotoLibraryUsageDescription"
+      ]
+    },
+    {
+      "name": "launchCameraAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "launchCameraAsync(): Promise<Record<string, unknown>>;",
+      "thread": "main",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.CAMERA",
+        "ios:NSCameraUsageDescription"
+      ]
+    }
+  ]
+}

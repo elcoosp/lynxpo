@@ -2,20 +2,24 @@
  * @module secure-store
  * @platforms ios,android
  * @class A
+ * @native-package com.lynxpo.securestore
  *
  * Portable Rust core (AES-GCM via RustCrypto). Key custody stays in the OS
  * Keychain/Keystore shims; only the cryptographic envelope is portable.
  */
-export interface SecureStoreSpec {
-  /** @thread js @async */
-  setItem(key: string, value: string): Promise<void>;
+export interface SecureStoreModuleSpec {
+  /** @thread js @sync */
+  isAvailable(): boolean;
 
   /** @thread js @async */
-  getItem(key: string): Promise<string | null>;
+  setItemAsync(key: string, value: string): Promise<void>;
 
   /** @thread js @async */
-  deleteItem(key: string): Promise<void>;
+  getItemAsync(key: string): Promise<string | null>;
 
   /** @thread js @async */
-  isAvailable(): Promise<boolean>;
+  deleteItemAsync(key: string): Promise<void>;
+
+  /** @thread js @async */
+  isAvailableAsync(): Promise<boolean>;
 }

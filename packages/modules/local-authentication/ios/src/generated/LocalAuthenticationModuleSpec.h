@@ -14,7 +14,7 @@ NS_ASSUME_NONNULL_BEGIN
 - (id)isEnrolledAsync;
 - (id)getEnrolledLevelAsync;
 - (id)supportedAuthenticationTypesAsync;
-- (void)authenticateAsync:(NSString *)prompt cb:(id)cb;
+- (id)authenticateAsync:(NSString *)prompt;
 
 @end
 

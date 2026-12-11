@@ -6,9 +6,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol HapticsModuleSpec <LynxModule>
 
-- (id)impactAsync:(double)style;
-- (id)notificationAsync:(double)type;
-- (id)selectionAsync;
+- (void)impact:(NSString *)style;
+- (void)notification:(NSString *)kind;
+- (void)selection;
+- (id)supportsHaptics;
 
 @end
 

@@ -6,7 +6,7 @@ export interface BackgroundTaskSpec {
   isAvailableAsync(): boolean;
   registerTaskAsync(taskName: string, options: string): boolean;
   unregisterTaskAsync(taskName: string): boolean;
-  getStatus(): any;
+  getStatus(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

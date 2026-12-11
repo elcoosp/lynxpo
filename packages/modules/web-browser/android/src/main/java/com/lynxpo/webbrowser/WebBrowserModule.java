@@ -15,7 +15,7 @@ import com.lynxpo.webbrowser.generated.WebBrowserModuleSpec;
  * Android counterpart of the iOS {@code WebBrowserModule}. Exposes web-browser availability to
  * JS via {@code NativeModules.WebBrowserModule}, faithfully porting the native method surface of
  * Expo's {@code expo-web-browser} (latest) module. Method names MUST match the iOS
- * methodLookup keys so the shared {@code @lynxpo/mods-web-browser} accessors resolve on both
+ * methodLookup keys so the shared {@code @strata/web-browser} accessors resolve on both
  * platforms.
  */
 @LynxNativeModule(name = "WebBrowserModule")

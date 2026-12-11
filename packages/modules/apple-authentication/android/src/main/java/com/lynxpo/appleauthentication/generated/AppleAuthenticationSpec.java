@@ -15,8 +15,8 @@ public abstract class AppleAuthenticationSpec extends LynxContextModule {
   public abstract boolean isAvailableAsync();
 
   @LynxMethod
-  public abstract void credentialAsync(String options, Object cb);
+  public abstract Object credentialAsync(String options);
 
   @LynxMethod
-  public abstract void credentialStateAsync(String user, Object cb);
+  public abstract Object credentialStateAsync(String user);
 }

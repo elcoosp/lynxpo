@@ -3,10 +3,10 @@
 const ADDON_NAME = "LocationModule";
 
 export interface LocationModuleSpec {
-  providerStatus(): any;
-  permissionsAsync(): any;
+  providerStatus(): Record<string, unknown>;
+  permissionsAsync(): Promise<Record<string, unknown>>;
   requestPermission(): void;
-  currentPositionAsync(): any;
+  currentPositionAsync(): Promise<Record<string, unknown>>;
 }
 
 type AddonExports = Record<string, unknown>;

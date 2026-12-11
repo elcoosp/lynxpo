@@ -1,0 +1,74 @@
+{
+  "module": "crypto",
+  "interface_name": "CryptoModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.crypto",
+  "methods": [
+    {
+      "name": "getRandomBytes",
+      "params": [
+        "byteCount: number"
+      ],
+      "return_type": "string | null",
+      "signature": "getRandomBytes(byteCount: number): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "randomUUID",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "randomUUID(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getRandomBytesAsync",
+      "params": [
+        "byteCount: number"
+      ],
+      "return_type": "Promise<string | null>",
+      "signature": "getRandomBytesAsync(byteCount: number): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "digestString",
+      "params": [
+        "algorithm: string",
+        "data: string",
+        "encoding: string"
+      ],
+      "return_type": "string | null",
+      "signature": "digestString(\n    algorithm: string,\n    data: string,\n    encoding: string,\n  ): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "digestStringAsync",
+      "params": [
+        "algorithm: string",
+        "data: string",
+        "encoding: string"
+      ],
+      "return_type": "Promise<string | null>",
+      "signature": "digestStringAsync(\n    algorithm: string,\n    data: string,\n    encoding: string,\n  ): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -21,7 +21,7 @@ public abstract class NotificationsModuleSpec extends LynxContextModule {
   public abstract boolean isDeviceRegisteredForRemoteMessages();
 
   @LynxMethod
-  public abstract double badgeCountAsync();
+  public abstract Object badgeCountAsync();
 
   @LynxMethod
   public abstract Object devicePushTokenAsync();

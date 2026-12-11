@@ -3,7 +3,7 @@
 const ADDON_NAME = "DocumentPicker";
 
 export interface DocumentPickerSpec {
-  documentAsync(options: string): any;
+  documentAsync(options: string): Record<string, unknown>;
   isAvailableAsync(): boolean;
 }
 

@@ -6,7 +6,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @protocol HealthSpec <LynxModule>
 
-- (BOOL)isAvailableAsync;
+- (id)isAvailableAsync;
 - (id)permissionsAsync;
 - (id)requestPermissionsAsync:(NSString *)permissions;
 - (id)recordsAsync:(NSString *)options;

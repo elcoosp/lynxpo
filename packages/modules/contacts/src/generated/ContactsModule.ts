@@ -3,7 +3,7 @@
 const ADDON_NAME = "ContactsModule";
 
 export interface ContactsModuleSpec {
-  permissionsAsync(): any;
+  permissionsAsync(): Promise<Record<string, unknown>>;
   requestPermission(): void;
   contactCount(): number;
   containerCount(): number;

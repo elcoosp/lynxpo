@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "intent_launcher"],
+  "ios": { "iosModuleName": "StrataIntentLauncher" },
+  "android": { "androidNamespace": ["strata", "intent_launcher"], "androidCxxLibName": "strata_intent_launcher" },
+  "autolinking": {
+    "IntentLauncherModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridIntentLauncherModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridIntentLauncherModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

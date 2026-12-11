@@ -1,0 +1,20 @@
+{
+  "key": "Linking",
+  "label": "Linking",
+  "methods": [
+    {
+      "name": "getInitialURL",
+      "zeroArg": true
+    },
+    {
+      "name": "canOpenURL",
+      "zeroArg": false
+    },
+    {
+      "name": "openURL",
+      "zeroArg": false
+    }
+  ],
+  "name": "linking",
+  "pkg": "linking"
+}

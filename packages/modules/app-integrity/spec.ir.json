@@ -1,0 +1,45 @@
+{
+  "module": "app-integrity",
+  "interface_name": "AppIntegritySpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "AppIntegrity",
+  "native_package": "com.lynxpo.appintegrity",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "integrityTokenAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "integrityTokenAsync(options: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "codeHashAsync",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "codeHashAsync(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

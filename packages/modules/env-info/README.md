@@ -1,4 +1,4 @@
-# @lynxpo/mods-env-info
+# @strata/env-info
 
 Environment info native module for Lynx — a port of Expo's `expo-env-info`.
 

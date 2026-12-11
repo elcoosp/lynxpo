@@ -11,7 +11,7 @@ NS_ASSUME_NONNULL_BEGIN
 /// iOS counterpart of the Android `ApplicationModule`. Exposes app metadata to
 /// JS via `NativeModules.ApplicationModule`, faithfully porting the native
 /// method surface of Expo's `expo-application` (v57) module. Method names MUST
-/// match the Android `@LynxMethod` names so the shared `@lynxpo/mods-application`
+/// match the Android `@LynxMethod` names so the shared `@strata/application`
 /// accessors resolve on both platforms.
 @LynxNativeModule("ApplicationModule")
 @interface ApplicationModule : NSObject <ApplicationModuleSpec>

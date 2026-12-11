@@ -4,7 +4,7 @@ const ADDON_NAME = "FontModule";
 
 export interface FontModuleSpec {
   isLoaded(fontFamily: string): boolean;
-  loadedFonts(): any;
+  loadedFonts(): string[];
   processFontFamily(fontFamily: string): string;
   loadAsync(fontFamily: string): void;
 }

@@ -10,7 +10,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 /// iOS counterpart of the Android `lynxpo.core.modules.envinfo.EnvInfoModule`.
 /// Exposes environment info to JS via `NativeModules.EnvInfoModule` so the
-/// `@lynxpo/mods-env-info` hooks return real data on iOS (the Android-only
+/// `@strata/env-info` hooks return real data on iOS (the Android-only
 /// module is undefined there).
 @LynxNativeModule("EnvInfoModule")
 @interface EnvInfoModule : NSObject <EnvInfoModuleSpec>

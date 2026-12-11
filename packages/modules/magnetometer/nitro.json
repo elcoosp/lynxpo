@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "magnetometer"],
+  "ios": { "iosModuleName": "StrataMagnetometer" },
+  "android": { "androidNamespace": ["strata", "magnetometer"], "androidCxxLibName": "strata_magnetometer" },
+  "autolinking": {
+    "MagnetometerModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridMagnetometerModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridMagnetometerModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

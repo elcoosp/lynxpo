@@ -1,0 +1,20 @@
+{
+  "key": "StandardWebCrypto",
+  "label": "Standard Web Crypto",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "randomBytesAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "digestAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "standardWebCrypto",
+  "pkg": "standard-web-crypto"
+}

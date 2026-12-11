@@ -5,7 +5,7 @@ const ADDON_NAME = "AuthSession";
 export interface AuthSessionSpec {
   isAvailableAsync(): boolean;
   redirectUriAsync(): string;
-  providerInfoAsync(): any;
+  providerInfoAsync(): Record<string, unknown>;
 }
 
 type AddonExports = Record<string, unknown>;

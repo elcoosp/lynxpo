@@ -3,7 +3,8 @@
 const ADDON_NAME = "ImageManipulator";
 
 export interface ImageManipulatorSpec {
-  isAvailableAsync(uri: string): boolean;
+  manipulateAsync(uri: string, actions: string, saveOptions: string): Promise<Record<string, unknown>>;
+  isAvailableAsync(uri: string): Promise<boolean>;
 }
 
 type AddonExports = Record<string, unknown>;

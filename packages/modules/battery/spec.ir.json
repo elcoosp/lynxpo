@@ -1,0 +1,52 @@
+{
+  "module": "battery",
+  "interface_name": "BatteryModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.battery",
+  "methods": [
+    {
+      "name": "getBatteryLevel",
+      "params": [],
+      "return_type": "number",
+      "signature": "getBatteryLevel(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getBatteryState",
+      "params": [],
+      "return_type": "number",
+      "signature": "getBatteryState(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isLowPowerModeEnabled",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isLowPowerModeEnabled(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isBatteryOptimizationEnabled",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isBatteryOptimizationEnabled(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

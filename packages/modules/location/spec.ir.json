@@ -1,0 +1,61 @@
+{
+  "module": "location",
+  "interface_name": "LocationModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.location",
+  "methods": [
+    {
+      "name": "providerStatus",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "providerStatus(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "permissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACCESS_FINE_LOCATION",
+        "ios:NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    {
+      "name": "requestPermission",
+      "params": [],
+      "return_type": "void",
+      "signature": "requestPermission(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACCESS_FINE_LOCATION",
+        "ios:NSLocationWhenInUseUsageDescription"
+      ]
+    },
+    {
+      "name": "currentPositionAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "currentPositionAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACCESS_FINE_LOCATION",
+        "ios:NSLocationWhenInUseUsageDescription"
+      ]
+    }
+  ]
+}

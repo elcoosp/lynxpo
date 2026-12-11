@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "sharing"],
+  "ios": { "iosModuleName": "StrataSharing" },
+  "android": { "androidNamespace": ["strata", "sharing"], "androidCxxLibName": "strata_sharing" },
+  "autolinking": {
+    "SharingModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSharingModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSharingModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

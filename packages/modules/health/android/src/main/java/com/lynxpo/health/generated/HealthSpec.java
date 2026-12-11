@@ -12,7 +12,7 @@ public abstract class HealthSpec extends LynxContextModule {
   }
 
   @LynxMethod
-  public abstract boolean isAvailableAsync();
+  public abstract Object isAvailableAsync();
 
   @LynxMethod
   public abstract Object permissionsAsync();

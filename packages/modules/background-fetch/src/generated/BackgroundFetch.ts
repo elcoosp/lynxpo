@@ -3,7 +3,7 @@
 const ADDON_NAME = "BackgroundFetch";
 
 export interface BackgroundFetchSpec {
-  getStatus(): any;
+  getStatus(): Record<string, unknown>;
   registerTaskAsync(taskName: string): void;
   unregisterTaskAsync(taskName: string): void;
 }

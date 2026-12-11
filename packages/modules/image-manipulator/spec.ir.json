@@ -1,0 +1,39 @@
+{
+  "module": "image-manipulator",
+  "interface_name": "ImageManipulatorSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "ImageManipulator",
+  "native_package": "com.lynxpo.imagemanipulator",
+  "methods": [
+    {
+      "name": "manipulateAsync",
+      "params": [
+        "uri: string",
+        "actions: string",
+        "saveOptions: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "manipulateAsync(\n    uri: string,\n    actions: string,\n    saveOptions: string,\n  ): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailableAsync",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(uri: string): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}
