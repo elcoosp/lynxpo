@@ -1410,8 +1410,8 @@ importers:
         specifier: ^8.1.3
         version: 8.1.3
       '@lynx-js/qrcode-rsbuild-plugin':
-        specifier: 0.7.4
-        version: 0.7.4(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))
+        specifier: 0.7.5
+        version: 0.7.5(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))
       '@lynx-js/react-rsbuild-plugin':
         specifier: 0.22.4
         version: 0.22.4(@lynx-js/react@0.129.4(@lynx-js/types@4.4.2)(@types/react@19.3.0))(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
@@ -1831,8 +1831,8 @@ packages:
   '@lynx-js/lynx-xml@0.1.0':
     resolution: {integrity: sha512-KhqDDESMetR3JjssOBf1oVXG5IcyyGRtwjXuxyRSmkps7VQSenGISIl5vl+Rb9k+p9wSK58zeAzh0g9pWYioPA==}
 
-  '@lynx-js/qrcode-rsbuild-plugin@0.7.4':
-    resolution: {integrity: sha512-AkeaqT2ybwSdY8zr4Ms2rtZvv4yGZVaQqa+/dL22U1IBzl1NCZU3SKE2seobzNHc+2w5mwm3hSxG58WPOMoElQ==}
+  '@lynx-js/qrcode-rsbuild-plugin@0.7.5':
+    resolution: {integrity: sha512-cVcjcHPJCxIFHMt5y3wWVsv3ubrpLCu/dMtvS9scMgDROnLJbyX8tYI5A4kBg8rqYEqtzU5Y/rVYS/Wah2lTCg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
       '@lynx-js/rspeedy': ^0.17.0 || ^0.18.0 || ^0.19.0
@@ -4536,7 +4536,7 @@ snapshots:
 
   '@lynx-js/lynx-xml@0.1.0': {}
 
-  '@lynx-js/qrcode-rsbuild-plugin@0.7.4(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))':
+  '@lynx-js/qrcode-rsbuild-plugin@0.7.5(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))':
     optionalDependencies:
       '@lynx-js/rspeedy': 0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.41.0)
