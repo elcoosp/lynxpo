@@ -774,3 +774,12 @@ No test was removed.
 | Shim verification                       | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                                                                                                            | Verified    |
 
 No test was removed.
+
+## Native integration — shim batch 11 (tracking-transparency, asset, env-info, application, location, brightness)
+
+| Legacy coverage                       | Strata replacement                                                                                                                                                                                                                      | Disposition |
+| ------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins for the six modules | Authored Swift shims preserving behavior 1:1 (`@objc` names preserved); legacy `.h/.m` deleted; Android twins already conforming. Application completes the generated spec (`androidId` empty on iOS, last-update mirrors install time) | Replaced    |
+| Shim verification                     | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (6/6). Android aggregate build untouched/green                                                                                                                       | Verified    |
+
+No test was removed.

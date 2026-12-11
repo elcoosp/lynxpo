@@ -1944,3 +1944,21 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   in flight.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-92] Native-integration batch 11: tracking-transparency/asset/env-info/application/location/brightness Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC twins for
+  tracking-transparency (semaphore-blocked ATT request as legacy),
+  asset (filesystem info/`file://` URIs), env-info (compile-time
+  simulator detection via `targetEnvironment`, executable-mtime
+  install time), application (info-plist values, Documents
+  install time; spec-completing `androidId`="" and
+  `getLastUpdateTime`=install time on iOS), location
+  (CLLocationManager status/fix sentinel), and brightness
+  (UIScreen brightness, manual-mode reporting), matching generated
+  specs with `@objc` registration names preserved. Verified via
+  `swiftc -typecheck -warnings-as-errors` against protocol
+  mirrors; Android twins already conformed and are unchanged.
+  The iOS 26.4 platform download retry is still in flight.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
