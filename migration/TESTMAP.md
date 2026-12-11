@@ -801,3 +801,22 @@ No test was removed.
 | Shim verification                                         | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (7/7). Android aggregate build untouched/green                                                                                                                                                                               | Verified    |
 
 No test was removed.
+
+## Native integration — batch 14 (M8 modules: age-range, audio-recorder, barometer, device-motion, hinge, light-sensor, local-notifications, magnetometer, pedometer)
+
+| Legacy coverage                         | Strata replacement                                                                                                                                                                                                                                                                                                                                                        | Disposition |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| No iOS twin existed (M8 spec+core only) | Authored Swift shims implementing the generated specs (`@objc` names preserved): CMAltimeter/CMMotionManager/CMPedometer hardware checks, AVAudioRecorder interim recorder, UNUserNotificationCenter scheduling (JSON request parse), honest unavailable for light-sensor/hinge/age-signals. Every one of the 75 modules now has a Swift iOS shim; zero ObjC twins remain | Added       |
+| Shim verification                       | Swift: `swiftc -typecheck -warnings-as-errors` vs protocol mirrors (9/9). Android/host autolink wiring for the M8 set is a noted follow-up (modules not yet registered in the host on either platform)                                                                                                                                                                    | Verified    |
+
+No test was removed.
+
+## Native integration — full iOS host build green (local)
+
+| Legacy coverage                                         | Strata replacement                                                                                                                                                                                                                                                                                                                            | Disposition |
+| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Legacy ObjC twins + host Pods projects referencing them | All 75 modules are authored Swift shims; generated Pods projects surgically updated (`.swift` source refs added, missing `.h/.m` refs and umbrella imports removed, aggregate `-l"swiftCompatibility56"` — pod install is unavailable offline from the CocoaPods CDN in this environment, a full online `pod install` supersedes the surgery) | Replaced    |
+| Full iOS host build                                     | `pnpm check:native:ios` → **BUILD SUCCEEDED** + `verify-ios-build` OK (iOS 26.4 simulator runtime installed locally). Swift shims gained `LynxModule` witnesses (`name`/`methodLookup`/`init(param:)`/`init()`, selectors generated from spec headers) and iOS 12 deployment guards surfaced by the real build                                | Verified    |
+| Screenshot parity (no golden existed)                   | `host-launch.png` golden captured; compare mode passes (0.63% differing pixels vs 2% budget)                                                                                                                                                                                                                                                  | Captured    |
+
+No test was removed.

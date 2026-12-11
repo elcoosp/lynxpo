@@ -25,3 +25,16 @@ rate, orientation quaternion, and update interval.
 - Generated dual-engine contract suite (5 methods).
 - Local gates: cargo fmt/clippy/test; pnpm build/typecheck/test/
   check:codegen/check:types/check:prebuild/check:routes/check:go/doctor/biome.
+
+## Addendum: authored Swift shim (M8 module, no legacy twin)
+
+Authored Swift shim (`ios/src/<Module>.swift`, `@objc` registration
+name preserved) implementing the generated spec directly:
+hardware-availability checks and granted/undetermined permission
+snapshots for CoreMotion sensors with listener registration as a
+safe no-op until the native event bridge lands; honest
+unavailable answers where iOS exposes no API (light sensor, hinge,
+age signals). Verified with `swiftc -typecheck` against a protocol
+mirror of the generated header. Android Kotlin twins and host
+autolink wiring for the M8 set remain a follow-up (the host build
+does not yet register these modules on either platform).

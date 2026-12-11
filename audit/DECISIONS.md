@@ -2005,3 +2005,58 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   flight; the full host build remains the CI completion gate.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-95] Native-integration batch 14: M8 modules' authored Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** the nine M8 modules, which previously had
+  spec+Rust core+facade but no native twin on either platform,
+  now have authored iOS Swift shims conforming to their generated
+  specs: barometer/device-motion/magnetometer (real
+  CMAltimeter/CMMotionManager availability, granted permissions,
+  listener no-ops pending the event bridge), pedometer
+  (CMPedometer availability, semaphore-bounded step query,
+  real authorization snapshot), light-sensor and hinge (honestly
+  unavailable — no iOS APIs), age-range (honestly unavailable
+  records; fake signals retained in memory only), audio-recorder
+  (AVAudioRecorder temp-file recording, permission readback/
+  fire-and-forget request), and local-notifications
+  (UNUserNotificationCenter scheduling from the JSON request
+  string, pending-request listing, badge get/set). All 75
+  modules now have a Swift iOS shim and zero hand-written ObjC
+  remains. Android Kotlin twins and host autolink registration
+  for the M8 set are explicitly deferred (unregistered in the
+  host today on both platforms; wiring them is a separate
+  tranche). Verified via `swiftc -typecheck -warnings-as-errors`
+  against protocol mirrors. The iOS 26.4 platform download retry
+  is still in flight; the full host build remains the CI gate.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
+
+## [D-96] Full iOS host build green + screenshot golden — RECORDED (M3/M7)
+
+- **Implemented:** with the iOS 26.4 simulator runtime installed,
+  `pnpm check:native:ios` builds the full LynxpoHost workspace
+  successfully (BUILD SUCCEEDED + verify-ios-build OK) — the first
+  complete verification of the Swift-shim tranche on iOS. Getting
+  there required, beyond the shim ports themselves: (1) surgical
+  regeneration of the committed Pods projects (offline `pod install`
+  cannot reach cdn.cocoapods.org from this environment via Ruby —
+  curl works, Ruby TCP times out; an online `pod install`
+  supersedes the surgery), adding `.swift` refs, removing deleted
+  header refs/umbrella imports, and adding
+  `-l"swiftCompatibility56"` to the aggregate xcconfigs;
+  (2) `LynxModule` protocol witnesses in every Swift shim
+  (`name`, `methodLookup` with selectors generated from the spec
+  headers, `init(param:)`, `init()`); (3) iOS 12 deployment-target
+  guards (CryptoKit, UIWindowScene, CLLocationManager status,
+  PHLimited, rigid/soft haptics) and Foundation-renamed-API
+  collisions (file-system read/write) surfaced only by the real
+  build at deployment target 12. The screenshot gate captured its
+  golden (`apps/go/screenshots/host-launch.png`, verified visually
+  as the rendered host showcase) and compare mode passes at
+  0.63% differing pixels (budget 2%). The download-retry note in
+  D-95 is superseded: the runtime is installed.
+- **Gates:** `pnpm check:native:ios` ✅, `pnpm check:native:android`
+  ✅ (after installing the room-empty `platforms;android-37.0`
+  SDK component), `pnpm check:screenshots` ✅, plus the full local
+  suite at recording time.
