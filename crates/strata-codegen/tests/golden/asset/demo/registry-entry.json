@@ -1,0 +1,20 @@
+{
+  "key": "Asset",
+  "label": "Asset",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "assetInfoAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "localUriAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "asset",
+  "pkg": "asset"
+}

@@ -1,0 +1,28 @@
+{
+  "key": "Health",
+  "label": "Health",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "recordsAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "writeRecordsAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "health",
+  "pkg": "health"
+}

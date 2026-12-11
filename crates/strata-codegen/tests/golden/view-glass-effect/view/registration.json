@@ -1,0 +1,15 @@
+{
+  "lynx": {
+    "class": "StrataGlassEffectView",
+    "element": "strata-view-glass-effect-view"
+  },
+  "nitroUi": {
+    "view": "StrataGlassEffectView"
+  },
+  "props": {
+    "borderRadius": "number",
+    "interactive": "boolean",
+    "style": "string",
+    "tintColor": "string"
+  }
+}

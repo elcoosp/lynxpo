@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.clipboard",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.clipboard", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

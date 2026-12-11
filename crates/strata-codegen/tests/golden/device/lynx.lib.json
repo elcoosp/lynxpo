@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.device",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.device", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

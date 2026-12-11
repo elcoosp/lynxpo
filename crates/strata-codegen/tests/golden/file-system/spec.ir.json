@@ -1,0 +1,73 @@
+{
+  "module": "file-system",
+  "interface_name": "FileSystemModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.filesystem",
+  "methods": [
+    {
+      "name": "writeAsStringAsync",
+      "params": [
+        "path: string",
+        "contents: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "writeAsStringAsync(path: string, contents: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "readAsStringAsync",
+      "params": [
+        "path: string"
+      ],
+      "return_type": "Promise<string>",
+      "signature": "readAsStringAsync(path: string): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getInfoAsync",
+      "params": [
+        "path: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getInfoAsync(path: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "makeDirectoryAsync",
+      "params": [
+        "path: string"
+      ],
+      "return_type": "Promise<boolean>",
+      "signature": "makeDirectoryAsync(path: string): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deleteAsync",
+      "params": [
+        "path: string"
+      ],
+      "return_type": "Promise<boolean | null>",
+      "signature": "deleteAsync(path: string): Promise<boolean | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

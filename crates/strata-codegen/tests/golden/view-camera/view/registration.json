@@ -1,0 +1,13 @@
+{
+  "lynx": {
+    "class": "StrataCameraView",
+    "element": "strata-view-camera-view"
+  },
+  "nitroUi": {
+    "view": "StrataCameraView"
+  },
+  "props": {
+    "active": "boolean",
+    "facing": "string"
+  }
+}

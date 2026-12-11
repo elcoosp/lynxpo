@@ -1,0 +1,36 @@
+{
+  "key": "LocalNotificationsModule",
+  "label": "Local Notifications",
+  "methods": [
+    {
+      "name": "scheduleNotificationAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "cancelScheduledNotificationAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "cancelAllScheduledNotificationsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getAllScheduledNotificationsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getNextTriggerDateAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getBadgeCountAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "setBadgeCountAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "localNotifications",
+  "pkg": "local-notifications"
+}

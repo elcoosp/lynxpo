@@ -1,0 +1,69 @@
+{
+  "module": "image",
+  "interface_name": "ImageSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "Image",
+  "native_package": "com.lynxpo.image",
+  "methods": [
+    {
+      "name": "getCacheSize",
+      "params": [],
+      "return_type": "number",
+      "signature": "getCacheSize(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "clearCache",
+      "params": [],
+      "return_type": "void",
+      "signature": "clearCache(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "prefetch",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "boolean",
+      "signature": "prefetch(url: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isImageLoading",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "boolean",
+      "signature": "isImageLoading(uri: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "cancelLoading",
+      "params": [
+        "uri: string"
+      ],
+      "return_type": "void",
+      "signature": "cancelLoading(uri: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

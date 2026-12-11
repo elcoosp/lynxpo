@@ -1,0 +1,38 @@
+{
+  "module": "sms",
+  "interface_name": "SmsSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Sms",
+  "native_package": "com.lynxpo.sms",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "sendSMS",
+      "params": [
+        "addresses: string[]",
+        "message: string"
+      ],
+      "return_type": "void",
+      "signature": "sendSMS(addresses: string[], message: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.SEND_SMS"
+      ]
+    }
+  ]
+}

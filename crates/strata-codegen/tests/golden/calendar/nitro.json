@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "calendar"],
+  "ios": { "iosModuleName": "StrataCalendar" },
+  "android": { "androidNamespace": ["strata", "calendar"], "androidCxxLibName": "strata_calendar" },
+  "autolinking": {
+    "CalendarModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridCalendarModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridCalendarModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

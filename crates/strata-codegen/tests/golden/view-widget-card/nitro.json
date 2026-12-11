@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_widget_card"],
+  "ios": { "iosModuleName": "StrataViewWidgetCard" },
+  "android": { "androidNamespace": ["strata", "view_widget_card"], "androidCxxLibName": "strata_view_widget_card" },
+  "autolinking": {
+    "ViewWidgetCardModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewWidgetCardModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewWidgetCardModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

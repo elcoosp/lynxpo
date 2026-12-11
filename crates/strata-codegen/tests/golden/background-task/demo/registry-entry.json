@@ -1,0 +1,24 @@
+{
+  "key": "BackgroundTask",
+  "label": "Background Task",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "registerTaskAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getStatus",
+      "zeroArg": true
+    }
+  ],
+  "name": "backgroundTask",
+  "pkg": "background-task"
+}

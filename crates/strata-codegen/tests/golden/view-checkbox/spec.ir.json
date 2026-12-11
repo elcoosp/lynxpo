@@ -1,0 +1,35 @@
+{
+  "module": "view-checkbox",
+  "interface_name": "CheckboxViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataCheckboxView",
+    "props": [
+      {
+        "name": "checked",
+        "ty": "boolean",
+        "optional": false
+      },
+      {
+        "name": "color",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "style",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "disabled",
+        "ty": "boolean",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

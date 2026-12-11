@@ -1,0 +1,55 @@
+{
+  "module": "haptics",
+  "interface_name": "HapticsSpec",
+  "platforms": [
+    "ios",
+    "android"
+  ],
+  "class": "B",
+  "methods": [
+    {
+      "name": "impact",
+      "params": [
+        "style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft'"
+      ],
+      "return_type": "void",
+      "signature": "impact(style: 'light' | 'medium' | 'heavy' | 'rigid' | 'soft'): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "notification",
+      "params": [
+        "kind: 'success' | 'warning' | 'error'"
+      ],
+      "return_type": "void",
+      "signature": "notification(kind: 'success' | 'warning' | 'error'): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "selection",
+      "params": [],
+      "return_type": "void",
+      "signature": "selection(): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "supportsHaptics",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "supportsHaptics(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

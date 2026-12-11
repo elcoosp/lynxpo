@@ -1,0 +1,45 @@
+{
+  "module": "view-symbols",
+  "interface_name": "SymbolsViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataSymbolsView",
+    "props": [
+      {
+        "name": "name",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "weight",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "scale",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "symbolType",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "tintColor",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "pointSize",
+        "ty": "number",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

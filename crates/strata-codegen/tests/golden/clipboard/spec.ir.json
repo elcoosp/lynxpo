@@ -1,0 +1,64 @@
+{
+  "module": "clipboard",
+  "interface_name": "ClipboardModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.clipboard",
+  "methods": [
+    {
+      "name": "getString",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getString(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "hasString",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "hasString(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getStringAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getStringAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setStringAsync",
+      "params": [
+        "text: string"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "setStringAsync(text: string): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "hasStringAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "hasStringAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

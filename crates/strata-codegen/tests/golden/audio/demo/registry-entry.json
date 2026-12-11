@@ -1,0 +1,28 @@
+{
+  "key": "Audio",
+  "label": "Audio",
+  "methods": [
+    {
+      "name": "getStatus",
+      "zeroArg": true
+    },
+    {
+      "name": "play",
+      "zeroArg": true
+    },
+    {
+      "name": "pause",
+      "zeroArg": true
+    },
+    {
+      "name": "setVolume",
+      "zeroArg": false
+    },
+    {
+      "name": "setIsLooping",
+      "zeroArg": false
+    }
+  ],
+  "name": "audio",
+  "pkg": "audio"
+}

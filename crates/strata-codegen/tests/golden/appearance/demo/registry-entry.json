@@ -1,0 +1,16 @@
+{
+  "key": "Appearance",
+  "label": "Appearance",
+  "methods": [
+    {
+      "name": "getColorScheme",
+      "zeroArg": true
+    },
+    {
+      "name": "setColorScheme",
+      "zeroArg": false
+    }
+  ],
+  "name": "appearance",
+  "pkg": "appearance"
+}

@@ -1,0 +1,20 @@
+{
+  "key": "AppleAuthentication",
+  "label": "Apple Authentication",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "credentialAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "credentialStateAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "appleAuthentication",
+  "pkg": "apple-authentication"
+}

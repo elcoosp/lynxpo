@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "background_task"],
+  "ios": { "iosModuleName": "StrataBackgroundTask" },
+  "android": { "androidNamespace": ["strata", "background_task"], "androidCxxLibName": "strata_background_task" },
+  "autolinking": {
+    "BackgroundTaskModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridBackgroundTaskModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridBackgroundTaskModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,0 +1,28 @@
+{
+  "key": "SecureStoreModule",
+  "label": "Secure Store",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "setItemAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getItemAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "deleteItemAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "secureStore",
+  "pkg": "secure-store"
+}

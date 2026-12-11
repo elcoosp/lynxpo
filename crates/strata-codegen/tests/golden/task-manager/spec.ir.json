@@ -1,0 +1,47 @@
+{
+  "module": "task-manager",
+  "interface_name": "TaskManagerSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "TaskManager",
+  "native_package": "com.lynxpo.taskmanager",
+  "methods": [
+    {
+      "name": "isTaskRegistered",
+      "params": [
+        "taskName: string"
+      ],
+      "return_type": "boolean",
+      "signature": "isTaskRegistered(taskName: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getRegisteredTasks",
+      "params": [],
+      "return_type": "string[]",
+      "signature": "getRegisteredTasks(): string[];",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "params": [
+        "taskName: string"
+      ],
+      "return_type": "void",
+      "signature": "unregisterTaskAsync(taskName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

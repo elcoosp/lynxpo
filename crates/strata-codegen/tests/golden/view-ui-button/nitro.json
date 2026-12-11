@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_ui_button"],
+  "ios": { "iosModuleName": "StrataViewUiButton" },
+  "android": { "androidNamespace": ["strata", "view_ui_button"], "androidCxxLibName": "strata_view_ui_button" },
+  "autolinking": {
+    "ViewUiButtonModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewUiButtonModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewUiButtonModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

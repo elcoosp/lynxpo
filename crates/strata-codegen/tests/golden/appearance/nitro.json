@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "appearance"],
+  "ios": { "iosModuleName": "StrataAppearance" },
+  "android": { "androidNamespace": ["strata", "appearance"], "androidCxxLibName": "strata_appearance" },
+  "autolinking": {
+    "AppearanceModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridAppearanceModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridAppearanceModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

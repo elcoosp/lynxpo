@@ -1,0 +1,48 @@
+{
+  "module": "sqlite",
+  "interface_name": "SqliteModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.sqlite",
+  "methods": [
+    {
+      "name": "openDatabase",
+      "params": [
+        "name: string"
+      ],
+      "return_type": "void",
+      "signature": "openDatabase(name: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "execSync",
+      "params": [
+        "query: string"
+      ],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "execSync(query: string): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getAllSync",
+      "params": [
+        "query: string"
+      ],
+      "return_type": "Array<Record<string, unknown>>",
+      "signature": "getAllSync(query: string): Array<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

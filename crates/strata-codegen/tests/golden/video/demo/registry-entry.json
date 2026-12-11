@@ -1,0 +1,28 @@
+{
+  "key": "Video",
+  "label": "Video",
+  "methods": [
+    {
+      "name": "getStatus",
+      "zeroArg": true
+    },
+    {
+      "name": "play",
+      "zeroArg": true
+    },
+    {
+      "name": "pause",
+      "zeroArg": true
+    },
+    {
+      "name": "setVolume",
+      "zeroArg": false
+    },
+    {
+      "name": "setMuted",
+      "zeroArg": false
+    }
+  ],
+  "name": "video",
+  "pkg": "video"
+}

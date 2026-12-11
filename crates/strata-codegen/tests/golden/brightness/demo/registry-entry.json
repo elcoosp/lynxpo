@@ -1,0 +1,52 @@
+{
+  "key": "BrightnessModule",
+  "label": "Brightness",
+  "methods": [
+    {
+      "name": "getBrightness",
+      "zeroArg": true
+    },
+    {
+      "name": "getSystemBrightness",
+      "zeroArg": true
+    },
+    {
+      "name": "isUsingSystemBrightness",
+      "zeroArg": true
+    },
+    {
+      "name": "getSystemBrightnessMode",
+      "zeroArg": true
+    },
+    {
+      "name": "getBrightnessAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "setBrightnessAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getSystemBrightnessAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isUsingSystemBrightnessAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getSystemBrightnessModeAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "brightness",
+  "pkg": "brightness"
+}

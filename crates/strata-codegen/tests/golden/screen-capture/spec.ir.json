@@ -1,0 +1,63 @@
+{
+  "module": "screen-capture",
+  "interface_name": "ScreenCaptureSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "ScreenCapture",
+  "native_package": "com.lynxpo.screencapture",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "preventScreenCapture",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "preventScreenCapture(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "allowScreenCapture",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "allowScreenCapture(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "permissionsAsync(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "requestPermissionsAsync(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

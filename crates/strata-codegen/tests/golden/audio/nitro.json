@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "audio"],
+  "ios": { "iosModuleName": "StrataAudio" },
+  "android": { "androidNamespace": ["strata", "audio"], "androidCxxLibName": "strata_audio" },
+  "autolinking": {
+    "AudioModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridAudioModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridAudioModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

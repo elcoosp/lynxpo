@@ -1,0 +1,24 @@
+{
+  "key": "HapticsModule",
+  "label": "Haptics",
+  "methods": [
+    {
+      "name": "impact",
+      "zeroArg": false
+    },
+    {
+      "name": "notification",
+      "zeroArg": false
+    },
+    {
+      "name": "selection",
+      "zeroArg": true
+    },
+    {
+      "name": "supportsHaptics",
+      "zeroArg": true
+    }
+  ],
+  "name": "haptics",
+  "pkg": "haptics"
+}

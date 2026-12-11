@@ -1,0 +1,7 @@
+{
+  "key": "ViewBlurModule",
+  "label": "View Blur",
+  "methods": [],
+  "name": "viewBlur",
+  "pkg": "view-blur"
+}

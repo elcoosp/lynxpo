@@ -1,0 +1,52 @@
+{
+  "key": "CameraModule",
+  "label": "Camera",
+  "methods": [
+    {
+      "name": "cameraPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestCameraPermission",
+      "zeroArg": true
+    },
+    {
+      "name": "microphonePermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "availableCameraTypes",
+      "zeroArg": true
+    },
+    {
+      "name": "availableVideoCodecs",
+      "zeroArg": true
+    },
+    {
+      "name": "startCamera",
+      "zeroArg": true
+    },
+    {
+      "name": "stopCamera",
+      "zeroArg": true
+    },
+    {
+      "name": "flipCamera",
+      "zeroArg": true
+    },
+    {
+      "name": "setTorch",
+      "zeroArg": false
+    },
+    {
+      "name": "isTorchAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "captureFrame",
+      "zeroArg": true
+    }
+  ],
+  "name": "camera",
+  "pkg": "camera"
+}

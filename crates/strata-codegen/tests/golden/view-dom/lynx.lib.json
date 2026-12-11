@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewdom",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewdom", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

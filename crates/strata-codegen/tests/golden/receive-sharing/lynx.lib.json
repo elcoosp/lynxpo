@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.receivesharing",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.receivesharing", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

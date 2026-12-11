@@ -1,0 +1,72 @@
+{
+  "key": "DeviceModule",
+  "label": "Device",
+  "methods": [
+    {
+      "name": "isDevice",
+      "zeroArg": true
+    },
+    {
+      "name": "brand",
+      "zeroArg": true
+    },
+    {
+      "name": "manufacturer",
+      "zeroArg": true
+    },
+    {
+      "name": "modelName",
+      "zeroArg": true
+    },
+    {
+      "name": "designName",
+      "zeroArg": true
+    },
+    {
+      "name": "productName",
+      "zeroArg": true
+    },
+    {
+      "name": "deviceYearClass",
+      "zeroArg": true
+    },
+    {
+      "name": "totalMemory",
+      "zeroArg": true
+    },
+    {
+      "name": "deviceType",
+      "zeroArg": true
+    },
+    {
+      "name": "osName",
+      "zeroArg": true
+    },
+    {
+      "name": "osVersion",
+      "zeroArg": true
+    },
+    {
+      "name": "osBuildId",
+      "zeroArg": true
+    },
+    {
+      "name": "osInternalBuildId",
+      "zeroArg": true
+    },
+    {
+      "name": "osBuildFingerprint",
+      "zeroArg": true
+    },
+    {
+      "name": "platformApiLevel",
+      "zeroArg": true
+    },
+    {
+      "name": "deviceName",
+      "zeroArg": true
+    }
+  ],
+  "name": "device",
+  "pkg": "device"
+}

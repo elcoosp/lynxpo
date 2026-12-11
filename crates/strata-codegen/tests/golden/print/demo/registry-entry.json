@@ -1,0 +1,20 @@
+{
+  "key": "Print",
+  "label": "Print",
+  "methods": [
+    {
+      "name": "printAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "selectPrinter",
+      "zeroArg": true
+    },
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    }
+  ],
+  "name": "print",
+  "pkg": "print"
+}

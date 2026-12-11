@@ -1,0 +1,16 @@
+{
+  "key": "Sms",
+  "label": "Sms",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "sendSMS",
+      "zeroArg": false
+    }
+  ],
+  "name": "sms",
+  "pkg": "sms"
+}

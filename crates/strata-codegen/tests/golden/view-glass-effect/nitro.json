@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_glass_effect"],
+  "ios": { "iosModuleName": "StrataViewGlassEffect" },
+  "android": { "androidNamespace": ["strata", "view_glass_effect"], "androidCxxLibName": "strata_view_glass_effect" },
+  "autolinking": {
+    "ViewGlassEffectModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewGlassEffectModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewGlassEffectModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

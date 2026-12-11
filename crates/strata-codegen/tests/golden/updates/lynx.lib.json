@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.updates",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.updates", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

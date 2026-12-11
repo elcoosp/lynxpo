@@ -1,0 +1,47 @@
+{
+  "module": "system-ui",
+  "interface_name": "SystemUiSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "SystemUi",
+  "native_package": "com.lynxpo.systemui",
+  "methods": [
+    {
+      "name": "getBackgroundColor",
+      "params": [],
+      "return_type": "string",
+      "signature": "getBackgroundColor(): string;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setBackgroundColor",
+      "params": [
+        "color: string"
+      ],
+      "return_type": "void",
+      "signature": "setBackgroundColor(color: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setStatusBarBackgroundColor",
+      "params": [
+        "color: string"
+      ],
+      "return_type": "void",
+      "signature": "setStatusBarBackgroundColor(color: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

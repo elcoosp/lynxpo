@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "sensors"],
+  "ios": { "iosModuleName": "StrataSensors" },
+  "android": { "androidNamespace": ["strata", "sensors"], "androidCxxLibName": "strata_sensors" },
+  "autolinking": {
+    "SensorsModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSensorsModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSensorsModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

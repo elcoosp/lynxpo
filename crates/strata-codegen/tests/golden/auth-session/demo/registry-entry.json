@@ -1,0 +1,20 @@
+{
+  "key": "AuthSession",
+  "label": "Auth Session",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "redirectUriAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "providerInfoAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "authSession",
+  "pkg": "auth-session"
+}

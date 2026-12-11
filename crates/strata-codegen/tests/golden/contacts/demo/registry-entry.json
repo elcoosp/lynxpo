@@ -1,0 +1,24 @@
+{
+  "key": "ContactsModule",
+  "label": "Contacts",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermission",
+      "zeroArg": true
+    },
+    {
+      "name": "contactCount",
+      "zeroArg": true
+    },
+    {
+      "name": "containerCount",
+      "zeroArg": true
+    }
+  ],
+  "name": "contacts",
+  "pkg": "contacts"
+}

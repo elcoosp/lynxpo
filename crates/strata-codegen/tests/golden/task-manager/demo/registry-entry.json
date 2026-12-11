@@ -1,0 +1,20 @@
+{
+  "key": "TaskManager",
+  "label": "Task Manager",
+  "methods": [
+    {
+      "name": "isTaskRegistered",
+      "zeroArg": false
+    },
+    {
+      "name": "getRegisteredTasks",
+      "zeroArg": true
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "taskManager",
+  "pkg": "task-manager"
+}

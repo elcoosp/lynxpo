@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "notifications"],
+  "ios": { "iosModuleName": "StrataNotifications" },
+  "android": { "androidNamespace": ["strata", "notifications"], "androidCxxLibName": "strata_notifications" },
+  "autolinking": {
+    "NotificationsModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridNotificationsModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridNotificationsModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

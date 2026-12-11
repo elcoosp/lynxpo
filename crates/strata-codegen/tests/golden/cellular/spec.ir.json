@@ -1,0 +1,112 @@
+{
+  "module": "cellular",
+  "interface_name": "CellularModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.cellular",
+  "methods": [
+    {
+      "name": "getCellularGeneration",
+      "params": [],
+      "return_type": "number",
+      "signature": "getCellularGeneration(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getIsoCountryCode",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getIsoCountryCode(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getCarrierName",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getCarrierName(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getMobileCountryCode",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getMobileCountryCode(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getMobileNetworkCode",
+      "params": [],
+      "return_type": "string | null",
+      "signature": "getMobileNetworkCode(): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getCellularGenerationAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "getCellularGenerationAsync(): Promise<number>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getIsoCountryCodeAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getIsoCountryCodeAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getCarrierNameAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getCarrierNameAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getMobileCountryCodeAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getMobileCountryCodeAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getMobileNetworkCodeAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getMobileNetworkCodeAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

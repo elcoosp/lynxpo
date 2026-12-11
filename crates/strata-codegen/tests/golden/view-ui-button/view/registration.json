@@ -1,0 +1,14 @@
+{
+  "lynx": {
+    "class": "StrataUIButtonView",
+    "element": "strata-view-ui-button-view"
+  },
+  "nitroUi": {
+    "view": "StrataUIButtonView"
+  },
+  "props": {
+    "color": "string",
+    "disabled": "boolean",
+    "title": "string"
+  }
+}

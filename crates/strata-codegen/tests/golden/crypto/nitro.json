@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "crypto"],
+  "ios": { "iosModuleName": "StrataCrypto" },
+  "android": { "androidNamespace": ["strata", "crypto"], "androidCxxLibName": "strata_crypto" },
+  "autolinking": {
+    "CryptoModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridCryptoModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridCryptoModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

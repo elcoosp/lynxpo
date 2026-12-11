@@ -1,0 +1,24 @@
+{
+  "key": "LocationModule",
+  "label": "Location",
+  "methods": [
+    {
+      "name": "providerStatus",
+      "zeroArg": true
+    },
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermission",
+      "zeroArg": true
+    },
+    {
+      "name": "currentPositionAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "location",
+  "pkg": "location"
+}

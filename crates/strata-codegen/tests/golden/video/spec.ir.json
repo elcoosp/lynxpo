@@ -1,0 +1,67 @@
+{
+  "module": "video",
+  "interface_name": "VideoSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Video",
+  "native_package": "com.lynxpo.video",
+  "methods": [
+    {
+      "name": "getStatus",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getStatus(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "play",
+      "params": [],
+      "return_type": "void",
+      "signature": "play(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "pause",
+      "params": [],
+      "return_type": "void",
+      "signature": "pause(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setVolume",
+      "params": [
+        "volume: number"
+      ],
+      "return_type": "void",
+      "signature": "setVolume(volume: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setMuted",
+      "params": [
+        "muted: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setMuted(muted: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

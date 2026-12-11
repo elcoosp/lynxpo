@@ -1,0 +1,44 @@
+{
+  "key": "LocalAuthenticationModule",
+  "label": "Local Authentication",
+  "methods": [
+    {
+      "name": "hasHardware",
+      "zeroArg": true
+    },
+    {
+      "name": "isEnrolled",
+      "zeroArg": true
+    },
+    {
+      "name": "getEnrolledLevel",
+      "zeroArg": true
+    },
+    {
+      "name": "supportedAuthenticationTypes",
+      "zeroArg": true
+    },
+    {
+      "name": "hasHardwareAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "isEnrolledAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getEnrolledLevelAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "supportedAuthenticationTypesAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "authenticateAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "localAuthentication",
+  "pkg": "local-authentication"
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_dom"],
+  "ios": { "iosModuleName": "StrataViewDom" },
+  "android": { "androidNamespace": ["strata", "view_dom"], "androidCxxLibName": "strata_view_dom" },
+  "autolinking": {
+    "ViewDomModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewDomModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewDomModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

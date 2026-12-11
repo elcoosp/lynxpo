@@ -1,0 +1,47 @@
+{
+  "module": "network-addons",
+  "interface_name": "NetworkAddonsSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "NetworkAddons",
+  "native_package": "com.lynxpo.networkaddons",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "certificateInfoAsync",
+      "params": [
+        "host: string"
+      ],
+      "return_type": "Record<string, unknown>",
+      "signature": "certificateInfoAsync(host: string): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addInterceptorAsync",
+      "params": [
+        "name: string"
+      ],
+      "return_type": "boolean",
+      "signature": "addInterceptorAsync(name: string): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewsymbols",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewsymbols", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

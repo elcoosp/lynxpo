@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "store_review"],
+  "ios": { "iosModuleName": "StrataStoreReview" },
+  "android": { "androidNamespace": ["strata", "store_review"], "androidCxxLibName": "strata_store_review" },
+  "autolinking": {
+    "StoreReviewModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridStoreReviewModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridStoreReviewModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "apple_authentication"],
+  "ios": { "iosModuleName": "StrataAppleAuthentication" },
+  "android": { "androidNamespace": ["strata", "apple_authentication"], "androidCxxLibName": "strata_apple_authentication" },
+  "autolinking": {
+    "AppleAuthenticationModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridAppleAuthenticationModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridAppleAuthenticationModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

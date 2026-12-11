@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.sharing",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.sharing", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

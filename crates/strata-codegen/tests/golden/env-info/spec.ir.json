@@ -1,0 +1,42 @@
+{
+  "module": "env-info",
+  "interface_name": "EnvInfoModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.envinfo",
+  "methods": [
+    {
+      "name": "isRunningOnDevice",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isRunningOnDevice(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "installTime",
+      "params": [],
+      "return_type": "number",
+      "signature": "installTime(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "envInfo",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "envInfo(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

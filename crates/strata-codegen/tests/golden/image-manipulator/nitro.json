@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "image_manipulator"],
+  "ios": { "iosModuleName": "StrataImageManipulator" },
+  "android": { "androidNamespace": ["strata", "image_manipulator"], "androidCxxLibName": "strata_image_manipulator" },
+  "autolinking": {
+    "ImageManipulatorModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridImageManipulatorModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridImageManipulatorModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

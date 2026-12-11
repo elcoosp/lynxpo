@@ -1,0 +1,20 @@
+{
+  "key": "AppIntegrity",
+  "label": "App Integrity",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "integrityTokenAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "codeHashAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "appIntegrity",
+  "pkg": "app-integrity"
+}

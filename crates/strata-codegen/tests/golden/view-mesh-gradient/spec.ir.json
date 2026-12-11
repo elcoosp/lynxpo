@@ -1,0 +1,40 @@
+{
+  "module": "view-mesh-gradient",
+  "interface_name": "MeshGradientViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataMeshGradientView",
+    "props": [
+      {
+        "name": "colors",
+        "ty": "string[]",
+        "optional": false
+      },
+      {
+        "name": "points",
+        "ty": "number[]",
+        "optional": false
+      },
+      {
+        "name": "columns",
+        "ty": "number",
+        "optional": false
+      },
+      {
+        "name": "rows",
+        "ty": "number",
+        "optional": false
+      },
+      {
+        "name": "smoothsColors",
+        "ty": "boolean",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

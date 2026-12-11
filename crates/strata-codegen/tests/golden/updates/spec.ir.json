@@ -1,0 +1,62 @@
+{
+  "module": "updates",
+  "interface_name": "UpdatesModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.updates",
+  "methods": [
+    {
+      "name": "getNativeStateAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getNativeStateAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "checkForUpdateAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "checkForUpdateAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "fetchUpdateAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "fetchUpdateAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isUpdateAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isUpdateAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "reloadAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "reloadAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

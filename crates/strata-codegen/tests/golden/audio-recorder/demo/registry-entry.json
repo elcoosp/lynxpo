@@ -1,0 +1,40 @@
+{
+  "key": "AudioRecorderModule",
+  "label": "Audio Recorder",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "startRecordingAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "pauseRecordingAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "resumeRecordingAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "stopRecordingAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getStatusAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "audioRecorder",
+  "pkg": "audio-recorder"
+}

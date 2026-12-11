@@ -1,0 +1,51 @@
+{
+  "module": "background-fetch",
+  "interface_name": "BackgroundFetchSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "BackgroundFetch",
+  "native_package": "com.lynxpo.backgroundfetch",
+  "methods": [
+    {
+      "name": "getStatus",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getStatus(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "registerTaskAsync",
+      "params": [
+        "taskName: string"
+      ],
+      "return_type": "void",
+      "signature": "registerTaskAsync(taskName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "ios:UIBackgroundModes"
+      ]
+    },
+    {
+      "name": "unregisterTaskAsync",
+      "params": [
+        "taskName: string"
+      ],
+      "return_type": "void",
+      "signature": "unregisterTaskAsync(taskName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "ios:UIBackgroundModes"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewcamera",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewcamera", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

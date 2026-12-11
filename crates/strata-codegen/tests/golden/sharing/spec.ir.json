@@ -1,0 +1,35 @@
+{
+  "module": "sharing",
+  "interface_name": "SharingSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Sharing",
+  "native_package": "com.lynxpo.sharing",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailable(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "shareAsync",
+      "params": [
+        "url: string"
+      ],
+      "return_type": "void",
+      "signature": "shareAsync(url: string): void;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

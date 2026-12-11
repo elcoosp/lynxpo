@@ -1,0 +1,35 @@
+{
+  "module": "tracking-transparency",
+  "interface_name": "TrackingTransparencySpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "TrackingTransparency",
+  "native_package": "com.lynxpo.trackingtransparency",
+  "methods": [
+    {
+      "name": "getAuthorizationStatus",
+      "params": [],
+      "return_type": "string",
+      "signature": "getAuthorizationStatus(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestAuthorization",
+      "params": [],
+      "return_type": "string",
+      "signature": "requestAuthorization(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "ios:NSUserTrackingUsageDescription"
+      ]
+    }
+  ]
+}

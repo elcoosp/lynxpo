@@ -1,0 +1,100 @@
+{
+  "module": "blob",
+  "interface_name": "BlobModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.blob",
+  "methods": [
+    {
+      "name": "create",
+      "params": [
+        "payload: string",
+        "type: string"
+      ],
+      "return_type": "string | null",
+      "signature": "create(payload: string, type: string): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "size",
+      "params": [
+        "blobId: string"
+      ],
+      "return_type": "number",
+      "signature": "size(blobId: string): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "type",
+      "params": [
+        "blobId: string"
+      ],
+      "return_type": "string",
+      "signature": "type(blobId: string): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "slice",
+      "params": [
+        "blobId: string",
+        "start: number",
+        "end: number",
+        "contentType: string"
+      ],
+      "return_type": "string | null",
+      "signature": "slice(\n    blobId: string,\n    start: number,\n    end: number,\n    contentType: string,\n  ): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "bytes",
+      "params": [
+        "blobId: string"
+      ],
+      "return_type": "string | null",
+      "signature": "bytes(blobId: string): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "text",
+      "params": [
+        "blobId: string"
+      ],
+      "return_type": "string | null",
+      "signature": "text(blobId: string): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "arrayBuffer",
+      "params": [
+        "blobId: string"
+      ],
+      "return_type": "string | null",
+      "signature": "arrayBuffer(blobId: string): string | null;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

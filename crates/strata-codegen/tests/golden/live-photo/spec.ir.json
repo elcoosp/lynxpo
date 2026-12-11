@@ -1,0 +1,48 @@
+{
+  "module": "live-photo",
+  "interface_name": "LivePhotoSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "LivePhoto",
+  "native_package": "com.lynxpo.livephoto",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isLivePhotoAsync",
+      "params": [
+        "path: string"
+      ],
+      "return_type": "Promise<boolean>",
+      "signature": "isLivePhotoAsync(path: string): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "saveLivePhotoAsync",
+      "params": [
+        "video: string",
+        "photo: string"
+      ],
+      "return_type": "Promise<boolean>",
+      "signature": "saveLivePhotoAsync(video: string, photo: string): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

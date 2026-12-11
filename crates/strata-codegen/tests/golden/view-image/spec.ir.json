@@ -1,0 +1,30 @@
+{
+  "module": "view-image",
+  "interface_name": "ImageViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataImageView",
+    "props": [
+      {
+        "name": "source",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "tintColor",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "contentFit",
+        "ty": "string",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

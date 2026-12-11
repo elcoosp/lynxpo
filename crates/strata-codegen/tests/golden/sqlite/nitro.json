@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "sqlite"],
+  "ios": { "iosModuleName": "StrataSqlite" },
+  "android": { "androidNamespace": ["strata", "sqlite"], "androidCxxLibName": "strata_sqlite" },
+  "autolinking": {
+    "SqliteModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSqliteModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSqliteModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

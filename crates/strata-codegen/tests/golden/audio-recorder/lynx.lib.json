@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.audiorecorder",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.audiorecorder", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

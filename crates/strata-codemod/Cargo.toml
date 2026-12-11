@@ -1,0 +1,25 @@
+[package]
+name = "strata-codemod"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Legacy Lynxpo facade/types lifting into Strata specs."
+
+[[bin]]
+name = "strata-codemod"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+oxc_allocator = "0.161.0"
+oxc_ast = "0.161.0"
+oxc_parser = "0.161.0"
+oxc_span = "0.161.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.149"
+strata-codegen = { path = "../strata-codegen" }

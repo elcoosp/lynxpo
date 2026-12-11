@@ -1,0 +1,32 @@
+{
+  "key": "PedometerModule",
+  "label": "Pedometer",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getStepCountAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "getPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "pedometer",
+  "pkg": "pedometer"
+}

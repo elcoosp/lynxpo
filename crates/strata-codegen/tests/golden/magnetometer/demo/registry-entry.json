@@ -1,0 +1,28 @@
+{
+  "key": "MagnetometerModule",
+  "label": "Magnetometer",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "magnetometer",
+  "pkg": "magnetometer"
+}

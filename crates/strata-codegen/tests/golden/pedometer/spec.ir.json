@@ -1,0 +1,85 @@
+{
+  "module": "pedometer",
+  "interface_name": "PedometerSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.pedometer",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getStepCountAsync",
+      "params": [
+        "startDate: string",
+        "endDate: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getStepCountAsync(\n    startDate: string,\n    endDate: string,\n  ): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    {
+      "name": "getPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "getPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "requestPermissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.ACTIVITY_RECOGNITION"
+      ]
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "eventName: string"
+      ],
+      "return_type": "void",
+      "signature": "addListener(eventName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "removeListeners",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "void",
+      "signature": "removeListeners(count: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

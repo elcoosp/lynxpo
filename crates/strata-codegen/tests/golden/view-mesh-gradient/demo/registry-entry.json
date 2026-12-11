@@ -1,0 +1,7 @@
+{
+  "key": "ViewMeshGradientModule",
+  "label": "View Mesh Gradient",
+  "methods": [],
+  "name": "viewMeshGradient",
+  "pkg": "view-mesh-gradient"
+}

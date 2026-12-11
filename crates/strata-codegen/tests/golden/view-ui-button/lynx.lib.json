@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewuibutton",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewuibutton", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

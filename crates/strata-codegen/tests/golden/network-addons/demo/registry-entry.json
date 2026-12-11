@@ -1,0 +1,20 @@
+{
+  "key": "NetworkAddons",
+  "label": "Network Addons",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "certificateInfoAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "addInterceptorAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "networkAddons",
+  "pkg": "network-addons"
+}

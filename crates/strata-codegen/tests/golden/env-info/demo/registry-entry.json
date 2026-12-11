@@ -1,0 +1,20 @@
+{
+  "key": "EnvInfoModule",
+  "label": "Env Info",
+  "methods": [
+    {
+      "name": "isRunningOnDevice",
+      "zeroArg": true
+    },
+    {
+      "name": "installTime",
+      "zeroArg": true
+    },
+    {
+      "name": "envInfo",
+      "zeroArg": true
+    }
+  ],
+  "name": "envInfo",
+  "pkg": "env-info"
+}

@@ -1,0 +1,20 @@
+{
+  "key": "IntentLauncher",
+  "label": "Intent Launcher",
+  "methods": [
+    {
+      "name": "startActivity",
+      "zeroArg": false
+    },
+    {
+      "name": "startActivityAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "canOpenURL",
+      "zeroArg": false
+    }
+  ],
+  "name": "intentLauncher",
+  "pkg": "intent-launcher"
+}

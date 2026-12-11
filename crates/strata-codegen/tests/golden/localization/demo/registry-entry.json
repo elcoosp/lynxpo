@@ -1,0 +1,16 @@
+{
+  "key": "LocalizationModule",
+  "label": "Localization",
+  "methods": [
+    {
+      "name": "getLocales",
+      "zeroArg": true
+    },
+    {
+      "name": "getCalendars",
+      "zeroArg": true
+    }
+  ],
+  "name": "localization",
+  "pkg": "localization"
+}

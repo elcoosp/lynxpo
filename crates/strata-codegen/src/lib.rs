@@ -1,15 +1,18 @@
-//! `strata-codegen` v0 — the M1 spike compiler.
+//! `strata-codegen` v1 — the M2 compiler.
 //!
 //! Parses one restricted-TypeScript spec (`spec/<module>.spec.ts`) with
 //! [`oxc_parser`], validates it against the Strata restricted subset with
 //! spanned diagnostics (zero panics), and emits:
 //! - a typed [`ModuleSpec`] IR (JSON),
 //! - a Nitro classic spec (`<Module>.nitro.ts`) + `nitro.json`,
-//! - Lynx autolink inputs (`types/index.d.ts` + `lynx.lib.json`).
+//! - Lynx autolink inputs (`types/index.d.ts` + `lynx.lib.json`),
+//! - Rust/Swift/Kotlin/Java glue,
+//! - dual facades + package exports,
+//! - contract tests, playground demo metadata, and a mods-registry row,
+//! - Class-C view skeletons + dual registration metadata.
 //!
-//! Later milestones (M2) add the remaining generators (Rust glue, Swift/Kotlin
-//! glue, facade, contract tests, demo) and byte-idempotency. M1 only needs the
-//! two spike modules (haptics, secure-store).
+//! `strata-codegen generate --all --check` gates golden artifacts and emitter
+//! idempotency; `strata-codegen doctor` checks pins/spec health.
 
 #![deny(clippy::all)]
 #![deny(unsafe_op_in_unsafe_fn)]
@@ -20,7 +23,9 @@ use oxc_parser::Parser;
 use oxc_span::{SourceType, Span};
 use serde::{Deserialize, Serialize};
 
+mod artifacts;
 mod glue_secure_store;
+mod view;
 
 /// The platform set a module supports.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -91,6 +96,21 @@ pub struct MethodSpec {
     pub permissions: Vec<String>,
 }
 
+/// One Class-C view property.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ViewProp {
+    pub name: String,
+    pub ty: String,
+    pub optional: bool,
+}
+
+/// The Class-C view declared by a spec (`@view <ElementName>`).
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct ViewSpec {
+    pub element: String,
+    pub props: Vec<ViewProp>,
+}
+
 /// The validated spec IR for one module.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct ModuleSpec {
@@ -98,6 +118,12 @@ pub struct ModuleSpec {
     pub interface_name: String,
     pub platforms: Vec<Platform>,
     pub class: Class,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub native_name: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub native_package: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub view: Option<ViewSpec>,
     pub methods: Vec<MethodSpec>,
 }
 
@@ -115,8 +141,11 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             .diagnostics
             .iter()
             .map(|d| Diagnostic {
-                message: format!("syntax error: {d:?}"),
-                span: (0, 0),
+                message: format!("syntax error: {}", d.message),
+                span: d.labels.first().map_or((0, source.len() as u32), |label| {
+                    let span = label.span();
+                    (span.start, span.end)
+                }),
             })
             .collect();
         return Err(diagnostics);
@@ -150,9 +179,27 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
     };
 
     let interface_doc = doc_before(source, comments, doc_start).unwrap_or_default();
+    validate_annotations(
+        interface_doc,
+        iface.span,
+        &[
+            "module",
+            "platforms",
+            "class",
+            "native",
+            "native-package",
+            "view",
+            "core",
+            "permission",
+        ],
+        &mut diagnostics,
+    );
     let module = annotation_value(interface_doc, "module");
     let platforms_raw = annotation_value(interface_doc, "platforms");
     let class_raw = annotation_value(interface_doc, "class");
+    let native_raw = annotation_value(interface_doc, "native");
+    let native_package_raw = annotation_value(interface_doc, "native-package");
+    let view_raw = annotation_value(interface_doc, "view");
 
     let module = match module {
         Some(module) => Some(module),
@@ -194,9 +241,99 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
         }
     };
 
+    let native_name = match native_raw {
+        Some(name) if valid_identifier(&name) => Some(name),
+        Some(name) => {
+            diagnostics.push(Diagnostic::at(
+                format!("invalid `@native {name}`; expected a PascalCase identifier"),
+                iface.span,
+            ));
+            None
+        }
+        None => None,
+    };
+
+    let native_package = match native_package_raw {
+        Some(package) if valid_package(&package) => Some(package),
+        Some(package) => {
+            diagnostics.push(Diagnostic::at(
+                format!("invalid `@native-package {package}`; expected a dotted package name"),
+                iface.span,
+            ));
+            None
+        }
+        None => None,
+    };
+
+    let mut view = None;
+    if let Some(element) = view_raw {
+        if class != Some(Class::C) {
+            diagnostics.push(Diagnostic::at(
+                "`@view` is only valid with `@class C`",
+                iface.span,
+            ));
+        }
+        if !valid_identifier(&element) {
+            diagnostics.push(Diagnostic::at(
+                format!("invalid `@view {element}`; expected a PascalCase identifier"),
+                iface.span,
+            ));
+        }
+        let mut props = Vec::new();
+        for member in &iface.body.body {
+            let TSSignature::TSPropertySignature(property) = member else {
+                continue;
+            };
+            let PropertyKey::StaticIdentifier(key) = &property.key else {
+                diagnostics.push(Diagnostic::at(
+                    "view property names must be static identifiers",
+                    property.span,
+                ));
+                continue;
+            };
+            let Some(annotation) = &property.type_annotation else {
+                diagnostics.push(Diagnostic::at(
+                    format!("view property `{}` must declare a type", key.name),
+                    property.span,
+                ));
+                continue;
+            };
+            let ty = text(source, annotation.span)
+                .trim()
+                .strip_prefix(':')
+                .unwrap_or_default()
+                .trim()
+                .to_string();
+            if !valid_view_type(&ty) {
+                diagnostics.push(Diagnostic::at(
+                    format!(
+                        "unsupported view property type `{ty}` for `{}`; allowed: \
+                         string, number, boolean, unknown, null, string-literal unions, \
+                         arrays, and Record<string, V>",
+                        key.name
+                    ),
+                    annotation.span,
+                ));
+                continue;
+            }
+            let doc = doc_before(source, comments, property.span.start).unwrap_or_default();
+            validate_annotations(doc, property.span, &["prop", "default"], &mut diagnostics);
+            props.push(ViewProp {
+                name: key.name.as_str().to_string(),
+                ty,
+                optional: property.optional,
+            });
+        }
+        view = Some(ViewSpec { element, props });
+    }
+
     let mut methods = Vec::new();
+    let mut method_names = std::collections::BTreeSet::new();
     for member in &iface.body.body {
         let TSSignature::TSMethodSignature(method) = member else {
+            if view.is_some() && matches!(member, TSSignature::TSPropertySignature(_)) {
+                continue;
+            }
             diagnostics.push(Diagnostic::at(
                 "only method signatures are allowed in a Strata spec",
                 signature_span(member),
@@ -226,6 +363,13 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             continue;
         };
         let name = key.name.as_str().to_string();
+        if !method_names.insert(name.clone()) {
+            diagnostics.push(Diagnostic::at(
+                format!("duplicate method `{name}`"),
+                method.span,
+            ));
+            continue;
+        }
 
         let Some(return_type) = &method.return_type else {
             diagnostics.push(Diagnostic::at(
@@ -245,7 +389,8 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             diagnostics.push(Diagnostic::at(
                 format!(
                     "unsupported return type `{return_text}`; allowed: void, boolean, \
-                     string, number, null, string-literal unions, and Promise<…> of those"
+                     string, number, unknown, null, string-literal unions, arrays, \
+                     Record<string, V>, and Promise<…> of those"
                 ),
                 return_type.span,
             ));
@@ -253,6 +398,12 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
         }
 
         let doc = doc_before(source, comments, method.span.start).unwrap_or_default();
+        validate_annotations(
+            doc,
+            method.span,
+            &["thread", "sync", "async", "hot", "permission"],
+            &mut diagnostics,
+        );
         let thread = match annotation_value(doc, "thread").as_deref() {
             Some("js") => Some(Thread::Js),
             Some("main") => Some(Thread::Main),
@@ -302,9 +453,9 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
                 Some((_, ty)) => {
                     diagnostics.push(Diagnostic::at(
                         format!(
-                            "unsupported parameter type `{}` in `{name}`; allowed: void, \
-                             boolean, string, number, null, string-literal unions, and \
-                             unions with null",
+                            "unsupported parameter type `{}` in `{name}`; allowed: boolean, \
+                             string, number, unknown, null, string-literal unions, arrays, \
+                             Record<string, V>, and unions with null",
                             ty.trim()
                         ),
                         parameter.span,
@@ -324,6 +475,24 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             continue;
         }
 
+        let permissions = annotation_values(doc, "permission");
+        let mut permission_ok = true;
+        for permission in &permissions {
+            if !valid_permission(permission) {
+                diagnostics.push(Diagnostic::at(
+                    format!(
+                        "invalid `@permission {permission}`; expected \
+                         `android:<permission.id>` or `ios:<Info.plist key>`"
+                    ),
+                    method.span,
+                ));
+                permission_ok = false;
+            }
+        }
+        if !permission_ok {
+            continue;
+        }
+
         methods.push(MethodSpec {
             name,
             params,
@@ -332,13 +501,14 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             thread,
             is_async: promises,
             hot: has_annotation(doc, "hot"),
-            permissions: annotation_values(doc, "permission"),
+            permissions,
         });
     }
 
-    if methods.is_empty() {
+    let has_view_props = view.as_ref().is_some_and(|view| !view.props.is_empty());
+    if methods.is_empty() && !has_view_props {
         diagnostics.push(Diagnostic::at(
-            "spec must declare at least one method",
+            "spec must declare at least one method or view property",
             iface.span,
         ));
     }
@@ -349,6 +519,9 @@ pub fn compile(source: &str) -> Result<ModuleSpec, Vec<Diagnostic>> {
             interface_name: iface.id.name.as_str().to_string(),
             platforms,
             class,
+            native_name,
+            native_package,
+            view,
             methods,
         }),
         _ => Err(diagnostics),
@@ -431,15 +604,102 @@ fn annotation_value(doc: &str, name: &str) -> Option<String> {
 fn annotation_values(doc: &str, name: &str) -> Vec<String> {
     let needle = format!("@{name}");
     let mut out = Vec::new();
-    let mut tokens = doc.split_whitespace();
+    let mut tokens = doc.split_whitespace().peekable();
     while let Some(token) = tokens.next() {
         if token == needle {
-            if let Some(value) = tokens.next() {
+            while let Some(value) = tokens.peek() {
+                if value.starts_with('@') {
+                    break;
+                }
+                let Some(value) = tokens.next() else {
+                    break;
+                };
                 out.push(value.to_string());
             }
         }
     }
     out
+}
+
+fn validate_annotations(
+    doc: &str,
+    span: Span,
+    allowed: &[&str],
+    diagnostics: &mut Vec<Diagnostic>,
+) {
+    let mut counts = std::collections::BTreeMap::new();
+    for token in doc.split_whitespace() {
+        let Some(name) = token.strip_prefix('@') else {
+            continue;
+        };
+        let name = name.trim_matches(|ch: char| !ch.is_alphanumeric() && ch != '_');
+        if name.is_empty() {
+            continue;
+        }
+        *counts.entry(name.to_string()).or_insert(0_usize) += 1;
+        if !allowed.contains(&name) {
+            diagnostics.push(Diagnostic::at(
+                format!(
+                    "unknown annotation `@{name}`; allowed here: {}",
+                    allowed
+                        .iter()
+                        .map(|item| format!("@{item}"))
+                        .collect::<Vec<_>>()
+                        .join(", ")
+                ),
+                span,
+            ));
+        }
+    }
+    for (name, count) in counts {
+        if count > 1 && allowed.contains(&name.as_str()) {
+            diagnostics.push(Diagnostic::at(
+                format!("duplicate annotation `@{name}`"),
+                span,
+            ));
+        }
+    }
+}
+
+fn valid_permission(value: &str) -> bool {
+    let Some((platform, target)) = value.split_once(':') else {
+        return false;
+    };
+    if target.is_empty() || target.contains(char::is_whitespace) {
+        return false;
+    }
+    match platform {
+        "android" => target.contains('.') && !target.contains(':'),
+        "ios" => {
+            target
+                .chars()
+                .next()
+                .is_some_and(|ch| ch.is_ascii_alphabetic())
+                && !target.contains(':')
+        }
+        _ => false,
+    }
+}
+
+fn valid_package(value: &str) -> bool {
+    !value.is_empty()
+        && value.split('.').all(|segment| {
+            let mut chars = segment.chars();
+            chars
+                .next()
+                .is_some_and(|first| first.is_ascii_alphabetic() || first == '_')
+                && chars.all(|ch| ch.is_ascii_alphanumeric() || ch == '_')
+        })
+}
+
+fn valid_identifier(value: &str) -> bool {
+    let mut chars = value.chars();
+    chars.next().is_some_and(|first| first.is_ascii_uppercase())
+        && chars.all(|ch| ch.is_ascii_alphanumeric() || ch == '_')
+}
+
+fn valid_view_type(raw: &str) -> bool {
+    valid_value_union(raw.trim(), false)
 }
 
 fn valid_return_type(raw: &str) -> bool {
@@ -448,20 +708,95 @@ fn valid_return_type(raw: &str) -> bool {
         .strip_prefix("Promise<")
         .and_then(|s| s.strip_suffix('>'))
     {
-        return valid_atom_union(inner);
+        return valid_value_union(inner, true);
     }
-    valid_atom_union(text)
+    valid_value_union(text, true)
 }
 
 fn valid_atom_union(raw: &str) -> bool {
-    !raw.is_empty()
-        && raw.split('|').all(|part| {
-            let part = part.trim();
-            matches!(part, "void" | "boolean" | "string" | "number" | "null")
-                || (part.len() >= 2
-                    && ((part.starts_with('\'') && part.ends_with('\''))
-                        || (part.starts_with('"') && part.ends_with('"'))))
-        })
+    valid_value_union(raw, false)
+}
+
+/// Validate a union whose members may now be atoms, arrays, records/maps, or
+/// `null`. `void` is only legal as a direct return type.
+fn valid_value_union(raw: &str, allow_void: bool) -> bool {
+    let text = raw.trim();
+    !text.is_empty()
+        && split_top_level(text, '|')
+            .into_iter()
+            .all(|part| valid_value_type(part.trim(), allow_void))
+}
+
+fn valid_value_type(raw: &str, allow_void: bool) -> bool {
+    let text = raw.trim();
+    if text.is_empty() {
+        return false;
+    }
+    match text {
+        "null" | "boolean" | "string" | "number" | "unknown" => true,
+        "void" => allow_void,
+        _ => {
+            if is_string_literal(text) {
+                return true;
+            }
+            if let Some(inner) = text.strip_suffix("[]") {
+                return valid_value_union(inner.trim(), false);
+            }
+            if let Some(inner) =
+                strip_generic(text, "Array").or_else(|| strip_generic(text, "ReadonlyArray"))
+            {
+                return valid_value_union(inner, false);
+            }
+            if let Some(inner) =
+                strip_generic(text, "Record").or_else(|| strip_generic(text, "Map"))
+            {
+                let args = split_top_level(inner, ',');
+                return args.len() == 2
+                    && matches!(args[0].trim(), "string" | "number")
+                    && valid_value_union(args[1].trim(), false);
+            }
+            false
+        }
+    }
+}
+
+fn strip_generic<'a>(raw: &'a str, name: &str) -> Option<&'a str> {
+    let prefix = format!("{name}<");
+    raw.strip_prefix(&prefix)?.strip_suffix('>')
+}
+
+/// Split on `separator` outside of nested angle/bracket/paren/brace groups and
+/// string literals, so `Record<string, string | null>` stays intact.
+fn split_top_level(raw: &str, separator: char) -> Vec<&str> {
+    let mut parts = Vec::new();
+    let mut start = 0;
+    let mut depth = 0_i32;
+    let mut quote: Option<char> = None;
+    let mut escaped = false;
+    for (index, ch) in raw.char_indices() {
+        if let Some(active) = quote {
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == active {
+                quote = None;
+            }
+            continue;
+        }
+        match ch {
+            '\'' | '"' => quote = Some(ch),
+            '<' | '[' | '(' | '{' => depth += 1,
+            '>' | ']' | ')' | '}' => depth = depth.saturating_sub(1),
+            _ if ch == separator && depth == 0 => {
+                parts.push(&raw[start..index]);
+                start = index + ch.len_utf8();
+            }
+            _ => {}
+        }
+    }
+    parts.push(&raw[start..]);
+    parts
 }
 
 /// PascalCase module name, e.g. `secure-store` -> `SecureStore`.
@@ -514,6 +849,8 @@ pub fn emit(spec: &ModuleSpec) -> Emitted {
     out.push("facade/exports.json", render_facade_exports(spec));
     emit_haptics_glue(&mut out, spec);
     glue_secure_store::emit(&mut out, spec);
+    artifacts::emit(&mut out, spec);
+    view::emit(&mut out, spec);
     out.push(
         "spec.ir.json",
         serde_json::to_string_pretty(spec).unwrap_or_else(|_| "{}".to_string()) + "\n",
@@ -543,8 +880,14 @@ fn lynx_return(ty: &str) -> String {
     widen_union(ty.trim())
 }
 
+fn lynx_native_name(spec: &ModuleSpec, base: &str) -> String {
+    spec.native_name
+        .clone()
+        .unwrap_or_else(|| format!("{base}Module"))
+}
+
 fn render_lynx_facade(spec: &ModuleSpec, base: &str) -> String {
-    let module_name = format!("{base}Module");
+    let module_name = lynx_native_name(spec, base);
     let instance = camel(&spec.module);
     let mut iface = String::new();
     let mut object = String::new();
@@ -615,19 +958,30 @@ fn render_nitro_spec(spec: &ModuleSpec, nitro_name: &str) -> String {
             let (name, ty) = (name.trim(), ty.trim());
             if is_literal_union(ty) {
                 let alias = format!("{base}{}{}", pascal(&method.name), pascal(name));
+                let (definition, usage) = literal_union_alias(&alias, ty);
                 if !aliases.iter().any(|(existing, _)| existing == &alias) {
-                    aliases.push((alias.clone(), ty.to_string()));
+                    aliases.push((alias.clone(), definition));
                 }
-                rendered.push(format!("{name}: {alias}"));
+                rendered.push(format!("{name}: {usage}"));
             } else {
-                rendered.push(format!("{name}: {ty}"));
+                rendered.push(format!("{name}: {}", nitro_type(ty)));
             }
         }
+        let return_type = if is_literal_union(&method.return_type) {
+            let alias = format!("{base}{}Return", pascal(&method.name));
+            let (definition, usage) = literal_union_alias(&alias, &method.return_type);
+            if !aliases.iter().any(|(existing, _)| existing == &alias) {
+                aliases.push((alias.clone(), definition));
+            }
+            usage
+        } else {
+            nitro_type(&method.return_type)
+        };
         body.push_str(&format!(
             "  {}({}): {};\n",
             method.name,
             rendered.join(", "),
-            method.return_type
+            return_type
         ));
     }
 
@@ -645,13 +999,101 @@ fn render_nitro_spec(spec: &ModuleSpec, nitro_name: &str) -> String {
     )
 }
 
+fn literal_union_alias(alias: &str, ty: &str) -> (String, String) {
+    let parts = split_top_level(ty, '|');
+    let nullable = parts.iter().any(|part| part.trim() == "null");
+    let definition = parts
+        .iter()
+        .map(|part| part.trim())
+        .filter(|part| *part != "null")
+        .collect::<Vec<_>>()
+        .join(" | ");
+    let usage = if nullable {
+        format!("{alias} | null")
+    } else {
+        alias.to_string()
+    };
+    (definition, usage)
+}
+
+/// Nitrogen cannot represent `unknown`, `object`, or `Map` directly. Keep the
+/// precise type in the spec IR/facades, but emit an opaque JSON record for the
+/// Nitro route. `Record` values may be an inline variant union; that is the one
+/// place Nitrogen accepts non-literal unions without an alias.
+const NITRO_VALUE: &str = "string | number | boolean | null";
+const NITRO_OPAQUE: &str = "Record<string, string | number | boolean | null>";
+
+fn nitro_type(raw: &str) -> String {
+    nitro_type_at(raw, NITRO_OPAQUE)
+}
+
+fn nitro_type_at(raw: &str, unknown_as: &str) -> String {
+    let ty = raw.trim();
+    if let Some(inner) = ty
+        .strip_prefix("Promise<")
+        .and_then(|value| value.strip_suffix('>'))
+    {
+        return format!("Promise<{}>", nitro_type_at(inner, unknown_as));
+    }
+    if let Some(inner) = ty
+        .strip_prefix("Map<")
+        .and_then(|value| value.strip_suffix('>'))
+    {
+        let args = split_top_level(inner, ',');
+        if args.len() == 2 {
+            return format!(
+                "Record<{}, {}>",
+                args[0].trim(),
+                nitro_type_at(args[1].trim(), NITRO_VALUE)
+            );
+        }
+    }
+    if let Some(inner) = ty
+        .strip_prefix("Record<")
+        .and_then(|value| value.strip_suffix('>'))
+    {
+        let args = split_top_level(inner, ',');
+        if args.len() == 2 {
+            return format!(
+                "Record<{}, {}>",
+                args[0].trim(),
+                nitro_type_at(args[1].trim(), NITRO_VALUE)
+            );
+        }
+    }
+    if let Some(inner) = ty.strip_suffix("[]") {
+        return format!("{}[]", nitro_type_at(inner.trim(), unknown_as));
+    }
+    if let Some(inner) = ty
+        .strip_prefix("Array<")
+        .and_then(|value| value.strip_suffix('>'))
+    {
+        return format!("{}[]", nitro_type_at(inner.trim(), unknown_as));
+    }
+    if ty == "unknown" || ty == "object" {
+        return unknown_as.to_string();
+    }
+    if ty.contains('|') {
+        return split_top_level(ty, '|')
+            .iter()
+            .map(|part| nitro_type_at(part.trim(), unknown_as))
+            .collect::<Vec<_>>()
+            .join(" | ");
+    }
+    ty.to_string()
+}
+
 fn render_nitro_json(spec: &ModuleSpec) -> String {
     let base = pascal(&spec.module);
     let namespace = snake(&spec.module);
+    let hybrid = format!("{base}Module");
+    let implementation = format!("Hybrid{base}Module");
     format!(
-        "{{\n  \"$schema\": \"https://nitro.margelo.com/nitro.schema.json\",\n  \"cxxNamespace\": [\"strata\", \"{namespace}\"],\n  \"ios\": {{ \"iosModuleName\": \"Strata{pascal}\" }},\n  \"android\": {{ \"androidNamespace\": [\"strata\", \"{namespace}\"], \"androidCxxLibName\": \"strata_{namespace}\" }},\n  \"autolinking\": {{}},\n  \"ignorePaths\": [\"**/node_modules\"]\n}}\n",
+        "{{\n  \"$schema\": \"https://nitro.margelo.com/nitro.schema.json\",\n  \"cxxNamespace\": [\"strata\", \"{namespace}\"],\n  \"ios\": {{ \"iosModuleName\": \"Strata{pascal}\" }},\n  \"android\": {{ \"androidNamespace\": [\"strata\", \"{namespace}\"], \"androidCxxLibName\": \"strata_{namespace}\" }},\n  \"autolinking\": {{\n    \"{hybrid}\": {{\n      \"ios\": {{ \"language\": \"swift\", \"implementationClassName\": \"{implementation}\" }},\n      \"android\": {{ \"language\": \"kotlin\", \"implementationClassName\": \"{implementation}\" }}\n    }}\n  }},\n  \"ignorePaths\": [\"**/node_modules\"]\n}}\n",
         namespace = namespace,
         pascal = base,
+        hybrid = hybrid,
+        implementation = implementation,
     )
 }
 
@@ -665,16 +1107,19 @@ fn render_lynx_types(spec: &ModuleSpec, base: &str) -> String {
             &method
                 .params
                 .iter()
-                .map(|param| lynx_param(param))
+                .map(|param| lynx_autolink_param(param))
                 .collect::<Vec<_>>()
                 .join(", "),
         );
-        body.push_str("): any;\n");
+        body.push_str("): ");
+        body.push_str(&lynx_autolink_type(&method.return_type));
+        body.push_str(";\n");
     }
+    let class_name = lynx_native_name(spec, base);
     format!(
         "// @generated by strata-codegen v0. Do not edit.\n\
          /** @lynxmodule */\n\
-         export declare class {base} {{\n{body}}}\n"
+         export declare class {class_name} {{\n{body}}}\n"
     )
 }
 
@@ -685,6 +1130,56 @@ fn lynx_param(param: &str) -> String {
         Some((name, ty)) => format!("{}: {}", name.trim(), widen_union(ty.trim())),
         None => param.to_string(),
     }
+}
+
+/// The pinned Lynx platform backend splits unions naively on `|`, so a union
+/// nested inside a generic (for example `Promise<T | null>`) is not expressible.
+/// Widen only those opaque shapes; the Nitro spec keeps the precise type.
+fn lynx_autolink_param(param: &str) -> String {
+    match param.split_once(':') {
+        Some((name, ty)) => format!("{}: {}", name.trim(), lynx_autolink_type(ty.trim())),
+        None => param.to_string(),
+    }
+}
+
+fn lynx_autolink_type(ty: &str) -> String {
+    let widened = widen_union(ty.trim());
+    if !has_nested_union(ty.trim()) {
+        return widened;
+    }
+    if widened.starts_with("Promise<") {
+        return "Promise<any>".to_string();
+    }
+    if widened.ends_with("[]") {
+        return "any[]".to_string();
+    }
+    "any".to_string()
+}
+
+fn has_nested_union(ty: &str) -> bool {
+    let mut depth = 0_i32;
+    let mut quote: Option<char> = None;
+    let mut escaped = false;
+    for ch in ty.chars() {
+        if let Some(active) = quote {
+            if escaped {
+                escaped = false;
+            } else if ch == '\\' {
+                escaped = true;
+            } else if ch == active {
+                quote = None;
+            }
+            continue;
+        }
+        match ch {
+            '\'' | '"' => quote = Some(ch),
+            '<' | '[' | '(' | '{' => depth += 1,
+            '>' | ']' | ')' | '}' => depth = depth.saturating_sub(1),
+            '|' if depth > 0 => return true,
+            _ => {}
+        }
+    }
+    false
 }
 
 fn widen_union(ty: &str) -> String {
@@ -710,7 +1205,10 @@ fn is_literal_union(ty: &str) -> bool {
 }
 
 fn render_lynx_lib(spec: &ModuleSpec) -> String {
-    let package = format!("com.strata.{}", spec.module.replace('-', ""));
+    let package = spec
+        .native_package
+        .clone()
+        .unwrap_or_else(|| format!("com.strata.{}", spec.module.replace('-', "")));
     let mut platforms = Vec::new();
     for platform in &spec.platforms {
         match platform {
@@ -753,16 +1251,33 @@ fn emit_haptics_glue(out: &mut Emitted, spec: &ModuleSpec) {
         render_haptics_swift(),
     );
     out.push("glue/nitro/HybridHapticsModule.kt", render_haptics_kotlin());
+    out.push(
+        "glue/android/cpp-adapter.cpp",
+        render_haptics_android_adapter(),
+    );
+}
+
+fn render_haptics_android_adapter() -> String {
+    "// @generated by strata-codegen v0. Do not edit.\n\
+     #include <jni.h>\n\
+     #include <fbjni/fbjni.h>\n\
+     #include \"strata_hapticsOnLoad.hpp\"\n\n\
+     JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM* vm, void*) {\n\
+     \x20 return facebook::jni::initialize(vm, []() {\n\
+     \x20   margelo::nitro::strata::haptics::registerAllNatives();\n\
+     \x20 });\n\
+     }\n"
+    .to_string()
 }
 
 fn render_haptics_objc_header() -> String {
     "// @generated by strata-codegen v0. Do not edit.\n\
      #import <Foundation/Foundation.h>\n\
-     #import \"HapticsSpec.h\"\n\n\
+     #import \"HapticsModuleSpec.h\"\n\n\
      NS_ASSUME_NONNULL_BEGIN\n\n\
      /// Thin OS-API shim implementing the generated Lynx spec protocol.\n\
      @LynxNativeModule(\"HapticsModule\")\n\
-     @interface HapticsModule : NSObject <HapticsSpec>\n\
+     @interface HapticsModule : NSObject <HapticsModuleSpec>\n\
      @end\n\n\
      NS_ASSUME_NONNULL_END\n"
         .to_string()
@@ -781,7 +1296,7 @@ fn render_haptics_objc_impl() -> String {
      \x20   @\"supportsHaptics\" : NSStringFromSelector(@selector(supportsHaptics)),\n\
      \x20 };\n\
      }\n\n\
-     - (id)impact:(NSString *)style {\n\
+     - (void)impact:(NSString *)style {\n\
      \x20 UIImpactFeedbackStyle mapped = UIImpactFeedbackStyleMedium;\n\
      \x20 if ([style isEqualToString:@\"light\"]) {\n\
      \x20   mapped = UIImpactFeedbackStyleLight;\n\
@@ -797,9 +1312,8 @@ fn render_haptics_objc_impl() -> String {
      \x20 UIImpactFeedbackGenerator *generator = [[UIImpactFeedbackGenerator alloc] initWithStyle:mapped];\n\
      \x20 [generator prepare];\n\
      \x20 [generator impactOccurred];\n\
-     \x20 return nil;\n\
      }\n\n\
-     - (id)notification:(NSString *)kind {\n\
+     - (void)notification:(NSString *)kind {\n\
      \x20 UINotificationFeedbackType mapped = UINotificationFeedbackTypeSuccess;\n\
      \x20 if ([kind isEqualToString:@\"warning\"]) {\n\
      \x20   mapped = UINotificationFeedbackTypeWarning;\n\
@@ -809,13 +1323,11 @@ fn render_haptics_objc_impl() -> String {
      \x20 UINotificationFeedbackGenerator *generator = [[UINotificationFeedbackGenerator alloc] init];\n\
      \x20 [generator prepare];\n\
      \x20 [generator notificationOccurred:mapped];\n\
-     \x20 return nil;\n\
      }\n\n\
-     - (id)selection {\n\
+     - (void)selection {\n\
      \x20 UISelectionFeedbackGenerator *generator = [[UISelectionFeedbackGenerator alloc] init];\n\
      \x20 [generator prepare];\n\
      \x20 [generator selectionChanged];\n\
-     \x20 return nil;\n\
      }\n\n\
      - (id)supportsHaptics {\n\
      \x20 return @YES;\n\
@@ -833,17 +1345,17 @@ fn render_haptics_java() -> String {
      import android.os.Vibrator;\n\
      import com.lynx.jsbridge.LynxNativeModule;\n\
      import com.lynx.tasm.behavior.LynxContext;\n\
-     import com.strata.haptics.generated.HapticsSpec;\n\n\
+     import com.strata.haptics.generated.HapticsModuleSpec;\n\n\
      @LynxNativeModule(name = \"HapticsModule\")\n\
-     public class HapticsModule extends HapticsSpec {\n\
+     public class HapticsModule extends HapticsModuleSpec {\n\
      \x20 public HapticsModule(LynxContext context) {\n\
      \x20   super(context);\n\
      \x20 }\n\n\
      \x20 @Override\n\
-     \x20 public Object impact(String style) {\n\
+     \x20 public void impact(String style) {\n\
      \x20   Vibrator vibrator = vibrator();\n\
      \x20   if (vibrator == null) {\n\
-     \x20     return null;\n\
+     \x20     return;\n\
      \x20   }\n\
      \x20   long duration;\n\
      \x20   int amplitude;\n\
@@ -864,13 +1376,13 @@ fn render_haptics_java() -> String {
      \x20     amplitude = 120;\n\
      \x20   }\n\
      \x20   vibrate(vibrator, duration, amplitude);\n\
-     \x20   return null;\n\
+     \x20   return;\n\
      \x20 }\n\n\
      \x20 @Override\n\
-     \x20 public Object notification(String kind) {\n\
+     \x20 public void notification(String kind) {\n\
      \x20   Vibrator vibrator = vibrator();\n\
      \x20   if (vibrator == null) {\n\
-     \x20     return null;\n\
+     \x20     return;\n\
      \x20   }\n\
      \x20   if (\"warning\".equals(kind)) {\n\
      \x20     vibrate(vibrator, new long[] {0, 30, 60, 30, 60, 30}, -1);\n\
@@ -879,16 +1391,16 @@ fn render_haptics_java() -> String {
      \x20   } else {\n\
      \x20     vibrate(vibrator, new long[] {0, 30, 60, 30}, -1);\n\
      \x20   }\n\
-     \x20   return null;\n\
+     \x20   return;\n\
      \x20 }\n\n\
      \x20 @Override\n\
-     \x20 public Object selection() {\n\
+     \x20 public void selection() {\n\
      \x20   Vibrator vibrator = vibrator();\n\
      \x20   if (vibrator == null) {\n\
-     \x20     return null;\n\
+     \x20     return;\n\
      \x20   }\n\
      \x20   vibrate(vibrator, 15, 40);\n\
-     \x20   return null;\n\
+     \x20   return;\n\
      \x20 }\n\n\
      \x20 @Override\n\
      \x20 public Object supportsHaptics() {\n\
@@ -967,16 +1479,17 @@ fn render_haptics_swift() -> String {
 
 fn render_haptics_kotlin() -> String {
     "// @generated by strata-codegen v0. Do not edit.\n\
-     package com.strata.haptics\n\n\
+     package com.margelo.nitro.strata.haptics\n\n\
      import android.content.Context\n\
      import android.os.Build\n\
      import android.os.VibrationEffect\n\
      import android.os.Vibrator\n\
+     import com.margelo.nitro.NitroModules\n\
      import com.margelo.nitro.core.Promise\n\
      import com.margelo.nitro.strata.haptics.HapticsImpactStyle\n\
      import com.margelo.nitro.strata.haptics.HapticsNotificationKind\n\
      import com.margelo.nitro.strata.haptics.HybridHapticsModuleSpec\n\n\
-     class HybridHapticsModule(private val context: Context) : HybridHapticsModuleSpec() {\n\
+     class HybridHapticsModule : HybridHapticsModuleSpec() {\n\
      \x20 override fun impact(style: HapticsImpactStyle) {\n\
      \x20   val vibrator = vibrator() ?: return\n\
      \x20   when (style) {\n\
@@ -1001,7 +1514,7 @@ fn render_haptics_kotlin() -> String {
      \x20 }\n\n\
      \x20 override fun supportsHaptics(): Promise<Boolean> = Promise.resolved(true)\n\n\
      \x20 private fun vibrator(): Vibrator? =\n\
-     \x20   context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator\n\n\
+     \x20   NitroModules.applicationContext?.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator\n\n\
      \x20 private fun vibrate(vibrator: Vibrator, duration: Long, amplitude: Int) {\n\
      \x20   if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {\n\
      \x20     vibrator.vibrate(VibrationEffect.createOneShot(duration, amplitude))\n\
@@ -1047,9 +1560,11 @@ mod tests {
         let spec = compile(SECURE).expect("secure-store spec should compile");
         assert_eq!(spec.module, "secure-store");
         assert_eq!(spec.class, Class::A);
-        assert_eq!(spec.methods.len(), 4);
-        assert!(spec.methods.iter().all(|m| m.is_async));
-        assert_eq!(spec.methods[1].return_type, "Promise<string | null>");
+        assert_eq!(spec.methods.len(), 5);
+        assert!(!spec.methods[0].is_async);
+        assert_eq!(spec.methods[0].name, "isAvailable");
+        assert!(spec.methods[1..].iter().all(|m| m.is_async));
+        assert_eq!(spec.methods[2].return_type, "Promise<string | null>");
     }
 
     #[test]
@@ -1069,6 +1584,7 @@ mod tests {
             .unwrap()
             .1;
         assert!(nitro.contains("\"cxxNamespace\": [\"strata\", \"haptics\"]"));
+        assert!(nitro.contains("\"implementationClassName\": \"HybridHapticsModule\""));
         assert!(nitro.contains("StrataHaptics"));
 
         let nitro_spec = &emitted
@@ -1089,9 +1605,30 @@ mod tests {
             .find(|(p, _)| p == "types/index.d.ts")
             .unwrap()
             .1;
-        assert!(types.contains("export declare class Haptics"));
-        assert!(types.contains("impact(style: string): any;"));
-        assert!(types.contains("supportsHaptics(): any;"));
+        assert!(types.contains("export declare class HapticsModule"));
+        assert!(types.contains("impact(style: string): void;"));
+        assert!(types.contains("supportsHaptics(): Promise<boolean>;"));
+    }
+
+    #[test]
+    fn emits_native_package_manifest_override() {
+        let source = "/** @module matrix @platforms ios,android @class B @native-package com.lynxpo.matrix */\nexport interface MatrixSpec {\n  /** @thread js @sync */\n  foo(): void;\n}\n";
+        let spec = compile(source).unwrap();
+        let emitted = emit(&spec);
+        let lib = emitted_file(&emitted, "lynx.lib.json");
+        assert!(lib.contains("\"name\": \"com.lynxpo.matrix\""));
+        assert!(lib.contains("\"packageName\": \"com.lynxpo.matrix\""));
+    }
+
+    #[test]
+    fn rejects_invalid_native_package() {
+        let source = "/** @module x @platforms ios @class B @native-package com..x */\nexport interface XSpec {\n  /** @thread js @sync */\n  foo(): void;\n}\n";
+        let errors = compile(source).unwrap_err();
+        assert!(
+            errors
+                .iter()
+                .any(|d| d.message.contains("invalid `@native-package com..x`"))
+        );
     }
 
     fn emitted_file<'a>(emitted: &'a Emitted, path: &str) -> &'a str {
@@ -1129,7 +1666,7 @@ mod tests {
         let spec = compile(SECURE).unwrap();
         let emitted = emit(&spec);
         let lynx = emitted_file(&emitted, "facade/lynx.ts");
-        assert!(lynx.contains("getItem(key: string): Promise<string | null>;"));
+        assert!(lynx.contains("getItemAsync(key: string): Promise<string | null>;"));
         assert!(lynx.contains("export const secureStore: SecureStore = {"));
     }
 
@@ -1140,10 +1677,10 @@ mod tests {
 
         let header = emitted_file(&emitted, "glue/ios/HapticsModule.h");
         assert!(header.contains("@LynxNativeModule(\"HapticsModule\")"));
-        assert!(header.contains("@interface HapticsModule : NSObject <HapticsSpec>"));
+        assert!(header.contains("@interface HapticsModule : NSObject <HapticsModuleSpec>"));
 
         let implementation = emitted_file(&emitted, "glue/ios/HapticsModule.m");
-        assert!(implementation.contains("- (id)impact:(NSString *)style"));
+        assert!(implementation.contains("- (void)impact:(NSString *)style"));
         assert!(implementation.contains("UIImpactFeedbackStyleRigid"));
         assert!(implementation.contains("UINotificationFeedbackTypeError"));
         assert!(implementation.contains("methodLookup"));
@@ -1152,7 +1689,7 @@ mod tests {
             &emitted,
             "glue/android/com/strata/haptics/HapticsModule.java",
         );
-        assert!(java.contains("public class HapticsModule extends HapticsSpec"));
+        assert!(java.contains("public class HapticsModule extends HapticsModuleSpec"));
         assert!(java.contains("public Object supportsHaptics()"));
         assert!(java.contains("VibrationEffect.createOneShot"));
 
@@ -1161,9 +1698,8 @@ mod tests {
         assert!(swift.contains("Promise.resolved(withResult: true)"));
 
         let kotlin = emitted_file(&emitted, "glue/nitro/HybridHapticsModule.kt");
-        assert!(kotlin.contains(
-            "class HybridHapticsModule(private val context: Context) : HybridHapticsModuleSpec()"
-        ));
+        assert!(kotlin.contains("class HybridHapticsModule : HybridHapticsModuleSpec()"));
+        assert!(kotlin.contains("NitroModules.applicationContext"));
         assert!(kotlin.contains("Promise.resolved(true)"));
     }
 
@@ -1174,7 +1710,7 @@ mod tests {
 
         let header = emitted_file(&emitted, "glue/ios/SecureStoreModule.h");
         assert!(header.contains("@LynxNativeModule(\"SecureStoreModule\")"));
-        assert!(header.contains("<SecureStoreSpec>"));
+        assert!(header.contains("<SecureStoreModuleSpec>"));
 
         let implementation = emitted_file(&emitted, "glue/ios/SecureStoreModule.m");
         assert!(implementation.contains("strata_secure_store_seal"));
@@ -1182,8 +1718,10 @@ mod tests {
         assert!(implementation.contains("kSecAttrAccessibleAfterFirstUnlock"));
 
         let swift = emitted_file(&emitted, "glue/nitro/HybridSecureStoreModule.swift");
-        assert!(swift.contains("import StrataSecureStore"));
-        assert!(swift.contains("func setItem(key: String, value: String) throws -> Promise<Void>"));
+        assert!(swift.contains("import StrataSecureStoreCore"));
+        assert!(
+            swift.contains("func setItemAsync(key: String, value: String) throws -> Promise<Void>")
+        );
         assert!(swift.contains("Promise<Void>.resolved(withResult: ())"));
 
         let bridge = emitted_file(
@@ -1204,7 +1742,7 @@ mod tests {
             &emitted,
             "glue/android/com/strata/securestore/SecureStoreModule.java",
         );
-        assert!(module.contains("extends SecureStoreSpec"));
+        assert!(module.contains("extends SecureStoreModuleSpec"));
 
         let kotlin = emitted_file(&emitted, "glue/nitro/HybridSecureStoreModule.kt");
         assert!(kotlin.contains(": HybridSecureStoreModuleSpec()"));
@@ -1228,9 +1766,9 @@ mod tests {
         let spec = compile(SECURE).unwrap();
         let emitted = emit(&spec);
         let lynx = emitted_file(&emitted, "facade/lynx.ts");
-        assert!(
-            lynx.contains("setItem: (key, value) => Promise.resolve(native.setItem(key, value)),")
-        );
+        assert!(lynx.contains(
+            "setItemAsync: (key, value) => Promise.resolve(native.setItemAsync(key, value)),"
+        ));
     }
 
     #[test]
@@ -1250,12 +1788,198 @@ mod tests {
     }
 
     #[test]
+    fn accepts_extended_value_types() {
+        let source = "/** @module x @platforms ios,android @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  record(): Record<string, unknown>;\n  /** @thread js @sync */\n  list(): string[];\n  /** @thread js @async */\n  payload(): Promise<Record<string, unknown> | null>;\n  /** @thread js @sync */\n  send(addresses: string[], payload: Record<string, string | null>): void;\n}\n";
+        let spec = compile(source).expect("extended types should compile");
+        assert_eq!(spec.methods.len(), 4);
+        assert_eq!(spec.methods[0].return_type, "Record<string, unknown>");
+        assert_eq!(spec.methods[1].return_type, "string[]");
+        assert_eq!(
+            spec.methods[2].return_type,
+            "Promise<Record<string, unknown> | null>"
+        );
+        assert_eq!(spec.methods[3].params[0], "addresses: string[]");
+    }
+
+    #[test]
     fn rejects_unsupported_return_type() {
-        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  foo(): Record<string, any>;\n}\n";
+        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  foo(): Map<boolean, void>;\n}\n";
         let err = compile(source).unwrap_err();
         assert!(
             err.iter()
                 .any(|d| d.message.contains("unsupported return type"))
+        );
+    }
+
+    #[test]
+    fn rejects_nested_promise() {
+        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread js @async */\n  foo(): Promise<Promise<string>>;\n}\n";
+        let err = compile(source).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|d| d.message.contains("unsupported return type"))
+        );
+    }
+
+    #[test]
+    fn emits_extended_types_to_both_routes() {
+        let source = "/** @module x @platforms ios,android @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  record(): Record<string, unknown>;\n  /** @thread js @sync */\n  list(): string[];\n  /** @thread js @async */\n  payload(): Promise<Record<string, unknown> | null>;\n}\n";
+        let spec = compile(source).unwrap();
+        let emitted = emit(&spec);
+
+        let lynx = emitted_file(&emitted, "facade/lynx.ts");
+        assert!(lynx.contains("record(): Record<string, unknown>;"));
+        assert!(lynx.contains("list(): string[];"));
+        assert!(lynx.contains("payload(): Promise<Record<string, unknown> | null>;"));
+
+        let types = emitted_file(&emitted, "types/index.d.ts");
+        assert!(types.contains("record(): Record<string, unknown>;"));
+        assert!(types.contains("list(): string[];"));
+        assert!(types.contains("payload(): Promise<any>;"));
+
+        let nitro = emitted_file(&emitted, "nitro/XModule.nitro.ts");
+        assert!(nitro.contains("record(): Record<string, string | number | boolean | null>;"));
+        assert!(nitro.contains("list(): string[];"));
+        assert!(nitro.contains(
+            "payload(): Promise<Record<string, string | number | boolean | null> | null>;"
+        ));
+
+        let contract = emitted_file(&emitted, "contract/x.contract.test.ts");
+        assert!(contract.contains("native.record = vi.fn().mockReturnValue({});"));
+        assert!(contract.contains("native.list = vi.fn().mockReturnValue([]);"));
+        assert!(contract.contains("native.payload = vi.fn().mockReturnValue({});"));
+    }
+
+    #[test]
+    fn contract_samples_support_extended_types() {
+        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  record(): Record<string, unknown>;\n  /** @thread js @sync */\n  list(): string[];\n  /** @thread js @sync */\n  opaque(): unknown;\n}\n";
+        let spec = compile(source).unwrap();
+        let emitted = emit(&spec);
+        let contract = emitted_file(&emitted, "contract/x.contract.test.ts");
+        assert!(contract.contains("native.record = vi.fn().mockReturnValue({});"));
+        assert!(contract.contains("native.list = vi.fn().mockReturnValue([]);"));
+        assert!(contract.contains("native.opaque = vi.fn().mockReturnValue('value');"));
+    }
+
+    #[test]
+    fn emits_contract_demo_and_registry_row() {
+        let spec = compile(HAPTICS).unwrap();
+        let emitted = emit(&spec);
+
+        let contract = emitted_file(&emitted, "contract/haptics.contract.test.ts");
+        assert!(contract.contains("describe('HapticsModule contract'"));
+        assert!(contract.contains("import { haptics as lynx } from '../facade/lynx';"));
+        assert!(contract.contains("import { haptics as nitro } from '../facade/nitro';"));
+        assert!(contract.contains("native.impact = vi.fn().mockReturnValue(undefined);"));
+        assert!(contract.contains("await lynx.supportsHaptics()"));
+
+        let demo = emitted_file(&emitted, "demo/haptics.demo.ts");
+        assert!(demo.contains("module: 'haptics'"));
+        assert!(demo.contains("{ name: 'impact', args: ['light'], async: false }"));
+
+        let registry = emitted_file(&emitted, "demo/registry-entry.json");
+        assert!(registry.contains("\"pkg\": \"haptics\""));
+        assert!(registry.contains("\"key\": \"HapticsModule\""));
+    }
+
+    #[test]
+    fn collects_multiple_permissions() {
+        let source = "/** @module x @platforms ios,android @class B */\nexport interface XSpec {\n  /** @thread main @sync @permission android:android.permission.CAMERA ios:NSCameraUsageDescription */\n  open(): void;\n}\n";
+        let spec = compile(source).expect("spec should compile");
+        assert_eq!(
+            spec.methods[0].permissions,
+            vec![
+                "android:android.permission.CAMERA",
+                "ios:NSCameraUsageDescription"
+            ]
+        );
+    }
+
+    #[test]
+    fn rejects_unknown_annotation() {
+        let source = "/** @module x @platforms ios @class B @nope */\nexport interface XSpec {\n  /** @thread js @sync */\n  foo(): void;\n}\n";
+        let err = compile(source).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|d| d.message.contains("unknown annotation `@nope`"))
+        );
+    }
+
+    #[test]
+    fn rejects_duplicate_method() {
+        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread js @sync */\n  foo(): void;\n  /** @thread js @sync */\n  foo(): void;\n}\n";
+        let err = compile(source).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|d| d.message.contains("duplicate method `foo`"))
+        );
+    }
+
+    #[test]
+    fn rejects_invalid_permission() {
+        let source = "/** @module x @platforms ios @class B */\nexport interface XSpec {\n  /** @thread main @sync @permission camera */\n  open(): void;\n}\n";
+        let err = compile(source).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|d| d.message.contains("invalid `@permission"))
+        );
+    }
+
+    #[test]
+    fn emits_view_skeleton_and_registration() {
+        let source = "/** @module gradient @platforms ios,android @class C @view StrataGradientView */\nexport interface GradientViewSpec {\n  colors: string[];\n  angle: number;\n  animated: boolean;\n  mode: 'linear' | 'radial';\n  label?: string;\n  tintColor: string;\n  backgroundColor: string;\n}\n";
+        let spec = compile(source).expect("view spec should compile");
+        let view = spec.view.as_ref().expect("view metadata");
+        assert_eq!(view.element, "StrataGradientView");
+        assert_eq!(view.props.len(), 7);
+
+        let emitted = emit(&spec);
+        let swift = emitted_file(&emitted, "view/StrataGradientView.swift");
+        assert!(swift.contains("public final class StrataGradientView: UIView"));
+        assert!(swift.contains("public var colors: [String] = []"));
+        assert!(swift.contains("public var label: String? = nil"));
+        // UIView owns tintColor/backgroundColor as UIColor?; the skeleton must not redeclare them.
+        assert!(swift.contains("public var tintColorValue: String = \"\""));
+        assert!(!swift.contains("public var tintColor:"));
+        assert!(swift.contains("public var backgroundColorValue: String = \"\""));
+        assert!(!swift.contains("public var backgroundColor:"));
+
+        let kotlin = emitted_file(&emitted, "view/StrataGradientView.kt");
+        assert!(kotlin.contains("package com.strata.gradient"));
+        assert!(kotlin.contains("var colors: List<String> = emptyList()"));
+        assert!(kotlin.contains("var label: String? = null"));
+
+        let registration = emitted_file(&emitted, "view/registration.json");
+        assert!(registration.contains("\"element\": \"strata-gradient-view\""));
+        assert!(registration.contains("\"props\""));
+
+        let docs = emitted_file(&emitted, "docs/gradient.md");
+        assert!(docs.contains("# `gradient` view"));
+        assert!(docs.contains("## Props"));
+        assert!(docs.contains("`tintColor`"));
+    }
+
+    #[test]
+    fn emits_linear_gradient_rendering_template() {
+        let source = "/** @module view-linear-gradient @platforms ios,android @class C @view StrataLinearGradientView */\nexport interface LinearGradientViewSpec {\n  colors: string[];\n  locations: number[];\n  start: Record<string, unknown>;\n  end: Record<string, unknown>;\n}\n";
+        let spec = compile(source).expect("linear-gradient view spec should compile");
+        let emitted = emit(&spec);
+        let swift = emitted_file(&emitted, "view/StrataLinearGradientView.swift");
+        assert!(swift.contains("CAGradientLayer"));
+        assert!(swift.contains("public var start: CGPoint"));
+        assert!(swift.contains("static func color(fromHex"));
+        let kotlin = emitted_file(&emitted, "view/StrataLinearGradientView.kt");
+        assert!(kotlin.contains("GradientDrawable"));
+        assert!(kotlin.contains("package com.strata.viewlineargradient"));
+    }
+
+    #[test]
+    fn rejects_view_on_non_class_c() {
+        let source = "/** @module gradient @platforms ios @class B @view StrataGradientView */\nexport interface GradientViewSpec {\n  colors: string[];\n}\n";
+        let err = compile(source).unwrap_err();
+        assert!(
+            err.iter()
+                .any(|d| d.message.contains("`@view` is only valid with `@class C`"))
         );
     }
 

@@ -1,0 +1,14 @@
+{
+  "lynx": {
+    "class": "StrataBlurView",
+    "element": "strata-view-blur-view"
+  },
+  "nitroUi": {
+    "view": "StrataBlurView"
+  },
+  "props": {
+    "borderRadius": "number",
+    "intensity": "number",
+    "tint": "string"
+  }
+}

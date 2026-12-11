@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "keep_awake"],
+  "ios": { "iosModuleName": "StrataKeepAwake" },
+  "android": { "androidNamespace": ["strata", "keep_awake"], "androidCxxLibName": "strata_keep_awake" },
+  "autolinking": {
+    "KeepAwakeModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridKeepAwakeModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridKeepAwakeModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

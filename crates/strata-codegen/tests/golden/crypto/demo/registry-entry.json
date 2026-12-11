@@ -1,0 +1,28 @@
+{
+  "key": "CryptoModule",
+  "label": "Crypto",
+  "methods": [
+    {
+      "name": "getRandomBytes",
+      "zeroArg": false
+    },
+    {
+      "name": "randomUUID",
+      "zeroArg": true
+    },
+    {
+      "name": "getRandomBytesAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "digestString",
+      "zeroArg": false
+    },
+    {
+      "name": "digestStringAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "crypto",
+  "pkg": "crypto"
+}

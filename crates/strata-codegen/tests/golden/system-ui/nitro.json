@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "system_ui"],
+  "ios": { "iosModuleName": "StrataSystemUi" },
+  "android": { "androidNamespace": ["strata", "system_ui"], "androidCxxLibName": "strata_system_ui" },
+  "autolinking": {
+    "SystemUiModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridSystemUiModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridSystemUiModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

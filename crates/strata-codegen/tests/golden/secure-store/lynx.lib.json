@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.securestore",
+  "platforms": {
+    "ios": { "sourceDir": "ios" },
+    "android": { "packageName": "com.lynxpo.securestore", "sourceDir": "android" }
+  }
+}

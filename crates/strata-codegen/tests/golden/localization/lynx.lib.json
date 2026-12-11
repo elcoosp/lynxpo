@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.localization",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.localization", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

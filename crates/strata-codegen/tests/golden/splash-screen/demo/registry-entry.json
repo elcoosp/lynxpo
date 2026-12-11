@@ -1,0 +1,20 @@
+{
+  "key": "SplashScreenModule",
+  "label": "Splash Screen",
+  "methods": [
+    {
+      "name": "hideAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "preventAutoHideAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "statusAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "splashScreen",
+  "pkg": "splash-screen"
+}

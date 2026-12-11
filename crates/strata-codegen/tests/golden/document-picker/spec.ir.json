@@ -1,0 +1,35 @@
+{
+  "module": "document-picker",
+  "interface_name": "DocumentPickerSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "DocumentPicker",
+  "native_package": "com.lynxpo.documentpicker",
+  "methods": [
+    {
+      "name": "documentAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Record<string, unknown>",
+      "signature": "documentAsync(options: string): Record<string, unknown>;",
+      "thread": "main",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

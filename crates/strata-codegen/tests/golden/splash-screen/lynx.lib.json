@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.splashscreen",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.splashscreen", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

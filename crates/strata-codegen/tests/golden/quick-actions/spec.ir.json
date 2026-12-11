@@ -1,0 +1,54 @@
+{
+  "module": "quick-actions",
+  "interface_name": "QuickActionsModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.quickactions",
+  "methods": [
+    {
+      "name": "getShortcutItemsAsync",
+      "params": [],
+      "return_type": "Promise<Array<Record<string, unknown>>>",
+      "signature": "getShortcutItemsAsync(): Promise<Array<Record<string, unknown>>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setShortcutItemsAsync",
+      "params": [
+        "items: Array<Record<string, unknown>>"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "setShortcutItemsAsync(items: Array<Record<string, unknown>>): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "clearShortcutItemsAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "clearShortcutItemsAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "initialActionAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "initialActionAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

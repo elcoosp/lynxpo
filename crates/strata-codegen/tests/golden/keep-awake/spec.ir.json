@@ -1,0 +1,52 @@
+{
+  "module": "keep-awake",
+  "interface_name": "KeepAwakeModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.keepawake",
+  "methods": [
+    {
+      "name": "isActivated",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isActivated(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "activateAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "activateAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deactivateAsync",
+      "params": [],
+      "return_type": "Promise<void>",
+      "signature": "deactivateAsync(): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isActivatedAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isActivatedAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

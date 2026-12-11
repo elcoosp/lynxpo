@@ -1,0 +1,25 @@
+{
+  "module": "view-camera",
+  "interface_name": "CameraViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataCameraView",
+    "props": [
+      {
+        "name": "active",
+        "ty": "boolean",
+        "optional": false
+      },
+      {
+        "name": "facing",
+        "ty": "string",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

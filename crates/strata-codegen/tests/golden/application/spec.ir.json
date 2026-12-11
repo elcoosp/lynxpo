@@ -1,0 +1,82 @@
+{
+  "module": "application",
+  "interface_name": "ApplicationModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.application",
+  "methods": [
+    {
+      "name": "applicationName",
+      "params": [],
+      "return_type": "string",
+      "signature": "applicationName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "applicationId",
+      "params": [],
+      "return_type": "string",
+      "signature": "applicationId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "nativeApplicationVersion",
+      "params": [],
+      "return_type": "string",
+      "signature": "nativeApplicationVersion(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "nativeBuildVersion",
+      "params": [],
+      "return_type": "string",
+      "signature": "nativeBuildVersion(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "androidId",
+      "params": [],
+      "return_type": "string",
+      "signature": "androidId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getInstallationTime",
+      "params": [],
+      "return_type": "number",
+      "signature": "getInstallationTime(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getLastUpdateTime",
+      "params": [],
+      "return_type": "number",
+      "signature": "getLastUpdateTime(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

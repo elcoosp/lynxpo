@@ -1,0 +1,36 @@
+{
+  "module": "video-thumbnails",
+  "interface_name": "VideoThumbnailsSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "VideoThumbnails",
+  "native_package": "com.lynxpo.videothumbnails",
+  "methods": [
+    {
+      "name": "thumbnailAsync",
+      "params": [
+        "source: string",
+        "options: string"
+      ],
+      "return_type": "Record<string, unknown>",
+      "signature": "thumbnailAsync(source: string, options: string): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

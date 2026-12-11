@@ -1,0 +1,28 @@
+{
+  "key": "MailComposerModule",
+  "label": "Mail Composer",
+  "methods": [
+    {
+      "name": "isAvailable",
+      "zeroArg": true
+    },
+    {
+      "name": "getClients",
+      "zeroArg": true
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getClientsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "composeAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "mailComposer",
+  "pkg": "mail-composer"
+}

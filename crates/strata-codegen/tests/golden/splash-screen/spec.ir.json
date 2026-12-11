@@ -1,0 +1,42 @@
+{
+  "module": "splash-screen",
+  "interface_name": "SplashScreenModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.splashscreen",
+  "methods": [
+    {
+      "name": "hideAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "hideAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "preventAutoHideAsync",
+      "params": [],
+      "return_type": "Promise<string | null>",
+      "signature": "preventAutoHideAsync(): Promise<string | null>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "statusAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "statusAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

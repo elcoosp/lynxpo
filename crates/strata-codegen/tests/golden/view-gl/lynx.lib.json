@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewgl",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewgl", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

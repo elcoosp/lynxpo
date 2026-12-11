@@ -1,0 +1,66 @@
+{
+  "module": "notifications",
+  "interface_name": "NotificationsModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.notifications",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "permissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    {
+      "name": "requestPermission",
+      "params": [],
+      "return_type": "void",
+      "signature": "requestPermission(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": [
+        "android:android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    {
+      "name": "isDeviceRegisteredForRemoteMessages",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isDeviceRegisteredForRemoteMessages(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "badgeCountAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "badgeCountAsync(): Promise<number>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "devicePushTokenAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "devicePushTokenAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

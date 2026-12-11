@@ -1,0 +1,67 @@
+{
+  "module": "audio",
+  "interface_name": "AudioSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "Audio",
+  "native_package": "com.lynxpo.audio",
+  "methods": [
+    {
+      "name": "getStatus",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "getStatus(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "play",
+      "params": [],
+      "return_type": "void",
+      "signature": "play(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "pause",
+      "params": [],
+      "return_type": "void",
+      "signature": "pause(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setVolume",
+      "params": [
+        "volume: number"
+      ],
+      "return_type": "void",
+      "signature": "setVolume(volume: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setIsLooping",
+      "params": [
+        "looping: boolean"
+      ],
+      "return_type": "void",
+      "signature": "setIsLooping(looping: boolean): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

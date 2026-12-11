@@ -1,0 +1,172 @@
+{
+  "module": "device",
+  "interface_name": "DeviceModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.device",
+  "methods": [
+    {
+      "name": "isDevice",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isDevice(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "brand",
+      "params": [],
+      "return_type": "string",
+      "signature": "brand(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "manufacturer",
+      "params": [],
+      "return_type": "string",
+      "signature": "manufacturer(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "modelName",
+      "params": [],
+      "return_type": "string",
+      "signature": "modelName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "designName",
+      "params": [],
+      "return_type": "string",
+      "signature": "designName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "productName",
+      "params": [],
+      "return_type": "string",
+      "signature": "productName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deviceYearClass",
+      "params": [],
+      "return_type": "number",
+      "signature": "deviceYearClass(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "totalMemory",
+      "params": [],
+      "return_type": "number",
+      "signature": "totalMemory(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deviceType",
+      "params": [],
+      "return_type": "number",
+      "signature": "deviceType(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "osName",
+      "params": [],
+      "return_type": "string",
+      "signature": "osName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "osVersion",
+      "params": [],
+      "return_type": "string",
+      "signature": "osVersion(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "osBuildId",
+      "params": [],
+      "return_type": "string",
+      "signature": "osBuildId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "osInternalBuildId",
+      "params": [],
+      "return_type": "string",
+      "signature": "osInternalBuildId(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "osBuildFingerprint",
+      "params": [],
+      "return_type": "string",
+      "signature": "osBuildFingerprint(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "platformApiLevel",
+      "params": [],
+      "return_type": "number",
+      "signature": "platformApiLevel(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "deviceName",
+      "params": [],
+      "return_type": "string",
+      "signature": "deviceName(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "key": "TrackingTransparency",
+  "label": "Tracking Transparency",
+  "methods": [
+    {
+      "name": "getAuthorizationStatus",
+      "zeroArg": true
+    },
+    {
+      "name": "requestAuthorization",
+      "zeroArg": true
+    }
+  ],
+  "name": "trackingTransparency",
+  "pkg": "tracking-transparency"
+}

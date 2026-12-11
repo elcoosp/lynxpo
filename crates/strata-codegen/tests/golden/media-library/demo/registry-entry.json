@@ -1,0 +1,24 @@
+{
+  "key": "MediaLibraryModule",
+  "label": "Media Library",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermission",
+      "zeroArg": true
+    },
+    {
+      "name": "albumsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "assetsAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "mediaLibrary",
+  "pkg": "media-library"
+}

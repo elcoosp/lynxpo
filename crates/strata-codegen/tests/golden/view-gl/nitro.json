@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_gl"],
+  "ios": { "iosModuleName": "StrataViewGl" },
+  "android": { "androidNamespace": ["strata", "view_gl"], "androidCxxLibName": "strata_view_gl" },
+  "autolinking": {
+    "ViewGlModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewGlModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewGlModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

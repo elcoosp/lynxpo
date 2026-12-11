@@ -1,0 +1,30 @@
+{
+  "module": "view-blur",
+  "interface_name": "BlurViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataBlurView",
+    "props": [
+      {
+        "name": "tint",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "intensity",
+        "ty": "number",
+        "optional": false
+      },
+      {
+        "name": "borderRadius",
+        "ty": "number",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

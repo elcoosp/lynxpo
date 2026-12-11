@@ -1,0 +1,128 @@
+{
+  "module": "brightness",
+  "interface_name": "BrightnessModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_package": "com.lynxpo.brightness",
+  "methods": [
+    {
+      "name": "getBrightness",
+      "params": [],
+      "return_type": "number",
+      "signature": "getBrightness(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getSystemBrightness",
+      "params": [],
+      "return_type": "number",
+      "signature": "getSystemBrightness(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isUsingSystemBrightness",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isUsingSystemBrightness(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getSystemBrightnessMode",
+      "params": [],
+      "return_type": "number",
+      "signature": "getSystemBrightnessMode(): number;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getBrightnessAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getBrightnessAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "setBrightnessAsync",
+      "params": [
+        "value: number"
+      ],
+      "return_type": "Promise<void>",
+      "signature": "setBrightnessAsync(value: number): Promise<void>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getSystemBrightnessAsync",
+      "params": [],
+      "return_type": "Promise<string>",
+      "signature": "getSystemBrightnessAsync(): Promise<string>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "isUsingSystemBrightnessAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isUsingSystemBrightnessAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "getSystemBrightnessModeAsync",
+      "params": [],
+      "return_type": "Promise<number>",
+      "signature": "getSystemBrightnessModeAsync(): Promise<number>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "addListener",
+      "params": [
+        "eventName: string"
+      ],
+      "return_type": "void",
+      "signature": "addListener(eventName: string): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "removeListeners",
+      "params": [
+        "count: number"
+      ],
+      "return_type": "void",
+      "signature": "removeListeners(count: number): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

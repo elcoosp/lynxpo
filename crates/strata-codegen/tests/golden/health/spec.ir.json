@@ -1,0 +1,69 @@
+{
+  "module": "health",
+  "interface_name": "HealthSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_name": "Health",
+  "native_package": "com.lynxpo.health",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "Promise<boolean>",
+      "signature": "isAvailableAsync(): Promise<boolean>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "permissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermissionsAsync",
+      "params": [
+        "permissions: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "requestPermissionsAsync(\n    permissions: string,\n  ): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "recordsAsync",
+      "params": [
+        "options: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "recordsAsync(options: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "writeRecordsAsync",
+      "params": [
+        "records: string"
+      ],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "writeRecordsAsync(records: string): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

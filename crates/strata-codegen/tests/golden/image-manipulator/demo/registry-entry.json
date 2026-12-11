@@ -1,0 +1,16 @@
+{
+  "key": "ImageManipulator",
+  "label": "Image Manipulator",
+  "methods": [
+    {
+      "name": "manipulateAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "imageManipulator",
+  "pkg": "image-manipulator"
+}

@@ -1,0 +1,12 @@
+{
+  "key": "LinkPreviewModule",
+  "label": "Link Preview",
+  "methods": [
+    {
+      "name": "generateLinkPreviewAsync",
+      "zeroArg": false
+    }
+  ],
+  "name": "linkPreview",
+  "pkg": "link-preview"
+}

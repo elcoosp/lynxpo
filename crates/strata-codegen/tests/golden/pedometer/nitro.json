@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "pedometer"],
+  "ios": { "iosModuleName": "StrataPedometer" },
+  "android": { "androidNamespace": ["strata", "pedometer"], "androidCxxLibName": "strata_pedometer" },
+  "autolinking": {
+    "PedometerModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridPedometerModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridPedometerModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

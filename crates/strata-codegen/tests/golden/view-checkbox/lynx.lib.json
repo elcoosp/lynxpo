@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.viewcheckbox",
+  "platforms": {
+    "android": { "packageName": "com.strata.viewcheckbox", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

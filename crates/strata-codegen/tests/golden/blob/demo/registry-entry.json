@@ -1,0 +1,36 @@
+{
+  "key": "BlobModule",
+  "label": "Blob",
+  "methods": [
+    {
+      "name": "create",
+      "zeroArg": false
+    },
+    {
+      "name": "size",
+      "zeroArg": false
+    },
+    {
+      "name": "type",
+      "zeroArg": false
+    },
+    {
+      "name": "slice",
+      "zeroArg": false
+    },
+    {
+      "name": "bytes",
+      "zeroArg": false
+    },
+    {
+      "name": "text",
+      "zeroArg": false
+    },
+    {
+      "name": "arrayBuffer",
+      "zeroArg": false
+    }
+  ],
+  "name": "blob",
+  "pkg": "blob"
+}

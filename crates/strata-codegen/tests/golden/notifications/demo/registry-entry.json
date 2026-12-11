@@ -1,0 +1,28 @@
+{
+  "key": "NotificationsModule",
+  "label": "Notifications",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "requestPermission",
+      "zeroArg": true
+    },
+    {
+      "name": "isDeviceRegisteredForRemoteMessages",
+      "zeroArg": true
+    },
+    {
+      "name": "badgeCountAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "devicePushTokenAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "notifications",
+  "pkg": "notifications"
+}

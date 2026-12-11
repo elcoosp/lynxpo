@@ -1,0 +1,30 @@
+{
+  "module": "view-ui-button",
+  "interface_name": "UIButtonViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataUIButtonView",
+    "props": [
+      {
+        "name": "title",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "color",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "disabled",
+        "ty": "boolean",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

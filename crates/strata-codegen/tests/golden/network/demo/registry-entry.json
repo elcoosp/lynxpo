@@ -1,0 +1,32 @@
+{
+  "key": "NetworkModule",
+  "label": "Network",
+  "methods": [
+    {
+      "name": "getIpAddress",
+      "zeroArg": true
+    },
+    {
+      "name": "getNetworkState",
+      "zeroArg": true
+    },
+    {
+      "name": "getIpAddressAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "getNetworkStateAsync",
+      "zeroArg": true
+    },
+    {
+      "name": "addListener",
+      "zeroArg": false
+    },
+    {
+      "name": "removeListeners",
+      "zeroArg": false
+    }
+  ],
+  "name": "network",
+  "pkg": "network"
+}

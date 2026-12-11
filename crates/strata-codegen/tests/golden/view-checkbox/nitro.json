@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_checkbox"],
+  "ios": { "iosModuleName": "StrataViewCheckbox" },
+  "android": { "androidNamespace": ["strata", "view_checkbox"], "androidCxxLibName": "strata_view_checkbox" },
+  "autolinking": {
+    "ViewCheckboxModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewCheckboxModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewCheckboxModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

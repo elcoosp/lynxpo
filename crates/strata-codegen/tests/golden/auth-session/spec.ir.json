@@ -1,0 +1,43 @@
+{
+  "module": "auth-session",
+  "interface_name": "AuthSessionSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "B",
+  "native_name": "AuthSession",
+  "native_package": "com.lynxpo.authsession",
+  "methods": [
+    {
+      "name": "isAvailableAsync",
+      "params": [],
+      "return_type": "boolean",
+      "signature": "isAvailableAsync(): boolean;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "redirectUriAsync",
+      "params": [],
+      "return_type": "string",
+      "signature": "redirectUriAsync(): string;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "providerInfoAsync",
+      "params": [],
+      "return_type": "Record<string, unknown>",
+      "signature": "providerInfoAsync(): Record<string, unknown>;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

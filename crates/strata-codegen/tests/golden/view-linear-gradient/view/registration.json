@@ -1,0 +1,15 @@
+{
+  "lynx": {
+    "class": "StrataLinearGradientView",
+    "element": "strata-view-linear-gradient-view"
+  },
+  "nitroUi": {
+    "view": "StrataLinearGradientView"
+  },
+  "props": {
+    "colors": "string[]",
+    "end": "Record<string, unknown>",
+    "locations": "number[]",
+    "start": "Record<string, unknown>"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "com.strata.haptics",
+  "platforms": {
+    "ios": { "sourceDir": "ios" },
+    "android": { "packageName": "com.strata.haptics", "sourceDir": "android" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.medialibrary",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.medialibrary", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

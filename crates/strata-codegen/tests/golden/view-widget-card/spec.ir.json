@@ -1,0 +1,25 @@
+{
+  "module": "view-widget-card",
+  "interface_name": "WidgetCardViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataWidgetCardView",
+    "props": [
+      {
+        "name": "cornerRadius",
+        "ty": "number",
+        "optional": false
+      },
+      {
+        "name": "backgroundColor",
+        "ty": "string",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

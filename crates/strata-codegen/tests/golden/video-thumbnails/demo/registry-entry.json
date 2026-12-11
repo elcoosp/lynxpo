@@ -1,0 +1,16 @@
+{
+  "key": "VideoThumbnails",
+  "label": "Video Thumbnails",
+  "methods": [
+    {
+      "name": "thumbnailAsync",
+      "zeroArg": false
+    },
+    {
+      "name": "isAvailableAsync",
+      "zeroArg": true
+    }
+  ],
+  "name": "videoThumbnails",
+  "pkg": "video-thumbnails"
+}

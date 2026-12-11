@@ -1,0 +1,52 @@
+{
+  "module": "media-library",
+  "interface_name": "MediaLibraryModuleSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "A",
+  "native_package": "com.lynxpo.medialibrary",
+  "methods": [
+    {
+      "name": "permissionsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "permissionsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "requestPermission",
+      "params": [],
+      "return_type": "void",
+      "signature": "requestPermission(): void;",
+      "thread": "js",
+      "is_async": false,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "albumsAsync",
+      "params": [],
+      "return_type": "Promise<Array<Record<string, unknown>>>",
+      "signature": "albumsAsync(): Promise<Array<Record<string, unknown>>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    },
+    {
+      "name": "assetsAsync",
+      "params": [],
+      "return_type": "Promise<Record<string, unknown>>",
+      "signature": "assetsAsync(): Promise<Record<string, unknown>>;",
+      "thread": "js",
+      "is_async": true,
+      "hot": false,
+      "permissions": []
+    }
+  ]
+}

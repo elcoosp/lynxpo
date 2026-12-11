@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_blur"],
+  "ios": { "iosModuleName": "StrataViewBlur" },
+  "android": { "androidNamespace": ["strata", "view_blur"], "androidCxxLibName": "strata_view_blur" },
+  "autolinking": {
+    "ViewBlurModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewBlurModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewBlurModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

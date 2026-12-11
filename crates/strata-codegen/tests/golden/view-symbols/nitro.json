@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "view_symbols"],
+  "ios": { "iosModuleName": "StrataViewSymbols" },
+  "android": { "androidNamespace": ["strata", "view_symbols"], "androidCxxLibName": "strata_view_symbols" },
+  "autolinking": {
+    "ViewSymbolsModule": {
+      "ios": { "language": "swift", "implementationClassName": "HybridViewSymbolsModule" },
+      "android": { "language": "kotlin", "implementationClassName": "HybridViewSymbolsModule" }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

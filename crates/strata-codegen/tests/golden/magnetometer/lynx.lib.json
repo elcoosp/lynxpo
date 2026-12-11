@@ -1,0 +1,7 @@
+{
+  "name": "com.lynxpo.magnetometer",
+  "platforms": {
+    "android": { "packageName": "com.lynxpo.magnetometer", "sourceDir": "android" },
+    "ios": { "sourceDir": "ios" }
+  }
+}

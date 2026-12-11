@@ -1,0 +1,24 @@
+{
+  "key": "MusicLibrary",
+  "label": "Music Library",
+  "methods": [
+    {
+      "name": "getAlbums",
+      "zeroArg": true
+    },
+    {
+      "name": "getSongs",
+      "zeroArg": false
+    },
+    {
+      "name": "requestPermissions",
+      "zeroArg": true
+    },
+    {
+      "name": "getPermissions",
+      "zeroArg": true
+    }
+  ],
+  "name": "musicLibrary",
+  "pkg": "music-library"
+}

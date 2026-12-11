@@ -1,0 +1,8 @@
+{
+  "exports": {
+    ".": {
+      "strata:lynx": "./facade/lynx.ts",
+      "strata:nitro": "./facade/nitro.ts"
+    }
+  }
+}

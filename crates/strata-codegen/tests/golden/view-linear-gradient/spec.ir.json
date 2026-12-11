@@ -1,0 +1,35 @@
+{
+  "module": "view-linear-gradient",
+  "interface_name": "LinearGradientViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataLinearGradientView",
+    "props": [
+      {
+        "name": "colors",
+        "ty": "string[]",
+        "optional": false
+      },
+      {
+        "name": "locations",
+        "ty": "number[]",
+        "optional": false
+      },
+      {
+        "name": "start",
+        "ty": "Record<string, unknown>",
+        "optional": false
+      },
+      {
+        "name": "end",
+        "ty": "Record<string, unknown>",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}

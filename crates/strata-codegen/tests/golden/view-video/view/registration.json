@@ -1,0 +1,14 @@
+{
+  "lynx": {
+    "class": "StrataVideoView",
+    "element": "strata-view-video-view"
+  },
+  "nitroUi": {
+    "view": "StrataVideoView"
+  },
+  "props": {
+    "loop": "boolean",
+    "muted": "boolean",
+    "source": "string"
+  }
+}

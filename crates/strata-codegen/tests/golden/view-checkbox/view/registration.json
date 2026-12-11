@@ -1,0 +1,15 @@
+{
+  "lynx": {
+    "class": "StrataCheckboxView",
+    "element": "strata-view-checkbox-view"
+  },
+  "nitroUi": {
+    "view": "StrataCheckboxView"
+  },
+  "props": {
+    "checked": "boolean",
+    "color": "string",
+    "disabled": "boolean",
+    "style": "string"
+  }
+}

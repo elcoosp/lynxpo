@@ -1,0 +1,25 @@
+{
+  "module": "view-dom",
+  "interface_name": "DomViewSpec",
+  "platforms": [
+    "android",
+    "ios"
+  ],
+  "class": "C",
+  "view": {
+    "element": "StrataDomView",
+    "props": [
+      {
+        "name": "markup",
+        "ty": "string",
+        "optional": false
+      },
+      {
+        "name": "source",
+        "ty": "string",
+        "optional": false
+      }
+    ]
+  },
+  "methods": []
+}
