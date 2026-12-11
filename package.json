@@ -43,7 +43,8 @@
     "config:gen": "node scripts/gen-config.mjs",
     "check:config": "node scripts/gen-config.mjs --check",
     "android-libs:build": "node scripts/android-libs.mjs build",
-    "check:android-libs": "node scripts/android-libs.mjs check"
+    "check:android-libs": "node scripts/android-libs.mjs check",
+    "go:dev": "node packages/go-server/src/server.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.8",
