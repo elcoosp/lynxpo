@@ -820,3 +820,12 @@ No test was removed.
 | Screenshot parity (no golden existed)                   | `host-launch.png` golden captured; compare mode passes (0.63% differing pixels vs 2% budget)                                                                                                                                                                                                                                                  | Captured    |
 
 No test was removed.
+
+## Native integration — batch 15 (M8 Android Kotlin twins)
+
+| Legacy coverage                             | Strata replacement                                                                                                                                                                                        | Disposition |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| No Android twin existed (M8 spec+core only) | Authored Kotlin shims for all 9 M8 modules (`@LynxNativeModule` names preserved), mirroring the Swift shims; every module now has native twins on both platforms                                          | Added       |
+| Twin verification                           | `pnpm check:native:android` BUILD SUCCESSFUL (compiles every module's Android sources, incl. the 9 new Kotlin twins). Host app registration (apps/go placeholders, iOS autolink/Pods) remains a follow-up | Verified    |
+
+No test was removed.

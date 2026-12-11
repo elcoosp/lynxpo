@@ -2060,3 +2060,27 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   ✅ (after installing the room-empty `platforms;android-37.0`
   SDK component), `pnpm check:screenshots` ✅, plus the full local
   suite at recording time.
+
+## [D-97] Native-integration batch 15: M8 Android Kotlin twins — RECORDED (M3/M7)
+
+- **Implemented:** Kotlin twins for the nine M8 modules mirroring
+  the Swift shims: barometer/device-motion/magnetometer/
+  light-sensor (real `SensorManager` availability; Android
+  exposes `TYPE_LIGHT`, unlike iOS), pedometer
+  (`TYPE_STEP_COUNTER` listener snapshot — Android has no
+  historical range query, documented in code), hinge and
+  age-range (honestly unavailable), audio-recorder
+  (`MediaRecorder` AAC to cache, permission snapshot), and
+  local-notifications (`NotificationManager` channel + immediate
+  notify, `AlarmManager` inexact alarms to a dynamically
+  registered receiver for future triggers, JSON request parsing;
+  badge get/set honestly 0/false — no launcher-badge API).
+  Bridge maps use `com.lynx.jsbridge.Arguments`/`WritableMap` as
+  the legacy Java twins do. Verified by
+  `pnpm check:native:android` (BUILD SUCCESSFUL ×2), which
+  compiles every module's Android sources. Remaining follow-up,
+  unchanged: registering the M8 set in the host apps (apps/go
+  android module placeholders + iOS autolink/`pod install`) —
+  the twins exist on both platforms now, the wiring does not.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android` and `pnpm check:native:ios`.

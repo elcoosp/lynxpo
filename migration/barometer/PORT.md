@@ -37,3 +37,16 @@ age signals). Verified with `swiftc -typecheck` against a protocol
 mirror of the generated header. Android Kotlin twins and host
 autolink wiring for the M8 set remain a follow-up (the host build
 does not yet register these modules on either platform).
+
+## Addendum: authored Kotlin shim (M8 module, no legacy twin)
+
+Authored Kotlin shim (`android/.../<Module>.kt`,
+`@LynxNativeModule` JS name preserved) implementing the generated
+spec directly, mirroring the Swift shim: real sensor availability
+checks (Android exposes TYPE_LIGHT, unlike iOS), permission
+snapshots, MediaRecorder recording, NotificationManager scheduling
+with AlarmManager triggers and a dynamically registered receiver,
+honest unavailable answers where no Android API is linked.
+Verified by the aggregate `pnpm check:native:android` compile.
+Host registration (apps/go module wiring + iOS autolink) remains a
+follow-up on both platforms.
