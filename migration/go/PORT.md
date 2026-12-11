@@ -32,3 +32,18 @@
 - Local gates: cargo fmt/clippy/test; pnpm build/typecheck/test/
   check:codegen/check:prebuild/check:routes/check:go/doctor/
   check:types/check:glue/biome.
+
+## Addendum: full Android app skeleton + iOS sources (verified)
+
+- `strata go` now also generates the Android app module
+  (`android/build.gradle.kts` AGP 9.5.0, `app/build.gradle.kts`
+  `com.strata.go` compileSdk 37, app manifest merged at
+  `app/src/main/`, generated `MainActivity.kt` stub, per-module
+  empty project dirs, Gradle wrapper copied from core-kt precedent)
+  and iOS sources (`Sources/StrataGo/StrataGoManifest.swift` pins +
+  inventory, `Sources/StrataModules` anchor for the SPM target).
+- Verified: `./gradlew :app:assembleDebug` produces `app-debug.apk`;
+  Swift sources pass `swiftc -typecheck` (iOS 26.4 sim SDK). AGP 9
+  built-in Kotlin: the generated files intentionally omit the
+  `kotlin("android")` plugin. A full `.xcodeproj` is deferred to CI
+  (no simulator runtime in this environment to build against).

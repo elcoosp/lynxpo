@@ -631,3 +631,12 @@ No test was removed.
 | iOS ObjC twins vs regenerated headers                                                 | Deferred to the integration tranche with CI verification: no simulator runtime exists in this environment (`check:native:ios` cannot run locally); ObjC follows the same adaptation pattern when CI runs it                                         | Deferred (CI) |
 
 No test was removed.
+
+## M7 — Strata Go full project skeletons
+
+| Legacy coverage                                    | Strata replacement                                                                                                                                                   | Disposition   |
+| -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Seed baseline only (manifests/SPM/Gradle settings) | Generated Android app module + iOS sources (`strata go`), drift-gated; `gradlew :app:assembleDebug` produces `app-debug.apk`, Swift sources pass `swiftc -typecheck` | Added         |
+| No Xcode project                                   | Deferred to CI (SPM-first per D-5; no simulator runtime locally) — documented, not stubbed silently                                                                  | Deferred (CI) |
+
+No test was removed.

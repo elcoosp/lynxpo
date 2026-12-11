@@ -1669,3 +1669,23 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   pattern during the integration tranche with the CI failure loop.
 - **Gates:** `pnpm check:native:android` ✅ (new), plus the full
   local suite at the time of recording.
+
+## [D-76] M7 Strata Go full project skeletons — RECORDED (M7)
+
+- **Implemented:** `strata go` now generates the complete app
+  skeletons: Android app module (AGP 9.5.0, `com.strata.go`,
+  compileSdk 37, merged app manifest, MainActivity stub, wrapper,
+  per-module project dirs) — `:app:assembleDebug` verified producing
+  `app-debug.apk` locally (AGP 9 built-in Kotlin; no
+  kotlin-android plugin) — and iOS Swift sources (manifest constants
+  + SPM target anchor) verified with `swiftc -typecheck`. A full
+  `.xcodeproj` is deferred to CI (no simulator runtime in this
+  environment); SPM-first per D-5 stands. Doctor's `go:baseline`
+  check covers the expanded plan automatically.
+- **Gates:** `cargo fmt --all -- --check`, `cargo clippy --workspace
+  --all-targets -- -D warnings`, `cargo test --workspace`, `pnpm check:codegen`,
+  `pnpm check:prebuild`, `pnpm check:routes`, `pnpm check:go`, `pnpm doctor`,
+  `pnpm build`, `pnpm typecheck`, `pnpm test`, `pnpm check:types`,
+  `pnpm check:glue`, `pnpm check:config`, `pnpm check:android-libs`,
+  `pnpm biome ci .`, plus `gradlew :app:assembleDebug` and Swift
+  typecheck of the generated iOS sources.
