@@ -1647,3 +1647,25 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `pnpm check:config`, `pnpm check:android-libs`, `pnpm build`,
   `pnpm typecheck`, `pnpm test`, `pnpm check:types`, `pnpm check:glue`,
   and `pnpm biome ci .` pass.
+
+## [D-74] Native integration begins: Android Java twins adapted — RECORDED (M3/M7)
+
+- **Implemented:** the aggregate Android build (`pnpm
+  check:native:android`, both Gradle builds) surfaced 56 compile
+  errors in 11 legacy Java twins whose signatures predated the
+  regenerated autolink specs. Adapted them mechanically:
+  Promise-typed methods return `Object` (boxed values/maps), callback
+  forms return results directly, image-picker launches return an
+  honest pending-integration error map (async result delivery cannot
+  be represented by the synchronous generated signature; proxy
+  machinery retained), permission requests fire-and-forget returning
+  current status, and haptics rewritten to the pilot string API
+  against `com.strata.haptics` generated spec. Android gate is green
+  locally (BUILD SUCCESSFUL ×2).
+- **Deferred:** iOS ObjC twin adaptation + full `check:native:ios`
+  verification — no simulator runtime is installed in this
+  environment (`xcrun simctl list runtimes` is empty), so the iOS
+  build is CI-only; ObjC twins follow the same signature-adaptation
+  pattern during the integration tranche with the CI failure loop.
+- **Gates:** `pnpm check:native:android` ✅ (new), plus the full
+  local suite at the time of recording.

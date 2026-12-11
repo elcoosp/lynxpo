@@ -622,3 +622,12 @@ No test was removed; hook files are typechecked via per-module tsconfig `react` 
 | No .so size tracking        | `scripts/android-libs.mjs` cargo-ndk builds (22 cores, arm64-v8a) + `bench/android-libs.json` budgets, gated by `check:android-libs` (+10%) | Added       |
 
 No test was removed.
+
+## Native integration (Android) — legacy Java twins adapted to regenerated specs
+
+| Legacy coverage                                                                       | Strata replacement                                                                                                                                                                                                                                  | Disposition   |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
+| Legacy Java twins predating regenerated autolink specs (11 modules failed to compile) | Signatures adapted to generated specs: Promise methods return `Object`, callback forms return results directly, haptics rewritten to the pilot string API against `com.strata.haptics` spec. `pnpm check:native:android` green (both Gradle builds) | Adapted       |
+| iOS ObjC twins vs regenerated headers                                                 | Deferred to the integration tranche with CI verification: no simulator runtime exists in this environment (`check:native:ios` cannot run locally); ObjC follows the same adaptation pattern when CI runs it                                         | Deferred (CI) |
+
+No test was removed.
