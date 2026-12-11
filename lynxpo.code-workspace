@@ -1,14 +1,14 @@
 {
   "folders": [
     {
-      "path": "."
+      "path": ".",
     },
     {
-      "path": "packages/playground"
+      "path": "packages/playground",
     },
     {
-      "path": "packages/core"
-    }
+      "path": "packages/core",
+    },
   ],
-  "settings": {}
+  "settings": {},
 }
