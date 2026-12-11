@@ -1,0 +1,26 @@
+// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Licensed under the Apache License Version 2.0 that can be found in the
+// LICENSE file in the root directory of this source tree.
+
+import Foundation
+
+/// Swift shim for the task-manager module (integration tranche,
+/// replacing the legacy ObjC twin). The legacy registry stub
+/// (nothing registered) is preserved 1:1; BGTaskScheduler-backed
+/// registry lands with native integration. Registration name stays
+/// `TaskManager` via `@objc`.
+@objc(TaskManager)
+public final class TaskManager: NSObject, TaskManagerSpec {
+  @objc public func isTaskRegistered(_ taskName: String) -> Bool {
+    _ = taskName
+    return false
+  }
+
+  @objc public func getRegisteredTasks() -> Any {
+    [String]()
+  }
+
+  @objc public func unregisterTaskAsync(_ taskName: String) {
+    _ = taskName
+  }
+}
