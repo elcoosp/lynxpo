@@ -17,6 +17,8 @@ PODS:
     - LynxServiceAPI/Core (= 4.2.0)
   - LynxLibraryRegistry (0.1.0):
     - Lynx
+  - LynxpoModsAgeRangeModule (0.0.0):
+    - Lynx/Framework
   - LynxpoModsAppearance (0.0.0):
     - Lynx/Framework
   - LynxpoModsAppIntegrity (0.0.0):
@@ -29,11 +31,15 @@ PODS:
     - Lynx/Framework
   - LynxpoModsAudio (0.0.0):
     - Lynx/Framework
+  - LynxpoModsAudioRecorderModule (0.0.0):
+    - Lynx/Framework
   - LynxpoModsAuthSession (0.0.0):
     - Lynx/Framework
   - LynxpoModsBackgroundFetch (0.0.0):
     - Lynx/Framework
   - LynxpoModsBackgroundTask (0.0.0):
+    - Lynx/Framework
+  - LynxpoModsBarometerModule (0.0.0):
     - Lynx/Framework
   - LynxpoModsBatteryModule (0.0.0):
     - Lynx/Framework
@@ -57,6 +63,8 @@ PODS:
     - Lynx/Framework
   - LynxpoModsDevice (0.0.0):
     - Lynx/Framework
+  - LynxpoModsDeviceMotionModule (0.0.0):
+    - Lynx/Framework
   - LynxpoModsDocumentPicker (0.0.0):
     - Lynx/Framework
   - LynxpoModsEnvInfoModule (0.0.0):
@@ -69,6 +77,8 @@ PODS:
     - Lynx/Framework
   - LynxpoModsHealth (0.0.0):
     - Lynx/Framework
+  - LynxpoModsHingeModule (0.0.0):
+    - Lynx/Framework
   - LynxpoModsImage (0.0.0):
     - Lynx/Framework
   - LynxpoModsImageManipulator (0.0.0):
@@ -78,6 +88,8 @@ PODS:
   - LynxpoModsIntentLauncher (0.0.0):
     - Lynx/Framework
   - LynxpoModsKeepAwakeModule (0.0.0):
+    - Lynx/Framework
+  - LynxpoModsLightSensorModule (0.0.0):
     - Lynx/Framework
   - LynxpoModsLinking (0.0.0):
     - Lynx/Framework
@@ -89,7 +101,11 @@ PODS:
     - Lynx/Framework
   - LynxpoModsLocalizationModule (0.0.0):
     - Lynx/Framework
+  - LynxpoModsLocalNotificationsModule (0.0.0):
+    - Lynx/Framework
   - LynxpoModsLocationModule (0.0.0):
+    - Lynx/Framework
+  - LynxpoModsMagnetometerModule (0.0.0):
     - Lynx/Framework
   - LynxpoModsMailComposerModule (0.0.0):
     - Lynx/Framework
@@ -104,6 +120,8 @@ PODS:
   - LynxpoModsNetworkModule (0.0.0):
     - Lynx/Framework
   - LynxpoModsNotificationsModule (0.0.0):
+    - Lynx/Framework
+  - LynxpoModsPedometerModule (0.0.0):
     - Lynx/Framework
   - LynxpoModsPrint (0.0.0):
     - Lynx/Framework
@@ -182,15 +200,18 @@ DEPENDENCIES:
   - Lynx/Framework (= 4.2.0)
   - LynxBase/Framework (= 4.2.0)
   - LynxLibraryRegistry (from `/Users/adm/Documents/Repos/lynxpo/packages/playground/src/host/generated/lynx-library`)
+  - LynxpoModsAgeRangeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/age-range/ios`)
   - LynxpoModsAppearance (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/appearance/ios`)
   - LynxpoModsAppIntegrity (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/app-integrity/ios`)
   - LynxpoModsAppleAuthentication (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/apple-authentication/ios`)
   - LynxpoModsApplicationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/application/ios`)
   - LynxpoModsAsset (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/asset/ios`)
   - LynxpoModsAudio (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/audio/ios`)
+  - LynxpoModsAudioRecorderModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/audio-recorder/ios`)
   - LynxpoModsAuthSession (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/auth-session/ios`)
   - LynxpoModsBackgroundFetch (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/background-fetch/ios`)
   - LynxpoModsBackgroundTask (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/background-task/ios`)
+  - LynxpoModsBarometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/barometer/ios`)
   - LynxpoModsBatteryModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/battery/ios`)
   - LynxpoModsBlobModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/blob/ios`)
   - LynxpoModsBrightnessModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/brightness/ios`)
@@ -202,23 +223,28 @@ DEPENDENCIES:
   - LynxpoModsContactsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/contacts/ios`)
   - LynxpoModsCryptoModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/crypto/ios`)
   - LynxpoModsDevice (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/device/ios`)
+  - LynxpoModsDeviceMotionModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/device-motion/ios`)
   - LynxpoModsDocumentPicker (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/document-picker/ios`)
   - LynxpoModsEnvInfoModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/env-info/ios`)
   - LynxpoModsFileSystemModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/file-system/ios`)
   - LynxpoModsFontModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/font/ios`)
   - LynxpoModsHapticsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/haptics/ios`)
   - LynxpoModsHealth (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/health/ios`)
+  - LynxpoModsHingeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/hinge/ios`)
   - LynxpoModsImage (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image/ios`)
   - LynxpoModsImageManipulator (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image-manipulator/ios`)
   - LynxpoModsImagePickerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image-picker/ios`)
   - LynxpoModsIntentLauncher (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/intent-launcher/ios`)
   - LynxpoModsKeepAwakeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/keep-awake/ios`)
+  - LynxpoModsLightSensorModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/light-sensor/ios`)
   - LynxpoModsLinking (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/linking/ios`)
   - LynxpoModsLinkPreviewModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/link-preview/ios`)
   - LynxpoModsLivePhoto (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/live-photo/ios`)
   - LynxpoModsLocalAuthenticationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/local-authentication/ios`)
   - LynxpoModsLocalizationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/localization/ios`)
+  - LynxpoModsLocalNotificationsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/local-notifications/ios`)
   - LynxpoModsLocationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/location/ios`)
+  - LynxpoModsMagnetometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/magnetometer/ios`)
   - LynxpoModsMailComposerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/mail-composer/ios`)
   - LynxpoModsMediaLibraryModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/media-library/ios`)
   - LynxpoModsMusicLibrary (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/music-library/ios`)
@@ -226,6 +252,7 @@ DEPENDENCIES:
   - LynxpoModsNetworkAddons (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/network-addons/ios`)
   - LynxpoModsNetworkModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/network/ios`)
   - LynxpoModsNotificationsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/notifications/ios`)
+  - LynxpoModsPedometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/pedometer/ios`)
   - LynxpoModsPrint (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/print/ios`)
   - LynxpoModsQuickActionsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/quick-actions/ios`)
   - LynxpoModsReceiveSharingModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/receive-sharing/ios`)
@@ -263,6 +290,8 @@ SPEC REPOS:
 EXTERNAL SOURCES:
   LynxLibraryRegistry:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/playground/src/host/generated/lynx-library"
+  LynxpoModsAgeRangeModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/age-range/ios"
   LynxpoModsAppearance:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/appearance/ios"
   LynxpoModsAppIntegrity:
@@ -275,12 +304,16 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/asset/ios"
   LynxpoModsAudio:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/audio/ios"
+  LynxpoModsAudioRecorderModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/audio-recorder/ios"
   LynxpoModsAuthSession:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/auth-session/ios"
   LynxpoModsBackgroundFetch:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/background-fetch/ios"
   LynxpoModsBackgroundTask:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/background-task/ios"
+  LynxpoModsBarometerModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/barometer/ios"
   LynxpoModsBatteryModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/battery/ios"
   LynxpoModsBlobModule:
@@ -303,6 +336,8 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/crypto/ios"
   LynxpoModsDevice:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/device/ios"
+  LynxpoModsDeviceMotionModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/device-motion/ios"
   LynxpoModsDocumentPicker:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/document-picker/ios"
   LynxpoModsEnvInfoModule:
@@ -315,6 +350,8 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/haptics/ios"
   LynxpoModsHealth:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/health/ios"
+  LynxpoModsHingeModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/hinge/ios"
   LynxpoModsImage:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/image/ios"
   LynxpoModsImageManipulator:
@@ -325,6 +362,8 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/intent-launcher/ios"
   LynxpoModsKeepAwakeModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/keep-awake/ios"
+  LynxpoModsLightSensorModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/light-sensor/ios"
   LynxpoModsLinking:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/linking/ios"
   LynxpoModsLinkPreviewModule:
@@ -335,8 +374,12 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/local-authentication/ios"
   LynxpoModsLocalizationModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/localization/ios"
+  LynxpoModsLocalNotificationsModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/local-notifications/ios"
   LynxpoModsLocationModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/location/ios"
+  LynxpoModsMagnetometerModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/magnetometer/ios"
   LynxpoModsMailComposerModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/mail-composer/ios"
   LynxpoModsMediaLibraryModule:
@@ -351,6 +394,8 @@ EXTERNAL SOURCES:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/network/ios"
   LynxpoModsNotificationsModule:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/notifications/ios"
+  LynxpoModsPedometerModule:
+    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/pedometer/ios"
   LynxpoModsPrint:
     :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/print/ios"
   LynxpoModsQuickActionsModule:
@@ -400,15 +445,18 @@ SPEC CHECKSUMS:
   Lynx: 2030b19f7429c020b36048fd28acb0f8303165db
   LynxBase: 8b2e3c6ec695672b51cc593f0b72b13084d3561b
   LynxLibraryRegistry: 1bd2e8b0e1a180e41ad2d60aec1406d5bae14faa
+  LynxpoModsAgeRangeModule: 10718a5997dad872aeea5b4f8845718f20674918
   LynxpoModsAppearance: aade62afa170a482db06f7b9687b2850828bd75b
   LynxpoModsAppIntegrity: a260b1967785418b547e0a9e8629de3ad7fa8ced
   LynxpoModsAppleAuthentication: 9a8294d2a6cf0fc0f96f3632d5d240003113c571
   LynxpoModsApplicationModule: 31be913dfa2890bcb8cd795489fb5bbd709e89dd
   LynxpoModsAsset: 8883b501a42aa9e81c0df32066f9c002ea2ee703
   LynxpoModsAudio: d65196446982dbd0bbaba166513af8a12c0f87ac
+  LynxpoModsAudioRecorderModule: b955f80a6012d338734d85c63c9ee7989a250078
   LynxpoModsAuthSession: 2c9d7ef69641a51bbed03f8427aa7d3aa0a2f3a2
   LynxpoModsBackgroundFetch: 13b4b912c3f210b3310031b4c978721ef9c0bbab
   LynxpoModsBackgroundTask: 24608899fbea12f4bded27a9baeddfb3a0f1876f
+  LynxpoModsBarometerModule: bd9575428e1a7df3da7e7e3e407ca5559d07d7e1
   LynxpoModsBatteryModule: 4e7fd61100e0c9358f5b528e260daef723b93980
   LynxpoModsBlobModule: 320ae23a46cd424f8495aa5a3a842fef14142d9f
   LynxpoModsBrightnessModule: 15290bd96701f10e2bece0f08cdfcacbd009ff5b
@@ -420,23 +468,28 @@ SPEC CHECKSUMS:
   LynxpoModsContactsModule: 8895b94f2af5075d82965cfb5a7cfbf1ca9c5118
   LynxpoModsCryptoModule: 276eaaf3cf92cc83a0a78deae9d2118b6cf78199
   LynxpoModsDevice: 9fec4da7fc56657da7cc208dc8f0426c98c04c9e
+  LynxpoModsDeviceMotionModule: 156ee15c8ff77c536397020c1c0849d417593f7d
   LynxpoModsDocumentPicker: fbdb888291200dd642af809fe4f64ea7a42b952d
   LynxpoModsEnvInfoModule: 50ac1653e1745e2e087d3129f72fddaa6ef09c61
   LynxpoModsFileSystemModule: 759de414714090e18903769a1873b846254d8c9c
   LynxpoModsFontModule: 66348dc4c9dbec7dbbe4661f1fd45f0b5c8e015e
   LynxpoModsHapticsModule: 9fb176a62ac64ecb7412b184934a09a5efdc6b38
   LynxpoModsHealth: 7fdf5bf48887fcd4261b9e4b8afaee69c7a8a06d
+  LynxpoModsHingeModule: d1dfecf290dd15eeaa61e6fdc0225e2111781538
   LynxpoModsImage: 8c2588571fc8225f9393920f28a2847440b031b1
   LynxpoModsImageManipulator: 1cd8bba93180c3fa270da8e5f014c3a2bce5c70e
   LynxpoModsImagePickerModule: 3dabaf84c96d46c518fb1efc371b14f2459d811b
   LynxpoModsIntentLauncher: 1c8f82c30e5e67df3572d6adf0eee15f0f51e24a
   LynxpoModsKeepAwakeModule: 174d75d22710742aab15b9c093bbb20cabd2b9bd
+  LynxpoModsLightSensorModule: 7d509a95f54d641f7e3088ea7cbadcd91c27b997
   LynxpoModsLinking: 0891825a504910efb889b67ba5454999b0133a42
   LynxpoModsLinkPreviewModule: 7bc98c011e5e131ef9d525fe974c30c1e1e435d5
   LynxpoModsLivePhoto: be46447c816f6e3206a946249600fb29580e057d
   LynxpoModsLocalAuthenticationModule: c757b894de42a46f3b5f5a577b47bae2ebfc70c4
   LynxpoModsLocalizationModule: 7bdaa29a820cd3862c13343729c34f3a3b1dbdd2
+  LynxpoModsLocalNotificationsModule: c53cce772714f9b36931086357ab2ad22b5e1250
   LynxpoModsLocationModule: 1dcd41612581067794d26c65e621a3f3ea4efee6
+  LynxpoModsMagnetometerModule: 1e01cd12e7ce319e6c8e130a1d5dc3cf6018328e
   LynxpoModsMailComposerModule: 100e1571f7b2351bfd80a1b038aa51eb4925b50b
   LynxpoModsMediaLibraryModule: f0f07fbafdc4a320edcf614bbba21e0b3a06d4cb
   LynxpoModsMusicLibrary: b931df5eaf32a2c985677a6573d30c36652d669b
@@ -444,6 +497,7 @@ SPEC CHECKSUMS:
   LynxpoModsNetworkAddons: 6405434083d7a8c7cba1f9bea9d36dfcc5ec2761
   LynxpoModsNetworkModule: 63b127d75995db492fffd8e384340c9bbb32d233
   LynxpoModsNotificationsModule: 3b1bb1ab8fd3cfcd8bd29e82272fdb9340d5e166
+  LynxpoModsPedometerModule: dfcdfcf026be919fe3073cd1a28d37bff280c8f8
   LynxpoModsPrint: 9985e37551cfa816e87318b9d59145afb2afc80d
   LynxpoModsQuickActionsModule: 0017fb05c89d25e53922b5a5df872427fc933f24
   LynxpoModsReceiveSharingModule: c62649b213bee169494669289f670ddb319b1ca8

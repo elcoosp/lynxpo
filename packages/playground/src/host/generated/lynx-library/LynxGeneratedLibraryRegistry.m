@@ -10,16 +10,20 @@ extern void LynxGeneratedNodeAPIAddonUse(void);
   if (config == nil) {
     return;
   }
+  if (NSClassFromString(@"AgeRangeModule")) { [config registerModule:NSClassFromString(@"AgeRangeModule") withName:@"AgeRangeModule"]; }
   if (NSClassFromString(@"AppIntegrity")) { [config registerModule:NSClassFromString(@"AppIntegrity") withName:@"AppIntegrity"]; }
   if (NSClassFromString(@"Appearance")) { [config registerModule:NSClassFromString(@"Appearance") withName:@"Appearance"]; }
   if (NSClassFromString(@"AppleAuthentication")) { [config registerModule:NSClassFromString(@"AppleAuthentication") withName:@"AppleAuthentication"]; }
   if (NSClassFromString(@"ApplicationModule")) { [config registerModule:NSClassFromString(@"ApplicationModule") withName:@"ApplicationModule"]; }
   if (NSClassFromString(@"Asset")) { [config registerModule:NSClassFromString(@"Asset") withName:@"Asset"]; }
   if (NSClassFromString(@"Audio")) { [config registerModule:NSClassFromString(@"Audio") withName:@"Audio"]; }
+  if (NSClassFromString(@"AudioRecorderModule")) { [config registerModule:NSClassFromString(@"AudioRecorderModule") withName:@"AudioRecorderModule"]; }
   if (NSClassFromString(@"AuthSession")) { [config registerModule:NSClassFromString(@"AuthSession") withName:@"AuthSession"]; }
   if (NSClassFromString(@"BackgroundFetch")) { [config registerModule:NSClassFromString(@"BackgroundFetch") withName:@"BackgroundFetch"]; }
   if (NSClassFromString(@"BackgroundTask")) { [config registerModule:NSClassFromString(@"BackgroundTask") withName:@"BackgroundTask"]; }
+  if (NSClassFromString(@"BarometerModule")) { [config registerModule:NSClassFromString(@"BarometerModule") withName:@"BarometerModule"]; }
   if (NSClassFromString(@"BatteryModule")) { [config registerModule:NSClassFromString(@"BatteryModule") withName:@"BatteryModule"]; }
+  if (NSClassFromString(@"BlobModule")) { [config registerModule:NSClassFromString(@"BlobModule") withName:@"BlobModule"]; }
   if (NSClassFromString(@"BrightnessModule")) { [config registerModule:NSClassFromString(@"BrightnessModule") withName:@"BrightnessModule"]; }
   if (NSClassFromString(@"Calendar")) { [config registerModule:NSClassFromString(@"Calendar") withName:@"Calendar"]; }
   if (NSClassFromString(@"CameraModule")) { [config registerModule:NSClassFromString(@"CameraModule") withName:@"CameraModule"]; }
@@ -29,23 +33,28 @@ extern void LynxGeneratedNodeAPIAddonUse(void);
   if (NSClassFromString(@"ContactsModule")) { [config registerModule:NSClassFromString(@"ContactsModule") withName:@"ContactsModule"]; }
   if (NSClassFromString(@"CryptoModule")) { [config registerModule:NSClassFromString(@"CryptoModule") withName:@"CryptoModule"]; }
   if (NSClassFromString(@"DeviceModule")) { [config registerModule:NSClassFromString(@"DeviceModule") withName:@"DeviceModule"]; }
+  if (NSClassFromString(@"DeviceMotionModule")) { [config registerModule:NSClassFromString(@"DeviceMotionModule") withName:@"DeviceMotionModule"]; }
   if (NSClassFromString(@"DocumentPicker")) { [config registerModule:NSClassFromString(@"DocumentPicker") withName:@"DocumentPicker"]; }
   if (NSClassFromString(@"EnvInfoModule")) { [config registerModule:NSClassFromString(@"EnvInfoModule") withName:@"EnvInfoModule"]; }
   if (NSClassFromString(@"FileSystemModule")) { [config registerModule:NSClassFromString(@"FileSystemModule") withName:@"FileSystemModule"]; }
   if (NSClassFromString(@"FontModule")) { [config registerModule:NSClassFromString(@"FontModule") withName:@"FontModule"]; }
   if (NSClassFromString(@"HapticsModule")) { [config registerModule:NSClassFromString(@"HapticsModule") withName:@"HapticsModule"]; }
   if (NSClassFromString(@"Health")) { [config registerModule:NSClassFromString(@"Health") withName:@"Health"]; }
+  if (NSClassFromString(@"HingeModule")) { [config registerModule:NSClassFromString(@"HingeModule") withName:@"HingeModule"]; }
   if (NSClassFromString(@"Image")) { [config registerModule:NSClassFromString(@"Image") withName:@"Image"]; }
   if (NSClassFromString(@"ImageManipulator")) { [config registerModule:NSClassFromString(@"ImageManipulator") withName:@"ImageManipulator"]; }
   if (NSClassFromString(@"ImagePickerModule")) { [config registerModule:NSClassFromString(@"ImagePickerModule") withName:@"ImagePickerModule"]; }
   if (NSClassFromString(@"IntentLauncher")) { [config registerModule:NSClassFromString(@"IntentLauncher") withName:@"IntentLauncher"]; }
   if (NSClassFromString(@"KeepAwakeModule")) { [config registerModule:NSClassFromString(@"KeepAwakeModule") withName:@"KeepAwakeModule"]; }
+  if (NSClassFromString(@"LightSensorModule")) { [config registerModule:NSClassFromString(@"LightSensorModule") withName:@"LightSensorModule"]; }
   if (NSClassFromString(@"LinkPreviewModule")) { [config registerModule:NSClassFromString(@"LinkPreviewModule") withName:@"LinkPreviewModule"]; }
   if (NSClassFromString(@"Linking")) { [config registerModule:NSClassFromString(@"Linking") withName:@"Linking"]; }
   if (NSClassFromString(@"LivePhoto")) { [config registerModule:NSClassFromString(@"LivePhoto") withName:@"LivePhoto"]; }
   if (NSClassFromString(@"LocalAuthenticationModule")) { [config registerModule:NSClassFromString(@"LocalAuthenticationModule") withName:@"LocalAuthenticationModule"]; }
+  if (NSClassFromString(@"LocalNotificationsModule")) { [config registerModule:NSClassFromString(@"LocalNotificationsModule") withName:@"LocalNotificationsModule"]; }
   if (NSClassFromString(@"LocalizationModule")) { [config registerModule:NSClassFromString(@"LocalizationModule") withName:@"LocalizationModule"]; }
   if (NSClassFromString(@"LocationModule")) { [config registerModule:NSClassFromString(@"LocationModule") withName:@"LocationModule"]; }
+  if (NSClassFromString(@"MagnetometerModule")) { [config registerModule:NSClassFromString(@"MagnetometerModule") withName:@"MagnetometerModule"]; }
   if (NSClassFromString(@"MailComposerModule")) { [config registerModule:NSClassFromString(@"MailComposerModule") withName:@"MailComposerModule"]; }
   if (NSClassFromString(@"MediaLibraryModule")) { [config registerModule:NSClassFromString(@"MediaLibraryModule") withName:@"MediaLibraryModule"]; }
   if (NSClassFromString(@"MusicLibrary")) { [config registerModule:NSClassFromString(@"MusicLibrary") withName:@"MusicLibrary"]; }
@@ -53,6 +62,7 @@ extern void LynxGeneratedNodeAPIAddonUse(void);
   if (NSClassFromString(@"NetworkModule")) { [config registerModule:NSClassFromString(@"NetworkModule") withName:@"NetworkModule"]; }
   if (NSClassFromString(@"NetworkAddons")) { [config registerModule:NSClassFromString(@"NetworkAddons") withName:@"NetworkAddons"]; }
   if (NSClassFromString(@"NotificationsModule")) { [config registerModule:NSClassFromString(@"NotificationsModule") withName:@"NotificationsModule"]; }
+  if (NSClassFromString(@"PedometerModule")) { [config registerModule:NSClassFromString(@"PedometerModule") withName:@"PedometerModule"]; }
   if (NSClassFromString(@"Print")) { [config registerModule:NSClassFromString(@"Print") withName:@"Print"]; }
   if (NSClassFromString(@"QuickActionsModule")) { [config registerModule:NSClassFromString(@"QuickActionsModule") withName:@"QuickActionsModule"]; }
   if (NSClassFromString(@"ReceiveSharingModule")) { [config registerModule:NSClassFromString(@"ReceiveSharingModule") withName:@"ReceiveSharingModule"]; }
