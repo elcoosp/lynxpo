@@ -1833,3 +1833,15 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   already matched generated specs and are unchanged.
 - **Gates:** full local suite green at recording time incl.
   `pnpm check:native:android`.
+
+## [D-85] Native-integration batch 4: background-fetch/print/system-ui/task-manager Swift shims — RECORDED (M3/M7)
+
+- **Implemented:** Swift shims replace the legacy ObjC stub twins for
+  background-fetch (status 0, no-op register), print (no-op print,
+  empty printer record, unavailable), system-ui (black reported,
+  setters ignored), and task-manager (empty registry), matching the
+  generated specs 1:1 with `@objc` registration names preserved.
+  Verified via `swiftc -typecheck` against protocol mirrors; Android
+  twins already conformed and are unchanged.
+- **Gates:** full local suite green at recording time incl.
+  `pnpm check:native:android`.
