@@ -61,8 +61,9 @@ public final class NetworkModule: NSObject, NetworkModuleSpec {
   @objc public func getNetworkState() -> Any {
     var connected = false
     if let reachability = SCNetworkReachabilityCreateWithName(nil, "www.apple.com") {
-      var flags = SCNetworkReachabilityFlags()
-      if SCNetworkReachabilityGetFlags(reachability, &flags) {
+      var rawFlags: UInt32 = 0
+      if SCNetworkReachabilityGetFlags(reachability, &rawFlags) {
+        let flags = SCNetworkReachabilityFlags(rawValue: rawFlags)
         let reachable = flags.contains(.reachable)
         let connectionRequired = flags.contains(.connectionRequired)
         connected = reachable && !connectionRequired

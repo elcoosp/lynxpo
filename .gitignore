@@ -27,3 +27,8 @@ coverage
 
 # cargo-ndk build outputs (scripts/android-libs.mjs)
 bench/android-libs/
+
+# Nitro package native build outputs
+packages/strata-nitro-*/android/build/
+packages/strata-nitro-*/android/.cxx/
+packages/strata-nitro-*/ios/build/

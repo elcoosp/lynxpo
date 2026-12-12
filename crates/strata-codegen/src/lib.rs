@@ -1033,7 +1033,15 @@ fn nitro_type_at(raw: &str, unknown_as: &str) -> String {
         .strip_prefix("Promise<")
         .and_then(|value| value.strip_suffix('>'))
     {
-        return format!("Promise<{}>", nitro_type_at(inner, unknown_as));
+        let mapped = nitro_type_at(inner, unknown_as);
+        // Nitrogen 0.37.2 generates a broken C++ bridge for
+        // Promise<Record[]<...>> (missing Result type); emit the
+        // array synchronously instead (the Lynx twins resolve
+        // synchronously anyway).
+        if mapped.ends_with("[]") && mapped.contains("Record<") {
+            return mapped;
+        }
+        return format!("Promise<{mapped}>");
     }
     if let Some(inner) = ty
         .strip_prefix("Map<")

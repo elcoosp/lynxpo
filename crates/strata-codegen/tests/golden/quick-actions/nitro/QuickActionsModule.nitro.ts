@@ -2,7 +2,7 @@
 import type { HybridObject } from 'react-native-nitro-modules';
 
 export interface QuickActionsModule extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
-  getShortcutItemsAsync(): Promise<Record<string, string | number | boolean | null>[]>;
+  getShortcutItemsAsync(): Record<string, string | number | boolean | null>[];
   setShortcutItemsAsync(items: Record<string, string | number | boolean | null>[]): Promise<void>;
   clearShortcutItemsAsync(): Promise<void>;
   initialActionAsync(): Promise<Record<string, string | number | boolean | null>>;

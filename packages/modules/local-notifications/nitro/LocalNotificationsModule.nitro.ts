@@ -5,7 +5,7 @@ export interface LocalNotificationsModule extends HybridObject<{ ios: 'swift'; a
   scheduleNotificationAsync(request: string): Promise<string>;
   cancelScheduledNotificationAsync(identifier: string): Promise<void>;
   cancelAllScheduledNotificationsAsync(): Promise<void>;
-  getAllScheduledNotificationsAsync(): Promise<Record<string, string | number | boolean | null>[]>;
+  getAllScheduledNotificationsAsync(): Record<string, string | number | boolean | null>[];
   getNextTriggerDateAsync(trigger: string): Promise<string | null>;
   getBadgeCountAsync(): Promise<number>;
   setBadgeCountAsync(count: number): Promise<boolean>;

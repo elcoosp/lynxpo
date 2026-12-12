@@ -4,6 +4,6 @@ import type { HybridObject } from 'react-native-nitro-modules';
 export interface MediaLibraryModule extends HybridObject<{ ios: 'swift'; android: 'kotlin' }> {
   permissionsAsync(): Promise<Record<string, string | number | boolean | null>>;
   requestPermission(): void;
-  albumsAsync(): Promise<Record<string, string | number | boolean | null>[]>;
+  albumsAsync(): Record<string, string | number | boolean | null>[];
   assetsAsync(): Promise<Record<string, string | number | boolean | null>>;
 }
