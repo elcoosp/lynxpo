@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "font"],
+  "ios": { "iosModuleName": "StrataFont" },
+  "android": {
+    "androidNamespace": ["strata", "font"],
+    "androidCxxLibName": "strata_font"
+  },
+  "autolinking": {
+    "FontModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridFontModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridFontModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

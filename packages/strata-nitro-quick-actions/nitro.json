@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "quick_actions"],
+  "ios": { "iosModuleName": "StrataQuickActions" },
+  "android": {
+    "androidNamespace": ["strata", "quick_actions"],
+    "androidCxxLibName": "strata_quick_actions"
+  },
+  "autolinking": {
+    "QuickActionsModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridQuickActionsModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridQuickActionsModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

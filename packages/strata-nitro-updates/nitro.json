@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "updates"],
+  "ios": { "iosModuleName": "StrataUpdates" },
+  "android": {
+    "androidNamespace": ["strata", "updates"],
+    "androidCxxLibName": "strata_updates"
+  },
+  "autolinking": {
+    "UpdatesModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridUpdatesModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridUpdatesModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

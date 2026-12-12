@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "clipboard"],
+  "ios": { "iosModuleName": "StrataClipboard" },
+  "android": {
+    "androidNamespace": ["strata", "clipboard"],
+    "androidCxxLibName": "strata_clipboard"
+  },
+  "autolinking": {
+    "ClipboardModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridClipboardModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridClipboardModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

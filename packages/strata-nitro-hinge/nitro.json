@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "hinge"],
+  "ios": { "iosModuleName": "StrataHinge" },
+  "android": {
+    "androidNamespace": ["strata", "hinge"],
+    "androidCxxLibName": "strata_hinge"
+  },
+  "autolinking": {
+    "HingeModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridHingeModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridHingeModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

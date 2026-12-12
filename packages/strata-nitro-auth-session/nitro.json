@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "auth_session"],
+  "ios": { "iosModuleName": "StrataAuthSession" },
+  "android": {
+    "androidNamespace": ["strata", "auth_session"],
+    "androidCxxLibName": "strata_auth_session"
+  },
+  "autolinking": {
+    "AuthSessionModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridAuthSessionModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridAuthSessionModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@lynxpo/strata-nitro-asset",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Strata Nitro asset module",
+  "files": [
+    "src",
+    "ios",
+    "android",
+    "nitro",
+    "nitrogen",
+    "nitro.json",
+    "StrataAsset.podspec"
+  ],
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "nitrogen": "nitrogen"
+  },
+  "dependencies": {
+    "react-native-nitro-modules": "0.37.2"
+  },
+  "devDependencies": {
+    "nitrogen": "0.37.2"
+  },
+  "peerDependencies": {
+    "react-native": "*"
+  }
+}

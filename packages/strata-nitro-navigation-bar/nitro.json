@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "navigation_bar"],
+  "ios": { "iosModuleName": "StrataNavigationBar" },
+  "android": {
+    "androidNamespace": ["strata", "navigation_bar"],
+    "androidCxxLibName": "strata_navigation_bar"
+  },
+  "autolinking": {
+    "NavigationBarModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridNavigationBarModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridNavigationBarModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

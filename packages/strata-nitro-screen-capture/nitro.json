@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "screen_capture"],
+  "ios": { "iosModuleName": "StrataScreenCapture" },
+  "android": {
+    "androidNamespace": ["strata", "screen_capture"],
+    "androidCxxLibName": "strata_screen_capture"
+  },
+  "autolinking": {
+    "ScreenCaptureModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridScreenCaptureModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridScreenCaptureModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

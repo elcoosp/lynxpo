@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "video_thumbnails"],
+  "ios": { "iosModuleName": "StrataVideoThumbnails" },
+  "android": {
+    "androidNamespace": ["strata", "video_thumbnails"],
+    "androidCxxLibName": "strata_video_thumbnails"
+  },
+  "autolinking": {
+    "VideoThumbnailsModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridVideoThumbnailsModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridVideoThumbnailsModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

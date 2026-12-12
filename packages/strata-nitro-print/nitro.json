@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "print"],
+  "ios": { "iosModuleName": "StrataPrint" },
+  "android": {
+    "androidNamespace": ["strata", "print"],
+    "androidCxxLibName": "strata_print"
+  },
+  "autolinking": {
+    "PrintModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridPrintModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridPrintModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "blob"],
+  "ios": { "iosModuleName": "StrataBlob" },
+  "android": {
+    "androidNamespace": ["strata", "blob"],
+    "androidCxxLibName": "strata_blob"
+  },
+  "autolinking": {
+    "BlobModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridBlobModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridBlobModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

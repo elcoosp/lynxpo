@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "media_library"],
+  "ios": { "iosModuleName": "StrataMediaLibrary" },
+  "android": {
+    "androidNamespace": ["strata", "media_library"],
+    "androidCxxLibName": "strata_media_library"
+  },
+  "autolinking": {
+    "MediaLibraryModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridMediaLibraryModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridMediaLibraryModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

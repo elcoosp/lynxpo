@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "web_browser"],
+  "ios": { "iosModuleName": "StrataWebBrowser" },
+  "android": {
+    "androidNamespace": ["strata", "web_browser"],
+    "androidCxxLibName": "strata_web_browser"
+  },
+  "autolinking": {
+    "WebBrowserModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridWebBrowserModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridWebBrowserModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

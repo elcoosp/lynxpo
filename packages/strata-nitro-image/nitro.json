@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "image"],
+  "ios": { "iosModuleName": "StrataImage" },
+  "android": {
+    "androidNamespace": ["strata", "image"],
+    "androidCxxLibName": "strata_image"
+  },
+  "autolinking": {
+    "ImageModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridImageModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridImageModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

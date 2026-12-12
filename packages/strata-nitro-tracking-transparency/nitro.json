@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "tracking_transparency"],
+  "ios": { "iosModuleName": "StrataTrackingTransparency" },
+  "android": {
+    "androidNamespace": ["strata", "tracking_transparency"],
+    "androidCxxLibName": "strata_tracking_transparency"
+  },
+  "autolinking": {
+    "TrackingTransparencyModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridTrackingTransparencyModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridTrackingTransparencyModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

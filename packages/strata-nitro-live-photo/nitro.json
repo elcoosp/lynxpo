@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "live_photo"],
+  "ios": { "iosModuleName": "StrataLivePhoto" },
+  "android": {
+    "androidNamespace": ["strata", "live_photo"],
+    "androidCxxLibName": "strata_live_photo"
+  },
+  "autolinking": {
+    "LivePhotoModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridLivePhotoModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridLivePhotoModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

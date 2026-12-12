@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "splash_screen"],
+  "ios": { "iosModuleName": "StrataSplashScreen" },
+  "android": {
+    "androidNamespace": ["strata", "splash_screen"],
+    "androidCxxLibName": "strata_splash_screen"
+  },
+  "autolinking": {
+    "SplashScreenModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridSplashScreenModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridSplashScreenModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

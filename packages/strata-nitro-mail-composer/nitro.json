@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "mail_composer"],
+  "ios": { "iosModuleName": "StrataMailComposer" },
+  "android": {
+    "androidNamespace": ["strata", "mail_composer"],
+    "androidCxxLibName": "strata_mail_composer"
+  },
+  "autolinking": {
+    "MailComposerModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridMailComposerModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridMailComposerModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

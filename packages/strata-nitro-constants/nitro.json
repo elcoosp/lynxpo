@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "constants"],
+  "ios": { "iosModuleName": "StrataConstants" },
+  "android": {
+    "androidNamespace": ["strata", "constants"],
+    "androidCxxLibName": "strata_constants"
+  },
+  "autolinking": {
+    "ConstantsModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridConstantsModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridConstantsModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

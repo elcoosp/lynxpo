@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "light_sensor"],
+  "ios": { "iosModuleName": "StrataLightSensor" },
+  "android": {
+    "androidNamespace": ["strata", "light_sensor"],
+    "androidCxxLibName": "strata_light_sensor"
+  },
+  "autolinking": {
+    "LightSensorModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridLightSensorModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridLightSensorModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

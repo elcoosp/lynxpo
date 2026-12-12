@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "location"],
+  "ios": { "iosModuleName": "StrataLocation" },
+  "android": {
+    "androidNamespace": ["strata", "location"],
+    "androidCxxLibName": "strata_location"
+  },
+  "autolinking": {
+    "LocationModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridLocationModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridLocationModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

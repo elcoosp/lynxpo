@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "image_picker"],
+  "ios": { "iosModuleName": "StrataImagePicker" },
+  "android": {
+    "androidNamespace": ["strata", "image_picker"],
+    "androidCxxLibName": "strata_image_picker"
+  },
+  "autolinking": {
+    "ImagePickerModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridImagePickerModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridImagePickerModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

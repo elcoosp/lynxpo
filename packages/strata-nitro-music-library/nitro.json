@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "music_library"],
+  "ios": { "iosModuleName": "StrataMusicLibrary" },
+  "android": {
+    "androidNamespace": ["strata", "music_library"],
+    "androidCxxLibName": "strata_music_library"
+  },
+  "autolinking": {
+    "MusicLibraryModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridMusicLibraryModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridMusicLibraryModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

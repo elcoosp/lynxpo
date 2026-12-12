@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "local_notifications"],
+  "ios": { "iosModuleName": "StrataLocalNotifications" },
+  "android": {
+    "androidNamespace": ["strata", "local_notifications"],
+    "androidCxxLibName": "strata_local_notifications"
+  },
+  "autolinking": {
+    "LocalNotificationsModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridLocalNotificationsModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridLocalNotificationsModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

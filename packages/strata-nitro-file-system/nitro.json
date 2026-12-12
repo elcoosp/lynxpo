@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "file_system"],
+  "ios": { "iosModuleName": "StrataFileSystem" },
+  "android": {
+    "androidNamespace": ["strata", "file_system"],
+    "androidCxxLibName": "strata_file_system"
+  },
+  "autolinking": {
+    "FileSystemModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridFileSystemModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridFileSystemModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}

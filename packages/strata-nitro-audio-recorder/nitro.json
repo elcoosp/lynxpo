@@ -1,0 +1,22 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["strata", "audio_recorder"],
+  "ios": { "iosModuleName": "StrataAudioRecorder" },
+  "android": {
+    "androidNamespace": ["strata", "audio_recorder"],
+    "androidCxxLibName": "strata_audio_recorder"
+  },
+  "autolinking": {
+    "AudioRecorderModule": {
+      "ios": {
+        "language": "swift",
+        "implementationClassName": "HybridAudioRecorderModule"
+      },
+      "android": {
+        "language": "kotlin",
+        "implementationClassName": "HybridAudioRecorderModule"
+      }
+    }
+  },
+  "ignorePaths": ["**/node_modules"]
+}
