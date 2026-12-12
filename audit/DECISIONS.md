@@ -2188,3 +2188,34 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Gates:** `pnpm lint && pnpm format:check` ✅, `pnpm check`
   (turbo, 78) ✅, build/typecheck/1659 tests/check:codegen/
   check:licenses/check:go/module audit all green at recording.
+
+## [D-102] Nitro tranche: all 75 modules implemented for the RN host — RECORDED (M7)
+
+- **Implemented:** `scripts/gen-nitro-packages.mjs` generates a
+  Nitro package per remaining module: nitrogen specs (from the
+  codegen `.nitro.ts`), podspec/build files from the haptics
+  template, and hybrid Swift/Kotlin classes that delegate to the
+  module's existing Lynx twin bodies transplanted with Lynx
+  conformance stripped (witnesses, `@LynxMethod`, `JavaOnlyMap/
+  Array`, `Callback`, `sendGlobalEvent` neutralizations,
+  constructor-to-Context conversion, FQN `LynxContext` handling).
+  Hybrid signatures and Variant types are parsed from the
+  nitrogen-generated specs; return/param conversions are
+  type-directed (Bool/Double/String/Map/Array scalars and
+  null-unions). Two generator-level fixes landed: strata-codegen
+  drops `Promise` for `Record[]` returns (nitrogen 0.37.2 emits
+  a broken C++ bridge for `Promise<Record[]>`; goldens
+  regenerated), and the network twin's reachability flags use
+  raw-value form to compile under both pod contexts. The RN
+  host `App.tsx` is generated: boot check (haptics+secure-store)
+  plus a 75-row probe list (each row calls a safe no-arg method).
+  Verified: iOS Release BUILD SUCCEEDED with 163 pods and the
+  showcase rendering on the iPhone 17 simulator (boot:true);
+  Android `:app:assembleRelease` BUILD SUCCESSFUL (40.8 MB APK)
+  with the same list rendering on the API 36 emulator and a live
+  probe returning `"light"` for appearance. The generator
+  self-formats its JS/TS/JSON output via oxfmt.
+- **Gates:** iOS Nitro Release build ✅ + simulator render ✅,
+  Android assembleRelease ✅ + emulator render/probe ✅, cargo
+  fmt/clippy/test ✅, `pnpm check:codegen` ✅, oxlint/oxfmt ✅,
+  full JS suite at recording time.

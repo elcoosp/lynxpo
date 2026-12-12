@@ -866,3 +866,12 @@ No test was removed.
 | Biome 2.6.8 (lint + format + organize imports) | oxlint 1.97.0 (`pnpm lint`, per-package `check` scripts) + oxfmt 0.82.0 (`pnpm format`/`format:check`); configs mirror the Biome ruleset incl. generated-path exclusions; one-time oxfmt sweep (93 files) | Migrated    |
 
 No test was removed.
+
+## M7 — Nitro tranche: all 75 modules in the RN host
+
+| Legacy coverage                                         | Strata replacement                                                                                                                                                                                                                                                                                                                                                                                                                                                   | Disposition |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| Nitro host was a 2-module spike (haptics, secure-store) | `scripts/gen-nitro-packages.mjs` scaffolds `packages/strata-nitro-<m>` for the other 73: nitrogen specs from codegen, hybrid Swift/Kotlin delegating to transplanted Lynx twin bodies (Lynx conformance/witnesses, `JavaOnly*`, `Callback`, `sendGlobalEvent` neutralized), conversions via generated-spec parsing. Codegen drops `Promise` for `Record[]` returns (nitrogen 0.37.2 bridge bug; goldens regenerated). RN host shows a generated 75-module probe list | Completed   |
+| Verification                                            | iOS: Release BUILD SUCCEEDED (163 pods), simulator shows the 75-module list, boot:true. Android: `:app:assembleRelease` BUILD SUCCESSFUL (40.8 MB APK); emulator shows the list and a live probe (`appearance → "light"`)                                                                                                                                                                                                                                            | Verified    |
+
+No test was removed.
