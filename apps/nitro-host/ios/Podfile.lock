@@ -1839,6 +1839,678 @@ PODS:
   - ReactNativeDependencies (0.88.1)
   - SocketRocket (0.7.1):
     - ReactNativeDependencies
+  - StrataAgeRange (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAppearance (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAppIntegrity (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAppleAuthentication (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataApplication (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAsset (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAudio (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAudioRecorder (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataAuthSession (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBackgroundFetch (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBackgroundTask (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBarometer (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBattery (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBlob (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataBrightness (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataCalendar (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataCamera (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataCellular (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataClipboard (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataConstants (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataContacts (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataCrypto (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataDevice (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataDeviceMotion (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataDocumentPicker (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataEnvInfo (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataFileSystem (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataFont (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - StrataHaptics (0.0.0):
     - hermes-engine
     - NitroModules
@@ -1863,7 +2535,1087 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - StrataHealth (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataHinge (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataImage (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataImageManipulator (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataImagePicker (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataIntentLauncher (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataKeepAwake (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLightSensor (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLinking (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLinkPreview (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLivePhoto (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLocalAuthentication (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLocalization (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLocalNotifications (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataLocation (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataMagnetometer (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataMailComposer (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataMediaLibrary (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataMusicLibrary (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataNavigationBar (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataNetwork (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataNetworkAddons (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataNotifications (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataPedometer (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataPrint (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataQuickActions (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataReceiveSharing (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataScreenCapture (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataScreenOrientation (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - StrataSecureStore (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSensors (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSharing (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSms (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSpeech (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSplashScreen (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSqlite (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataStandardWebCrypto (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataStatusBar (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataStoreReview (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataSystemUi (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataTaskManager (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataTrackingTransparency (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataUpdates (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataVideo (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataVideoThumbnails (0.0.0):
+    - hermes-engine
+    - NitroModules
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
+  - StrataWebBrowser (0.0.0):
     - hermes-engine
     - NitroModules
     - RCTRequired
@@ -1979,8 +3731,81 @@ DEPENDENCIES:
   - ReactCommon/turbomodule/core (from `../node_modules/react-native/ReactCommon`)
   - ReactNativeDependencies (from `../node_modules/react-native/third-party-podspecs/ReactNativeDependencies.podspec`)
   - SocketRocket (from `build/rndeps-facades/SocketRocket`)
+  - "StrataAgeRange (from `../node_modules/@lynxpo/strata-nitro-age-range`)"
+  - "StrataAppearance (from `../node_modules/@lynxpo/strata-nitro-appearance`)"
+  - "StrataAppIntegrity (from `../node_modules/@lynxpo/strata-nitro-app-integrity`)"
+  - "StrataAppleAuthentication (from `../node_modules/@lynxpo/strata-nitro-apple-authentication`)"
+  - "StrataApplication (from `../node_modules/@lynxpo/strata-nitro-application`)"
+  - "StrataAsset (from `../node_modules/@lynxpo/strata-nitro-asset`)"
+  - "StrataAudio (from `../node_modules/@lynxpo/strata-nitro-audio`)"
+  - "StrataAudioRecorder (from `../node_modules/@lynxpo/strata-nitro-audio-recorder`)"
+  - "StrataAuthSession (from `../node_modules/@lynxpo/strata-nitro-auth-session`)"
+  - "StrataBackgroundFetch (from `../node_modules/@lynxpo/strata-nitro-background-fetch`)"
+  - "StrataBackgroundTask (from `../node_modules/@lynxpo/strata-nitro-background-task`)"
+  - "StrataBarometer (from `../node_modules/@lynxpo/strata-nitro-barometer`)"
+  - "StrataBattery (from `../node_modules/@lynxpo/strata-nitro-battery`)"
+  - "StrataBlob (from `../node_modules/@lynxpo/strata-nitro-blob`)"
+  - "StrataBrightness (from `../node_modules/@lynxpo/strata-nitro-brightness`)"
+  - "StrataCalendar (from `../node_modules/@lynxpo/strata-nitro-calendar`)"
+  - "StrataCamera (from `../node_modules/@lynxpo/strata-nitro-camera`)"
+  - "StrataCellular (from `../node_modules/@lynxpo/strata-nitro-cellular`)"
+  - "StrataClipboard (from `../node_modules/@lynxpo/strata-nitro-clipboard`)"
+  - "StrataConstants (from `../node_modules/@lynxpo/strata-nitro-constants`)"
+  - "StrataContacts (from `../node_modules/@lynxpo/strata-nitro-contacts`)"
+  - "StrataCrypto (from `../node_modules/@lynxpo/strata-nitro-crypto`)"
+  - "StrataDevice (from `../node_modules/@lynxpo/strata-nitro-device`)"
+  - "StrataDeviceMotion (from `../node_modules/@lynxpo/strata-nitro-device-motion`)"
+  - "StrataDocumentPicker (from `../node_modules/@lynxpo/strata-nitro-document-picker`)"
+  - "StrataEnvInfo (from `../node_modules/@lynxpo/strata-nitro-env-info`)"
+  - "StrataFileSystem (from `../node_modules/@lynxpo/strata-nitro-file-system`)"
+  - "StrataFont (from `../node_modules/@lynxpo/strata-nitro-font`)"
   - "StrataHaptics (from `../node_modules/@lynxpo/strata-nitro-haptics`)"
+  - "StrataHealth (from `../node_modules/@lynxpo/strata-nitro-health`)"
+  - "StrataHinge (from `../node_modules/@lynxpo/strata-nitro-hinge`)"
+  - "StrataImage (from `../node_modules/@lynxpo/strata-nitro-image`)"
+  - "StrataImageManipulator (from `../node_modules/@lynxpo/strata-nitro-image-manipulator`)"
+  - "StrataImagePicker (from `../node_modules/@lynxpo/strata-nitro-image-picker`)"
+  - "StrataIntentLauncher (from `../node_modules/@lynxpo/strata-nitro-intent-launcher`)"
+  - "StrataKeepAwake (from `../node_modules/@lynxpo/strata-nitro-keep-awake`)"
+  - "StrataLightSensor (from `../node_modules/@lynxpo/strata-nitro-light-sensor`)"
+  - "StrataLinking (from `../node_modules/@lynxpo/strata-nitro-linking`)"
+  - "StrataLinkPreview (from `../node_modules/@lynxpo/strata-nitro-link-preview`)"
+  - "StrataLivePhoto (from `../node_modules/@lynxpo/strata-nitro-live-photo`)"
+  - "StrataLocalAuthentication (from `../node_modules/@lynxpo/strata-nitro-local-authentication`)"
+  - "StrataLocalization (from `../node_modules/@lynxpo/strata-nitro-localization`)"
+  - "StrataLocalNotifications (from `../node_modules/@lynxpo/strata-nitro-local-notifications`)"
+  - "StrataLocation (from `../node_modules/@lynxpo/strata-nitro-location`)"
+  - "StrataMagnetometer (from `../node_modules/@lynxpo/strata-nitro-magnetometer`)"
+  - "StrataMailComposer (from `../node_modules/@lynxpo/strata-nitro-mail-composer`)"
+  - "StrataMediaLibrary (from `../node_modules/@lynxpo/strata-nitro-media-library`)"
+  - "StrataMusicLibrary (from `../node_modules/@lynxpo/strata-nitro-music-library`)"
+  - "StrataNavigationBar (from `../node_modules/@lynxpo/strata-nitro-navigation-bar`)"
+  - "StrataNetwork (from `../node_modules/@lynxpo/strata-nitro-network`)"
+  - "StrataNetworkAddons (from `../node_modules/@lynxpo/strata-nitro-network-addons`)"
+  - "StrataNotifications (from `../node_modules/@lynxpo/strata-nitro-notifications`)"
+  - "StrataPedometer (from `../node_modules/@lynxpo/strata-nitro-pedometer`)"
+  - "StrataPrint (from `../node_modules/@lynxpo/strata-nitro-print`)"
+  - "StrataQuickActions (from `../node_modules/@lynxpo/strata-nitro-quick-actions`)"
+  - "StrataReceiveSharing (from `../node_modules/@lynxpo/strata-nitro-receive-sharing`)"
+  - "StrataScreenCapture (from `../node_modules/@lynxpo/strata-nitro-screen-capture`)"
+  - "StrataScreenOrientation (from `../node_modules/@lynxpo/strata-nitro-screen-orientation`)"
   - "StrataSecureStore (from `../node_modules/@lynxpo/strata-nitro-secure-store`)"
+  - "StrataSensors (from `../node_modules/@lynxpo/strata-nitro-sensors`)"
+  - "StrataSharing (from `../node_modules/@lynxpo/strata-nitro-sharing`)"
+  - "StrataSms (from `../node_modules/@lynxpo/strata-nitro-sms`)"
+  - "StrataSpeech (from `../node_modules/@lynxpo/strata-nitro-speech`)"
+  - "StrataSplashScreen (from `../node_modules/@lynxpo/strata-nitro-splash-screen`)"
+  - "StrataSqlite (from `../node_modules/@lynxpo/strata-nitro-sqlite`)"
+  - "StrataStandardWebCrypto (from `../node_modules/@lynxpo/strata-nitro-standard-web-crypto`)"
+  - "StrataStatusBar (from `../node_modules/@lynxpo/strata-nitro-status-bar`)"
+  - "StrataStoreReview (from `../node_modules/@lynxpo/strata-nitro-store-review`)"
+  - "StrataSystemUi (from `../node_modules/@lynxpo/strata-nitro-system-ui`)"
+  - "StrataTaskManager (from `../node_modules/@lynxpo/strata-nitro-task-manager`)"
+  - "StrataTrackingTransparency (from `../node_modules/@lynxpo/strata-nitro-tracking-transparency`)"
+  - "StrataUpdates (from `../node_modules/@lynxpo/strata-nitro-updates`)"
+  - "StrataVideo (from `../node_modules/@lynxpo/strata-nitro-video`)"
+  - "StrataVideoThumbnails (from `../node_modules/@lynxpo/strata-nitro-video-thumbnails`)"
+  - "StrataWebBrowser (from `../node_modules/@lynxpo/strata-nitro-web-browser`)"
   - Yoga (from `build/rncore-facades/Yoga`)
 
 EXTERNAL SOURCES:
@@ -2159,10 +3984,156 @@ EXTERNAL SOURCES:
     :podspec: "../node_modules/react-native/third-party-podspecs/ReactNativeDependencies.podspec"
   SocketRocket:
     :path: build/rndeps-facades/SocketRocket
+  StrataAgeRange:
+    :path: "../node_modules/@lynxpo/strata-nitro-age-range"
+  StrataAppearance:
+    :path: "../node_modules/@lynxpo/strata-nitro-appearance"
+  StrataAppIntegrity:
+    :path: "../node_modules/@lynxpo/strata-nitro-app-integrity"
+  StrataAppleAuthentication:
+    :path: "../node_modules/@lynxpo/strata-nitro-apple-authentication"
+  StrataApplication:
+    :path: "../node_modules/@lynxpo/strata-nitro-application"
+  StrataAsset:
+    :path: "../node_modules/@lynxpo/strata-nitro-asset"
+  StrataAudio:
+    :path: "../node_modules/@lynxpo/strata-nitro-audio"
+  StrataAudioRecorder:
+    :path: "../node_modules/@lynxpo/strata-nitro-audio-recorder"
+  StrataAuthSession:
+    :path: "../node_modules/@lynxpo/strata-nitro-auth-session"
+  StrataBackgroundFetch:
+    :path: "../node_modules/@lynxpo/strata-nitro-background-fetch"
+  StrataBackgroundTask:
+    :path: "../node_modules/@lynxpo/strata-nitro-background-task"
+  StrataBarometer:
+    :path: "../node_modules/@lynxpo/strata-nitro-barometer"
+  StrataBattery:
+    :path: "../node_modules/@lynxpo/strata-nitro-battery"
+  StrataBlob:
+    :path: "../node_modules/@lynxpo/strata-nitro-blob"
+  StrataBrightness:
+    :path: "../node_modules/@lynxpo/strata-nitro-brightness"
+  StrataCalendar:
+    :path: "../node_modules/@lynxpo/strata-nitro-calendar"
+  StrataCamera:
+    :path: "../node_modules/@lynxpo/strata-nitro-camera"
+  StrataCellular:
+    :path: "../node_modules/@lynxpo/strata-nitro-cellular"
+  StrataClipboard:
+    :path: "../node_modules/@lynxpo/strata-nitro-clipboard"
+  StrataConstants:
+    :path: "../node_modules/@lynxpo/strata-nitro-constants"
+  StrataContacts:
+    :path: "../node_modules/@lynxpo/strata-nitro-contacts"
+  StrataCrypto:
+    :path: "../node_modules/@lynxpo/strata-nitro-crypto"
+  StrataDevice:
+    :path: "../node_modules/@lynxpo/strata-nitro-device"
+  StrataDeviceMotion:
+    :path: "../node_modules/@lynxpo/strata-nitro-device-motion"
+  StrataDocumentPicker:
+    :path: "../node_modules/@lynxpo/strata-nitro-document-picker"
+  StrataEnvInfo:
+    :path: "../node_modules/@lynxpo/strata-nitro-env-info"
+  StrataFileSystem:
+    :path: "../node_modules/@lynxpo/strata-nitro-file-system"
+  StrataFont:
+    :path: "../node_modules/@lynxpo/strata-nitro-font"
   StrataHaptics:
     :path: "../node_modules/@lynxpo/strata-nitro-haptics"
+  StrataHealth:
+    :path: "../node_modules/@lynxpo/strata-nitro-health"
+  StrataHinge:
+    :path: "../node_modules/@lynxpo/strata-nitro-hinge"
+  StrataImage:
+    :path: "../node_modules/@lynxpo/strata-nitro-image"
+  StrataImageManipulator:
+    :path: "../node_modules/@lynxpo/strata-nitro-image-manipulator"
+  StrataImagePicker:
+    :path: "../node_modules/@lynxpo/strata-nitro-image-picker"
+  StrataIntentLauncher:
+    :path: "../node_modules/@lynxpo/strata-nitro-intent-launcher"
+  StrataKeepAwake:
+    :path: "../node_modules/@lynxpo/strata-nitro-keep-awake"
+  StrataLightSensor:
+    :path: "../node_modules/@lynxpo/strata-nitro-light-sensor"
+  StrataLinking:
+    :path: "../node_modules/@lynxpo/strata-nitro-linking"
+  StrataLinkPreview:
+    :path: "../node_modules/@lynxpo/strata-nitro-link-preview"
+  StrataLivePhoto:
+    :path: "../node_modules/@lynxpo/strata-nitro-live-photo"
+  StrataLocalAuthentication:
+    :path: "../node_modules/@lynxpo/strata-nitro-local-authentication"
+  StrataLocalization:
+    :path: "../node_modules/@lynxpo/strata-nitro-localization"
+  StrataLocalNotifications:
+    :path: "../node_modules/@lynxpo/strata-nitro-local-notifications"
+  StrataLocation:
+    :path: "../node_modules/@lynxpo/strata-nitro-location"
+  StrataMagnetometer:
+    :path: "../node_modules/@lynxpo/strata-nitro-magnetometer"
+  StrataMailComposer:
+    :path: "../node_modules/@lynxpo/strata-nitro-mail-composer"
+  StrataMediaLibrary:
+    :path: "../node_modules/@lynxpo/strata-nitro-media-library"
+  StrataMusicLibrary:
+    :path: "../node_modules/@lynxpo/strata-nitro-music-library"
+  StrataNavigationBar:
+    :path: "../node_modules/@lynxpo/strata-nitro-navigation-bar"
+  StrataNetwork:
+    :path: "../node_modules/@lynxpo/strata-nitro-network"
+  StrataNetworkAddons:
+    :path: "../node_modules/@lynxpo/strata-nitro-network-addons"
+  StrataNotifications:
+    :path: "../node_modules/@lynxpo/strata-nitro-notifications"
+  StrataPedometer:
+    :path: "../node_modules/@lynxpo/strata-nitro-pedometer"
+  StrataPrint:
+    :path: "../node_modules/@lynxpo/strata-nitro-print"
+  StrataQuickActions:
+    :path: "../node_modules/@lynxpo/strata-nitro-quick-actions"
+  StrataReceiveSharing:
+    :path: "../node_modules/@lynxpo/strata-nitro-receive-sharing"
+  StrataScreenCapture:
+    :path: "../node_modules/@lynxpo/strata-nitro-screen-capture"
+  StrataScreenOrientation:
+    :path: "../node_modules/@lynxpo/strata-nitro-screen-orientation"
   StrataSecureStore:
     :path: "../node_modules/@lynxpo/strata-nitro-secure-store"
+  StrataSensors:
+    :path: "../node_modules/@lynxpo/strata-nitro-sensors"
+  StrataSharing:
+    :path: "../node_modules/@lynxpo/strata-nitro-sharing"
+  StrataSms:
+    :path: "../node_modules/@lynxpo/strata-nitro-sms"
+  StrataSpeech:
+    :path: "../node_modules/@lynxpo/strata-nitro-speech"
+  StrataSplashScreen:
+    :path: "../node_modules/@lynxpo/strata-nitro-splash-screen"
+  StrataSqlite:
+    :path: "../node_modules/@lynxpo/strata-nitro-sqlite"
+  StrataStandardWebCrypto:
+    :path: "../node_modules/@lynxpo/strata-nitro-standard-web-crypto"
+  StrataStatusBar:
+    :path: "../node_modules/@lynxpo/strata-nitro-status-bar"
+  StrataStoreReview:
+    :path: "../node_modules/@lynxpo/strata-nitro-store-review"
+  StrataSystemUi:
+    :path: "../node_modules/@lynxpo/strata-nitro-system-ui"
+  StrataTaskManager:
+    :path: "../node_modules/@lynxpo/strata-nitro-task-manager"
+  StrataTrackingTransparency:
+    :path: "../node_modules/@lynxpo/strata-nitro-tracking-transparency"
+  StrataUpdates:
+    :path: "../node_modules/@lynxpo/strata-nitro-updates"
+  StrataVideo:
+    :path: "../node_modules/@lynxpo/strata-nitro-video"
+  StrataVideoThumbnails:
+    :path: "../node_modules/@lynxpo/strata-nitro-video-thumbnails"
+  StrataWebBrowser:
+    :path: "../node_modules/@lynxpo/strata-nitro-web-browser"
   Yoga:
     :path: build/rncore-facades/Yoga
 
@@ -2254,8 +4225,81 @@ SPEC CHECKSUMS:
   ReactCommon: b63ce798b898ed77c6cfdeb80b18080161f52ed5
   ReactNativeDependencies: a5164c3ebbe90d992022b5d9cbabbf770a6d7d05
   SocketRocket: 37aec555668fb852ec12e3c0de59a86ca58f0871
+  StrataAgeRange: cda3a38dc8d7c7a038f92bb1c58a6d42ea3c1b4a
+  StrataAppearance: 4bea8ecc62c432757b976bd8d63aa1a59c16430f
+  StrataAppIntegrity: 007f7fd9f39b092980f11e73df86412f39daadb2
+  StrataAppleAuthentication: 72796c4861e2ce1e1aacab5779cb5bfe57b1bcaf
+  StrataApplication: 82b6bd6e2afb444f3ae32bf9b68cb566595baa56
+  StrataAsset: 701a65e57795bdb54e400fc542ae9e573f76570a
+  StrataAudio: 1f5504d9510d59556a8d049cb9db20dc83b3ea10
+  StrataAudioRecorder: 333e281a1da96f30d0a74cce2313dbf25910cd30
+  StrataAuthSession: 8e4be1aa0276d7d00ddf7f642e6a4b5f2f7a251b
+  StrataBackgroundFetch: 3a62ef7abe0ec8cc8c422019986e5e41905801af
+  StrataBackgroundTask: 4594247d28231a54a5656f61d812d3f9f3c6d49b
+  StrataBarometer: a221648e1ce2df1de244fd43f539dabd8397ff49
+  StrataBattery: ed85bdc785e2b3473e2dd53e4b5aa8cb5e44322b
+  StrataBlob: bf60b615884ea6be5e38b5093b111af647b6a480
+  StrataBrightness: c48fa0a586b583abf33ea7410729ba836a56cd74
+  StrataCalendar: fd2dc93977c10d0ccda53e4183fe883b641c5c9d
+  StrataCamera: c1e81392cb8bc5bc45a053c2c86b3f2dde9f6433
+  StrataCellular: 0a424be083411d2a242d61bf116c7027d40dac39
+  StrataClipboard: 0a342559ccc4e45cce2cbc41bdab141bbc655908
+  StrataConstants: 6db7a8ef2bb6d42c17e31aa56e8c980208f3ce73
+  StrataContacts: 1af3986b042777802a3fb64325145ac5634b14df
+  StrataCrypto: e69d21cde4a95c04143e3c4680a7cdf4bebc91b0
+  StrataDevice: 21f2cca8e8de889fcfe6b255a5fbe1bac995ae7a
+  StrataDeviceMotion: f4570f4f64fec2006856250f3767af43ff778ac1
+  StrataDocumentPicker: 37dafce5ee3da65efa2e3dc0ab5df8dbe4c2997b
+  StrataEnvInfo: 0f7fcc7464c0623a6a883596ed49a0f9e04e3bea
+  StrataFileSystem: 2bf969dc13aaa9c231b53568815b08880400006d
+  StrataFont: 30c6819bb83fd7c2e8df71901f670384454eccfb
   StrataHaptics: 14b1b587ad6dd3e0852535ca0949f6dc26355875
+  StrataHealth: 299d832bee7ea3a2f17e231f22de45086cd730a6
+  StrataHinge: baf7f124eb79ad28933101ae582c9cb2dc814615
+  StrataImage: 88c0d3c10c623f3f952255d4f104f8154035d07d
+  StrataImageManipulator: 2b42f4a54f235d967a687b0e6f9837ed37a07807
+  StrataImagePicker: 1971245ff25c99fd3df7bc72818eca86ea98fc13
+  StrataIntentLauncher: 5747c0cf3bc37443c7e04fc54ce584c0a8fb5d10
+  StrataKeepAwake: f7ca8fd9d2e26d1e8d3fdf48640a444eb1d07a12
+  StrataLightSensor: 52ec02bf1ed1e588721fb85b9c17ac3bd6e6a3e1
+  StrataLinking: 1b36cf62aa228307a73635d56cefeef673d873b6
+  StrataLinkPreview: a51b7914cfb91a6ba06796c533e6f2664e277bbd
+  StrataLivePhoto: 192fa0fe133ed0c921234c4864e641b848439754
+  StrataLocalAuthentication: 281884d9944e882f5a38f0130c7af0ee8e412df5
+  StrataLocalization: 1ed813bf299b5814988d0a86f588ef96e6e938f4
+  StrataLocalNotifications: 9d7f6d5c8da2ef0aaf16c7d79146c4de670bee68
+  StrataLocation: f6e73ac4267343d1a30594ad4a51a3deaafb4813
+  StrataMagnetometer: 456aa6281789b1fda7e59a94246cebc51704d86f
+  StrataMailComposer: 6e40727587f31a062cd2d0a931b7753c40292326
+  StrataMediaLibrary: 5bf2bb892f0214f263548d4a9b544bf2cf46c4a2
+  StrataMusicLibrary: 22cf1b52de4ad04d88589b96f014bad11d50c67d
+  StrataNavigationBar: abbf4eb501e2b11d264991e227f843c110505b25
+  StrataNetwork: 8012d33db8e2aa2073c90fd17b844d1861acf7a9
+  StrataNetworkAddons: 1a65512abb92714dbca7dbdc145abf381b0fcabe
+  StrataNotifications: 8b1278be770d2ffca37f0a07ed588d755e803d89
+  StrataPedometer: 93f9ac00bf8ae131bce576c7df23d7324b7f7cb6
+  StrataPrint: 5350d3bd89d7f7ab548e25af11542bed685e6c23
+  StrataQuickActions: 13953ba2319a084e190ffb8614bffc57501f5334
+  StrataReceiveSharing: 45ccb33799956ea86a8ec575edc11c7bd6a5e985
+  StrataScreenCapture: cf97f422543d4f2dd4023bdff638bd53662180b4
+  StrataScreenOrientation: f301013945c37b96b93fca3e6b8f8e4d9142b3b9
   StrataSecureStore: 1ed48af295963d35756e5fb4fd14612730a7fb0b
+  StrataSensors: 62db74d4842498c3dbff96ced97047cdf72b030d
+  StrataSharing: b0d697001968c020ed5cd6d3eba8420bf21073be
+  StrataSms: 7a9bd980b9ffab189196655aca7324946a10ccb1
+  StrataSpeech: d84da165cfe4a2d711cdf66cf709602a987912c1
+  StrataSplashScreen: 3a79410b9649c84a996099ea2bb2ec8bfcc0aa67
+  StrataSqlite: f05244a2c855e78c23f1279d87693ef1c70910c0
+  StrataStandardWebCrypto: c6f6eca607b90d73af0146d700b4b114160263ed
+  StrataStatusBar: 683f64018ed4f4672a5c044bd9abcd6181ab54bf
+  StrataStoreReview: 0718f5d220f01a2bc8826f8bb0d421b087bdfc86
+  StrataSystemUi: f2a50df9055ce3c00cd793caf0d7d1f3f9611da8
+  StrataTaskManager: 859d5a20b3bdacaf3073495dc21cf063e6ecc8d3
+  StrataTrackingTransparency: a26cc9be2f092caefc93ddc40cd1e15bb05455c6
+  StrataUpdates: 1dedcf1041c2b7bb5d4f0871322bd16427a4d9ef
+  StrataVideo: 45489204ef0b112aeb837c0bf587592509a9d59b
+  StrataVideoThumbnails: 6006845a8652031f1df59572327f56d849d4ef59
+  StrataWebBrowser: 3c2ecfb1a3124d626254826573b1b0fa80380806
   Yoga: d1c536142c5ff8ec8cd856ab2a7c227a1d875c8e
 
 PODFILE CHECKSUM: 9146a165bdf7c548805d6cda222d5a01a4ab659b

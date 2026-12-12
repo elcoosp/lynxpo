@@ -441,12 +441,231 @@ importers:
 
   apps/nitro-host:
     dependencies:
+      '@lynxpo/strata-nitro-age-range':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-age-range
+      '@lynxpo/strata-nitro-app-integrity':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-app-integrity
+      '@lynxpo/strata-nitro-appearance':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-appearance
+      '@lynxpo/strata-nitro-apple-authentication':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-apple-authentication
+      '@lynxpo/strata-nitro-application':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-application
+      '@lynxpo/strata-nitro-asset':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-asset
+      '@lynxpo/strata-nitro-audio':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-audio
+      '@lynxpo/strata-nitro-audio-recorder':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-audio-recorder
+      '@lynxpo/strata-nitro-auth-session':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-auth-session
+      '@lynxpo/strata-nitro-background-fetch':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-background-fetch
+      '@lynxpo/strata-nitro-background-task':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-background-task
+      '@lynxpo/strata-nitro-barometer':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-barometer
+      '@lynxpo/strata-nitro-battery':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-battery
+      '@lynxpo/strata-nitro-blob':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-blob
+      '@lynxpo/strata-nitro-brightness':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-brightness
+      '@lynxpo/strata-nitro-calendar':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-calendar
+      '@lynxpo/strata-nitro-camera':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-camera
+      '@lynxpo/strata-nitro-cellular':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-cellular
+      '@lynxpo/strata-nitro-clipboard':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-clipboard
+      '@lynxpo/strata-nitro-constants':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-constants
+      '@lynxpo/strata-nitro-contacts':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-contacts
+      '@lynxpo/strata-nitro-crypto':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-crypto
+      '@lynxpo/strata-nitro-device':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-device
+      '@lynxpo/strata-nitro-device-motion':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-device-motion
+      '@lynxpo/strata-nitro-document-picker':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-document-picker
+      '@lynxpo/strata-nitro-env-info':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-env-info
+      '@lynxpo/strata-nitro-file-system':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-file-system
+      '@lynxpo/strata-nitro-font':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-font
       '@lynxpo/strata-nitro-haptics':
         specifier: workspace:*
         version: link:../../packages/strata-nitro-haptics
+      '@lynxpo/strata-nitro-health':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-health
+      '@lynxpo/strata-nitro-hinge':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-hinge
+      '@lynxpo/strata-nitro-image':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-image
+      '@lynxpo/strata-nitro-image-manipulator':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-image-manipulator
+      '@lynxpo/strata-nitro-image-picker':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-image-picker
+      '@lynxpo/strata-nitro-intent-launcher':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-intent-launcher
+      '@lynxpo/strata-nitro-keep-awake':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-keep-awake
+      '@lynxpo/strata-nitro-light-sensor':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-light-sensor
+      '@lynxpo/strata-nitro-link-preview':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-link-preview
+      '@lynxpo/strata-nitro-linking':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-linking
+      '@lynxpo/strata-nitro-live-photo':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-live-photo
+      '@lynxpo/strata-nitro-local-authentication':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-local-authentication
+      '@lynxpo/strata-nitro-local-notifications':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-local-notifications
+      '@lynxpo/strata-nitro-localization':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-localization
+      '@lynxpo/strata-nitro-location':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-location
+      '@lynxpo/strata-nitro-magnetometer':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-magnetometer
+      '@lynxpo/strata-nitro-mail-composer':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-mail-composer
+      '@lynxpo/strata-nitro-media-library':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-media-library
+      '@lynxpo/strata-nitro-music-library':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-music-library
+      '@lynxpo/strata-nitro-navigation-bar':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-navigation-bar
+      '@lynxpo/strata-nitro-network':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-network
+      '@lynxpo/strata-nitro-network-addons':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-network-addons
+      '@lynxpo/strata-nitro-notifications':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-notifications
+      '@lynxpo/strata-nitro-pedometer':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-pedometer
+      '@lynxpo/strata-nitro-print':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-print
+      '@lynxpo/strata-nitro-quick-actions':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-quick-actions
+      '@lynxpo/strata-nitro-receive-sharing':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-receive-sharing
+      '@lynxpo/strata-nitro-screen-capture':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-screen-capture
+      '@lynxpo/strata-nitro-screen-orientation':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-screen-orientation
       '@lynxpo/strata-nitro-secure-store':
         specifier: workspace:*
         version: link:../../packages/strata-nitro-secure-store
+      '@lynxpo/strata-nitro-sensors':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-sensors
+      '@lynxpo/strata-nitro-sharing':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-sharing
+      '@lynxpo/strata-nitro-sms':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-sms
+      '@lynxpo/strata-nitro-speech':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-speech
+      '@lynxpo/strata-nitro-splash-screen':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-splash-screen
+      '@lynxpo/strata-nitro-sqlite':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-sqlite
+      '@lynxpo/strata-nitro-standard-web-crypto':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-standard-web-crypto
+      '@lynxpo/strata-nitro-status-bar':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-status-bar
+      '@lynxpo/strata-nitro-store-review':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-store-review
+      '@lynxpo/strata-nitro-system-ui':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-system-ui
+      '@lynxpo/strata-nitro-task-manager':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-task-manager
+      '@lynxpo/strata-nitro-tracking-transparency':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-tracking-transparency
+      '@lynxpo/strata-nitro-updates':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-updates
+      '@lynxpo/strata-nitro-video':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-video
+      '@lynxpo/strata-nitro-video-thumbnails':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-video-thumbnails
+      '@lynxpo/strata-nitro-web-browser':
+        specifier: workspace:*
+        version: link:../../packages/strata-nitro-web-browser
       '@react-native/new-app-screen':
         specifier: 0.88.1
         version: 0.88.1(@types/react@19.3.0)(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
@@ -2385,6 +2604,370 @@ importers:
         specifier: ^1.0.7
         version: 1.0.7(core-js@3.41.0)(typescript@6.0.3)
 
+  packages/strata-nitro-age-range:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-app-integrity:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-appearance:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-apple-authentication:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-application:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-asset:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-audio:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-audio-recorder:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-auth-session:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-background-fetch:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-background-task:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-barometer:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-battery:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-blob:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-brightness:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-calendar:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-camera:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-cellular:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-clipboard:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-constants:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-contacts:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-crypto:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-device:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-device-motion:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-document-picker:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-env-info:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-file-system:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-font:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
   packages/strata-nitro-haptics:
     dependencies:
       react-native:
@@ -2398,7 +2981,592 @@ importers:
         specifier: 0.37.2
         version: 0.37.2
 
+  packages/strata-nitro-health:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-hinge:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-image:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-image-manipulator:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-image-picker:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-intent-launcher:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-keep-awake:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-light-sensor:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-link-preview:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-linking:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-live-photo:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-local-authentication:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-local-notifications:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-localization:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-location:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-magnetometer:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-mail-composer:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-media-library:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-music-library:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-navigation-bar:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-network:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-network-addons:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-notifications:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-pedometer:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-print:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-quick-actions:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-receive-sharing:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-screen-capture:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-screen-orientation:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
   packages/strata-nitro-secure-store:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-sensors:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-sharing:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-sms:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-speech:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-splash-screen:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-sqlite:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-standard-web-crypto:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-status-bar:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-store-review:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-system-ui:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-task-manager:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-tracking-transparency:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-updates:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-video:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-video-thumbnails:
+    dependencies:
+      react-native:
+        specifier: '*'
+        version: 0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1)
+      react-native-nitro-modules:
+        specifier: 0.37.2
+        version: 0.37.2(react-native@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(@react-native-community/cli@20.2.0(supports-color@8.1.1)(typescript@6.0.3))(@react-native/metro-config@0.88.1(@babel/core@7.29.17(supports-color@8.1.1))(supports-color@8.1.1))(@types/react@19.3.0)(react@19.3.0)(supports-color@8.1.1))(react@19.3.0)
+    devDependencies:
+      nitrogen:
+        specifier: 0.37.2
+        version: 0.37.2
+
+  packages/strata-nitro-web-browser:
     dependencies:
       react-native:
         specifier: '*'
