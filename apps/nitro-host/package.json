@@ -5,7 +5,7 @@
   "scripts": {
     "android": "react-native run-android",
     "ios": "react-native run-ios",
-    "lint": "eslint .",
+    "lint": "ESLINT_USE_FLAT_CONFIG=false eslint .",
     "start": "react-native start",
     "test": "jest"
   },
@@ -92,9 +92,9 @@
     "react-native-safe-area-context": "^5.11.1"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.9",
-    "@babel/preset-env": "^8.1.5",
-    "@babel/runtime": "^8.1.8",
+    "@babel/core": "^7.29.21",
+    "@babel/preset-env": "^7.29.20",
+    "@babel/runtime": "^7.29.20",
     "@react-native-community/cli": "21.1.2",
     "@react-native-community/cli-platform-android": "21.1.2",
     "@react-native-community/cli-platform-ios": "21.1.2",
@@ -108,7 +108,7 @@
     "@types/jest": "^30.0.0",
     "@types/react": "^19.3.4",
     "@types/react-test-renderer": "^19.3.1",
-    "eslint": "^10.17.0",
+    "eslint": "^9.39.5",
     "jest": "^30.5.2",
     "prettier": "3.10.3",
     "react-test-renderer": "19.3.1",

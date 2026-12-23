@@ -2251,3 +2251,40 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Gates:** build ✅, typecheck 77/77 ✅, vitest 1659 ✅, codegen 75 ✅,
   oxlint/oxfmt ✅, cargo fmt/clippy/test ✅, module audit ✅,
   config/prebuild/routes/bench/android-libs ✅.
+
+## [D-104] Codebase audit: crypto advisory, native bridges and host tooling fixed
+
+- **Crypto advisory:** `cargo audit` flagged RUSTSEC-2026-0385 (`ctutils`
+  0.4.2, non-constant-time mask generation, pulled by AES-GCM). `ctutils`
+  is now 0.4.4; `cargo audit` and `cargo deny check advisories` are clean.
+- **JNI:** `strata-m-secure-store` migrated to jni 0.22's `EnvUnowned` /
+  `with_env_no_catch` API; Android-target clippy and the on-device JNI smoke
+  test pass.
+- **Nitro host tooling:** Babel 8 broke React Native's Jest transform, so
+  `@babel/core`, `@babel/preset-env` and `@babel/runtime` are pinned to the
+  latest 7.x in `apps/nitro-host`; ESLint is pinned to 9.39.5 because the RN
+  plugins do not support ESLint 10, and the lint script sets
+  `ESLINT_USE_FLAT_CONFIG=false` for the existing `.eslintrc.js`. Jest
+  transforms node_modules under pnpm's layout and mocks the native
+  `react-native-nitro-modules` hybrid objects. `apps/nitro-host` lint and
+  test pass.
+- **Dependency policy:** added `deny.toml` (advisories, an allow-list of the
+  licenses actually present, default registry/source bans). `cargo deny check`
+  passes advisories/bans/licenses/sources. The one remaining peer warning
+  (`@rslib/core@0.5.5` nested under `@elcoosp-configs/rslib` wants TypeScript
+  ^5) is accepted: the root build/typecheck pass with TS 6.0.3 and forcing
+  rslib 1.x into that config package is unsafe.
+- **Security review:** no secrets or private keys in the tree; no `eval`,
+  dynamic `Function`, `innerHTML` or shell interpolation; the Go dev server
+  uses basename-only bundle paths and escapes every interpolated HTML field;
+  workflows use no `pull_request_target` or untrusted event interpolation.
+  Unsafe code is confined to `strata-ffi`, the secure-store C/JNI boundary and
+  the bench harness, all reviewed.
+- **Panics:** no production `unwrap`/`expect`/`panic!`/`todo!` outside tests;
+  every C/JNI entry point runs inside `strata_ffi::guard` except the pure free
+  functions.
+- **Performance:** `pnpm bench:baseline` re-run: static main-hop count 0 and
+  all measured FFI/core operations improved versus the old baseline.
+- **Gates:** build/typecheck/vitest/codegen ✅, oxlint/oxfmt ✅, cargo
+  fmt/clippy/test ✅, `cargo deny check` ✅, `pnpm audit --prod` 0 ✅,
+  native Android/iOS/JNI+Swift smoke ✅.
