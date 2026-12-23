@@ -180,7 +180,7 @@ importers:
         version: 0.6.0
       '@lynx-js/rspeedy':
         specifier: ^0.19.0
-        version: 0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
+        version: 0.19.5(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core':
         specifier: ^2.3.3
         version: 2.3.3(core-js@3.41.0)
@@ -4661,8 +4661,16 @@ packages:
     resolution: {integrity: sha512-Kfaxl69phm91gyNmtt+WY2tegCGqZIqWx71YG+DlCCIVpf9wz1/Jil12z6bPD5IScCagVDiYLwQcUrvM6uB/5Q==}
     engines: {node: '>=18'}
 
+  '@lynx-js/cache-events-webpack-plugin@0.2.7':
+    resolution: {integrity: sha512-2sUcicy8Yb6tAZHUhlaf6pq4vXpTtiZ2BGPy49I8dUqP6xER0uZGpkPSobLL9Hxil6gLFPElDy1rJVvo/Uv8Pw==}
+    engines: {node: '>=18'}
+
   '@lynx-js/chunk-loading-webpack-plugin@0.4.3':
     resolution: {integrity: sha512-/eCOpMxk+5c8UQErGYcxHf12BBhy+3AmHM9+FvK5XwcxCh3co/k77f6RbxENowgwE55Ukc0mNosEh0lfrDJ3bQ==}
+    engines: {node: '>=18'}
+
+  '@lynx-js/chunk-loading-webpack-plugin@0.4.4':
+    resolution: {integrity: sha512-CPjS32C9vR+Z/NDhPq+Qec4RKbLCPqyyslsAukNCdgy3VH2q306G/5EP/2s/U1kYLm0gNKSEowsVOu0aS7jeAg==}
     engines: {node: '>=18'}
 
   '@lynx-js/css-extract-webpack-plugin@0.11.2':
@@ -4671,11 +4679,23 @@ packages:
     peerDependencies:
       '@lynx-js/template-webpack-plugin': ^0.16.0
 
+  '@lynx-js/css-serializer@0.1.10':
+    resolution: {integrity: sha512-Q9l8Jn2gjkf8OYMRvTfmUgv4Ukde5C5FB0WfV1tyJmUhhrPwyswaxfQNNkRYlYzelnBoKxAWFAWQlOBhnJ8iOg==}
+
   '@lynx-js/css-serializer@0.1.9':
     resolution: {integrity: sha512-O4wthGp3eBcE9mX+A7Ojla8mRJwucBhRJthEha5dgtvBfcx+P8GI6A0VvhvNwjclTaLnqNNbBRd+ClJQtirptA==}
 
   '@lynx-js/debug-metadata-rsbuild-plugin@0.2.3':
     resolution: {integrity: sha512-fsSN9lGYHjmnL94rI9T8/HnOAM1VHAIGBgH6Stv+uUrAa7GiKuaytIu2dO6wZ0oGGzHFHPXmCmMNVbw5yQRWlQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@rsbuild/core': ^2.0.0
+    peerDependenciesMeta:
+      '@rsbuild/core':
+        optional: true
+
+  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.5':
+    resolution: {integrity: sha512-HJcT0I0UbsC2rDhrEwTCTuleACLmdcwAuqvJX7gOfEWrK2Sjps2DnCmKyPzwEnSwhZbOanwBYO1J7W7AXb4Ajw==}
     engines: {node: '>=18'}
     peerDependencies:
       '@rsbuild/core': ^2.0.0
@@ -4698,6 +4718,11 @@ packages:
 
   '@lynx-js/lynx-xml@0.1.0':
     resolution: {integrity: sha512-KhqDDESMetR3JjssOBf1oVXG5IcyyGRtwjXuxyRSmkps7VQSenGISIl5vl+Rb9k+p9wSK58zeAzh0g9pWYioPA==}
+
+  '@lynx-js/lynx-xml@0.4.0':
+    resolution: {integrity: sha512-fbU6oV0qw+B/t29RC2NFdNds72H8mzIsy0T18PK2fKTUo5fVnogtx8qKVXdQDZ2F97cMeSOtdTw5h7Zszk1RRw==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
 
   '@lynx-js/qrcode-rsbuild-plugin@0.7.4':
     resolution: {integrity: sha512-AkeaqT2ybwSdY8zr4Ms2rtZvv4yGZVaQqa+/dL22U1IBzl1NCZU3SKE2seobzNHc+2w5mwm3hSxG58WPOMoElQ==}
@@ -4775,8 +4800,27 @@ packages:
       '@rsbuild/core':
         optional: true
 
+  '@lynx-js/rsbuild-plugin@0.3.3':
+    resolution: {integrity: sha512-dQyVbbt3ZXG6ifGNU2f0ci0OiE02fP9wZoB/a8K1j7Kky35NdWexF1GV9mNk82UGGPU1gggjH4rKQXnrtnBSvQ==}
+    engines: {node: '>=18'}
+    peerDependencies:
+      '@rsbuild/core': ^2.0.0
+    peerDependenciesMeta:
+      '@rsbuild/core':
+        optional: true
+
   '@lynx-js/rspeedy@0.19.0':
     resolution: {integrity: sha512-aPXX2Ifhr/YYEzNmrsmdSqfmxy1KQT8BvhXWa+HN2LaTbkaA6uo6bK0CNs3hyNAkZLY6aHc7uOklFeJsPNvV4w==}
+    engines: {node: ^20.19.0 || >=22.12.0}
+    hasBin: true
+    peerDependencies:
+      typescript: 5.1.6 - 6.0.x
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@lynx-js/rspeedy@0.19.5':
+    resolution: {integrity: sha512-38UNitwRSVMNUNh7B8q4Ltpfd0Ul/xq6SZ3XMWE7pqWiaixbJ49kfINTQONWG99xB62jwuce7XkNmgCnRXoU9w==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -4793,12 +4837,24 @@ packages:
     resolution: {integrity: sha512-rqlARQzsMeCmFfhaQQYjMJFq69VxVSqL21nUXbyiHoxiUwx91pWj+cvuipDPd6sLpcBkec8v+CM6D/FL7hWCGw==}
     engines: {node: '>=18'}
 
+  '@lynx-js/runtime-wrapper-webpack-plugin@0.2.7':
+    resolution: {integrity: sha512-Bz/rWPYIAjFC1DEWFDhJT0CTg++tPrDqTPij+LeXpUOz0efxf3qdO4Fam+dbJFuvPeD34oSkDJCxzy2nbUYMtA==}
+    engines: {node: '>=18'}
+
   '@lynx-js/tasm@0.0.49':
     resolution: {integrity: sha512-sI+xmLXaMvXWFN5n47kYNHFEMIEpkrz/bVvU2GwvhB26lXfYPdSNedE3bh85vfW/vAmYsB/TbKwtiNhXgN3LDw==}
     hasBin: true
 
+  '@lynx-js/tasm@0.0.58':
+    resolution: {integrity: sha512-RxpVpUG33GOIwq4rjhHofPGkXv7/jSCSFPFuLyGJUXEER1skKsV136+fyNQgkYlHnEbwprz9RIbmuCx0JRk3uQ==}
+    hasBin: true
+
   '@lynx-js/template-webpack-plugin@0.16.9':
     resolution: {integrity: sha512-K31IY+3EpZ9EzoaJivJiFTHH6p8l9OyJlEHSZLz3v+Sd3ZLAA6P0la7iKEzqOHpoKKbFkXo03Jh21sbfQRU94Q==}
+    engines: {node: ^18.14 || >=19.4}
+
+  '@lynx-js/template-webpack-plugin@0.17.0':
+    resolution: {integrity: sha512-sJzrAsiCw/LMz7cAS/XMCBGNLvH8U84kqajlNJ9prQGv/AxjYSWgSkDq4Hhq71JpRDYwrhTGZEnsli7z7sK+YA==}
     engines: {node: ^18.14 || >=19.4}
 
   '@lynx-js/types@4.4.2':
@@ -4823,19 +4879,48 @@ packages:
       tslib:
         optional: true
 
+  '@lynx-js/web-core@0.31.0':
+    resolution: {integrity: sha512-RKA8pF8mhhw00TLaxavj8xinCdHu6rK9EHA6xlS9egsW6KOg6wexJ8KTb6Nnc/2uiRNMLLEQED+3M8KgfXgZ+w==}
+    peerDependencies:
+      '@lynx-js/animax': 0.1.0-alpha.0
+      '@lynx-js/lynx-core': 0.1.4
+      tslib: ^2.5.0
+    peerDependenciesMeta:
+      '@lynx-js/animax':
+        optional: true
+      '@lynx-js/lynx-core':
+        optional: true
+      tslib:
+        optional: true
+
   '@lynx-js/web-elements@0.12.19':
     resolution: {integrity: sha512-XAh0j9um/iccZ5qFJzNGCURQVk1c1gALGp/HOrlT2VFA8YRLOhWB4O7Ejf73fIWYUH0S3D/9YAJr8u6ZO2OUrA==}
+    peerDependencies:
+      tslib: ^2.5.0
+
+  '@lynx-js/web-elements@0.12.22':
+    resolution: {integrity: sha512-y24tHxkRyP6CcSPJXwGE+u82qZoUmR9Oylq1hkVMF4Eu7aT/Ez75U+CezKXP0jzeXY5R3IDxJAEq5fhm6lhvUQ==}
     peerDependencies:
       tslib: ^2.5.0
 
   '@lynx-js/web-rsbuild-server-middleware@0.26.9':
     resolution: {integrity: sha512-5CAwfH/lSJZeVIcw5EB6CnZbP8sUNiGOoC0NIiXiqSegt1dEcnHUe65FZP7deBEind8hr1YuJwtwXWWaANbCZA==}
 
+  '@lynx-js/web-rsbuild-server-middleware@0.31.0':
+    resolution: {integrity: sha512-isj71VR77WPdNEqGz4jJjE3n+xT9cz2KSu2pgptNajf7FL18uGAi3ajB10dwG12LbvA4lhB8pdjcnHgOy/Aixw==}
+
   '@lynx-js/web-worker-rpc@0.26.9':
     resolution: {integrity: sha512-0kfbFmvBzNiTxIrY8ob2MGTge+cWjMDYpRvJgyHri61VPHTdvTTlPTeiZG+XVDfJX649/DiW/9O50gvxWIgIug==}
 
+  '@lynx-js/web-worker-rpc@0.31.0':
+    resolution: {integrity: sha512-DHHO/hc5UXcBiii53Clg1AVQpjx7I9gsHgOagTsQUzplbDrXDm/ccRTSz+xLt6z0KnoffBuLawsf17PK0KDglQ==}
+
   '@lynx-js/webpack-dev-transport@0.4.1':
     resolution: {integrity: sha512-uur7+ZwmBfH9LcHdw8lnPYG8E1pa9Ux/Mon6gp+LBthd3sBjEkjkR+i0nOMISiPVx+fiWU5Ilksmx0H5wikEwQ==}
+    engines: {node: '>=18'}
+
+  '@lynx-js/webpack-runtime-globals@0.0.10':
+    resolution: {integrity: sha512-yZZL2iEtpsUsqls4W+CQyYY5I51DBh78FnBbPYCuevORcGnfEh9lLNn2TcuLGGHOOaYKY5GEy3sZSO2mVjrXnQ==}
     engines: {node: '>=18'}
 
   '@lynx-js/webpack-runtime-globals@0.0.9':
@@ -6614,18 +6699,37 @@ packages:
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
 
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
+    engines: {node: '>=20.19.0'}
+
   domelementtype@2.3.0:
     resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
+
+  domelementtype@3.0.0:
+    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
+    engines: {node: '>=20.19.0'}
 
   domhandler@5.0.3:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
 
+  domhandler@6.0.1:
+    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
+    engines: {node: '>=20.19.0'}
+
   dompurify@3.5.0:
     resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
+
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
+
+  domutils@4.1.2:
+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
+    engines: {node: '>=20.19.0'}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -6665,6 +6769,10 @@ packages:
 
   entities@8.1.0:
     resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
+    engines: {node: '>=20.19.0'}
+
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
   env-paths@2.2.1:
@@ -7127,6 +7235,10 @@ packages:
 
   html-escaper@2.0.2:
     resolution: {integrity: sha512-H2iMtd0I4Mt5eYiapRdIDjp+XzelXQ0tFE4JS7YFwFevXXMmOp9myNrUvCg0D6ws8iqkRPBfKHgbwig1SmlLfg==}
+
+  htmlparser2@12.0.0:
+    resolution: {integrity: sha512-Tz7u1i95/g2x2jz81+x0FBVhBhY5aRTvD3tXXdFaljuNdzDLJ8UGNRrTcj2cgQvAg3iW/h77Fz15nLW0L0CrZw==}
+    engines: {node: '>=20.19.0'}
 
   http-errors@2.0.1:
     resolution: {integrity: sha512-4FbRdAX+bSdmo4AUFuS0WNiPz8NgFt+r8ThgNWmlrjQjt1Q7ZR9+zTlce2859x4KSXrwIsaeTqDoKQmtP8pLmQ==}
@@ -10817,13 +10929,26 @@ snapshots:
     dependencies:
       '@lynx-js/webpack-runtime-globals': 0.0.9
 
+  '@lynx-js/cache-events-webpack-plugin@0.2.7':
+    dependencies:
+      '@lynx-js/webpack-runtime-globals': 0.0.10
+
   '@lynx-js/chunk-loading-webpack-plugin@0.4.3':
     dependencies:
       '@lynx-js/webpack-runtime-globals': 0.0.9
 
+  '@lynx-js/chunk-loading-webpack-plugin@0.4.4':
+    dependencies:
+      '@lynx-js/webpack-runtime-globals': 0.0.10
+
   '@lynx-js/css-extract-webpack-plugin@0.11.2(@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1))':
     dependencies:
       '@lynx-js/template-webpack-plugin': 0.16.9(tslib@2.9.1)
+
+  '@lynx-js/css-serializer@0.1.10':
+    dependencies:
+      css-tree: 3.2.1
+      pathe: 2.0.3
 
   '@lynx-js/css-serializer@0.1.9':
     dependencies:
@@ -10836,11 +10961,22 @@ snapshots:
     optionalDependencies:
       '@rsbuild/core': 2.3.3(core-js@3.41.0)
 
+  '@lynx-js/debug-metadata-rsbuild-plugin@0.2.5(@rsbuild/core@2.3.3(core-js@3.41.0))':
+    dependencies:
+      '@lynx-js/debug-metadata': 0.1.0
+    optionalDependencies:
+      '@rsbuild/core': 2.3.3(core-js@3.41.0)
+
   '@lynx-js/debug-metadata@0.1.0': {}
 
   '@lynx-js/internal-preact@11.0.0-rc.1-20261117064723-40db422': {}
 
   '@lynx-js/lynx-xml@0.1.0': {}
+
+  '@lynx-js/lynx-xml@0.4.0':
+    dependencies:
+      entities: 8.1.0
+      htmlparser2: 12.0.0
 
   '@lynx-js/qrcode-rsbuild-plugin@0.7.4(@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0)))(@rsbuild/core@2.3.3(core-js@3.41.0))':
     optionalDependencies:
@@ -10929,9 +11065,58 @@ snapshots:
       - tslib
       - webpack
 
+  '@lynx-js/rsbuild-plugin@0.3.3(@rsbuild/core@2.3.3(core-js@3.41.0))(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))':
+    dependencies:
+      '@lynx-js/cache-events-webpack-plugin': 0.2.7
+      '@lynx-js/chunk-loading-webpack-plugin': 0.4.4
+      '@lynx-js/debug-metadata-rsbuild-plugin': 0.2.5(@rsbuild/core@2.3.3(core-js@3.41.0))
+      '@lynx-js/lynx-xml': 0.4.0
+      '@lynx-js/runtime-wrapper-webpack-plugin': 0.2.7
+      '@lynx-js/template-webpack-plugin': 0.17.0(tslib@2.9.1)
+      '@lynx-js/web-rsbuild-server-middleware': 0.31.0
+      '@lynx-js/webpack-dev-transport': 0.4.1
+      '@lynx-js/websocket': 0.0.4
+      '@rsbuild/plugin-css-minimizer': 2.0.1(@rsbuild/core@2.3.3(core-js@3.41.0))(csso@5.0.5)(lightningcss@1.33.0)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
+    optionalDependencies:
+      '@rsbuild/core': 2.3.3(core-js@3.41.0)
+    transitivePeerDependencies:
+      - '@lynx-js/animax'
+      - '@lynx-js/lynx-core'
+      - '@parcel/css'
+      - '@swc/css'
+      - clean-css
+      - csso
+      - esbuild
+      - lightningcss
+      - tslib
+      - webpack
+
   '@lynx-js/rspeedy@0.19.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))':
     dependencies:
       '@lynx-js/rsbuild-plugin': 0.2.0(@rsbuild/core@2.3.3(core-js@3.41.0))(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
+      '@rsbuild/core': 2.3.3(core-js@3.41.0)
+      '@rsdoctor/core': 2.0.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)
+    optionalDependencies:
+      typescript: 6.0.3
+    transitivePeerDependencies:
+      - '@lynx-js/animax'
+      - '@lynx-js/lynx-core'
+      - '@module-federation/runtime-tools'
+      - '@parcel/css'
+      - '@rspack/core'
+      - '@swc/css'
+      - '@types/node'
+      - clean-css
+      - core-js
+      - csso
+      - esbuild
+      - lightningcss
+      - tslib
+      - webpack
+
+  '@lynx-js/rspeedy@0.19.5(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)(core-js@3.41.0)(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(typescript@6.0.3)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))':
+    dependencies:
+      '@lynx-js/rsbuild-plugin': 0.3.3(@rsbuild/core@2.3.3(core-js@3.41.0))(csso@5.0.5)(lightningcss@1.33.0)(tslib@2.9.1)(webpack@5.113.0(cssnano@7.1.9(postcss@8.5.33))(csso@5.0.5)(lightningcss@1.33.0)(postcss@8.5.33)(svgo@4.1.0))
       '@rsbuild/core': 2.3.3(core-js@3.41.0)
       '@rsdoctor/core': 2.0.0(@rspack/core@2.3.3(@swc/helpers@0.5.24))(@types/node@26.6.6)
     optionalDependencies:
@@ -10960,7 +11145,13 @@ snapshots:
     dependencies:
       '@lynx-js/webpack-runtime-globals': 0.0.9
 
+  '@lynx-js/runtime-wrapper-webpack-plugin@0.2.7':
+    dependencies:
+      '@lynx-js/webpack-runtime-globals': 0.0.10
+
   '@lynx-js/tasm@0.0.49': {}
+
+  '@lynx-js/tasm@0.0.58': {}
 
   '@lynx-js/template-webpack-plugin@0.16.9(tslib@2.9.1)':
     dependencies:
@@ -10973,6 +11164,21 @@ snapshots:
       css-tree: 3.2.1
       object.groupby: 1.0.3
       tinypool: 2.2.0
+    transitivePeerDependencies:
+      - '@lynx-js/animax'
+      - '@lynx-js/lynx-core'
+      - tslib
+
+  '@lynx-js/template-webpack-plugin@0.17.0(tslib@2.9.1)':
+    dependencies:
+      '@jridgewell/trace-mapping': 0.3.31
+      '@lynx-js/css-serializer': 0.1.10
+      '@lynx-js/tasm': 0.0.58
+      '@lynx-js/web-core': 0.31.0(tslib@2.9.1)
+      '@lynx-js/webpack-runtime-globals': 0.0.10
+      '@rspack/lite-tapable': 1.3.0
+      css-tree: 3.2.1
+      object.groupby: 1.0.3
     transitivePeerDependencies:
       - '@lynx-js/animax'
       - '@lynx-js/lynx-core'
@@ -10996,17 +11202,39 @@ snapshots:
     optionalDependencies:
       tslib: 2.9.1
 
+  '@lynx-js/web-core@0.31.0(tslib@2.9.1)':
+    dependencies:
+      '@lynx-js/css-serializer': 0.1.10
+      '@lynx-js/lynx-xml': 0.4.0
+      '@lynx-js/web-elements': 0.12.22(tslib@2.9.1)
+      '@lynx-js/web-worker-rpc': 0.31.0
+      wasm-feature-detect: 1.10.1
+    optionalDependencies:
+      tslib: 2.9.1
+
   '@lynx-js/web-elements@0.12.19(tslib@2.9.1)':
     dependencies:
       dompurify: 3.5.0
       markdown-it: 15.0.3
       tslib: 2.9.1
 
+  '@lynx-js/web-elements@0.12.22(tslib@2.9.1)':
+    dependencies:
+      dompurify: 3.5.2
+      markdown-it: 15.0.3
+      tslib: 2.9.1
+
   '@lynx-js/web-rsbuild-server-middleware@0.26.9': {}
+
+  '@lynx-js/web-rsbuild-server-middleware@0.31.0': {}
 
   '@lynx-js/web-worker-rpc@0.26.9': {}
 
+  '@lynx-js/web-worker-rpc@0.31.0': {}
+
   '@lynx-js/webpack-dev-transport@0.4.1': {}
+
+  '@lynx-js/webpack-runtime-globals@0.0.10': {}
 
   '@lynx-js/webpack-runtime-globals@0.0.9': {}
 
@@ -12831,13 +13059,29 @@ snapshots:
       domhandler: 5.0.3
       entities: 4.5.0
 
+  dom-serializer@3.2.0:
+    dependencies:
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      entities: 9.0.0
+
   domelementtype@2.3.0: {}
+
+  domelementtype@3.0.0: {}
 
   domhandler@5.0.3:
     dependencies:
       domelementtype: 2.3.0
 
+  domhandler@6.0.1:
+    dependencies:
+      domelementtype: 3.0.0
+
   dompurify@3.5.0:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
+
+  dompurify@3.5.2:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -12846,6 +13090,12 @@ snapshots:
       dom-serializer: 2.0.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
+
+  domutils@4.1.2:
+    dependencies:
+      dom-serializer: 3.2.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
 
   dunder-proto@1.0.1:
     dependencies:
@@ -12875,6 +13125,8 @@ snapshots:
   entities@4.5.0: {}
 
   entities@8.1.0: {}
+
+  entities@9.0.0: {}
 
   env-paths@2.2.1: {}
 
@@ -13450,6 +13702,13 @@ snapshots:
       lru-cache: 10.4.3
 
   html-escaper@2.0.2: {}
+
+  htmlparser2@12.0.0:
+    dependencies:
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      domutils: 4.1.2
+      entities: 8.1.0
 
   http-errors@2.0.1:
     dependencies:
