@@ -97,7 +97,7 @@ jobs:
         with:
           ruby-version: '3.2'
       - run: gem install cocoapods --no-document
-      - run: gem install cocoapods-lynx-library -v 4.2.0 --no-document
+      - run: gem install cocoapods-lynx-library -v 4.3.0 --no-document
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
       - run: pod install

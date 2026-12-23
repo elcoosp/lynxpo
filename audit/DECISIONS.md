@@ -2288,3 +2288,22 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Gates:** build/typecheck/vitest/codegen ✅, oxlint/oxfmt ✅, cargo
   fmt/clippy/test ✅, `cargo deny check` ✅, `pnpm audit --prod` 0 ✅,
   native Android/iOS/JNI+Swift smoke ✅.
+
+## [D-105] Lynx engine and PrimJS upgraded to 4.3.0
+
+- **Decision:** the engine family moved from Lynx 4.2.0 / PrimJS 4.2.1 to
+  **4.3.0** across Maven, CocoaPods, the Gradle version catalog, all 75 Go
+  module builds, `audit/PINS.json`, the Go-host generator and the docs. This
+  record is required by invariant 8; the alignment rule is now **4.3.x**.
+- **Evidence:** Maven `org.lynxsdk.lynx:lynx` 4.3.0 and CocoaPods
+  Lynx/LynxBase/LynxServiceAPI/PrimJS 4.3.0 are published. `pod install`
+  updated all three host projects; `check:native:ios` **BUILD SUCCEEDED**;
+  `check:native:android` and the full Strata Go `:app:assembleDebug`
+  (1337 tasks) **BUILD SUCCESSFUL**; `pnpm doctor`, `check:go`, build,
+  typecheck, 1659 vitest tests, codegen, oxlint/oxfmt and the cargo
+  fmt/clippy/test gates pass.
+- **Fixed on the way:** the Go-host generator produced `StrataGoGo`
+  (`StrataHost` -> `StrataGo` -> `StrataGo`); a sentinel now makes the
+  rename single-pass, and the pin check accepts `4.3.x`.
+- **Follow-up:** the prebuilt LynxExplorer must also be 4.3.0 to keep the
+  Explorer / pods / Maven minor aligned (README).

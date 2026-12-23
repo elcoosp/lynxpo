@@ -2,12 +2,12 @@
   "$comment": "M0/T0.4 pinned external dependencies + engine alignment. Verified via npm registry on 2026-12-04 unless marked unverified.",
   "verifiedAt": "2026-12-04T20:06:00Z",
   "engine": {
-    "lynx": "4.2.0",
-    "lynxBase": "4.2.0",
-    "lynxServiceAPI": "4.2.0",
-    "primjs": "4.2.1",
+    "lynx": "4.3.0",
+    "lynxBase": "4.3.0",
+    "lynxServiceAPI": "4.3.0",
+    "primjs": "4.3.0",
     "primjsSubspecs": ["quickjs", "napi"],
-    "alignmentRule": "Explorer / pods / Maven must share minor 4.2.x",
+    "alignmentRule": "Explorer / pods / Maven must share minor 4.3.x",
     "source": "packages/playground/src/host/Podfile:32-38"
   },
   "lynxTooling": {
@@ -81,20 +81,20 @@
     },
     {
       "id": "Q-U4",
-      "item": "Vendored Starlight commit in nitro-ui-layout-starlight@0.3.0 vs Lynx 4.2.0",
+      "item": "Vendored Starlight commit in nitro-ui-layout-starlight@0.3.0 vs Lynx 4.3.0",
       "followUp": "Inspect the package's vendored starlight submodule/commit",
       "blocks": "R7 decision"
     },
     {
       "id": "Q-L2",
-      "item": "napi-rs emitted symbols (napi4+) resolve against weak-node-api on iOS+Android at 4.2.0",
+      "item": "napi-rs emitted symbols (napi4+) resolve against weak-node-api on iOS+Android at 4.3.0",
       "followUp": "M1 spike S1; fallback F1 (C-ABI + generated ObjC/Java wrappers)",
       "blocks": "only the NAPI-direct path"
     },
     {
       "id": "Q-L3",
-      "item": "Exact thread of Lynx module manager per platform in engine 4.2.0 source",
-      "followUp": "Read LynxModuleManager / JSBridge dispatcher at the 4.2.0 tag",
+      "item": "Exact thread of Lynx module manager per platform in engine 4.3.0 source",
+      "followUp": "Read LynxModuleManager / JSBridge dispatcher at the 4.3.0 tag",
       "blocks": "nothing (we generate explicit @thread hops + counters)"
     }
   ]

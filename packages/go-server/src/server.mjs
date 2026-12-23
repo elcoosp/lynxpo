@@ -102,7 +102,7 @@ export function createGoServer(options = {}) {
         const manifest = readManifest();
         sendJson(200, {
           ok: true,
-          engines: manifest?.engines ?? { lynx: '4.2.0', nitro: '0.37.2' },
+          engines: manifest?.engines ?? { lynx: '4.3.0', nitro: '0.37.2' },
           modules: manifest?.modules?.length ?? 0,
         });
         return;
@@ -158,7 +158,7 @@ export function createGoServer(options = {}) {
             title: 'Strata Go — Lynx',
             targetUrl: bundleUrl,
             qr,
-            note: 'Lynx bundle flow preserving ?fullscreen=true&enable_napi_addon=true semantics (engine 4.2.0).',
+            note: 'Lynx bundle flow preserving ?fullscreen=true&enable_napi_addon=true semantics (engine 4.3.0).',
           }),
         );
       }

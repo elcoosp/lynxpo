@@ -12,7 +12,7 @@ tests = 1653
 test_files = 159
 packages = 75
 golden_modules = 82
-engines = ["4.2.0", "nitro-0.37.2"]
+engines = ["4.3.0", "nitro-0.37.2"]
 
 [gates]
 build = "pass (68 tasks)"

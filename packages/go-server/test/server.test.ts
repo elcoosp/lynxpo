@@ -34,7 +34,7 @@ describe('@strata/go-server', () => {
       modules: number;
     };
     expect(body.ok).toBe(true);
-    expect(body.engines.lynx).toBe('4.2.0');
+    expect(body.engines.lynx).toBe('4.3.0');
     expect(body.engines.nitro).toBe('0.37.2');
     expect(body.modules).toBeGreaterThanOrEqual(66);
   });

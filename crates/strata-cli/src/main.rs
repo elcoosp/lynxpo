@@ -349,8 +349,8 @@ fn pin_checks(root: &Path) -> Vec<(String, bool, String)> {
         .and_then(|pins| {
             pins.get("engine")?.get("lynx")?.as_str().map(|version| {
                 (
-                    version.starts_with("4.2."),
-                    format!("engine.lynx={version} (minor-aligned 4.2.x)"),
+                    version.starts_with("4.3."),
+                    format!("engine.lynx={version} (minor-aligned 4.3.x)"),
                 )
             })
         });
@@ -959,8 +959,9 @@ fn go_plan(
         if host_root.join("Podfile").is_file() {
             let transform = |text: &str| -> String {
                 text.replace("org.strata.host", "com.strata.go")
-                    .replace("StrataHost", "StrataGo")
+                    .replace("StrataHost", "\u{1}Host")
                     .replace("Strata", "StrataGo")
+                    .replace("\u{1}Host", "StrataGo")
                     .replace("The StrataGo Authors", "The Strata Authors")
             };
             let read_transformed = |path: &Path| -> Result<String, String> {
@@ -1186,7 +1187,7 @@ mod tests {
     fn pin_checks_read_fixture_root() {
         let root = std::env::temp_dir().join(format!("strata-cli-pins-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
-        write(&root, "audit/PINS.json", r#"{"engine": {"lynx": "4.2.0"}}"#);
+        write(&root, "audit/PINS.json", r#"{"engine": {"lynx": "4.3.0"}}"#);
         write(
             &root,
             "packages/playground/package.json",
@@ -1201,7 +1202,7 @@ mod tests {
         assert_eq!(checks.len(), 3);
         assert!(checks.iter().all(|(_, ok, _)| *ok));
 
-        write(&root, "audit/PINS.json", r#"{"engine": {"lynx": "4.3.0"}}"#);
+        write(&root, "audit/PINS.json", r#"{"engine": {"lynx": "4.2.0"}}"#);
         let checks = pin_checks(&root);
         assert!(!checks[0].1);
         let _ = std::fs::remove_dir_all(&root);
@@ -1214,7 +1215,7 @@ mod tests {
         write(
             &root,
             "audit/PINS.json",
-            r#"{"engine": {"lynx": "4.2.0"}, "nitro": {"react-native-nitro-modules": "0.37.2"}}"#,
+            r#"{"engine": {"lynx": "4.3.0"}, "nitro": {"react-native-nitro-modules": "0.37.2"}}"#,
         );
         write(
             &root,
@@ -1304,7 +1305,7 @@ mod tests {
             );
         }
         let manifest = &planned[0].1;
-        assert!(manifest.contains("\"lynx\": \"4.2.0\""));
+        assert!(manifest.contains("\"lynx\": \"4.3.0\""));
         assert!(manifest.contains("\"camera\""));
         assert!(manifest.contains("\"view-blur\""));
         let plist = &planned[1].1;

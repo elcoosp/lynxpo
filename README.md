@@ -66,7 +66,7 @@ Scan the QR code with LynxExplorer (or paste the URL). The `?fullscreen=true&ena
 - **Android**: install the pre-built APK from the same release page.
 - **HarmonyOS**: `hdc install lynx_explorer-default-unsigned.hap`.
 
-Keep Explorer, pods and Maven artifacts on the same minor (4.2.0): bundles must match the host engine version.
+Keep Explorer, pods and Maven artifacts on the same minor (4.3.0): bundles must match the host engine version.
 </details>
 
 ## Why Strata

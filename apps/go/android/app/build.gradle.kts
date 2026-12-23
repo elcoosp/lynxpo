@@ -5,11 +5,7 @@ plugins {
 
 android {
     namespace = "com.strata.go"
-    compileSdk {
-        version = release(37) {
-            minorApiLevel = 2
-        }
-    }
+    compileSdk = 37
 
     defaultConfig {
         applicationId = "com.strata.go"
@@ -52,7 +48,7 @@ android {
 }
 
 dependencies {
-    implementation("org.lynxsdk.lynx:lynx:4.2.0")
+    implementation("org.lynxsdk.lynx:lynx:4.3.0")
     implementation("androidx.core:core:1.19.1")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation(project(":modules:age-range"))

@@ -10,7 +10,7 @@ and built in CI.
 
 | Path                                      | Source                                                                                                                |
 | ----------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| `go.manifest.json`                        | Generated: engine pins (Lynx 4.2.0 / Nitro 0.37.2 from `audit/PINS.json`), all 66 modules + 13 views from spec IRs    |
+| `go.manifest.json`                        | Generated: engine pins (Lynx 4.3.0 / Nitro 0.37.2 from `audit/PINS.json`), all 66 modules + 13 views from spec IRs    |
 | `ios/Info.plist`                          | Generated: merged usage descriptions from frozen `docs/permissions/` data (idempotent merge, existing keys preserved) |
 | `ios/Package.swift`                       | Generated SPM skeleton (D-5: SPM-first; see decision record)                                                          |
 | `android/AndroidManifest.xml`             | Generated: merged `<uses-permission>` entries from spec `@permission` annotations validated against frozen data       |
@@ -61,7 +61,7 @@ render their content.
 ## Engine flows (target architecture)
 
 - **Lynx:** bundle URL/QR load preserving
-  `?fullscreen=true&enable_napi_addon=true` semantics (engine 4.2.0
+  `?fullscreen=true&enable_napi_addon=true` semantics (engine 4.3.0
   alignment gate G7); modules surface via `NativeModules.<Mod>`.
 - **Nitro:** hybrid objects via the generated Nitrogen glue
   (`apps/nitro-host` remains the runnable smoke host until the Go

@@ -32,7 +32,7 @@ with this file, stop and record the conflict in `audit/DECISIONS.md`.
    choice is a build-time `exports` condition (`strata:lynx` / `strata:nitro`).
 7. Platform honesty: iOS-only capabilities return typed `UnsupportedPlatform`
    on Android — never fake data.
-8. Engine minor-alignment (4.2.0 rule) and TS `^6.0.3` pin; changes require a
+8. Engine minor-alignment (4.3.0 rule) and TS `^6.0.3` pin; changes require a
    decision record in `audit/DECISIONS.md`.
 9. Scoreboard never red on `main`: build/typecheck/tests/codegen/native counters
    are monotonically maintained through waves; no test deleted without a

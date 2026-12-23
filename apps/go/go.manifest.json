@@ -1,6 +1,6 @@
 {
   "engines": {
-    "lynx": "4.2.0",
+    "lynx": "4.3.0",
     "nitro": "0.37.2"
   },
   "modules": [
