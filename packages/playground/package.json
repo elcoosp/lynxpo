@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@lynx-js/react": "0.129.4",
-    "@rsbuild/core": "2.3.3",
+    "@rsbuild/core": "2.3.10",
     "@strata/age-range": "workspace:*",
     "@strata/app-integrity": "workspace:*",
     "@strata/appearance": "workspace:*",
