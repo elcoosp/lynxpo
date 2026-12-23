@@ -60,11 +60,12 @@ Scan the QR code with LynxExplorer (or paste the URL). The `?fullscreen=true&ena
 > `enable_napi_addon=true` makes the iOS launcher start the background Node-API runtime that loads the native modules. Without it, iOS renders every module value as `—`; Android enables the addon by default.
 
 <details>
-<summary>Install LynxExplorer (pre-built, no native toolchain)</summary>
+<summary>Install LynxExplorer 4.3.0 (pre-built, no native toolchain)</summary>
 
-- **iOS Simulator**: download `LynxExplorer-arm64.app.tar.gz` from the [Lynx releases](https://github.com/lynx-family/lynx/releases), then `mkdir -p LynxExplorer-arm64.app && tar -zxf LynxExplorer-arm64.app.tar.gz -C LynxExplorer-arm64.app` and drag the `.app` into the Simulator.
-- **Android**: install the pre-built APK from the same release page.
-- **HarmonyOS**: `hdc install lynx_explorer-default-unsigned.hap`.
+- **iOS Simulator**: download [`LynxExplorer-arm64.app.tar.gz`](https://github.com/lynx-family/lynx/releases/download/4.3.0/LynxExplorer-arm64.app.tar.gz) (use `LynxExplorer-x86_64.app.tar.gz` on Intel), then `mkdir -p LynxExplorer-arm64.app && tar -zxf LynxExplorer-arm64.app.tar.gz -C LynxExplorer-arm64.app` and drag the `.app` into the Simulator.
+- **Android**: install [`LynxExplorer-noasan-release.apk`](https://github.com/lynx-family/lynx/releases/download/4.3.0/LynxExplorer-noasan-release.apk).
+- **macOS desktop**: [`LynxExplorer-macos-arm64.app.tar.gz`](https://github.com/lynx-family/lynx/releases/download/4.3.0/LynxExplorer-macos-arm64.app.tar.gz) (or `macos-x64`).
+- **HarmonyOS**: `hdc install lynx_explorer-default-unsigned.hap` from the same [4.3.0 release](https://github.com/lynx-family/lynx/releases/tag/4.3.0).
 
 Keep Explorer, pods and Maven artifacts on the same minor (4.3.0): bundles must match the host engine version.
 </details>
