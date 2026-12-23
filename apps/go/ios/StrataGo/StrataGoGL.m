@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -115,5 +115,5 @@ LYNX_PROP_SETTER("clear-color", setClearColor, NSArray<NSNumber *> *) {
     v.cb = [value[2] floatValue]; v.ca = [value[3] floatValue];
   }
 }
-LYNX_LAZY_REGISTER_UI("lynxpo-gl")
+LYNX_LAZY_REGISTER_UI("strata-gl")
 @end

@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.magnetometer
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.magnetometer.MagnetometerModule
+import com.strata.magnetometer.MagnetometerModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

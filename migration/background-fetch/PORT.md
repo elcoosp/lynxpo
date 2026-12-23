@@ -11,7 +11,7 @@
 ## Target
 
 - Spec: `packages/modules/background-fetch/spec/background-fetch.spec.ts`
-  with `@native-package com.lynxpo.backgroundfetch` and
+  with `@native-package com.strata.backgroundfetch` and
   `@native BackgroundFetch`; register/unregister stay `@sync` per facade
   (codemod Promise lift corrected) and carry the frozen-data-backed
   `@permission ios:UIBackgroundModes` annotation (Android implicit).

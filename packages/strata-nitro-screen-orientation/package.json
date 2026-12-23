@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-screen-orientation",
+  "name": "@strata/strata-nitro-screen-orientation",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro screen-orientation module",

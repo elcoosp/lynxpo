@@ -1,11 +1,11 @@
 {
   "summary": {
-    "generatedAt": "2026-12-04T20:12:08.689Z",
-    "moduleCount": 66,
-    "totalMethods": 284,
-    "asyncMethods": 116,
+    "generatedAt": "2026-12-23T14:19:01.872Z",
+    "moduleCount": 75,
+    "totalMethods": 340,
+    "asyncMethods": 155,
     "byClass": {
-      "B": 53,
+      "B": 62,
       "A": 13
     },
     "iosOnlyCandidates": [
@@ -15,51 +15,54 @@
     "viewModuleNames": [],
     "allViewTags": [
       "linear-gradient",
-      "lynxpo-blur",
-      "lynxpo-camera",
-      "lynxpo-checkbox",
-      "lynxpo-dom",
-      "lynxpo-gl",
-      "lynxpo-glass-effect",
-      "lynxpo-image",
-      "lynxpo-mesh-gradient",
-      "lynxpo-symbols",
-      "lynxpo-ui-button",
-      "lynxpo-video",
-      "lynxpo-widget-card"
+      "strata-blur",
+      "strata-camera",
+      "strata-checkbox",
+      "strata-dom",
+      "strata-gl",
+      "strata-glass-effect",
+      "strata-image",
+      "strata-mesh-gradient",
+      "strata-symbols",
+      "strata-ui-button",
+      "strata-video",
+      "strata-widget-card"
     ],
     "hostViews": {
       "dir": "packages/playground/src/host",
       "tags": [
         "linear-gradient",
-        "lynxpo-blur",
-        "lynxpo-camera",
-        "lynxpo-checkbox",
-        "lynxpo-dom",
-        "lynxpo-gl",
-        "lynxpo-glass-effect",
-        "lynxpo-image",
-        "lynxpo-mesh-gradient",
-        "lynxpo-symbols",
-        "lynxpo-ui-button",
-        "lynxpo-video",
-        "lynxpo-widget-card"
+        "strata-blur",
+        "strata-camera",
+        "strata-checkbox",
+        "strata-dom",
+        "strata-gl",
+        "strata-glass-effect",
+        "strata-image",
+        "strata-mesh-gradient",
+        "strata-symbols",
+        "strata-ui-button",
+        "strata-video",
+        "strata-widget-card"
       ],
       "fileCount": 19,
       "loc": {
-        "objc": 1408
+        "objc": 1418
       }
     },
     "javaModules": [
+      "age-range",
       "app-integrity",
       "appearance",
       "apple-authentication",
       "application",
       "asset",
       "audio",
+      "audio-recorder",
       "auth-session",
       "background-fetch",
       "background-task",
+      "barometer",
       "battery",
       "blob",
       "brightness",
@@ -71,23 +74,28 @@
       "contacts",
       "crypto",
       "device",
+      "device-motion",
       "document-picker",
       "env-info",
       "file-system",
       "font",
       "haptics",
       "health",
+      "hinge",
       "image",
       "image-manipulator",
       "image-picker",
       "intent-launcher",
       "keep-awake",
+      "light-sensor",
       "link-preview",
       "linking",
       "live-photo",
       "local-authentication",
+      "local-notifications",
       "localization",
       "location",
+      "magnetometer",
       "mail-composer",
       "media-library",
       "music-library",
@@ -95,6 +103,7 @@
       "network",
       "network-addons",
       "notifications",
+      "pedometer",
       "print",
       "quick-actions",
       "receive-sharing",
@@ -119,13 +128,16 @@
       "web-browser"
     ],
     "kotlinModules": [
+      "age-range",
       "appearance",
       "application",
       "asset",
       "audio",
+      "audio-recorder",
       "auth-session",
       "background-fetch",
       "background-task",
+      "barometer",
       "battery",
       "brightness",
       "calendar",
@@ -134,21 +146,26 @@
       "clipboard",
       "contacts",
       "device",
+      "device-motion",
       "document-picker",
       "env-info",
       "font",
       "haptics",
       "health",
+      "hinge",
       "image",
       "image-manipulator",
       "image-picker",
       "intent-launcher",
       "keep-awake",
+      "light-sensor",
       "link-preview",
       "linking",
       "live-photo",
+      "local-notifications",
       "localization",
       "location",
+      "magnetometer",
       "mail-composer",
       "media-library",
       "music-library",
@@ -156,11 +173,13 @@
       "network",
       "network-addons",
       "notifications",
+      "pedometer",
       "print",
       "quick-actions",
       "receive-sharing",
       "screen-capture",
       "screen-orientation",
+      "secure-store",
       "sharing",
       "sms",
       "splash-screen",
@@ -202,8 +221,82 @@
   },
   "modules": [
     {
+      "name": "age-range",
+      "packageName": "@strata/age-range",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "requestAgeRangeAsync",
+          "params": "options: string",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestAgeSignalsAccessAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "isEligibleForAgeFeaturesAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "getRequiredRegulatoryFeaturesAsync",
+          "params": "",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "setFakeAgeSignals",
+          "params": "fake: string",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 4,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 54,
+        "java": 32,
+        "ts": 299,
+        "swift": 73,
+        "objc": 22
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/agerange/generated/AgeRangeModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/agerange/AgeRangeModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/AgeRangeModuleSpec.h",
+        "ios/src/generated/AgeRangeModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
+      }
+    },
+    {
       "name": "app-integrity",
-      "packageName": "@lynxpo/mods-app-integrity",
+      "packageName": "@strata/app-integrity",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -220,29 +313,34 @@
           "async": true
         },
         {
+          "name": "integrityTokenAsync",
+          "params": "options: string",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
           "name": "codeHashAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         }
       ],
-      "methodCount": 2,
-      "asyncCount": 2,
+      "methodCount": 3,
+      "asyncCount": 3,
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "java": 134,
-        "ts": 194,
-        "objc": 95
+        "java": 131,
+        "ts": 232,
+        "swift": 68,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/appintegrity/AppIntegrity.java",
-        "android/src/main/java/com/lynxpo/appintegrity/generated/AppIntegritySpec.java"
+        "android/src/main/java/com/strata/appintegrity/AppIntegrity.java",
+        "android/src/main/java/com/strata/appintegrity/generated/AppIntegritySpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/AppIntegrity.h",
-        "ios/src/AppIntegrity.m",
         "ios/src/generated/AppIntegritySpec.h",
         "ios/src/generated/AppIntegritySpec.m"
       ],
@@ -253,12 +351,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "appearance",
-      "packageName": "@lynxpo/mods-appearance",
+      "packageName": "@strata/appearance",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -288,19 +386,18 @@
       "loc": {
         "kotlin": 26,
         "java": 58,
-        "ts": 182,
-        "objc": 78
+        "ts": 206,
+        "swift": 47,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/appearance/Appearance.java",
-        "android/src/main/java/com/lynxpo/appearance/generated/AppearanceSpec.java"
+        "android/src/main/java/com/strata/appearance/Appearance.java",
+        "android/src/main/java/com/strata/appearance/generated/AppearanceSpec.java"
       ],
       "kotlinFiles": [
         "android/Appearance.kt"
       ],
       "iosFiles": [
-        "ios/src/appearance.h",
-        "ios/src/appearance.m",
         "ios/src/generated/AppearanceSpec.h",
         "ios/src/generated/AppearanceSpec.m"
       ],
@@ -311,12 +408,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "apple-authentication",
-      "packageName": "@lynxpo/mods-apple-authentication",
+      "packageName": "@strata/apple-authentication",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -331,25 +428,36 @@
           "params": "",
           "returns": "boolean",
           "async": true
+        },
+        {
+          "name": "credentialAsync",
+          "params": "options: string",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "credentialStateAsync",
+          "params": "user: string",
+          "returns": "Promise<string>",
+          "async": true
         }
       ],
-      "methodCount": 1,
-      "asyncCount": 1,
+      "methodCount": 3,
+      "asyncCount": 3,
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "java": 74,
-        "ts": 205,
-        "objc": 137
+        "java": 69,
+        "ts": 231,
+        "swift": 58,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/appleauthentication/AppleAuthentication.java",
-        "android/src/main/java/com/lynxpo/appleauthentication/generated/AppleAuthenticationSpec.java"
+        "android/src/main/java/com/strata/appleauthentication/AppleAuthentication.java",
+        "android/src/main/java/com/strata/appleauthentication/generated/AppleAuthenticationSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/AppleAuthentication.h",
-        "ios/src/AppleAuthentication.m",
         "ios/src/generated/AppleAuthenticationSpec.h",
         "ios/src/generated/AppleAuthenticationSpec.m"
       ],
@@ -360,12 +468,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "application",
-      "packageName": "@lynxpo/mods-application",
+      "packageName": "@strata/application",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -425,19 +533,18 @@
       "loc": {
         "kotlin": 53,
         "java": 141,
-        "ts": 282,
-        "objc": 121
+        "ts": 305,
+        "swift": 82,
+        "objc": 23
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/application/ApplicationModule.java",
-        "android/src/main/java/com/lynxpo/application/generated/ApplicationModuleSpec.java"
+        "android/src/main/java/com/strata/application/ApplicationModule.java",
+        "android/src/main/java/com/strata/application/generated/ApplicationModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ApplicationModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ApplicationModule.h",
-        "ios/src/ApplicationModule.m",
         "ios/src/generated/ApplicationModuleSpec.h",
         "ios/src/generated/ApplicationModuleSpec.m"
       ],
@@ -448,12 +555,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "asset",
-      "packageName": "@lynxpo/mods-asset",
+      "packageName": "@strata/asset",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -472,7 +579,7 @@
         {
           "name": "assetInfoAsync",
           "params": "uri: string",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         },
         {
@@ -489,19 +596,18 @@
       "loc": {
         "kotlin": 66,
         "java": 121,
-        "ts": 199,
-        "objc": 97
+        "ts": 232,
+        "swift": 76,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/asset/Asset.java",
-        "android/src/main/java/com/lynxpo/asset/generated/AssetSpec.java"
+        "android/src/main/java/com/strata/asset/Asset.java",
+        "android/src/main/java/com/strata/asset/generated/AssetSpec.java"
       ],
       "kotlinFiles": [
         "android/Asset.kt"
       ],
       "iosFiles": [
-        "ios/src/Asset.h",
-        "ios/src/Asset.m",
         "ios/src/generated/AssetSpec.h",
         "ios/src/generated/AssetSpec.m"
       ],
@@ -512,12 +618,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "audio",
-      "packageName": "@lynxpo/mods-audio",
+      "packageName": "@strata/audio",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -530,7 +636,7 @@
         {
           "name": "getStatus",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
@@ -565,19 +671,18 @@
       "loc": {
         "kotlin": 44,
         "java": 86,
-        "ts": 239,
-        "objc": 92
+        "ts": 272,
+        "swift": 59,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/audio/Audio.java",
-        "android/src/main/java/com/lynxpo/audio/generated/AudioSpec.java"
+        "android/src/main/java/com/strata/audio/Audio.java",
+        "android/src/main/java/com/strata/audio/generated/AudioSpec.java"
       ],
       "kotlinFiles": [
         "android/Audio.kt"
       ],
       "iosFiles": [
-        "ios/src/audio.h",
-        "ios/src/audio.m",
         "ios/src/generated/AudioSpec.h",
         "ios/src/generated/AudioSpec.m"
       ],
@@ -588,12 +693,104 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "audio-recorder",
+      "packageName": "@strata/audio-recorder",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "startRecordingAsync",
+          "params": "options: string",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "pauseRecordingAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "resumeRecordingAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "stopRecordingAsync",
+          "params": "",
+          "returns": "Promise<string>",
+          "async": true
+        },
+        {
+          "name": "getStatusAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        }
+      ],
+      "methodCount": 8,
+      "asyncCount": 8,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 113,
+        "java": 38,
+        "ts": 338,
+        "swift": 123,
+        "objc": 24
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/audiorecorder/generated/AudioRecorderModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/audiorecorder/AudioRecorderModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/AudioRecorderModuleSpec.h",
+        "ios/src/generated/AudioRecorderModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "auth-session",
-      "packageName": "@lynxpo/mods-auth-session",
+      "packageName": "@strata/auth-session",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -618,7 +815,7 @@
         {
           "name": "providerInfoAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         }
       ],
@@ -629,19 +826,18 @@
       "loc": {
         "kotlin": 50,
         "java": 100,
-        "ts": 200,
-        "objc": 84
+        "ts": 232,
+        "swift": 56,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/authsession/AuthSession.java",
-        "android/src/main/java/com/lynxpo/authsession/generated/AuthSessionSpec.java"
+        "android/src/main/java/com/strata/authsession/AuthSession.java",
+        "android/src/main/java/com/strata/authsession/generated/AuthSessionSpec.java"
       ],
       "kotlinFiles": [
         "android/AuthSession.kt"
       ],
       "iosFiles": [
-        "ios/src/AuthSession.h",
-        "ios/src/AuthSession.m",
         "ios/src/generated/AuthSessionSpec.h",
         "ios/src/generated/AuthSessionSpec.m"
       ],
@@ -652,12 +848,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "background-fetch",
-      "packageName": "@lynxpo/mods-background-fetch",
+      "packageName": "@strata/background-fetch",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -670,7 +866,7 @@
         {
           "name": "getStatus",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
@@ -693,19 +889,18 @@
       "loc": {
         "kotlin": 32,
         "java": 67,
-        "ts": 200,
-        "objc": 75
+        "ts": 234,
+        "swift": 46,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/backgroundfetch/BackgroundFetch.java",
-        "android/src/main/java/com/lynxpo/backgroundfetch/generated/BackgroundFetchSpec.java"
+        "android/src/main/java/com/strata/backgroundfetch/BackgroundFetch.java",
+        "android/src/main/java/com/strata/backgroundfetch/generated/BackgroundFetchSpec.java"
       ],
       "kotlinFiles": [
         "android/BackgroundFetch.kt"
       ],
       "iosFiles": [
-        "ios/src/BackgroundFetch.h",
-        "ios/src/BackgroundFetch.m",
         "ios/src/generated/BackgroundFetchSpec.h",
         "ios/src/generated/BackgroundFetchSpec.m"
       ],
@@ -716,12 +911,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "background-task",
-      "packageName": "@lynxpo/mods-background-task",
+      "packageName": "@strata/background-task",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -752,7 +947,7 @@
         {
           "name": "getStatus",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         }
       ],
@@ -763,19 +958,18 @@
       "loc": {
         "kotlin": 36,
         "java": 76,
-        "ts": 223,
-        "objc": 73
+        "ts": 252,
+        "swift": 52,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/backgroundtask/BackgroundTask.java",
-        "android/src/main/java/com/lynxpo/backgroundtask/generated/BackgroundTaskSpec.java"
+        "android/src/main/java/com/strata/backgroundtask/BackgroundTask.java",
+        "android/src/main/java/com/strata/backgroundtask/generated/BackgroundTaskSpec.java"
       ],
       "kotlinFiles": [
         "android/BackgroundTask.kt"
       ],
       "iosFiles": [
-        "ios/src/BackgroundTask.h",
-        "ios/src/BackgroundTask.m",
         "ios/src/generated/BackgroundTaskSpec.h",
         "ios/src/generated/BackgroundTaskSpec.m"
       ],
@@ -786,12 +980,86 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "barometer",
+      "packageName": "@strata/barometer",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 52,
+        "java": 29,
+        "ts": 273,
+        "swift": 63,
+        "objc": 21
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/barometer/generated/BarometerModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/barometer/BarometerModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/BarometerModuleSpec.h",
+        "ios/src/generated/BarometerModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "battery",
-      "packageName": "@lynxpo/mods-battery",
+      "packageName": "@strata/battery",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -831,21 +1099,20 @@
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "kotlin": 61,
-        "java": 116,
-        "ts": 219,
-        "objc": 92
+        "kotlin": 129,
+        "java": 26,
+        "ts": 245,
+        "swift": 58,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/battery/BatteryModule.java",
-        "android/src/main/java/com/lynxpo/battery/generated/BatteryModuleSpec.java"
+        "android/src/main/java/com/strata/battery/generated/BatteryModuleSpec.java"
       ],
       "kotlinFiles": [
-        "android/BatteryModule.kt"
+        "android/BatteryModule.kt",
+        "android/src/main/java/com/strata/battery/BatteryModule.kt"
       ],
       "iosFiles": [
-        "ios/src/BatteryModule.h",
-        "ios/src/BatteryModule.m",
         "ios/src/generated/BatteryModuleSpec.h",
         "ios/src/generated/BatteryModuleSpec.m"
       ],
@@ -856,12 +1123,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "blob",
-      "packageName": "@lynxpo/mods-blob",
+      "packageName": "@strata/blob",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -915,17 +1182,16 @@
       "viewTags": [],
       "loc": {
         "java": 158,
-        "ts": 394,
-        "objc": 172
+        "ts": 324,
+        "swift": 92,
+        "objc": 23
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/blob/BlobModule.java",
-        "android/src/main/java/com/lynxpo/blob/generated/BlobModuleSpec.java"
+        "android/src/main/java/com/strata/blob/BlobModule.java",
+        "android/src/main/java/com/strata/blob/generated/BlobModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/BlobModule.h",
-        "ios/src/BlobModule.m",
         "ios/src/generated/BlobModuleSpec.h",
         "ios/src/generated/BlobModuleSpec.m"
       ],
@@ -936,12 +1202,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "brightness",
-      "packageName": "@lynxpo/mods-brightness",
+      "packageName": "@strata/brightness",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -978,31 +1244,31 @@
         {
           "name": "getBrightnessAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "setBrightnessAsync",
           "params": "value: number",
-          "returns": "any",
+          "returns": "Promise<void>",
           "async": true
         },
         {
           "name": "getSystemBrightnessAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "isUsingSystemBrightnessAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "getSystemBrightnessModeAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<number>",
           "async": true
         },
         {
@@ -1025,19 +1291,18 @@
       "loc": {
         "kotlin": 52,
         "java": 209,
-        "ts": 456,
-        "objc": 127
+        "ts": 397,
+        "swift": 89,
+        "objc": 27
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/brightness/BrightnessModule.java",
-        "android/src/main/java/com/lynxpo/brightness/generated/BrightnessModuleSpec.java"
+        "android/src/main/java/com/strata/brightness/BrightnessModule.java",
+        "android/src/main/java/com/strata/brightness/generated/BrightnessModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/BrightnessModule.kt"
       ],
       "iosFiles": [
-        "ios/src/BrightnessModule.h",
-        "ios/src/BrightnessModule.m",
         "ios/src/generated/BrightnessModuleSpec.h",
         "ios/src/generated/BrightnessModuleSpec.m"
       ],
@@ -1048,12 +1313,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "calendar",
-      "packageName": "@lynxpo/mods-calendar",
+      "packageName": "@strata/calendar",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -1067,25 +1332,25 @@
         {
           "name": "getCalendars",
           "params": "",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "getEvents",
           "params": "startDate: string, endDate: string",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "requestPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
           "name": "getPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
@@ -1102,19 +1367,18 @@
       "loc": {
         "kotlin": 44,
         "java": 92,
-        "ts": 252,
-        "objc": 104
+        "ts": 276,
+        "swift": 69,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/calendar/Calendar.java",
-        "android/src/main/java/com/lynxpo/calendar/generated/CalendarSpec.java"
+        "android/src/main/java/com/strata/calendar/Calendar.java",
+        "android/src/main/java/com/strata/calendar/generated/CalendarSpec.java"
       ],
       "kotlinFiles": [
         "android/Calendar.kt"
       ],
       "iosFiles": [
-        "ios/src/calendar.h",
-        "ios/src/calendar.m",
         "ios/src/generated/CalendarSpec.h",
         "ios/src/generated/CalendarSpec.m"
       ],
@@ -1125,12 +1389,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "camera",
-      "packageName": "@lynxpo/mods-camera",
+      "packageName": "@strata/camera",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1143,7 +1407,7 @@
         {
           "name": "cameraPermissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -1155,19 +1419,19 @@
         {
           "name": "microphonePermissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "availableCameraTypes",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
           "name": "availableVideoCodecs",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
@@ -1214,19 +1478,18 @@
       "loc": {
         "kotlin": 73,
         "java": 393,
-        "ts": 364,
-        "objc": 237
+        "ts": 401,
+        "swift": 186,
+        "objc": 27
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/camera/CameraModule.java",
-        "android/src/main/java/com/lynxpo/camera/generated/CameraModuleSpec.java"
+        "android/src/main/java/com/strata/camera/CameraModule.java",
+        "android/src/main/java/com/strata/camera/generated/CameraModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/CameraModule.kt"
       ],
       "iosFiles": [
-        "ios/src/CameraModule.h",
-        "ios/src/CameraModule.m",
         "ios/src/generated/CameraModuleSpec.h",
         "ios/src/generated/CameraModuleSpec.m"
       ],
@@ -1237,12 +1500,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "cellular",
-      "packageName": "@lynxpo/mods-cellular",
+      "packageName": "@strata/cellular",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1285,31 +1548,31 @@
         {
           "name": "getCellularGenerationAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<number>",
           "async": true
         },
         {
           "name": "getIsoCountryCodeAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "getCarrierNameAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "getMobileCountryCodeAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "getMobileNetworkCodeAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         }
       ],
@@ -1320,19 +1583,18 @@
       "loc": {
         "kotlin": 53,
         "java": 171,
-        "ts": 452,
-        "objc": 127
+        "ts": 377,
+        "swift": 79,
+        "objc": 26
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/cellular/CellularModule.java",
-        "android/src/main/java/com/lynxpo/cellular/generated/CellularModuleSpec.java"
+        "android/src/main/java/com/strata/cellular/CellularModule.java",
+        "android/src/main/java/com/strata/cellular/generated/CellularModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/CellularModule.kt"
       ],
       "iosFiles": [
-        "ios/src/CellularModule.h",
-        "ios/src/CellularModule.m",
         "ios/src/generated/CellularModuleSpec.h",
         "ios/src/generated/CellularModuleSpec.m"
       ],
@@ -1343,12 +1605,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "clipboard",
-      "packageName": "@lynxpo/mods-clipboard",
+      "packageName": "@strata/clipboard",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1373,19 +1635,19 @@
         {
           "name": "getStringAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "setStringAsync",
           "params": "text: string",
-          "returns": "any",
+          "returns": "Promise<void>",
           "async": true
         },
         {
           "name": "hasStringAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<boolean>",
           "async": true
         }
       ],
@@ -1396,19 +1658,18 @@
       "loc": {
         "kotlin": 32,
         "java": 110,
-        "ts": 286,
-        "objc": 93
+        "ts": 265,
+        "swift": 57,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/clipboard/ClipboardModule.java",
-        "android/src/main/java/com/lynxpo/clipboard/generated/ClipboardModuleSpec.java"
+        "android/src/main/java/com/strata/clipboard/ClipboardModule.java",
+        "android/src/main/java/com/strata/clipboard/generated/ClipboardModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ClipboardModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ClipboardModule.h",
-        "ios/src/ClipboardModule.m",
         "ios/src/generated/ClipboardModuleSpec.h",
         "ios/src/generated/ClipboardModuleSpec.m"
       ],
@@ -1419,12 +1680,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "constants",
-      "packageName": "@lynxpo/mods-constants",
+      "packageName": "@strata/constants",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1473,13 +1734,13 @@
         {
           "name": "systemFonts",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
           "name": "version",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         }
       ],
@@ -1489,17 +1750,16 @@
       "viewTags": [],
       "loc": {
         "java": 143,
-        "ts": 299,
-        "objc": 116
+        "ts": 334,
+        "swift": 68,
+        "objc": 24
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/constants/ConstantsModule.java",
-        "android/src/main/java/com/lynxpo/constants/generated/ConstantsModuleSpec.java"
+        "android/src/main/java/com/strata/constants/ConstantsModule.java",
+        "android/src/main/java/com/strata/constants/generated/ConstantsModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/ConstantsModule.h",
-        "ios/src/ConstantsModule.m",
         "ios/src/generated/ConstantsModuleSpec.h",
         "ios/src/generated/ConstantsModuleSpec.m"
       ],
@@ -1510,12 +1770,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "contacts",
-      "packageName": "@lynxpo/mods-contacts",
+      "packageName": "@strata/contacts",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -1529,7 +1789,7 @@
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -1558,19 +1818,18 @@
       "loc": {
         "kotlin": 35,
         "java": 134,
-        "ts": 219,
-        "objc": 103
+        "ts": 251,
+        "swift": 80,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/contacts/ContactsModule.java",
-        "android/src/main/java/com/lynxpo/contacts/generated/ContactsModuleSpec.java"
+        "android/src/main/java/com/strata/contacts/ContactsModule.java",
+        "android/src/main/java/com/strata/contacts/generated/ContactsModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ContactsModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ContactsModule.h",
-        "ios/src/ContactsModule.m",
         "ios/src/generated/ContactsModuleSpec.h",
         "ios/src/generated/ContactsModuleSpec.m"
       ],
@@ -1581,16 +1840,16 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "crypto",
-      "packageName": "@lynxpo/mods-crypto",
+      "packageName": "@strata/crypto",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
-        "4 method(s) have Rust-portable shape"
+        "3 method(s) have Rust-portable shape"
       ],
       "platforms": [
         "android",
@@ -1612,33 +1871,26 @@
         {
           "name": "getRandomBytesAsync",
           "params": "byteCount: number",
-          "returns": "any",
-          "async": true
-        },
-        {
-          "name": "digestStringAsync",
-          "params": "algorithm: string, data: string, encoding: string",
-          "returns": "any",
+          "returns": "Promise<any>",
           "async": true
         }
       ],
-      "methodCount": 4,
-      "asyncCount": 2,
+      "methodCount": 3,
+      "asyncCount": 1,
       "permissions": [],
       "viewTags": [],
       "loc": {
         "java": 139,
-        "ts": 303,
-        "objc": 165
+        "ts": 288,
+        "swift": 93,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/crypto/CryptoModule.java",
-        "android/src/main/java/com/lynxpo/crypto/generated/CryptoModuleSpec.java"
+        "android/src/main/java/com/strata/crypto/CryptoModule.java",
+        "android/src/main/java/com/strata/crypto/generated/CryptoModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/CryptoModule.h",
-        "ios/src/CryptoModule.m",
         "ios/src/generated/CryptoModuleSpec.h",
         "ios/src/generated/CryptoModuleSpec.m"
       ],
@@ -1649,12 +1901,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "device",
-      "packageName": "@lynxpo/mods-device",
+      "packageName": "@strata/device",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1768,18 +2020,17 @@
       "loc": {
         "kotlin": 161,
         "java": 62,
-        "ts": 296,
-        "objc": 178
+        "ts": 540,
+        "swift": 126,
+        "objc": 32
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/device/generated/DeviceModuleSpec.java"
+        "android/src/main/java/com/strata/device/generated/DeviceModuleSpec.java"
       ],
       "kotlinFiles": [
-        "android/src/main/java/com/lynxpo/device/DeviceModule.kt"
+        "android/src/main/java/com/strata/device/DeviceModule.kt"
       ],
       "iosFiles": [
-        "ios/src/DeviceModule.h",
-        "ios/src/DeviceModule.m",
         "ios/src/generated/DeviceModuleSpec.h",
         "ios/src/generated/DeviceModuleSpec.m"
       ],
@@ -1790,12 +2041,86 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "device-motion",
+      "packageName": "@strata/device-motion",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 53,
+        "java": 29,
+        "ts": 273,
+        "swift": 63,
+        "objc": 21
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/devicemotion/generated/DeviceMotionModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/devicemotion/DeviceMotionModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/DeviceMotionModuleSpec.h",
+        "ios/src/generated/DeviceMotionModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "document-picker",
-      "packageName": "@lynxpo/mods-document-picker",
+      "packageName": "@strata/document-picker",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1808,7 +2133,7 @@
         {
           "name": "documentAsync",
           "params": "options: string",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         },
         {
@@ -1825,19 +2150,18 @@
       "loc": {
         "kotlin": 26,
         "java": 60,
-        "ts": 179,
-        "objc": 59
+        "ts": 212,
+        "swift": 41,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/documentpicker/DocumentPicker.java",
-        "android/src/main/java/com/lynxpo/documentpicker/generated/DocumentPickerSpec.java"
+        "android/src/main/java/com/strata/documentpicker/DocumentPicker.java",
+        "android/src/main/java/com/strata/documentpicker/generated/DocumentPickerSpec.java"
       ],
       "kotlinFiles": [
         "android/DocumentPicker.kt"
       ],
       "iosFiles": [
-        "ios/src/DocumentPicker.h",
-        "ios/src/DocumentPicker.m",
         "ios/src/generated/DocumentPickerSpec.h",
         "ios/src/generated/DocumentPickerSpec.m"
       ],
@@ -1848,12 +2172,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "env-info",
-      "packageName": "@lynxpo/mods-env-info",
+      "packageName": "@strata/env-info",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -1878,7 +2202,7 @@
         {
           "name": "envInfo",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         }
       ],
@@ -1889,18 +2213,17 @@
       "loc": {
         "kotlin": 72,
         "java": 23,
-        "ts": 199,
-        "objc": 110
+        "ts": 225,
+        "swift": 65,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/envinfo/generated/EnvInfoModuleSpec.java"
+        "android/src/main/java/com/strata/envinfo/generated/EnvInfoModuleSpec.java"
       ],
       "kotlinFiles": [
-        "android/src/main/java/com/lynxpo/envinfo/EnvInfoModule.kt"
+        "android/src/main/java/com/strata/envinfo/EnvInfoModule.kt"
       ],
       "iosFiles": [
-        "ios/src/EnvInfoModule.h",
-        "ios/src/EnvInfoModule.m",
         "ios/src/generated/EnvInfoModuleSpec.h",
         "ios/src/generated/EnvInfoModuleSpec.m"
       ],
@@ -1911,12 +2234,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "file-system",
-      "packageName": "@lynxpo/mods-file-system",
+      "packageName": "@strata/file-system",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -1930,31 +2253,31 @@
         {
           "name": "writeAsStringAsync",
           "params": "path: string, contents: string",
-          "returns": "any",
+          "returns": "Promise<void>",
           "async": true
         },
         {
           "name": "readAsStringAsync",
           "params": "path: string",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "getInfoAsync",
           "params": "path: string",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "makeDirectoryAsync",
           "params": "path: string",
-          "returns": "any",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "deleteAsync",
           "params": "path: string",
-          "returns": "any",
+          "returns": "Promise<any>",
           "async": true
         }
       ],
@@ -1964,17 +2287,16 @@
       "viewTags": [],
       "loc": {
         "java": 178,
-        "ts": 174,
-        "objc": 218
+        "ts": 271,
+        "swift": 101,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/filesystem/FileSystemModule.java",
-        "android/src/main/java/com/lynxpo/filesystem/generated/FileSystemModuleSpec.java"
+        "android/src/main/java/com/strata/filesystem/FileSystemModule.java",
+        "android/src/main/java/com/strata/filesystem/generated/FileSystemModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/FileSystemModule.h",
-        "ios/src/FileSystemModule.m",
         "ios/src/generated/FileSystemModuleSpec.h",
         "ios/src/generated/FileSystemModuleSpec.m"
       ],
@@ -1985,12 +2307,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "font",
-      "packageName": "@lynxpo/mods-font",
+      "packageName": "@strata/font",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2009,7 +2331,7 @@
         {
           "name": "loadedFonts",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
@@ -2032,19 +2354,18 @@
       "loc": {
         "kotlin": 34,
         "java": 87,
-        "ts": 220,
-        "objc": 96
+        "ts": 251,
+        "swift": 54,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/font/FontModule.java",
-        "android/src/main/java/com/lynxpo/font/generated/FontModuleSpec.java"
+        "android/src/main/java/com/strata/font/FontModule.java",
+        "android/src/main/java/com/strata/font/generated/FontModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/FontModule.kt"
       ],
       "iosFiles": [
-        "ios/src/FontModule.h",
-        "ios/src/FontModule.m",
         "ios/src/generated/FontModuleSpec.h",
         "ios/src/generated/FontModuleSpec.m"
       ],
@@ -2055,60 +2376,67 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "haptics",
-      "packageName": "@lynxpo/mods-haptics",
+      "packageName": "@strata/haptics",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
       ],
       "platforms": [
-        "android",
-        "ios"
+        "ios",
+        "android"
       ],
       "methods": [
         {
-          "name": "impactAsync",
-          "params": "style: number",
-          "returns": "any",
-          "async": true
+          "name": "impact",
+          "params": "style: string",
+          "returns": "void",
+          "async": false
         },
         {
-          "name": "notificationAsync",
-          "params": "type: number",
-          "returns": "any",
-          "async": true
+          "name": "notification",
+          "params": "kind: string",
+          "returns": "void",
+          "async": false
         },
         {
-          "name": "selectionAsync",
+          "name": "selection",
           "params": "",
-          "returns": "any",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "supportsHaptics",
+          "params": "",
+          "returns": "Promise<boolean>",
           "async": true
         }
       ],
-      "methodCount": 3,
-      "asyncCount": 3,
+      "methodCount": 4,
+      "asyncCount": 1,
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "kotlin": 22,
-        "java": 176,
-        "ts": 212,
-        "objc": 100
+        "kotlin": 83,
+        "java": 248,
+        "ts": 250,
+        "objc": 90,
+        "swift": 139
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/haptics/HapticsModule.java",
-        "android/src/main/java/com/lynxpo/haptics/generated/HapticsModuleSpec.java"
+        "android/src/main/java/com/strata/haptics/HapticsModule.java",
+        "android/src/main/java/com/strata/haptics/generated/HapticsModuleSpec.java",
+        "glue/android/com/strata/haptics/HapticsModule.java"
       ],
       "kotlinFiles": [
-        "android/HapticsModule.kt"
+        "android/HapticsModule.kt",
+        "glue/nitro/HybridHapticsModule.kt"
       ],
       "iosFiles": [
-        "ios/src/HapticsModule.h",
-        "ios/src/HapticsModule.m",
         "ios/src/generated/HapticsModuleSpec.h",
         "ios/src/generated/HapticsModuleSpec.m"
       ],
@@ -2119,16 +2447,16 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "health",
-      "packageName": "@lynxpo/mods-health",
+      "packageName": "@strata/health",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
-        "5 method(s) have Rust-portable shape"
+        "4 method(s) have Rust-portable shape"
       ],
       "platforms": [
         "android",
@@ -2138,56 +2466,49 @@
         {
           "name": "isAvailableAsync",
           "params": "",
-          "returns": "boolean",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
-          "async": true
-        },
-        {
-          "name": "requestPermissionsAsync",
-          "params": "permissions: string",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "recordsAsync",
           "params": "options: string",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "writeRecordsAsync",
           "params": "records: string",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
-      "methodCount": 5,
-      "asyncCount": 5,
+      "methodCount": 4,
+      "asyncCount": 4,
       "permissions": [],
       "viewTags": [],
       "loc": {
         "kotlin": 41,
         "java": 93,
-        "ts": 251,
-        "objc": 82
+        "ts": 282,
+        "swift": 59,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/health/Health.java",
-        "android/src/main/java/com/lynxpo/health/generated/HealthSpec.java"
+        "android/src/main/java/com/strata/health/Health.java",
+        "android/src/main/java/com/strata/health/generated/HealthSpec.java"
       ],
       "kotlinFiles": [
         "android/Health.kt"
       ],
       "iosFiles": [
         "ios/src/generated/HealthSpec.h",
-        "ios/src/generated/HealthSpec.m",
-        "ios/src/health.h",
-        "ios/src/health.m"
+        "ios/src/generated/HealthSpec.m"
       ],
       "androidStub": false,
       "paths": {
@@ -2196,12 +2517,80 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "hinge",
+      "packageName": "@strata/hinge",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailable",
+          "params": "",
+          "returns": "boolean",
+          "async": false
+        },
+        {
+          "name": "getHinge",
+          "params": "",
+          "returns": "Record<string, unknown> | null",
+          "async": false
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 4,
+      "asyncCount": 0,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 33,
+        "java": 26,
+        "ts": 252,
+        "swift": 47,
+        "objc": 20
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/hinge/generated/HingeModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/hinge/HingeModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/HingeModuleSpec.h",
+        "ios/src/generated/HingeModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "image",
-      "packageName": "@lynxpo/mods-image",
+      "packageName": "@strata/image",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -2250,21 +2639,20 @@
       "loc": {
         "kotlin": 44,
         "java": 81,
-        "ts": 240,
-        "objc": 90
+        "ts": 274,
+        "swift": 54,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/image/Image.java",
-        "android/src/main/java/com/lynxpo/image/generated/ImageSpec.java"
+        "android/src/main/java/com/strata/image/Image.java",
+        "android/src/main/java/com/strata/image/generated/ImageSpec.java"
       ],
       "kotlinFiles": [
         "android/Image.kt"
       ],
       "iosFiles": [
         "ios/src/generated/ImageSpec.h",
-        "ios/src/generated/ImageSpec.m",
-        "ios/src/image.h",
-        "ios/src/image.m"
+        "ios/src/generated/ImageSpec.m"
       ],
       "androidStub": false,
       "paths": {
@@ -2273,12 +2661,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "image-manipulator",
-      "packageName": "@lynxpo/mods-image-manipulator",
+      "packageName": "@strata/image-manipulator",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -2292,7 +2680,7 @@
         {
           "name": "isAvailableAsync",
           "params": "uri: string",
-          "returns": "boolean",
+          "returns": "Promise<boolean>",
           "async": true
         }
       ],
@@ -2302,20 +2690,19 @@
       "viewTags": [],
       "loc": {
         "kotlin": 26,
-        "java": 57,
-        "ts": 183,
-        "objc": 53
+        "java": 60,
+        "ts": 220,
+        "swift": 48,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/imagemanipulator/ImageManipulator.java",
-        "android/src/main/java/com/lynxpo/imagemanipulator/generated/ImageManipulatorSpec.java"
+        "android/src/main/java/com/strata/imagemanipulator/ImageManipulator.java",
+        "android/src/main/java/com/strata/imagemanipulator/generated/ImageManipulatorSpec.java"
       ],
       "kotlinFiles": [
         "android/ImageManipulator.kt"
       ],
       "iosFiles": [
-        "ios/src/ImageManipulator.h",
-        "ios/src/ImageManipulator.m",
         "ios/src/generated/ImageManipulatorSpec.h",
         "ios/src/generated/ImageManipulatorSpec.m"
       ],
@@ -2326,12 +2713,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "image-picker",
-      "packageName": "@lynxpo/mods-image-picker",
+      "packageName": "@strata/image-picker",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2344,37 +2731,60 @@
         {
           "name": "getCameraPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
           "name": "getMediaLibraryPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
+        },
+        {
+          "name": "getCameraPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "getMediaLibraryPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "launchImageLibraryAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "launchCameraAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
         }
       ],
-      "methodCount": 2,
-      "asyncCount": 0,
+      "methodCount": 6,
+      "asyncCount": 4,
       "permissions": [],
       "viewTags": [],
       "loc": {
         "kotlin": 33,
-        "java": 339,
-        "ts": 361,
-        "objc": 243
+        "java": 309,
+        "ts": 296,
+        "swift": 146,
+        "objc": 22
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/imagepicker/ImagePickerModule.java",
-        "android/src/main/java/com/lynxpo/imagepicker/ImagePickerProxyActivity.java",
-        "android/src/main/java/com/lynxpo/imagepicker/generated/ImagePickerModuleSpec.java"
+        "android/src/main/java/com/strata/imagepicker/ImagePickerModule.java",
+        "android/src/main/java/com/strata/imagepicker/ImagePickerProxyActivity.java",
+        "android/src/main/java/com/strata/imagepicker/generated/ImagePickerModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ImagePickerModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ImagePickerModule.h",
-        "ios/src/ImagePickerModule.m",
         "ios/src/generated/ImagePickerModuleSpec.h",
         "ios/src/generated/ImagePickerModuleSpec.m"
       ],
@@ -2385,12 +2795,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "intent-launcher",
-      "packageName": "@lynxpo/mods-intent-launcher",
+      "packageName": "@strata/intent-launcher",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2409,7 +2819,7 @@
         {
           "name": "startActivityAsync",
           "params": "options: string",
-          "returns": "string",
+          "returns": "Promise<string>",
           "async": true
         },
         {
@@ -2426,19 +2836,18 @@
       "loc": {
         "kotlin": 31,
         "java": 65,
-        "ts": 202,
-        "objc": 68
+        "ts": 226,
+        "swift": 50,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/intentlauncher/IntentLauncher.java",
-        "android/src/main/java/com/lynxpo/intentlauncher/generated/IntentLauncherSpec.java"
+        "android/src/main/java/com/strata/intentlauncher/IntentLauncher.java",
+        "android/src/main/java/com/strata/intentlauncher/generated/IntentLauncherSpec.java"
       ],
       "kotlinFiles": [
         "android/IntentLauncher.kt"
       ],
       "iosFiles": [
-        "ios/src/IntentLauncher.h",
-        "ios/src/IntentLauncher.m",
         "ios/src/generated/IntentLauncherSpec.h",
         "ios/src/generated/IntentLauncherSpec.m"
       ],
@@ -2449,12 +2858,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "keep-awake",
-      "packageName": "@lynxpo/mods-keep-awake",
+      "packageName": "@strata/keep-awake",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2496,19 +2905,18 @@
       "loc": {
         "kotlin": 27,
         "java": 114,
-        "ts": 249,
-        "objc": 91
+        "ts": 245,
+        "swift": 53,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/keepawake/KeepAwakeModule.java",
-        "android/src/main/java/com/lynxpo/keepawake/generated/KeepAwakeModuleSpec.java"
+        "android/src/main/java/com/strata/keepawake/KeepAwakeModule.java",
+        "android/src/main/java/com/strata/keepawake/generated/KeepAwakeModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/KeepAwakeModule.kt"
       ],
       "iosFiles": [
-        "ios/src/KeepAwakeModule.h",
-        "ios/src/KeepAwakeModule.m",
         "ios/src/generated/KeepAwakeModuleSpec.h",
         "ios/src/generated/KeepAwakeModuleSpec.m"
       ],
@@ -2519,12 +2927,86 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "light-sensor",
+      "packageName": "@strata/light-sensor",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 51,
+        "java": 29,
+        "ts": 272,
+        "swift": 61,
+        "objc": 21
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/lightsensor/generated/LightSensorModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/lightsensor/LightSensorModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/LightSensorModuleSpec.h",
+        "ios/src/generated/LightSensorModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "link-preview",
-      "packageName": "@lynxpo/mods-link-preview",
+      "packageName": "@strata/link-preview",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2537,7 +3019,7 @@
         {
           "name": "generateLinkPreviewAsync",
           "params": "url: string",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
@@ -2548,19 +3030,18 @@
       "loc": {
         "kotlin": 16,
         "java": 49,
-        "ts": 171,
-        "objc": 60
+        "ts": 187,
+        "swift": 44,
+        "objc": 17
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/linkpreview/LinkPreviewModule.java",
-        "android/src/main/java/com/lynxpo/linkpreview/generated/LinkPreviewModuleSpec.java"
+        "android/src/main/java/com/strata/linkpreview/LinkPreviewModule.java",
+        "android/src/main/java/com/strata/linkpreview/generated/LinkPreviewModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/LinkPreviewModule.kt"
       ],
       "iosFiles": [
-        "ios/src/LinkPreviewModule.h",
-        "ios/src/LinkPreviewModule.m",
         "ios/src/generated/LinkPreviewModuleSpec.h",
         "ios/src/generated/LinkPreviewModuleSpec.m"
       ],
@@ -2571,12 +3052,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "linking",
-      "packageName": "@lynxpo/mods-linking",
+      "packageName": "@strata/linking",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2612,21 +3093,20 @@
       "loc": {
         "kotlin": 32,
         "java": 66,
-        "ts": 199,
-        "objc": 76
+        "ts": 226,
+        "swift": 45,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/linking/Linking.java",
-        "android/src/main/java/com/lynxpo/linking/generated/LinkingSpec.java"
+        "android/src/main/java/com/strata/linking/Linking.java",
+        "android/src/main/java/com/strata/linking/generated/LinkingSpec.java"
       ],
       "kotlinFiles": [
         "android/Linking.kt"
       ],
       "iosFiles": [
         "ios/src/generated/LinkingSpec.h",
-        "ios/src/generated/LinkingSpec.m",
-        "ios/src/linking.h",
-        "ios/src/linking.m"
+        "ios/src/generated/LinkingSpec.m"
       ],
       "androidStub": false,
       "paths": {
@@ -2635,12 +3115,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "live-photo",
-      "packageName": "@lynxpo/mods-live-photo",
+      "packageName": "@strata/live-photo",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2676,19 +3156,18 @@
       "loc": {
         "kotlin": 26,
         "java": 66,
-        "ts": 203,
-        "objc": 78
+        "ts": 229,
+        "swift": 54,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/livephoto/LivePhoto.java",
-        "android/src/main/java/com/lynxpo/livephoto/generated/LivePhotoSpec.java"
+        "android/src/main/java/com/strata/livephoto/LivePhoto.java",
+        "android/src/main/java/com/strata/livephoto/generated/LivePhotoSpec.java"
       ],
       "kotlinFiles": [
         "android/LivePhoto.kt"
       ],
       "iosFiles": [
-        "ios/src/LivePhoto.h",
-        "ios/src/LivePhoto.m",
         "ios/src/generated/LivePhotoSpec.h",
         "ios/src/generated/LivePhotoSpec.m"
       ],
@@ -2699,12 +3178,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "local-authentication",
-      "packageName": "@lynxpo/mods-local-authentication",
+      "packageName": "@strata/local-authentication",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2741,45 +3220,50 @@
         {
           "name": "hasHardwareAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "isEnrolledAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "getEnrolledLevelAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "supportedAuthenticationTypesAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<string>",
+          "async": true
+        },
+        {
+          "name": "authenticateAsync",
+          "params": "prompt: string",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
-      "methodCount": 8,
-      "asyncCount": 4,
+      "methodCount": 9,
+      "asyncCount": 5,
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "java": 200,
-        "ts": 439,
-        "objc": 195
+        "java": 197,
+        "ts": 359,
+        "swift": 109,
+        "objc": 25
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/localauthentication/LocalAuthenticationModule.java",
-        "android/src/main/java/com/lynxpo/localauthentication/generated/LocalAuthenticationModuleSpec.java"
+        "android/src/main/java/com/strata/localauthentication/LocalAuthenticationModule.java",
+        "android/src/main/java/com/strata/localauthentication/generated/LocalAuthenticationModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/LocalAuthenticationModule.h",
-        "ios/src/LocalAuthenticationModule.m",
         "ios/src/generated/LocalAuthenticationModuleSpec.h",
         "ios/src/generated/LocalAuthenticationModuleSpec.m"
       ],
@@ -2790,12 +3274,98 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "local-notifications",
+      "packageName": "@strata/local-notifications",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "scheduleNotificationAsync",
+          "params": "request: string",
+          "returns": "Promise<string>",
+          "async": true
+        },
+        {
+          "name": "cancelScheduledNotificationAsync",
+          "params": "identifier: string",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "cancelAllScheduledNotificationsAsync",
+          "params": "",
+          "returns": "Promise<void>",
+          "async": true
+        },
+        {
+          "name": "getAllScheduledNotificationsAsync",
+          "params": "",
+          "returns": "Promise<Array<Record<string, unknown>>>",
+          "async": true
+        },
+        {
+          "name": "getNextTriggerDateAsync",
+          "params": "trigger: string",
+          "returns": "Promise<any>",
+          "async": true
+        },
+        {
+          "name": "getBadgeCountAsync",
+          "params": "",
+          "returns": "Promise<number>",
+          "async": true
+        },
+        {
+          "name": "setBadgeCountAsync",
+          "params": "count: number",
+          "returns": "Promise<boolean>",
+          "async": true
+        }
+      ],
+      "methodCount": 7,
+      "asyncCount": 7,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 224,
+        "java": 35,
+        "ts": 318,
+        "swift": 154,
+        "objc": 23
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/localnotifications/generated/LocalNotificationsModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/localnotifications/LocalNotificationsModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/LocalNotificationsModuleSpec.h",
+        "ios/src/generated/LocalNotificationsModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "localization",
-      "packageName": "@lynxpo/mods-localization",
+      "packageName": "@strata/localization",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2808,13 +3378,13 @@
         {
           "name": "getLocales",
           "params": "",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "getCalendars",
           "params": "",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         }
       ],
@@ -2825,19 +3395,18 @@
       "loc": {
         "kotlin": 134,
         "java": 228,
-        "ts": 179,
-        "objc": 164
+        "ts": 208,
+        "swift": 129,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/localization/LocalizationModule.java",
-        "android/src/main/java/com/lynxpo/localization/generated/LocalizationModuleSpec.java"
+        "android/src/main/java/com/strata/localization/LocalizationModule.java",
+        "android/src/main/java/com/strata/localization/generated/LocalizationModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/LocalizationModule.kt"
       ],
       "iosFiles": [
-        "ios/src/LocalizationModule.h",
-        "ios/src/LocalizationModule.m",
         "ios/src/generated/LocalizationModuleSpec.h",
         "ios/src/generated/LocalizationModuleSpec.m"
       ],
@@ -2848,12 +3417,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "location",
-      "packageName": "@lynxpo/mods-location",
+      "packageName": "@strata/location",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2866,13 +3435,13 @@
         {
           "name": "providerStatus",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -2884,7 +3453,7 @@
         {
           "name": "currentPositionAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
@@ -2895,19 +3464,18 @@
       "loc": {
         "kotlin": 36,
         "java": 131,
-        "ts": 221,
-        "objc": 118
+        "ts": 251,
+        "swift": 96,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/location/LocationModule.java",
-        "android/src/main/java/com/lynxpo/location/generated/LocationModuleSpec.java"
+        "android/src/main/java/com/strata/location/LocationModule.java",
+        "android/src/main/java/com/strata/location/generated/LocationModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/LocationModule.kt"
       ],
       "iosFiles": [
-        "ios/src/LocationModule.h",
-        "ios/src/LocationModule.m",
         "ios/src/generated/LocationModuleSpec.h",
         "ios/src/generated/LocationModuleSpec.m"
       ],
@@ -2918,12 +3486,86 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "magnetometer",
+      "packageName": "@strata/magnetometer",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 52,
+        "java": 29,
+        "ts": 272,
+        "swift": 63,
+        "objc": 21
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/magnetometer/generated/MagnetometerModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/magnetometer/MagnetometerModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/MagnetometerModuleSpec.h",
+        "ios/src/generated/MagnetometerModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "mail-composer",
-      "packageName": "@lynxpo/mods-mail-composer",
+      "packageName": "@strata/mail-composer",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -2942,7 +3584,7 @@
         {
           "name": "getClients",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
@@ -2954,7 +3596,7 @@
         {
           "name": "getClientsAsync",
           "params": "",
-          "returns": "Promise<any>",
+          "returns": "Promise<string[]>",
           "async": true
         }
       ],
@@ -2964,20 +3606,19 @@
       "viewTags": [],
       "loc": {
         "kotlin": 32,
-        "java": 118,
-        "ts": 291,
-        "objc": 101
+        "java": 121,
+        "ts": 282,
+        "swift": 72,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/mailcomposer/MailComposerModule.java",
-        "android/src/main/java/com/lynxpo/mailcomposer/generated/MailComposerModuleSpec.java"
+        "android/src/main/java/com/strata/mailcomposer/MailComposerModule.java",
+        "android/src/main/java/com/strata/mailcomposer/generated/MailComposerModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/MailComposerModule.kt"
       ],
       "iosFiles": [
-        "ios/src/MailComposerModule.h",
-        "ios/src/MailComposerModule.m",
         "ios/src/generated/MailComposerModuleSpec.h",
         "ios/src/generated/MailComposerModuleSpec.m"
       ],
@@ -2988,12 +3629,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "media-library",
-      "packageName": "@lynxpo/mods-media-library",
+      "packageName": "@strata/media-library",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -3007,7 +3648,7 @@
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -3019,13 +3660,13 @@
         {
           "name": "albumsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Array<Record<string, unknown>>>",
           "async": true
         },
         {
           "name": "assetsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
@@ -3036,19 +3677,18 @@
       "loc": {
         "kotlin": 35,
         "java": 158,
-        "ts": 221,
-        "objc": 100
+        "ts": 253,
+        "swift": 87,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/medialibrary/MediaLibraryModule.java",
-        "android/src/main/java/com/lynxpo/medialibrary/generated/MediaLibraryModuleSpec.java"
+        "android/src/main/java/com/strata/medialibrary/MediaLibraryModule.java",
+        "android/src/main/java/com/strata/medialibrary/generated/MediaLibraryModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/MediaLibraryModule.kt"
       ],
       "iosFiles": [
-        "ios/src/MediaLibraryModule.h",
-        "ios/src/MediaLibraryModule.m",
         "ios/src/generated/MediaLibraryModuleSpec.h",
         "ios/src/generated/MediaLibraryModuleSpec.m"
       ],
@@ -3059,12 +3699,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "music-library",
-      "packageName": "@lynxpo/mods-music-library",
+      "packageName": "@strata/music-library",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -3078,25 +3718,25 @@
         {
           "name": "getAlbums",
           "params": "",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "getSongs",
           "params": "albumId: string",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "requestPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
           "name": "getPermissions",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         }
       ],
@@ -3107,19 +3747,18 @@
       "loc": {
         "kotlin": 38,
         "java": 97,
-        "ts": 225,
-        "objc": 83
+        "ts": 255,
+        "swift": 50,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/musiclibrary/MusicLibrary.java",
-        "android/src/main/java/com/lynxpo/musiclibrary/generated/MusicLibrarySpec.java"
+        "android/src/main/java/com/strata/musiclibrary/MusicLibrary.java",
+        "android/src/main/java/com/strata/musiclibrary/generated/MusicLibrarySpec.java"
       ],
       "kotlinFiles": [
         "android/MusicLibrary.kt"
       ],
       "iosFiles": [
-        "ios/src/MusicLibrary.h",
-        "ios/src/MusicLibrary.m",
         "ios/src/generated/MusicLibrarySpec.h",
         "ios/src/generated/MusicLibrarySpec.m"
       ],
@@ -3130,12 +3769,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "navigation-bar",
-      "packageName": "@lynxpo/mods-navigation-bar",
+      "packageName": "@strata/navigation-bar",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3166,7 +3805,7 @@
         {
           "name": "getVisibility",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         }
       ],
@@ -3177,19 +3816,18 @@
       "loc": {
         "kotlin": 38,
         "java": 74,
-        "ts": 221,
-        "objc": 82
+        "ts": 252,
+        "swift": 51,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/navigationbar/NavigationBar.java",
-        "android/src/main/java/com/lynxpo/navigationbar/generated/NavigationBarSpec.java"
+        "android/src/main/java/com/strata/navigationbar/NavigationBar.java",
+        "android/src/main/java/com/strata/navigationbar/generated/NavigationBarSpec.java"
       ],
       "kotlinFiles": [
         "android/NavigationBar.kt"
       ],
       "iosFiles": [
-        "ios/src/NavigationBar.h",
-        "ios/src/NavigationBar.m",
         "ios/src/generated/NavigationBarSpec.h",
         "ios/src/generated/NavigationBarSpec.m"
       ],
@@ -3200,12 +3838,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "network",
-      "packageName": "@lynxpo/mods-network",
+      "packageName": "@strata/network",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3224,19 +3862,19 @@
         {
           "name": "getNetworkState",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
           "name": "getIpAddressAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "getNetworkStateAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -3259,19 +3897,18 @@
       "loc": {
         "kotlin": 33,
         "java": 174,
-        "ts": 305,
-        "objc": 131
+        "ts": 285,
+        "swift": 102,
+        "objc": 22
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/network/NetworkModule.java",
-        "android/src/main/java/com/lynxpo/network/generated/NetworkModuleSpec.java"
+        "android/src/main/java/com/strata/network/NetworkModule.java",
+        "android/src/main/java/com/strata/network/generated/NetworkModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/NetworkModule.kt"
       ],
       "iosFiles": [
-        "ios/src/NetworkModule.h",
-        "ios/src/NetworkModule.m",
         "ios/src/generated/NetworkModuleSpec.h",
         "ios/src/generated/NetworkModuleSpec.m"
       ],
@@ -3282,12 +3919,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "network-addons",
-      "packageName": "@lynxpo/mods-network-addons",
+      "packageName": "@strata/network-addons",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3306,7 +3943,7 @@
         {
           "name": "certificateInfoAsync",
           "params": "host: string",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         },
         {
@@ -3323,19 +3960,18 @@
       "loc": {
         "kotlin": 58,
         "java": 116,
-        "ts": 200,
-        "objc": 81
+        "ts": 231,
+        "swift": 56,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/networkaddons/NetworkAddons.java",
-        "android/src/main/java/com/lynxpo/networkaddons/generated/NetworkAddonsSpec.java"
+        "android/src/main/java/com/strata/networkaddons/NetworkAddons.java",
+        "android/src/main/java/com/strata/networkaddons/generated/NetworkAddonsSpec.java"
       ],
       "kotlinFiles": [
         "android/NetworkAddons.kt"
       ],
       "iosFiles": [
-        "ios/src/NetworkAddons.h",
-        "ios/src/NetworkAddons.m",
         "ios/src/generated/NetworkAddonsSpec.h",
         "ios/src/generated/NetworkAddonsSpec.m"
       ],
@@ -3346,12 +3982,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "notifications",
-      "packageName": "@lynxpo/mods-notifications",
+      "packageName": "@strata/notifications",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3364,7 +4000,7 @@
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -3382,13 +4018,13 @@
         {
           "name": "badgeCountAsync",
           "params": "",
-          "returns": "number",
+          "returns": "Promise<number>",
           "async": true
         },
         {
           "name": "devicePushTokenAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
@@ -3399,19 +4035,18 @@
       "loc": {
         "kotlin": 40,
         "java": 113,
-        "ts": 242,
-        "objc": 128
+        "ts": 274,
+        "swift": 91,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/notifications/NotificationsModule.java",
-        "android/src/main/java/com/lynxpo/notifications/generated/NotificationsModuleSpec.java"
+        "android/src/main/java/com/strata/notifications/NotificationsModule.java",
+        "android/src/main/java/com/strata/notifications/generated/NotificationsModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/NotificationsModule.kt"
       ],
       "iosFiles": [
-        "ios/src/NotificationsModule.h",
-        "ios/src/NotificationsModule.m",
         "ios/src/generated/NotificationsModuleSpec.h",
         "ios/src/generated/NotificationsModuleSpec.m"
       ],
@@ -3422,12 +4057,86 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
+      }
+    },
+    {
+      "name": "pedometer",
+      "packageName": "@strata/pedometer",
+      "classGuess": "B",
+      "classSignals": [
+        "thin OS-API surface"
+      ],
+      "platforms": [
+        "android",
+        "ios"
+      ],
+      "methods": [
+        {
+          "name": "isAvailableAsync",
+          "params": "",
+          "returns": "Promise<boolean>",
+          "async": true
+        },
+        {
+          "name": "getPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "requestPermissionsAsync",
+          "params": "",
+          "returns": "Promise<Record<string, unknown>>",
+          "async": true
+        },
+        {
+          "name": "addListener",
+          "params": "eventName: string",
+          "returns": "void",
+          "async": false
+        },
+        {
+          "name": "removeListeners",
+          "params": "count: number",
+          "returns": "void",
+          "async": false
+        }
+      ],
+      "methodCount": 5,
+      "asyncCount": 3,
+      "permissions": [],
+      "viewTags": [],
+      "loc": {
+        "kotlin": 95,
+        "java": 32,
+        "ts": 302,
+        "swift": 111,
+        "objc": 22
+      },
+      "javaFiles": [
+        "android/src/main/java/com/strata/pedometer/generated/PedometerModuleSpec.java"
+      ],
+      "kotlinFiles": [
+        "android/src/main/java/com/strata/pedometer/PedometerModule.kt"
+      ],
+      "iosFiles": [
+        "ios/src/generated/PedometerModuleSpec.h",
+        "ios/src/generated/PedometerModuleSpec.m"
+      ],
+      "androidStub": false,
+      "paths": {
+        "types": true,
+        "lynxLib": true,
+        "generatedTs": true,
+        "ios": true,
+        "android": true,
+        "spec": true
       }
     },
     {
       "name": "print",
-      "packageName": "@lynxpo/mods-print",
+      "packageName": "@strata/print",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3446,7 +4155,7 @@
         {
           "name": "selectPrinter",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
@@ -3463,19 +4172,18 @@
       "loc": {
         "kotlin": 32,
         "java": 69,
-        "ts": 199,
-        "objc": 75
+        "ts": 232,
+        "swift": 44,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/print/Print.java",
-        "android/src/main/java/com/lynxpo/print/generated/PrintSpec.java"
+        "android/src/main/java/com/strata/print/Print.java",
+        "android/src/main/java/com/strata/print/generated/PrintSpec.java"
       ],
       "kotlinFiles": [
         "android/Print.kt"
       ],
       "iosFiles": [
-        "ios/src/Print.h",
-        "ios/src/Print.m",
         "ios/src/generated/PrintSpec.h",
         "ios/src/generated/PrintSpec.m"
       ],
@@ -3486,12 +4194,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "quick-actions",
-      "packageName": "@lynxpo/mods-quick-actions",
+      "packageName": "@strata/quick-actions",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3504,12 +4212,12 @@
         {
           "name": "getShortcutItemsAsync",
           "params": "",
-          "returns": "Promise<any>",
+          "returns": "Promise<Array<Record<string, unknown>>>",
           "async": true
         },
         {
           "name": "setShortcutItemsAsync",
-          "params": "items: any",
+          "params": "items: Array<Record<string, unknown>>",
           "returns": "Promise<void>",
           "async": true
         },
@@ -3522,7 +4230,7 @@
         {
           "name": "initialActionAsync",
           "params": "",
-          "returns": "Promise<any>",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         }
       ],
@@ -3533,19 +4241,18 @@
       "loc": {
         "kotlin": 25,
         "java": 135,
-        "ts": 256,
-        "objc": 84
+        "ts": 251,
+        "swift": 73,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/quickactions/QuickActionsModule.java",
-        "android/src/main/java/com/lynxpo/quickactions/generated/QuickActionsModuleSpec.java"
+        "android/src/main/java/com/strata/quickactions/QuickActionsModule.java",
+        "android/src/main/java/com/strata/quickactions/generated/QuickActionsModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/QuickActionsModule.kt"
       ],
       "iosFiles": [
-        "ios/src/QuickActionsModule.h",
-        "ios/src/QuickActionsModule.m",
         "ios/src/generated/QuickActionsModuleSpec.h",
         "ios/src/generated/QuickActionsModuleSpec.m"
       ],
@@ -3556,12 +4263,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "receive-sharing",
-      "packageName": "@lynxpo/mods-receive-sharing",
+      "packageName": "@strata/receive-sharing",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3574,7 +4281,7 @@
         {
           "name": "getInitialIntentAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -3586,30 +4293,29 @@
         {
           "name": "addListener",
           "params": "event: string",
-          "returns": "void",
-          "async": false
+          "returns": "Promise<void>",
+          "async": true
         }
       ],
       "methodCount": 3,
-      "asyncCount": 2,
+      "asyncCount": 3,
       "permissions": [],
       "viewTags": [],
       "loc": {
         "kotlin": 22,
-        "java": 87,
-        "ts": 222,
-        "objc": 62
+        "java": 88,
+        "ts": 231,
+        "swift": 48,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/receivesharing/ReceiveSharingModule.java",
-        "android/src/main/java/com/lynxpo/receivesharing/generated/ReceiveSharingModuleSpec.java"
+        "android/src/main/java/com/strata/receivesharing/ReceiveSharingModule.java",
+        "android/src/main/java/com/strata/receivesharing/generated/ReceiveSharingModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ReceiveSharingModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ReceiveSharingModule.h",
-        "ios/src/ReceiveSharingModule.m",
         "ios/src/generated/ReceiveSharingModuleSpec.h",
         "ios/src/generated/ReceiveSharingModuleSpec.m"
       ],
@@ -3620,12 +4326,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "screen-capture",
-      "packageName": "@lynxpo/mods-screen-capture",
+      "packageName": "@strata/screen-capture",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3656,13 +4362,13 @@
         {
           "name": "permissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         },
         {
           "name": "requestPermissionsAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         }
       ],
@@ -3673,19 +4379,18 @@
       "loc": {
         "kotlin": 44,
         "java": 103,
-        "ts": 242,
-        "objc": 84
+        "ts": 273,
+        "swift": 55,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/screencapture/ScreenCapture.java",
-        "android/src/main/java/com/lynxpo/screencapture/generated/ScreenCaptureSpec.java"
+        "android/src/main/java/com/strata/screencapture/ScreenCapture.java",
+        "android/src/main/java/com/strata/screencapture/generated/ScreenCaptureSpec.java"
       ],
       "kotlinFiles": [
         "android/ScreenCapture.kt"
       ],
       "iosFiles": [
-        "ios/src/ScreenCapture.h",
-        "ios/src/ScreenCapture.m",
         "ios/src/generated/ScreenCaptureSpec.h",
         "ios/src/generated/ScreenCaptureSpec.m"
       ],
@@ -3696,12 +4401,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "screen-orientation",
-      "packageName": "@lynxpo/mods-screen-orientation",
+      "packageName": "@strata/screen-orientation",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3732,13 +4437,13 @@
         {
           "name": "getOrientationAsync",
           "params": "",
-          "returns": "Promise<void>",
+          "returns": "Promise<number>",
           "async": true
         },
         {
           "name": "getOrientationLockAsync",
           "params": "",
-          "returns": "Promise<void>",
+          "returns": "Promise<number>",
           "async": true
         },
         {
@@ -3762,7 +4467,7 @@
         {
           "name": "supportsOrientationLockAsync",
           "params": "",
-          "returns": "Promise<void>",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
@@ -3785,19 +4490,18 @@
       "loc": {
         "kotlin": 49,
         "java": 240,
-        "ts": 443,
-        "objc": 174
+        "ts": 398,
+        "swift": 152,
+        "objc": 27
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/screenorientation/ScreenOrientationModule.java",
-        "android/src/main/java/com/lynxpo/screenorientation/generated/ScreenOrientationModuleSpec.java"
+        "android/src/main/java/com/strata/screenorientation/ScreenOrientationModule.java",
+        "android/src/main/java/com/strata/screenorientation/generated/ScreenOrientationModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/ScreenOrientationModule.kt"
       ],
       "iosFiles": [
-        "ios/src/ScreenOrientationModule.h",
-        "ios/src/ScreenOrientationModule.m",
         "ios/src/generated/ScreenOrientationModuleSpec.h",
         "ios/src/generated/ScreenOrientationModuleSpec.m"
       ],
@@ -3808,20 +4512,20 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "secure-store",
-      "packageName": "@lynxpo/mods-secure-store",
+      "packageName": "@strata/secure-store",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
         "5 method(s) have Rust-portable shape"
       ],
       "platforms": [
-        "android",
-        "ios"
+        "ios",
+        "android"
       ],
       "methods": [
         {
@@ -3860,18 +4564,23 @@
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "java": 174,
-        "ts": 180,
-        "objc": 160
+        "java": 367,
+        "ts": 270,
+        "objc": 164,
+        "kotlin": 46,
+        "swift": 225
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/securestore/SecureStoreModule.java",
-        "android/src/main/java/com/lynxpo/securestore/generated/SecureStoreModuleSpec.java"
+        "android/src/main/java/com/strata/securestore/SecureStoreModule.java",
+        "android/src/main/java/com/strata/securestore/generated/SecureStoreModuleSpec.java",
+        "glue/android/com/strata/securestore/SecureStoreBridge.java",
+        "glue/android/com/strata/securestore/SecureStoreModule.java",
+        "glue/android/com/strata/securestore/SecureStoreStore.java"
       ],
-      "kotlinFiles": [],
+      "kotlinFiles": [
+        "glue/nitro/HybridSecureStoreModule.kt"
+      ],
       "iosFiles": [
-        "ios/src/SecureStoreModule.h",
-        "ios/src/SecureStoreModule.m",
         "ios/src/generated/SecureStoreModuleSpec.h",
         "ios/src/generated/SecureStoreModuleSpec.m"
       ],
@@ -3882,12 +4591,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "sensors",
-      "packageName": "@lynxpo/mods-sensors",
+      "packageName": "@strata/sensors",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3900,13 +4609,13 @@
         {
           "name": "getAccelerometer",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown> | null",
           "async": false
         },
         {
           "name": "getGyroscope",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown> | null",
           "async": false
         },
         {
@@ -3918,13 +4627,13 @@
         {
           "name": "getAccelerometerAsync",
           "params": "",
-          "returns": "Promise<any>",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "getGyroscopeAsync",
           "params": "",
-          "returns": "Promise<any>",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
@@ -3940,17 +4649,16 @@
       "viewTags": [],
       "loc": {
         "java": 169,
-        "ts": 328,
-        "objc": 164
+        "ts": 294,
+        "swift": 93,
+        "objc": 22
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/sensors/SensorsModule.java",
-        "android/src/main/java/com/lynxpo/sensors/generated/SensorsModuleSpec.java"
+        "android/src/main/java/com/strata/sensors/SensorsModule.java",
+        "android/src/main/java/com/strata/sensors/generated/SensorsModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/SensorsModule.h",
-        "ios/src/SensorsModule.m",
         "ios/src/generated/SensorsModuleSpec.h",
         "ios/src/generated/SensorsModuleSpec.m"
       ],
@@ -3961,12 +4669,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "sharing",
-      "packageName": "@lynxpo/mods-sharing",
+      "packageName": "@strata/sharing",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -3996,19 +4704,18 @@
       "loc": {
         "kotlin": 26,
         "java": 58,
-        "ts": 178,
-        "objc": 68
+        "ts": 210,
+        "swift": 39,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/sharing/Sharing.java",
-        "android/src/main/java/com/lynxpo/sharing/generated/SharingSpec.java"
+        "android/src/main/java/com/strata/sharing/Sharing.java",
+        "android/src/main/java/com/strata/sharing/generated/SharingSpec.java"
       ],
       "kotlinFiles": [
         "android/Sharing.kt"
       ],
       "iosFiles": [
-        "ios/src/Sharing.h",
-        "ios/src/Sharing.m",
         "ios/src/generated/SharingSpec.h",
         "ios/src/generated/SharingSpec.m"
       ],
@@ -4019,12 +4726,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "sms",
-      "packageName": "@lynxpo/mods-sms",
+      "packageName": "@strata/sms",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4054,19 +4761,18 @@
       "loc": {
         "kotlin": 26,
         "java": 59,
-        "ts": 178,
-        "objc": 69
+        "ts": 211,
+        "swift": 40,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/sms/Sms.java",
-        "android/src/main/java/com/lynxpo/sms/generated/SmsSpec.java"
+        "android/src/main/java/com/strata/sms/Sms.java",
+        "android/src/main/java/com/strata/sms/generated/SmsSpec.java"
       ],
       "kotlinFiles": [
         "android/Sms.kt"
       ],
       "iosFiles": [
-        "ios/src/Sms.h",
-        "ios/src/Sms.m",
         "ios/src/generated/SmsSpec.h",
         "ios/src/generated/SmsSpec.m"
       ],
@@ -4077,12 +4783,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "speech",
-      "packageName": "@lynxpo/mods-speech",
+      "packageName": "@strata/speech",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4107,7 +4813,7 @@
         {
           "name": "voices",
           "params": "",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         }
       ],
@@ -4117,17 +4823,16 @@
       "viewTags": [],
       "loc": {
         "java": 77,
-        "ts": 197,
-        "objc": 87
+        "ts": 231,
+        "swift": 50,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/speech/SpeechModule.java",
-        "android/src/main/java/com/lynxpo/speech/generated/SpeechModuleSpec.java"
+        "android/src/main/java/com/strata/speech/SpeechModule.java",
+        "android/src/main/java/com/strata/speech/generated/SpeechModuleSpec.java"
       ],
       "kotlinFiles": [],
       "iosFiles": [
-        "ios/src/SpeechModule.h",
-        "ios/src/SpeechModule.m",
         "ios/src/generated/SpeechModuleSpec.h",
         "ios/src/generated/SpeechModuleSpec.m"
       ],
@@ -4138,12 +4843,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "splash-screen",
-      "packageName": "@lynxpo/mods-splash-screen",
+      "packageName": "@strata/splash-screen",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4156,19 +4861,19 @@
         {
           "name": "hideAsync",
           "params": "",
-          "returns": "string",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "preventAutoHideAsync",
           "params": "",
-          "returns": "string | null",
+          "returns": "Promise<any>",
           "async": true
         },
         {
           "name": "statusAsync",
           "params": "",
-          "returns": "string",
+          "returns": "Promise<string>",
           "async": true
         }
       ],
@@ -4177,20 +4882,19 @@
       "permissions": [],
       "viewTags": [],
       "loc": {
-        "kotlin": 28,
+        "kotlin": 30,
         "java": 23,
-        "ts": 198,
-        "objc": 80
+        "ts": 225,
+        "swift": 43,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/splashscreen/generated/SplashScreenModuleSpec.java"
+        "android/src/main/java/com/strata/splashscreen/generated/SplashScreenModuleSpec.java"
       ],
       "kotlinFiles": [
-        "android/SplashScreenModule.kt"
+        "android/src/main/java/com/strata/splashscreen/SplashScreenModule.kt"
       ],
       "iosFiles": [
-        "ios/src/SplashScreenModule.h",
-        "ios/src/SplashScreenModule.m",
         "ios/src/generated/SplashScreenModuleSpec.h",
         "ios/src/generated/SplashScreenModuleSpec.m"
       ],
@@ -4201,12 +4905,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "sqlite",
-      "packageName": "@lynxpo/mods-sqlite",
+      "packageName": "@strata/sqlite",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -4226,13 +4930,13 @@
         {
           "name": "execSync",
           "params": "query: string",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         },
         {
           "name": "getAllSync",
           "params": "query: string",
-          "returns": "any",
+          "returns": "Array<Record<string, unknown>>",
           "async": false
         }
       ],
@@ -4243,19 +4947,18 @@
       "loc": {
         "kotlin": 29,
         "java": 129,
-        "ts": 199,
-        "objc": 90
+        "ts": 228,
+        "swift": 57,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/sqlite/SqliteModule.java",
-        "android/src/main/java/com/lynxpo/sqlite/generated/SqliteModuleSpec.java"
+        "android/src/main/java/com/strata/sqlite/SqliteModule.java",
+        "android/src/main/java/com/strata/sqlite/generated/SqliteModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/SqliteModule.kt"
       ],
       "iosFiles": [
-        "ios/src/SqliteModule.h",
-        "ios/src/SqliteModule.m",
         "ios/src/generated/SqliteModuleSpec.h",
         "ios/src/generated/SqliteModuleSpec.m"
       ],
@@ -4266,12 +4969,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "standard-web-crypto",
-      "packageName": "@lynxpo/mods-standard-web-crypto",
+      "packageName": "@strata/standard-web-crypto",
       "classGuess": "A",
       "classSignals": [
         "name in portable-core candidate set",
@@ -4285,19 +4988,19 @@
         {
           "name": "isAvailableAsync",
           "params": "",
-          "returns": "boolean",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "randomBytesAsync",
           "params": "length: string",
-          "returns": "string",
+          "returns": "Promise<string>",
           "async": true
         },
         {
           "name": "digestAsync",
           "params": "algorithm: string, data: string",
-          "returns": "string",
+          "returns": "Promise<string>",
           "async": true
         }
       ],
@@ -4308,19 +5011,18 @@
       "loc": {
         "kotlin": 50,
         "java": 112,
-        "ts": 200,
-        "objc": 112
+        "ts": 231,
+        "swift": 74,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/standardwebcrypto/StandardWebCrypto.java",
-        "android/src/main/java/com/lynxpo/standardwebcrypto/generated/StandardWebCryptoSpec.java"
+        "android/src/main/java/com/strata/standardwebcrypto/StandardWebCrypto.java",
+        "android/src/main/java/com/strata/standardwebcrypto/generated/StandardWebCryptoSpec.java"
       ],
       "kotlinFiles": [
         "android/StandardWebCrypto.kt"
       ],
       "iosFiles": [
-        "ios/src/StandardWebCrypto.h",
-        "ios/src/StandardWebCrypto.m",
         "ios/src/generated/StandardWebCryptoSpec.h",
         "ios/src/generated/StandardWebCryptoSpec.m"
       ],
@@ -4331,12 +5033,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "status-bar",
-      "packageName": "@lynxpo/mods-status-bar",
+      "packageName": "@strata/status-bar",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4378,19 +5080,18 @@
       "loc": {
         "kotlin": 38,
         "java": 71,
-        "ts": 220,
-        "objc": 82
+        "ts": 246,
+        "swift": 51,
+        "objc": 20
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/statusbar/StatusBar.java",
-        "android/src/main/java/com/lynxpo/statusbar/generated/StatusBarSpec.java"
+        "android/src/main/java/com/strata/statusbar/StatusBar.java",
+        "android/src/main/java/com/strata/statusbar/generated/StatusBarSpec.java"
       ],
       "kotlinFiles": [
         "android/StatusBar.kt"
       ],
       "iosFiles": [
-        "ios/src/StatusBar.h",
-        "ios/src/StatusBar.m",
         "ios/src/generated/StatusBarSpec.h",
         "ios/src/generated/StatusBarSpec.m"
       ],
@@ -4401,12 +5102,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "store-review",
-      "packageName": "@lynxpo/mods-store-review",
+      "packageName": "@strata/store-review",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4442,19 +5143,18 @@
       "loc": {
         "kotlin": 24,
         "java": 99,
-        "ts": 224,
-        "objc": 86
+        "ts": 225,
+        "swift": 60,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/storereview/StoreReviewModule.java",
-        "android/src/main/java/com/lynxpo/storereview/generated/StoreReviewModuleSpec.java"
+        "android/src/main/java/com/strata/storereview/StoreReviewModule.java",
+        "android/src/main/java/com/strata/storereview/generated/StoreReviewModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/StoreReviewModule.kt"
       ],
       "iosFiles": [
-        "ios/src/StoreReviewModule.h",
-        "ios/src/StoreReviewModule.m",
         "ios/src/generated/StoreReviewModuleSpec.h",
         "ios/src/generated/StoreReviewModuleSpec.m"
       ],
@@ -4465,12 +5165,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "system-ui",
-      "packageName": "@lynxpo/mods-system-ui",
+      "packageName": "@strata/system-ui",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4506,19 +5206,18 @@
       "loc": {
         "kotlin": 32,
         "java": 65,
-        "ts": 200,
-        "objc": 75
+        "ts": 226,
+        "swift": 44,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/systemui/SystemUi.java",
-        "android/src/main/java/com/lynxpo/systemui/generated/SystemUiSpec.java"
+        "android/src/main/java/com/strata/systemui/SystemUi.java",
+        "android/src/main/java/com/strata/systemui/generated/SystemUiSpec.java"
       ],
       "kotlinFiles": [
         "android/SystemUi.kt"
       ],
       "iosFiles": [
-        "ios/src/SystemUi.h",
-        "ios/src/SystemUi.m",
         "ios/src/generated/SystemUiSpec.h",
         "ios/src/generated/SystemUiSpec.m"
       ],
@@ -4529,12 +5228,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "task-manager",
-      "packageName": "@lynxpo/mods-task-manager",
+      "packageName": "@strata/task-manager",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4553,7 +5252,7 @@
         {
           "name": "getRegisteredTasks",
           "params": "",
-          "returns": "any",
+          "returns": "string[]",
           "async": false
         },
         {
@@ -4570,19 +5269,18 @@
       "loc": {
         "kotlin": 32,
         "java": 66,
-        "ts": 200,
-        "objc": 76
+        "ts": 231,
+        "swift": 47,
+        "objc": 19
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/taskmanager/TaskManager.java",
-        "android/src/main/java/com/lynxpo/taskmanager/generated/TaskManagerSpec.java"
+        "android/src/main/java/com/strata/taskmanager/TaskManager.java",
+        "android/src/main/java/com/strata/taskmanager/generated/TaskManagerSpec.java"
       ],
       "kotlinFiles": [
         "android/TaskManager.kt"
       ],
       "iosFiles": [
-        "ios/src/TaskManager.h",
-        "ios/src/TaskManager.m",
         "ios/src/generated/TaskManagerSpec.h",
         "ios/src/generated/TaskManagerSpec.m"
       ],
@@ -4593,12 +5291,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "tracking-transparency",
-      "packageName": "@lynxpo/mods-tracking-transparency",
+      "packageName": "@strata/tracking-transparency",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4628,19 +5326,18 @@
       "loc": {
         "kotlin": 26,
         "java": 60,
-        "ts": 179,
-        "objc": 104
+        "ts": 211,
+        "swift": 73,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/trackingtransparency/TrackingTransparency.java",
-        "android/src/main/java/com/lynxpo/trackingtransparency/generated/TrackingTransparencySpec.java"
+        "android/src/main/java/com/strata/trackingtransparency/TrackingTransparency.java",
+        "android/src/main/java/com/strata/trackingtransparency/generated/TrackingTransparencySpec.java"
       ],
       "kotlinFiles": [
         "android/TrackingTransparency.kt"
       ],
       "iosFiles": [
-        "ios/src/TrackingTransparency.h",
-        "ios/src/TrackingTransparency.m",
         "ios/src/generated/TrackingTransparencySpec.h",
         "ios/src/generated/TrackingTransparencySpec.m"
       ],
@@ -4651,12 +5348,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "updates",
-      "packageName": "@lynxpo/mods-updates",
+      "packageName": "@strata/updates",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4669,31 +5366,31 @@
         {
           "name": "getNativeStateAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "checkForUpdateAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "fetchUpdateAsync",
           "params": "",
-          "returns": "any",
+          "returns": "Promise<Record<string, unknown>>",
           "async": true
         },
         {
           "name": "isUpdateAvailableAsync",
           "params": "",
-          "returns": "boolean",
+          "returns": "Promise<boolean>",
           "async": true
         },
         {
           "name": "reloadAsync",
           "params": "",
-          "returns": "void",
+          "returns": "Promise<void>",
           "async": true
         }
       ],
@@ -4703,20 +5400,19 @@
       "viewTags": [],
       "loc": {
         "kotlin": 27,
-        "java": 87,
-        "ts": 273,
-        "objc": 72
+        "java": 88,
+        "ts": 271,
+        "swift": 64,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/updates/UpdatesModule.java",
-        "android/src/main/java/com/lynxpo/updates/generated/UpdatesModuleSpec.java"
+        "android/src/main/java/com/strata/updates/UpdatesModule.java",
+        "android/src/main/java/com/strata/updates/generated/UpdatesModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/UpdatesModule.kt"
       ],
       "iosFiles": [
-        "ios/src/UpdatesModule.h",
-        "ios/src/UpdatesModule.m",
         "ios/src/generated/UpdatesModuleSpec.h",
         "ios/src/generated/UpdatesModuleSpec.m"
       ],
@@ -4727,12 +5423,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "video",
-      "packageName": "@lynxpo/mods-video",
+      "packageName": "@strata/video",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4745,7 +5441,7 @@
         {
           "name": "getStatus",
           "params": "",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": false
         },
         {
@@ -4780,19 +5476,18 @@
       "loc": {
         "kotlin": 44,
         "java": 85,
-        "ts": 239,
-        "objc": 87
+        "ts": 271,
+        "swift": 57,
+        "objc": 21
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/video/Video.java",
-        "android/src/main/java/com/lynxpo/video/generated/VideoSpec.java"
+        "android/src/main/java/com/strata/video/Video.java",
+        "android/src/main/java/com/strata/video/generated/VideoSpec.java"
       ],
       "kotlinFiles": [
         "android/Video.kt"
       ],
       "iosFiles": [
-        "ios/src/Video.h",
-        "ios/src/Video.m",
         "ios/src/generated/VideoSpec.h",
         "ios/src/generated/VideoSpec.m"
       ],
@@ -4803,12 +5498,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "video-thumbnails",
-      "packageName": "@lynxpo/mods-video-thumbnails",
+      "packageName": "@strata/video-thumbnails",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4821,7 +5516,7 @@
         {
           "name": "thumbnailAsync",
           "params": "source: string, options: string",
-          "returns": "any",
+          "returns": "Record<string, unknown>",
           "async": true
         },
         {
@@ -4838,19 +5533,18 @@
       "loc": {
         "kotlin": 26,
         "java": 60,
-        "ts": 182,
-        "objc": 60
+        "ts": 210,
+        "swift": 41,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/videothumbnails/VideoThumbnails.java",
-        "android/src/main/java/com/lynxpo/videothumbnails/generated/VideoThumbnailsSpec.java"
+        "android/src/main/java/com/strata/videothumbnails/VideoThumbnails.java",
+        "android/src/main/java/com/strata/videothumbnails/generated/VideoThumbnailsSpec.java"
       ],
       "kotlinFiles": [
         "android/VideoThumbnails.kt"
       ],
       "iosFiles": [
-        "ios/src/VideoThumbnails.h",
-        "ios/src/VideoThumbnails.m",
         "ios/src/generated/VideoThumbnailsSpec.h",
         "ios/src/generated/VideoThumbnailsSpec.m"
       ],
@@ -4861,12 +5555,12 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     },
     {
       "name": "web-browser",
-      "packageName": "@lynxpo/mods-web-browser",
+      "packageName": "@strata/web-browser",
       "classGuess": "B",
       "classSignals": [
         "thin OS-API surface"
@@ -4896,19 +5590,18 @@
       "loc": {
         "kotlin": 24,
         "java": 60,
-        "ts": 177,
-        "objc": 69
+        "ts": 205,
+        "swift": 37,
+        "objc": 18
       },
       "javaFiles": [
-        "android/src/main/java/com/lynxpo/webbrowser/WebBrowserModule.java",
-        "android/src/main/java/com/lynxpo/webbrowser/generated/WebBrowserModuleSpec.java"
+        "android/src/main/java/com/strata/webbrowser/WebBrowserModule.java",
+        "android/src/main/java/com/strata/webbrowser/generated/WebBrowserModuleSpec.java"
       ],
       "kotlinFiles": [
         "android/WebBrowserModule.kt"
       ],
       "iosFiles": [
-        "ios/src/WebBrowserModule.h",
-        "ios/src/WebBrowserModule.m",
         "ios/src/generated/WebBrowserModuleSpec.h",
         "ios/src/generated/WebBrowserModuleSpec.m"
       ],
@@ -4919,7 +5612,7 @@
         "generatedTs": true,
         "ios": true,
         "android": true,
-        "spec": false
+        "spec": true
       }
     }
   ]

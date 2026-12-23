@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.updates
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.updates.UpdatesModule
+import com.strata.updates.UpdatesModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

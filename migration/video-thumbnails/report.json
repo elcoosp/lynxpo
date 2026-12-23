@@ -1,10 +1,10 @@
 {
   "module": "video-thumbnails",
-  "package_name": "@lynxpo/mods-video-thumbnails",
+  "package_name": "@strata/mods-video-thumbnails",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "VideoThumbnailsSpec",
-  "spec": "/**\n * @module video-thumbnails\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.videothumbnails\n * @native VideoThumbnails\n *\n * OS-API shim module (AVAsset image generation / MediaMetadataRetriever).\n * Despite their `Async` names, both methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync` (codemod\n * Promise lifts corrected here from facade evidence).\n */\nexport interface VideoThumbnailsSpec {\n  /** @thread js @sync */\n  thumbnailAsync(source: string, options: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n}\n",
+  "spec": "/**\n * @module video-thumbnails\n * @platforms android,ios\n * @class B\n * @native-package com.strata.videothumbnails\n * @native VideoThumbnails\n *\n * OS-API shim module (AVAsset image generation / MediaMetadataRetriever).\n * Despite their `Async` names, both methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync` (codemod\n * Promise lifts corrected here from facade evidence).\n */\nexport interface VideoThumbnailsSpec {\n  /** @thread js @sync */\n  thumbnailAsync(source: string, options: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n}\n",
   "source": {
     "types": "./packages/modules/video-thumbnails/types/index.d.ts",
     "manifest": "./packages/modules/video-thumbnails/lynx.lib.json",

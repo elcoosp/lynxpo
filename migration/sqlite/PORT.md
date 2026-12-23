@@ -6,14 +6,14 @@
   `execSync(query): any`, `getAllSync(query): any`.
 - `packages/modules/sqlite/android/SqliteModule.kt`: Kotlin signatures return
   `List<Map<String, Any>>`.
-- `packages/modules/sqlite/android/src/main/java/com/lynxpo/sqlite/SqliteModule.java`
+- `packages/modules/sqlite/android/src/main/java/com/strata/sqlite/SqliteModule.java`
   and `packages/modules/sqlite/ios/src/SqliteModule.m`: in-memory toy mirrors
   backed by `:memory:`/static rows.
 
 ## Target
 
 - Spec: `packages/modules/sqlite/spec/sqlite.spec.ts` with
-  `@native-package com.lynxpo.sqlite` and typed
+  `@native-package com.strata.sqlite` and typed
   `Array<Record<string, unknown>>` rows.
 - Core: `crates/strata-m-sqlite` on pinned `rusqlite` 0.32.1 (`bundled`).
   `Database::open`, `Database::exec`, `Database::query`; typed `Value` rows;

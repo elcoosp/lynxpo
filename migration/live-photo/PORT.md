@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/live-photo/spec/live-photo.spec.ts` with
-  `@native-package com.lynxpo.livephoto` and `@native LivePhoto`;
+  `@native-package com.strata.livephoto` and `@native LivePhoto`;
   all `@async` booleans per types + facade. No Rust core (Class B).
 - Package: `@strata/live-photo` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

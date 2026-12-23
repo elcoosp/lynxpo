@@ -1,8 +1,8 @@
-# lynxpo host app — engine from published channels, no vendored lynx checkout.
+# strata host app — engine from published channels, no vendored lynx checkout.
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lynx-family/Specs.git'
 
-project './LynxpoHost.xcodeproj'
+project './StrataHost.xcodeproj'
 
 # Official autolink plugin (published gem, 4.2.0 — replaces the copy that used
 # to be loaded from the old vendored engine checkout).
@@ -25,7 +25,7 @@ post_install do |installer|
   end
 end
 
-target 'LynxpoHost' do
+target 'StrataHost' do
   use_frameworks! :linkage => :static
 
   # Engine — pinned to one version line across pods, Maven and Explorer.

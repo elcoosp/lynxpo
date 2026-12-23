@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Screenshot parity gate (M4): builds the LynxpoHost iOS app, boots a
+ * Screenshot parity gate (M4): builds the StrataHost iOS app, boots a
  * simulator, launches it, captures the screen, and pixel-diffs
  * against committed goldens in `apps/go/screenshots/`.
  *
@@ -143,9 +143,9 @@ run(
   'xcodebuild',
   [
     '-workspace',
-    'LynxpoHost.xcworkspace',
+    'StrataHost.xcworkspace',
     '-scheme',
-    'LynxpoHost',
+    'StrataHost',
     '-configuration',
     'Debug',
     '-sdk',
@@ -167,10 +167,10 @@ try {
 }
 const appPath = path.join(
   workDir,
-  'build/Build/Products/Debug-iphonesimulator/LynxpoHost.app',
+  'build/Build/Products/Debug-iphonesimulator/StrataHost.app',
 );
 run('xcrun', ['simctl', 'install', udid, appPath]);
-run('xcrun', ['simctl', 'launch', udid, 'org.lynxpo.host']);
+run('xcrun', ['simctl', 'launch', udid, 'org.strata.host']);
 // Give the host a moment to render its first frame.
 await new Promise((resolve) => setTimeout(resolve, 3000));
 const shotPath = path.join('/tmp', `strata-screenshot-${process.pid}.png`);

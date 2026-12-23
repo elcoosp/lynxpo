@@ -1,10 +1,10 @@
 {
   "module": "screen-capture",
-  "package_name": "@lynxpo/mods-screen-capture",
+  "package_name": "@strata/mods-screen-capture",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "ScreenCaptureSpec",
-  "spec": "/**\n * @module screen-capture\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.screencapture\n * @native ScreenCapture\n *\n * OS-API shim module (secure-window flags / capture detection).\n * Despite their `Async` names, all methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync`\n * (codemod Promise lifts corrected here from facade evidence).\n */\nexport interface ScreenCaptureSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  preventScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  allowScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  permissionsAsync(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  requestPermissionsAsync(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module screen-capture\n * @platforms android,ios\n * @class B\n * @native-package com.strata.screencapture\n * @native ScreenCapture\n *\n * OS-API shim module (secure-window flags / capture detection).\n * Despite their `Async` names, all methods are synchronous in the\n * legacy facade and both native twins, so they stay `@sync`\n * (codemod Promise lifts corrected here from facade evidence).\n */\nexport interface ScreenCaptureSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  preventScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  allowScreenCapture(): boolean;\n\n  /** @thread js @sync */\n  permissionsAsync(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  requestPermissionsAsync(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/screen-capture/types/index.d.ts",
     "manifest": "./packages/modules/screen-capture/lynx.lib.json",

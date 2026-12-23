@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.barometer
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.barometer.BarometerModule
+import com.strata.barometer.BarometerModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

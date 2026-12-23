@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/network-addons/spec/network-addons.spec.ts`
-  with `@native-package com.lynxpo.networkaddons` and
+  with `@native-package com.strata.networkaddons` and
   `@native NetworkAddons`; all `@sync` per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/network-addons` dual-engine exports;

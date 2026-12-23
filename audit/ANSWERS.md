@@ -32,7 +32,7 @@ The Node-API path exists in the official toolchain but is currently unused.
 
 ### Android = Java `LynxContextModule` subclass with `@LynxMethod`
 
-- Generated base: `packages/modules/haptics/android/src/main/java/com/lynxpo/haptics/generated/HapticsModuleSpec.java:9`
+- Generated base: `packages/modules/haptics/android/src/main/java/com/strata/haptics/generated/HapticsModuleSpec.java:9`
   (`public abstract class HapticsModuleSpec extends LynxContextModule`), methods annotated
   `@LynxMethod` (lines 14, 17, 20).
 - Concrete runtime: `.../HapticsModule.java:28-29`
@@ -74,7 +74,7 @@ path exist".
   main-thread hazard that the spec's `@thread main` generated hop is designed to make
   explicit (Class B shim fix).
 - `CameraModule.m:29` creates a dedicated serial `dispatch_queue`
-  (`lynxpo.camera.queue`) and performs `AVCaptureSession` work there
+  (`strata.camera.queue`) and performs `AVCaptureSession` work there
   (`startRunning` at lines 84, 108); UIKit-facing work stays on the main thread.
 - **BLOCKED:** exact per-platform thread of the Lynx module manager requires the engine
   source at Lynx 4.2.0 (`lynx-family/lynx`). Follow-up file to open next:
@@ -87,24 +87,24 @@ path exist".
 ## Q-L4 — Element (custom view) registration
 
 **iOS** — `LYNX_LAZY_REGISTER_UI("<tag>")` + `LynxUI` subclasses + `LYNX_PROP_SETTER`:
-- `packages/playground/src/host/LynxpoHost/LynxpoLinearGradient.m:90`
+- `packages/playground/src/host/StrataHost/StrataLinearGradient.m:90`
   (`LYNX_LAZY_REGISTER_UI("linear-gradient")`).
-- Base class/declaration: `LynxpoLinearGradient.h` (`@interface LynxpoLinearGradient : LynxUI <UIView *>`).
-- Prop setters: `LynxpoLinearGradient.m` (`LYNX_PROP_SETTER("colors", …)` etc.).
+- Base class/declaration: `StrataLinearGradient.h` (`@interface StrataLinearGradient : LynxUI <UIView *>`).
+- Prop setters: `StrataLinearGradient.m` (`LYNX_PROP_SETTER("colors", …)` etc.).
 
-**Android** — `Behavior` registration into `LynxEnv` + `LynxpoUI<T>` base:
-- `packages/core/core-kt/lib/src/main/kotlin/lynxpo/core/LynxpoApp.kt:56`
+**Android** — `Behavior` registration into `LynxEnv` + `StrataUI<T>` base:
+- `packages/core/core-kt/lib/src/main/kotlin/strata/core/StrataApp.kt:56`
   (`LynxEnv.inst().addBehavior(object : Behavior(name) { override fun createUI(...) })`).
-- Base class + event emitter: `LynxpoUI.kt` (`abstract class LynxpoUI<T : View> : LynxUI<T>`).
+- Base class + event emitter: `StrataUI.kt` (`abstract class StrataUI<T : View> : LynxUI<T>`).
 - NOTE: the concrete Android view classes are **not in this repo**; only the base
   classes and registration framework are. The 13 concrete views audited here are the
   iOS implementations. This is a real gap for M4/W3 and must be resolved when the
   Android host is generated.
 
 **The 13 registered host view tags** (from `audit/modules.json.summary.hostViews.tags`):
-`linear-gradient`, `lynxpo-blur`, `lynxpo-camera`, `lynxpo-checkbox`, `lynxpo-dom`,
-`lynxpo-gl`, `lynxpo-glass-effect`, `lynxpo-image`, `lynxpo-mesh-gradient`,
-`lynxpo-symbols`, `lynxpo-ui-button`, `lynxpo-video`, `lynxpo-widget-card`.
+`linear-gradient`, `strata-blur`, `strata-camera`, `strata-checkbox`, `strata-dom`,
+`strata-gl`, `strata-glass-effect`, `strata-image`, `strata-mesh-gradient`,
+`strata-symbols`, `strata-ui-button`, `strata-video`, `strata-widget-card`.
 
 ---
 
@@ -112,10 +112,10 @@ path exist".
 
 - **130** `.java` files vs **56** `.kt` files under `packages/modules` (excluding node_modules).
 - The **runtime** Android implementations are **Java** (e.g.
-  `haptics/android/src/main/java/com/lynxpo/haptics/HapticsModule.java`).
+  `haptics/android/src/main/java/com/strata/haptics/HapticsModule.java`).
 - The `android/*.kt` files are **stale scaffolds**, not compiled runtime code:
   - `packages/modules/haptics/android/HapticsModule.kt:1` → `package com.lynx.explorer.modules`
-    (different package from the Java runtime `com.lynxpo.haptics`).
+    (different package from the Java runtime `com.strata.haptics`).
   - `packages/modules/camera/android/CameraModule.kt:19` → `throw NotImplementedError()`.
 - Kotlin's 11.2% share is dominated by these scaffolds plus `packages/core/core-kt`.
   **Codemod rule:** treat Java as the Android source of truth; ignore/delete the

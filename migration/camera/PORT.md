@@ -20,7 +20,7 @@
 ## Target
 
 - Spec: `packages/modules/camera/spec/camera.spec.ts` with
-  `@native-package com.lynxpo.camera`; per-method `@permission`
+  `@native-package com.strata.camera`; per-method `@permission`
   annotations from the frozen `docs/permissions/` data
   (`android.permission.CAMERA`/`RECORD_AUDIO`,
   `NSCameraUsageDescription`/`NSMicrophoneUsageDescription`) — the W3

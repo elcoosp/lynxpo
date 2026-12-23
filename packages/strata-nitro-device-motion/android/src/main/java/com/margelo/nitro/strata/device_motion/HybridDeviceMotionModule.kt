@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.device_motion
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.devicemotion.DeviceMotionModule
+import com.strata.devicemotion.DeviceMotionModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

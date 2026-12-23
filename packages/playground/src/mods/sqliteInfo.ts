@@ -18,12 +18,12 @@ export function useSqliteInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      sqlite.openDatabase('lynxpo');
+      sqlite.openDatabase('strata');
       sqlite.execSync(
         'CREATE TABLE IF NOT EXISTS kv (id INTEGER PRIMARY KEY, value TEXT)',
       );
       sqlite.execSync(
-        "INSERT OR REPLACE INTO kv (id, value) VALUES (1, 'lynxpo')",
+        "INSERT OR REPLACE INTO kv (id, value) VALUES (1, 'strata')",
       );
       const result = sqlite.getAllSync('SELECT * FROM kv');
 

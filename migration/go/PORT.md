@@ -2,7 +2,7 @@
 
 ## Legacy surface
 
-- `packages/playground/src/host/` — `LynxpoHost` ObjC Lynx shell
+- `packages/playground/src/host/` — `StrataHost` ObjC Lynx shell
   (xcworkspace, 13 custom views, `host:ios` xcodebuild flow,
   `?fullscreen=true&enable_napi_addon=true` runtime semantics).
 - `apps/nitro-host/` — RN/Nitro smoke host (`host:nitro:*` scripts

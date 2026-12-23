@@ -57,7 +57,7 @@ export function useClipboardInfo(): ModuleInfo {
 
   const copySample = useCallback(async () => {
     try {
-      await clipboard.setStringAsync('LynxPo 🚀 native clipboard');
+      await clipboard.setStringAsync('Strata 🚀 native clipboard');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

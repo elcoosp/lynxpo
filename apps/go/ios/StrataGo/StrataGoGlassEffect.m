@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -75,5 +75,5 @@ LYNX_PROP_SETTER("tint-color", setTintColor, NSString *) { /* UIGlassEffect tint
 LYNX_PROP_SETTER("style", setStyle, NSString *) { [((StrataGoGlassEffectView *)self.view) applyEffect]; }
 LYNX_PROP_SETTER("interactive", setInteractive, BOOL) { /* best-effort */ }
 
-LYNX_LAZY_REGISTER_UI("lynxpo-glass-effect")
+LYNX_LAZY_REGISTER_UI("strata-glass-effect")
 @end

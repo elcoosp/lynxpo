@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -115,5 +115,5 @@ LYNX_PROP_SETTER("facing", setFacing, NSString *) {
   AVCaptureDevicePosition want = [value isEqualToString:@"front"] ? AVCaptureDevicePositionFront : AVCaptureDevicePositionBack;
   if (v.position != want) { v.position = want; [v flip]; }
 }
-LYNX_LAZY_REGISTER_UI("lynxpo-camera")
+LYNX_LAZY_REGISTER_UI("strata-camera")
 @end

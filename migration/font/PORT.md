@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/font/spec/font.spec.ts` with
-  `@native-package com.lynxpo.font`; `loadedFonts()` resolves to
+  `@native-package com.strata.font`; `loadedFonts()` resolves to
   `string[]`, `loadAsync` stays `@sync void` per the facade. No Rust
   core (Class B).
 - Package: `@strata/font` dual-engine exports; `src/generated/` kept

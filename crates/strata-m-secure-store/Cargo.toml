@@ -15,8 +15,9 @@ crate-type = ["rlib", "staticlib", "cdylib"]
 workspace = true
 
 [dependencies]
-aes-gcm = { version = "0.10", features = ["std"] }
+aes-gcm = { version = "0.11", features = ["aes"] }
+getrandom = "0.4"
 strata-ffi = { path = "../strata-ffi" }
 
 [target.'cfg(target_os = "android")'.dependencies]
-jni = "0.21"
+jni = "0.22"

@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-auth-session",
+  "name": "@strata/strata-nitro-auth-session",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro auth-session module",

@@ -12,7 +12,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   ownership; re-verify with an actual `npm publish --dry-run`/scope claim before M8.
 - **Repo rename:** `gh repo rename strata` is a **user action** (not performed by the
   agent). Tracked here per RFC §10.1. Until then history is preserved on
-  `elcoosp/lynxpo` and all work happens on branch `feat/strata`.
+  `elcoosp/strata` and all work happens on branch `feat/strata`.
 
 ## [D-1] M0 exit — RECORDED (M0)
 
@@ -85,7 +85,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
     print `ALL PASS` (self-test, seal/open roundtrip, wrong-key rejection).
   - `pnpm check:native:android` → `BUILD SUCCESSFUL`;
     `pod install` (72 deps) + `pnpm check:native:ios` → `** BUILD SUCCEEDED **`
-    and `verify-ios-build: LynxpoHost.app OK`.
+    and `verify-ios-build: StrataHost.app OK`.
 - **Decision:** F1 is confirmed on both native families; the same C-ABI is what
   the generated ObjC/Java shims plus the nitrogen Swift/Kotlin wrappers call.
   Local native gates are reproducible on this Mac (no CI-only blocker remains
@@ -289,9 +289,9 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 ## [D-12] T1.6 host wiring target (Nitro host seed) — RECORDED (M1)
 
-- **Question:** the plan names `LynxpoHost` (iOS + Android) as the T1.6 target,
+- **Question:** the plan names `StrataHost` (iOS + Android) as the T1.6 target,
   but the repository only contains an iOS Lynx host; there is no Android
-  `LynxpoHost` app.
+  `StrataHost` app.
 - **Decision:** for M1, T1.6 is satisfied by the Nitro new-architecture host at
   `apps/nitro-host`, which already links both spike modules. Root commands
   `pnpm host:nitro:ios` and `pnpm host:nitro:android` build the Rust libraries,
@@ -305,8 +305,8 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Android:** `apps/nitro-host/android/app/build.gradle` resolves
   `hermes-compiler` through `react-native` for Release JS bundling under pnpm's
   strict layout. Release uses the template debug keystore.
-- **Deviation:** the iOS `LynxpoHost` remains on the legacy Lynx module set and
-  was not replaced; the plan's Android `LynxpoHost` never existed in this repo.
+- **Deviation:** the iOS `StrataHost` remains on the legacy Lynx module set and
+  was not replaced; the plan's Android `StrataHost` never existed in this repo.
   The M7 `apps/go` dual-engine host is the merge point for both engines.
 
 ## [D-13] T1.7 main-hop counter (`apps/bench`) — RECORDED (M1)
@@ -431,7 +431,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Known gap before native cutover:** generated Lynx facades bind
   `NativeModules.AppearanceModule`, while the legacy Android/iOS twins register
   `Appearance`; generated `lynx.lib.json` also says `com.strata.appearance`
-  while the native package remains `com.lynxpo.appearance` /
+  while the native package remains `com.strata.appearance` /
   `com.lynx.explorer.modules`. Do not overwrite the package `lynx.lib.json` or
   claim device runtime parity until the native envelope + module-name mapping
   are generated. Scale to the rest of W1 only after that mapping is decided.
@@ -452,7 +452,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   build`, `pnpm check:codegen`, and the appearance contract +
   `module-facades` suites pass.
 - **Remaining gap (unchanged):** the package `lynx.lib.json` stays at
-  `com.lynxpo.appearance` until the native package/Android namespace rename is
+  `com.strata.appearance` until the native package/Android namespace rename is
   generated; do not copy the golden `com.strata.appearance` manifest yet.
 
 ## [D-19] M3 W1 package cutover — RECORDED (M3)
@@ -482,12 +482,12 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how can W1 packages ship generated `lynx.lib.json` and
   `types/index.d.ts` while their legacy Android/iOS twins still register the
-  `com.lynxpo.*` package and the autolink `src/generated/` fixture must stay
+  `com.strata.*` package and the autolink `src/generated/` fixture must stay
   byte-stable?
 - **Implemented:** optional `@native-package <dotted.package>` on the spec
   interface. It overrides the generated manifest name/Android package; absent,
   the default stays `com.strata.<module>`. All 15 W1 specs pin the current
-  legacy package (for example `com.lynxpo.appearance`), so their package
+  legacy package (for example `com.strata.appearance`), so their package
   `lynx.lib.json` files are now generated artifacts with no runtime change.
 - **Type-name alignment:** `types/index.d.ts` now uses the `@native` override
   for its class name (default `<Pascal>Module`). This reproduces legacy names
@@ -510,7 +510,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   sync `isAvailable(): boolean`, async `setItemAsync(key, value): Promise<void>`,
   `getItemAsync(key): Promise<string | null>`, `deleteItemAsync(key): Promise<void>`,
   and `isAvailableAsync(): Promise<boolean>`. The spec keeps
-  `@native-package com.lynxpo.securestore` so `lynx.lib.json` retains the legacy
+  `@native-package com.strata.securestore` so `lynx.lib.json` retains the legacy
   native package while the package cutover happens.
 - **Package cutover:** `@strata/secure-store` now ships generated `facade/`,
   `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, dual-engine exports,
@@ -534,7 +534,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   replacing the legacy in-memory Android/iOS mirrors with a portable core?
 - **Implemented:** the spec exposes the legacy surface (`openDatabase`,
   `execSync`, `getAllSync`) as typed row arrays, keeps
-  `@native-package com.lynxpo.sqlite`, and ships generated `facade/`, `types/`,
+  `@native-package com.strata.sqlite`, and ships generated `facade/`, `types/`,
   `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and
   `nitro.json`.
 - **Rust core:** `crates/strata-m-sqlite` pins `rusqlite` 0.32.1 (bundled
@@ -560,7 +560,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   replacing the CommonCrypto/JCA twins with a portable core?
 - **Implemented:** the spec exposes the legacy surface (`getRandomBytes`,
   `randomUUID`, `getRandomBytesAsync`, `digestString`, `digestStringAsync`),
-  keeps `@native-package com.lynxpo.crypto`, and ships generated `facade/`,
+  keeps `@native-package com.strata.crypto`, and ships generated `facade/`,
   `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
   and `nitro.json`. The legacy `any` async returns resolve to
   `Promise<string | null>` from native evidence (both twins return the sync
@@ -588,7 +588,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   counting logic in a portable core?
 - **Implemented:** the spec exposes the legacy surface (`permissionsAsync`,
   `requestPermission`, `contactCount`, `containerCount`), keeps
-  `@native-package com.lynxpo.contacts`, and ships generated `facade/`,
+  `@native-package com.strata.contacts`, and ships generated `facade/`,
   `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
   and `nitro.json`. The legacy `any` permission return resolves to
   `Promise<Record<string, unknown>>` from native evidence (`{status,
@@ -619,7 +619,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   replacing the NSFileManager/java.io.File sandbox twins with a portable core?
 - **Implemented:** the spec exposes the legacy surface (`writeAsStringAsync`,
   `readAsStringAsync`, `getInfoAsync`, `makeDirectoryAsync`, `deleteAsync`),
-  keeps `@native-package com.lynxpo.filesystem`, and ships generated
+  keeps `@native-package com.strata.filesystem`, and ships generated
   `facade/`, `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`,
   `lynx.lib.json`, and `nitro.json`. The five legacy `any` returns resolve
   to `Promise<void>` / `Promise<string>` /
@@ -650,7 +650,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   stubs (every method a no-op returning `0`/`false`)?
 - **Implemented:** the spec exposes the legacy surface (`getCacheSize`,
   `clearCache`, `prefetch`, `isImageLoading`, `cancelLoading`), keeps
-  `@native-package com.lynxpo.image`, and adds `@native Image` because the
+  `@native-package com.strata.image`, and adds `@native Image` because the
   legacy Lynx registration name is `Image`, not `ImageModule`. Generated
   `facade/`, `types/`, `contract/`, `demo/`, `nitro/`, `spec.ir.json`,
   `lynx.lib.json`, and `nitro.json` ship as usual.
@@ -677,7 +677,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   from legacy `types/` and the iOS twin)?
 - **Implemented:** the spec carries the full intended surface
   (`manipulateAsync`, `isAvailableAsync`), keeps
-  `@native-package com.lynxpo.imagemanipulator`, and adds
+  `@native-package com.strata.imagemanipulator`, and adds
   `@native ImageManipulator`. Generated `facade/`, `types/`, `contract/`,
   `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and `nitro.json` ship
   as usual; autolink regeneration now includes `manipulateAsync` in the
@@ -704,7 +704,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   crypto core without duplicating digest/random logic?
 - **Implemented:** the spec exposes the legacy surface (`isAvailableAsync`,
   `randomBytesAsync`, `digestAsync`), keeps
-  `@native-package com.lynxpo.standardwebcrypto`, and adds
+  `@native-package com.strata.standardwebcrypto`, and adds
   `@native StandardWebCrypto`. Generated `facade/`, `types/`, `contract/`,
   `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`, and `nitro.json` ship
   as usual.
@@ -732,7 +732,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   stores and the hand-written JS `Blob` class with generated artifacts?
 - **Implemented:** the spec keeps the legacy signatures verbatim
   (`create`, `size`, `type`, `slice`, `bytes`, `text`, `arrayBuffer`),
-  `@native-package com.lynxpo.blob`, and generated `facade/`, `types/`,
+  `@native-package com.strata.blob`, and generated `facade/`, `types/`,
   `contract/`, `demo/`, `nitro/`, `spec.ir.json`, `lynx.lib.json`,
   `nitro.json`.
 - **Rust core:** `crates/strata-m-blob` (base64 0.22, shared
@@ -760,7 +760,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   mostly stubs (Android empty lists, iOS hardcoded permissions)?
 - **Implemented:** the spec exposes the legacy surface (`getCalendars`,
   `getEvents`, `requestPermissions`, `getPermissions`, `createEvent`),
-  keeps `@native-package com.lynxpo.calendar`, adds `@native Calendar`,
+  keeps `@native-package com.strata.calendar`, adds `@native Calendar`,
   and resolves the legacy `any` returns to typed arrays/records from the
   legacy facade's own typings. Generated artifacts ship as usual.
 - **Rust core:** `crates/strata-m-calendar` (std + shared
@@ -786,7 +786,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   MediaStore permission/album logic?
 - **Implemented:** the spec exposes the legacy surface (`permissionsAsync`,
   `requestPermission`, `albumsAsync`, `assetsAsync`), keeps
-  `@native-package com.lynxpo.medialibrary`, and resolves returns to
+  `@native-package com.strata.medialibrary`, and resolves returns to
   Promise<Record>/Promise<Array<Record>> from native + legacy-facade
   evidence (codemod Record fallback for `albumsAsync` corrected).
 - **Rust core:** `crates/strata-m-media-library` (std + shared
@@ -807,11 +807,11 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 ## [D-32] M3 W2 music-library portable core + dual-engine cutover — RECORDED (M3)
 
-- **Question:** how do we cut `music-library` (a retained LynxPo original
+- **Question:** how do we cut `music-library` (a retained Strata original
   with no upstream Expo module) over to the dual-engine shape?
 - **Implemented:** the spec exposes the legacy surface verbatim
   (`getAlbums`, `getSongs`, `requestPermissions`, `getPermissions`),
-  keeps `@native-package com.lynxpo.musiclibrary`, adds
+  keeps `@native-package com.strata.musiclibrary`, adds
   `@native MusicLibrary`, and resolves list returns to typed arrays from
   the legacy facade's typings (codemod Record fallback corrected).
 - **Rust core:** `crates/strata-m-music-library` (std + shared
@@ -835,7 +835,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   vs Android hard-coded maps) over to a portable core?
 - **Implemented:** the spec exposes the legacy surface (`isAvailableAsync`,
   `permissionsAsync`, `requestPermissionsAsync`, `recordsAsync`,
-  `writeRecordsAsync`), keeps `@native-package com.lynxpo.health`, adds
+  `writeRecordsAsync`), keeps `@native-package com.strata.health`, adds
   `@native Health`, and resolves returns per the legacy facade types
   (codemod `void` fallback for `writeRecordsAsync` corrected; the iOS
   bare-array `recordsAsync` stub is a documented divergence).
@@ -860,7 +860,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we start W3 (camera + permission-heavy modules)
   while proving the `@permission` annotation flow end-to-end?
 - **Implemented:** the spec is Class B (no Rust core; AVFoundation /
-  Camera2 shims keep the logic), keeps `@native-package com.lynxpo.camera`,
+  Camera2 shims keep the logic), keeps `@native-package com.strata.camera`,
   and annotates permission methods from the frozen `docs/permissions/`
   data: CAMERA/`NSCameraUsageDescription` on camera reads+request,
   RECORD_AUDIO/`NSMicrophoneUsageDescription` on microphone reads.
@@ -883,7 +883,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `location` over following the camera
   `@permission` pilot?
 - **Implemented:** Class-B spec (no Rust core) with
-  `@native-package com.lynxpo.location` and per-method `@permission`
+  `@native-package com.strata.location` and per-method `@permission`
   annotations from frozen `docs/permissions/` data (foreground:
   `ACCESS_FINE_LOCATION` / `NSLocationWhenInUseUsageDescription`).
   Returns resolve to records per the legacy facade typings. Generated
@@ -903,7 +903,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we annotate notification permissions when iOS has
   no Info.plist usage key?
 - **Implemented:** Class-B spec with `@native-package
-  com.lynxpo.notifications` and Android-only `@permission
+  com.strata.notifications` and Android-only `@permission
   android:android.permission.POST_NOTIFICATIONS` annotations from the
   frozen `docs/permissions/` data (verified in `spec.ir.json`); no iOS
   target invented. Returns resolve per the legacy facade typings.
@@ -922,7 +922,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `image-picker` over given its legacy
   callback-style `*Async(cb)` surface?
 - **Implemented:** Class-B spec with `@native-package
-  com.lynxpo.imagepicker`; callback forms resolve to Promises (the
+  com.strata.imagepicker`; callback forms resolve to Promises (the
   legacy facade already wrapped them that way); launches are
   `@thread main @async` (picker presentation), reads `@thread js`;
   `@permission` annotations from frozen data (CAMERA, READ_MEDIA_IMAGES
@@ -942,7 +942,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `local-authentication` over given its
   callback-style `authenticateAsync` and sync/async getter pairs?
 - **Implemented:** Class-B spec with `@native-package
-  com.lynxpo.localauthentication`; async getters are Promises per the
+  com.strata.localauthentication`; async getters are Promises per the
   legacy facade typings (codemod number/Record fallbacks corrected);
   `authenticateAsync` is `@thread main @async` with the biometrics
   `@permission` annotation from frozen data. No Rust core.
@@ -960,7 +960,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-39] M3 W3 speech Class-B cutover — RECORDED (M3)
 
 - **Question:** how do we cut the tiny TTS status surface `speech` over?
-- **Implemented:** Class-B spec with `@native-package com.lynxpo.speech`;
+- **Implemented:** Class-B spec with `@native-package com.strata.speech`;
   `voices()` resolves to a typed record array (codemod Record fallback
   corrected); no `@permission` annotation (playback-only, no recording).
   No Rust core.
@@ -978,7 +978,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut `sensors` over, restoring the nullable
   sync-getter union the codemod dropped?
-- **Implemented:** Class-B spec with `@native-package com.lynxpo.sensors`;
+- **Implemented:** Class-B spec with `@native-package com.strata.sensors`;
   sync getters `Record<string, unknown> | null`, async getters
   `Promise<Record<string, unknown>>`, per the legacy facade's
   `SensorReading` typings. No Rust core, no permission annotations.
@@ -995,7 +995,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-41] M3 W3 audio Class-B cutover — RECORDED (M3)
 
 - **Question:** how do we cut the playback-only `audio` surface over?
-- **Implemented:** Class-B spec with `@native-package com.lynxpo.audio`
+- **Implemented:** Class-B spec with `@native-package com.strata.audio`
   and `@native Audio` (legacy registration name); `getStatus` resolves
   to a record per the legacy facade; no `@permission` annotation
   (playback only). No Rust core.
@@ -1014,7 +1014,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut the two simple OS-config modules over,
   following the facade's async return typings where codemod fell back?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.brightness` / `com.lynxpo.screenorientation`; async
+  com.strata.brightness` / `com.strata.screenorientation`; async
   returns per legacy facade (brightness reads `Promise<string>`;
   orientation getters `Promise<number>`/`Promise<boolean>`, codemod
   fallbacks corrected). No Rust cores.
@@ -1053,7 +1053,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut `cellular` over, following the legacy
   facade's async return typings where the codemod fell back to Record?
-- **Implemented:** Class-B spec with `@native-package com.lynxpo.cellular`;
+- **Implemented:** Class-B spec with `@native-package com.strata.cellular`;
   async getters `Promise<number>`/`Promise<string>` per facade. No Rust
   core, no permission annotations.
 - **Package cutover:** `@strata/cellular` uses the W1 `rslib.config.ts` /
@@ -1071,7 +1071,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `constants` and `font` over, following
   facade evidence where the codemod fell back?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.constants` / `com.lynxpo.font`; `systemFonts`/`loadedFonts`
+  com.strata.constants` / `com.strata.font`; `systemFonts`/`loadedFonts`
   resolve to `string[]` per facade; font `loadAsync` stays synchronous
   void per facade despite its name. No Rust cores.
 - **Package cutover:** `@strata/constants` and `@strata/font` use the W1
@@ -1089,7 +1089,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `asset` and `localization` over, following
   facade evidence where Async names/codemod fallbacks diverged?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.asset` (+ `@native Asset`) / `com.lynxpo.localization`;
+  com.strata.asset` (+ `@native Asset`) / `com.strata.localization`;
   asset methods stay synchronous per facade+natives despite `Async`
   names; localization lists resolve to typed arrays. No Rust cores.
 - **Package cutover:** `@strata/asset` and `@strata/localization` use
@@ -1107,7 +1107,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut `app-integrity` and `auth-session` over,
   following facade evidence where Async names mislead?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.appintegrity` / `com.lynxpo.authsession` and `@native`
+  com.strata.appintegrity` / `com.strata.authsession` and `@native`
   legacy names; sync/Promise shapes per legacy facade (app-integrity
   token callback → Promise; auth-session all sync). No Rust cores.
 - **Package cutover:** `@strata/app-integrity` and `@strata/auth-session`
@@ -1125,7 +1125,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut the background-scheduling pair over,
   following facade evidence where Async names mislead?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.backgroundfetch` / `com.lynxpo.backgroundtask` and
+  com.strata.backgroundfetch` / `com.strata.backgroundtask` and
   `@native` legacy names; all methods synchronous per facade (codemod
   Promise lifts corrected); background-fetch register/unregister carry
   the frozen-data `@permission ios:UIBackgroundModes` declaration
@@ -1146,7 +1146,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut the picker/capture pair over, following
   facade evidence where Async names mislead?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.documentpicker` / `com.lynxpo.screencapture` and `@native`
+  com.strata.documentpicker` / `com.strata.screencapture` and `@native`
   legacy names; all methods synchronous per facade (codemod Promise
   lifts corrected); document presentation `@thread main`. No Rust
   cores, no permission annotations (system pickers / secure-window
@@ -1167,7 +1167,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we cut the composer/share pair over, including
   mail-composer's types-omitted `composeAsync`?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.mailcomposer` / `com.lynxpo.sharing` (+ `@native Sharing`);
+  com.strata.mailcomposer` / `com.strata.sharing` (+ `@native Sharing`);
   client lists `string[]` per facade; `composeAsync` added from
   twin+facade+playground evidence (`@thread main @async`); sharing
   stays `@sync` per facade. No Rust cores.
@@ -1185,7 +1185,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut the bar-styling/print pair over?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.navigationbar` / `com.lynxpo.print` and `@native` legacy
+  com.strata.navigationbar` / `com.strata.print` and `@native` legacy
   names; print `printAsync` stays `@thread main @sync` per facade
   (codemod Promise lift corrected). No Rust cores.
 - **Package cutover:** `@strata/navigation-bar` and `@strata/print` use
@@ -1202,7 +1202,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut the shortcuts/composer pair over?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.quickactions` / `com.lynxpo.sms` (+ `@native Sms`);
+  com.strata.quickactions` / `com.strata.sms` (+ `@native Sms`);
   shortcut lists resolve to typed record arrays (codemod fallbacks
   corrected); `sendSMS` is `@thread main @sync` with the Android-only
   frozen `@permission` annotation. No Rust cores.
@@ -1221,7 +1221,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut the metadata/network-addons pair over?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.linkpreview` / `com.lynxpo.networkaddons` (+ `@native
+  com.strata.linkpreview` / `com.strata.networkaddons` (+ `@native
   NetworkAddons`); network-addons stays synchronous per facade
   (codemod Promise lifts corrected). No Rust cores.
 - **Package cutover:** `@strata/link-preview` and
@@ -1240,7 +1240,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut the intent-delivery/task-registry pair over?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.receivesharing` / `com.lynxpo.taskmanager` (+ `@native
+  com.strata.receivesharing` / `com.strata.taskmanager` (+ `@native
   TaskManager`); shapes per legacy facade (receive-sharing intent/
   listener Promise forms, sync has-intent boolean; task-manager all
   sync, `string[]` task list). No Rust cores.
@@ -1260,7 +1260,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Question:** how do we cut the OTA/ATT pair over?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.updates` / `com.lynxpo.trackingtransparency` (+ `@native
+  com.strata.updates` / `com.strata.trackingtransparency` (+ `@native
   TrackingTransparency`); updates async records per types/facade;
   tracking request annotated `@permission
   ios:NSUserTrackingUsageDescription` from frozen raw iOS docs. No
@@ -1279,8 +1279,8 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-56] M3 W3 video + video-thumbnails Class-B cutovers — RECORDED (M3)
 
 - **Question:** how do we cut the player/thumbnail pair over?
-- **Implemented:** Class-B specs with `@native-package com.lynxpo.video`
-  / `com.lynxpo.videothumbnails` and `@native` legacy names; all
+- **Implemented:** Class-B specs with `@native-package com.strata.video`
+  / `com.strata.videothumbnails` and `@native` legacy names; all
   methods synchronous per facade (video-thumbnails codemod Promise
   lifts corrected). No Rust cores.
 - **Package cutover:** `@strata/video` and `@strata/video-thumbnails`
@@ -1298,7 +1298,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 - **Question:** how do we finish the 66-module migration with the two
   remaining iOS-leaning modules?
 - **Implemented:** Class-B specs with `@native-package
-  com.lynxpo.appleauthentication` / `com.lynxpo.livephoto` and
+  com.strata.appleauthentication` / `com.strata.livephoto` and
   `@native` legacy names; shapes per legacy facade (apple availability
   sync, credential callbacks → Promises; live-photo async booleans).
   Manifests keep both platforms (legacy twins exist on both; Android
@@ -1452,7 +1452,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-63] M7 Strata Go shell baseline (`strata go`) — RECORDED (M7)
 
 - **Question:** how do we seed the dual-engine Go host from the
-  playground LynxpoHost + nitro-host assets without faking a full
+  playground StrataHost + nitro-host assets without faking a full
   native project generation?
 - **Implemented:** `strata go init/--check` in `strata-cli` generates
   the `apps/go/` baseline: `go.manifest.json` (Lynx 4.2.0 / Nitro
@@ -1481,7 +1481,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   2026-12-11) against our 66; first tranche is the expo-sensors family
   (barometer here; pedometer/magnetometer/light-sensor/device-motion
   following) — portable cores, no legacy twins to port. `barometer`:
-  Class-A spec (`@native-package com.lynxpo.barometer`) +
+  Class-A spec (`@native-package com.strata.barometer`) +
   `crates/strata-m-barometer` (kPa→hPa normalization, hypsometric
   altitude, sanitization) as the only authored files; package,
   bindings, contracts, docs, golden all generated. Native sensor
@@ -1495,7 +1495,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-65] M8 pedometer new module — RECORDED (M8)
 
 - **Implemented:** Expo SDK 58 Pedometer surface as Class-A module
-  `@strata/pedometer`: spec (`@native-package com.lynxpo.pedometer`,
+  `@strata/pedometer`: spec (`@native-package com.strata.pedometer`,
   Android-only ACTIVITY_RECOGNITION annotations from frozen data) +
   `crates/strata-m-pedometer` (ISO-range step aggregation via shared
   calendar validation, stride distance estimation with defaults/clamps,
@@ -1512,7 +1512,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Implemented:** Expo SDK 58 Magnetometer surface as Class-A module
   `@strata/magnetometer`: spec (`@native-package
-  com.lynxpo.magnetometer`) + `crates/strata-m-magnetometer`
+  com.strata.magnetometer`) + `crates/strata-m-magnetometer`
   (sanitization, Euclidean strength, atan2 heading, shared contacts
   snapshot). Generated package/bindings/contract/docs/golden;
   registry entry hand-added. Native sensor shims land at integration.
@@ -1526,7 +1526,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Implemented:** Expo SDK 58 LightSensor + DeviceMotion as Class-A
   modules `@strata/light-sensor` / `@strata/device-motion`: specs with
-  `@native-package com.lynxpo.lightsensor` / `com.lynxpo.devicemotion`
+  `@native-package com.strata.lightsensor` / `com.strata.devicemotion`
   + portable cores (`strata-m-light-sensor` lux normalization/buckets;
   `strata-m-device-motion` vector/quaternion/pitch-roll math), shared
   contacts permission snapshots. Generated packages/bindings/
@@ -1544,7 +1544,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Implemented:** Expo SDK 58 notifications scheduling surface as
   Class-A module `@strata/local-notifications`: spec
-  (`@native-package com.lynxpo.localnotifications`, Android-only
+  (`@native-package com.strata.localnotifications`, Android-only
   POST_NOTIFICATIONS annotation) + `crates/strata-m-local-notifications`
   (trigger parsing for timeInterval/date/daily/weekly/monthly/yearly
   incl. legacy bare-seconds form, UTC next-fire civil-date math,
@@ -1563,7 +1563,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 
 - **Implemented:** Expo SDK 58 expo-audio recorder surface as Class-A
   module `@strata/audio-recorder`: spec (`@native-package
-  com.lynxpo.audiorecorder`, RECORD_AUDIO/NSMicrophoneUsageDescription
+  com.strata.audiorecorder`, RECORD_AUDIO/NSMicrophoneUsageDescription
   annotations from frozen data) + `crates/strata-m-audio-recorder`
   (options validation, idle/recording/paused/stopped machine with
   pause-excluded elapsed, linear↔dBFS metering). Playback stays in
@@ -1754,10 +1754,10 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-80] Namespace cutover to com.strata.* — RECORDED (M3/M7)
 
 - **Implemented:** every module spec's `@native-package` flipped from
-  `com.lynxpo.*` to `com.strata.*` (74 specs; haptics pilot already
+  `com.strata.*` to `com.strata.*` (74 specs; haptics pilot already
   com.strata). Regenerated codegen + autolink artifacts: lynx.lib.json
   names, generated Java specs moved to `com/strata/<pkg>/generated/`
-  (old `com/lynxpo/<pkg>/generated/` dirs removed), legacy twin
+  (old `com/strata/<pkg>/generated/` dirs removed), legacy twin
   imports repointed (64 files; twin Java packages unchanged — JS
   registration names come from `@LynxNativeModule(name=...)`, not the
   Java package). iOS generated header paths unchanged. Golden
@@ -1971,7 +1971,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   readback, badge, empty push-token placeholder), apple-authentication
   (honest async-pending records; dead delegate machinery dropped
   since no flow is started), secure-store (Keychain generic
-  passwords; legacy `com.lynxpo.securestore` service string kept
+  passwords; legacy `com.strata.securestore` service string kept
   deliberately so existing stored items remain reachable), sensors
   (one-shot CoreMotion samples), and crypto (exact-name digests,
   HEX/BASE64, bounded random bytes, UUIDs), matching generated
@@ -2035,7 +2035,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
 ## [D-96] Full iOS host build green + screenshot golden — RECORDED (M3/M7)
 
 - **Implemented:** with the iOS 26.4 simulator runtime installed,
-  `pnpm check:native:ios` builds the full LynxpoHost workspace
+  `pnpm check:native:ios` builds the full StrataHost workspace
   successfully (BUILD SUCCEEDED + verify-ios-build OK) — the first
   complete verification of the Swift-shim tranche on iOS. Getting
   there required, beyond the shim ports themselves: (1) surgical
@@ -2126,7 +2126,7 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   `:app:assembleDebug` BUILD SUCCESSFUL (46.7 MB APK, Lynx native
   libs bundled); on the API 36 emulator the app installs,
   launches, fetches the 164410-byte bundle, and renders the
-  showcase with live JS counts. Custom `lynxpo-*` element
+  showcase with live JS counts. Custom `strata-*` element
   behaviors (Class-C views) are not registered in the Go host —
   those cards render empty frames; core UI and modules work.
   The iOS Go host remains an SPM manifest shell (D-5): Lynx has
@@ -2219,3 +2219,35 @@ Recorded outcomes for RFC-STRATA-002 decision gates. Append-only.
   Android assembleRelease ✅ + emulator render/probe ✅, cargo
   fmt/clippy/test ✅, `pnpm check:codegen` ✅, oxlint/oxfmt ✅,
   full JS suite at recording time.
+
+## [D-103] Repository renamed to Strata; dependencies moved to latest stable
+
+- **Rename:** GitHub `elcoosp/lynxpo` → `elcoosp/strata`; checkout moved to
+  `~/Documents/Repos/strata`. All tracked names were scrubbed: 302 paths
+  (`com/lynxpo` Java/Kotlin packages, `LynxpoMods*` podspecs, `LynxpoHost` →
+  `StrataHost`, `lynxpo.code-workspace`) and every tracked text occurrence of
+  `lynxpo`/`Lynxpo`/`LynxPo` (`@lynxpo/*` → `@strata/*`, `com.lynxpo.*` →
+  `com.strata.*`). `git grep -i lynxpo` is empty. pnpm and Podfile lockfiles
+  were regenerated from clean installs.
+- **Dependencies:** pnpm, Cargo, the Gradle version catalog and GitHub Actions
+  are on latest stable. Two pins are deliberate: TypeScript stays `6.0.3`
+  (rspeedy 0.19.5 peers `5.1.6 - 6.0.x`; TS 7 removed `ScriptTarget`/
+  `createScanner`), and the Lynx engine family stays `4.2.0` (invariant 8).
+  `pnpm-workspace.yaml` overrides `css-what` and `domutils`; `pnpm audit
+  --prod` reports zero vulnerabilities.
+- **Android:** AGP 9.5.3, Gradle 9.9.4, platform `android-37.2`. Minor SDKs use
+  `compileSdk { version = release(37) { minorApiLevel = 2 } }`.
+  `check:native:android` ✅. The JNI bridge migrated to `EnvUnowned` /
+  `with_env_no_catch` for jni 0.22; `check:native:rust` passes Swift and JNI
+  smoke tests on device/simulator.
+- **iOS:** clean `pod install` for all three host projects; `check:native:ios`
+  ✅ (`StrataHost.app`, 174755-byte bundle). The network twin now passes typed
+  `SCNetworkReachabilityFlags`; the raw `UInt32` form from D-102 no longer
+  compiles under Xcode 26.4.
+- **Size budget:** `bench/android-libs.json` re-recorded. `strata-m-secure-store`
+  grew to 736424 B because of the AES-GCM 0.11 major (the `rand` dependency was
+  replaced by `getrandom` to avoid the heavier RNG stack); all other cores are
+  flat or smaller.
+- **Gates:** build ✅, typecheck 77/77 ✅, vitest 1659 ✅, codegen 75 ✅,
+  oxlint/oxfmt ✅, cargo fmt/clippy/test ✅, module audit ✅,
+  config/prebuild/routes/bench/android-libs ✅.

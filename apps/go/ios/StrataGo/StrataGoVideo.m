@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -52,5 +52,5 @@ LYNX_PROP_SETTER("loop", setLoop, BOOL) {
   AVPlayer *p = ((StrataGoVideoView *)self.view).player;
   if (value) p.actionAtItemEnd = AVPlayerActionAtItemEndNone;
 }
-LYNX_LAZY_REGISTER_UI("lynxpo-video")
+LYNX_LAZY_REGISTER_UI("strata-video")
 @end

@@ -11,7 +11,7 @@ signal); iOS via `UIHingeInteraction`.
 ## Target
 
 - Spec: `packages/modules/hinge/spec/hinge.spec.ts`
-  (`@native-package com.lynxpo.hinge`), Class A.
+  (`@native-package com.strata.hinge`), Class A.
 - Core: `crates/strata-m-hinge` (std + shared contacts snapshot):
   angle sanitization/clamping `[0, 180]`, status parsing, Android
   `closed`→`unknown` coercion, angle-derived status thresholds

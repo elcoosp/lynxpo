@@ -433,7 +433,7 @@ export function ModsShowcase() {
   return page === 'list' ? (
     <view className="Showcase">
       <view className="Showcase__Header">
-        <text className="Showcase__Title">LynxPo</text>
+        <text className="Showcase__Title">Strata</text>
         <text className="Showcase__Subtitle">Native modules on Lynx</text>
         <text className="Showcase__Note">
           Each card ports an Expo module at native API parity — same method

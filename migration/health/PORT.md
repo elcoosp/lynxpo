@@ -5,7 +5,7 @@
 - `packages/modules/health/types/index.d.ts`: `isAvailableAsync(): boolean`,
   `permissionsAsync(): any`, `requestPermissionsAsync(permissions: string): any`,
   `recordsAsync(options: string): any`, `writeRecordsAsync(records: string): any`.
-  (No upstream `expo-health` exists; retained LynxPo original.)
+  (No upstream `expo-health` exists; retained Strata original.)
 - iOS (`health.m`): `isAvailableAsync` → `NO` (HealthKit unavailable in
   the simulator showcase); everything else returns `{}` / `[]` stubs.
 - Android (`Health.java`): availability `true`; permissions/request/
@@ -18,7 +18,7 @@
 ## Target
 
 - Spec: `packages/modules/health/spec/health.spec.ts` with
-  `@native-package com.lynxpo.health` and `@native Health`; all methods
+  `@native-package com.strata.health` and `@native Health`; all methods
   `@async`, returns per the legacy facade (codemod `void` fallback for
   `writeRecordsAsync` corrected; the iOS bare-array `recordsAsync` stub
   is a documented divergence from the Record contract).

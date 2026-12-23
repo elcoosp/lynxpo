@@ -10,15 +10,15 @@
     "react-lynx",
     "updates"
   ],
-  "homepage": "https://github.com/elcoosp/lynxpo/tree/main/packages/modules/updates#readme",
+  "homepage": "https://github.com/elcoosp/strata/tree/main/packages/modules/updates#readme",
   "bugs": {
-    "url": "https://github.com/elcoosp/lynxpo/issues"
+    "url": "https://github.com/elcoosp/strata/issues"
   },
   "license": "Apache-2.0",
   "author": "elcoosp <elcoosp@gmail.com>",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/elcoosp/lynxpo.git",
+    "url": "git+https://github.com/elcoosp/strata.git",
     "directory": "packages/modules/updates"
   },
   "files": [
@@ -60,14 +60,14 @@
     "build": "rslib build",
     "dev": "rslib build --watch",
     "check": "oxlint --deny-warnings . && oxfmt --check .",
-    "fmt": "biome format --write",
-    "check:fix": "biome check --write --unsafe"
+    "fmt": "oxfmt .",
+    "check:fix": "oxlint --fix . && oxfmt ."
   },
   "devDependencies": {
     "@elcoosp-configs/rslib": "~2.1.0",
-    "@lynx-js/react": "^0.129.4",
-    "@lynx-js/types": "^4.4.2",
-    "@rslib/core": "^1.0.7",
+    "@lynx-js/react": "^0.130.1",
+    "@lynx-js/types": "^4.5.0",
+    "@rslib/core": "^1.1.3",
     "@strata/react": "workspace:*",
     "react-native-nitro-modules": "0.37.2"
   },

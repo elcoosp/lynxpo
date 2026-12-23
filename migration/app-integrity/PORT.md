@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/app-integrity/spec/app-integrity.spec.ts`
-  with `@native-package com.lynxpo.appintegrity` and
+  with `@native-package com.strata.appintegrity` and
   `@native AppIntegrity`; shapes per facade evidence. No Rust core
   (Class B).
 - Package: `@strata/app-integrity` dual-engine exports;

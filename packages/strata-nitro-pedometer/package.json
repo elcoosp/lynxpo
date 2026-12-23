@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-pedometer",
+  "name": "@strata/strata-nitro-pedometer",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro pedometer module",

@@ -1,10 +1,10 @@
 {
   "module": "blob",
-  "package_name": "@lynxpo/mods-blob",
+  "package_name": "@strata/mods-blob",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "BlobModuleSpec",
-  "spec": "/**\n * @module blob\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.blob\n *\n * Portable in-memory blob store. The Rust core owns the process-scoped\n * blobId \u2192 (bytes, type) registry; payloads cross the bridge base64-\n * encoded, exactly like the legacy twins. The hand-written JS `Blob`\n * class from the legacy facade is replaced by the generated instance.\n */\nexport interface BlobModuleSpec {\n  /** @thread js @sync */\n  create(payload: string, type: string): string | null;\n\n  /** @thread js @sync */\n  size(blobId: string): number;\n\n  /** @thread js @sync */\n  type(blobId: string): string;\n\n  /** @thread js @sync */\n  slice(\n    blobId: string,\n    start: number,\n    end: number,\n    contentType: string,\n  ): string | null;\n\n  /** @thread js @sync */\n  bytes(blobId: string): string | null;\n\n  /** @thread js @sync */\n  text(blobId: string): string | null;\n\n  /** @thread js @sync */\n  arrayBuffer(blobId: string): string | null;\n}\n",
+  "spec": "/**\n * @module blob\n * @platforms android,ios\n * @class A\n * @native-package com.strata.blob\n *\n * Portable in-memory blob store. The Rust core owns the process-scoped\n * blobId \u2192 (bytes, type) registry; payloads cross the bridge base64-\n * encoded, exactly like the legacy twins. The hand-written JS `Blob`\n * class from the legacy facade is replaced by the generated instance.\n */\nexport interface BlobModuleSpec {\n  /** @thread js @sync */\n  create(payload: string, type: string): string | null;\n\n  /** @thread js @sync */\n  size(blobId: string): number;\n\n  /** @thread js @sync */\n  type(blobId: string): string;\n\n  /** @thread js @sync */\n  slice(\n    blobId: string,\n    start: number,\n    end: number,\n    contentType: string,\n  ): string | null;\n\n  /** @thread js @sync */\n  bytes(blobId: string): string | null;\n\n  /** @thread js @sync */\n  text(blobId: string): string | null;\n\n  /** @thread js @sync */\n  arrayBuffer(blobId: string): string | null;\n}\n",
   "source": {
     "types": "./packages/modules/blob/types/index.d.ts",
     "manifest": "./packages/modules/blob/lynx.lib.json",

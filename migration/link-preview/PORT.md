@@ -10,7 +10,7 @@
 ## Target
 
 - Spec: `packages/modules/link-preview/spec/link-preview.spec.ts` with
-  `@native-package com.lynxpo.linkpreview`; return resolves to
+  `@native-package com.strata.linkpreview`; return resolves to
   `Promise<Record<string, unknown>>`. No Rust core (Class B).
 - Package: `@strata/link-preview` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

@@ -1,10 +1,10 @@
 {
   "module": "localization",
-  "package_name": "@lynxpo/mods-localization",
+  "package_name": "@strata/mods-localization",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "LocalizationModuleSpec",
-  "spec": "/**\n * @module localization\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.localization\n *\n * OS-API shim module (Locale / NSLocale). List returns resolve to\n * typed record arrays per the legacy facade typings (codemod Record\n * fallback corrected here).\n */\nexport interface LocalizationModuleSpec {\n  /** @thread js @sync */\n  getLocales(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getCalendars(): Array<Record<string, unknown>>;\n}\n",
+  "spec": "/**\n * @module localization\n * @platforms android,ios\n * @class B\n * @native-package com.strata.localization\n *\n * OS-API shim module (Locale / NSLocale). List returns resolve to\n * typed record arrays per the legacy facade typings (codemod Record\n * fallback corrected here).\n */\nexport interface LocalizationModuleSpec {\n  /** @thread js @sync */\n  getLocales(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getCalendars(): Array<Record<string, unknown>>;\n}\n",
   "source": {
     "types": "./packages/modules/localization/types/index.d.ts",
     "manifest": "./packages/modules/localization/lynx.lib.json",

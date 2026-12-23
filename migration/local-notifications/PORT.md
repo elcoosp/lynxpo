@@ -12,7 +12,7 @@ are JS-side follow-ups.
 ## Target
 
 - Spec: `packages/modules/local-notifications/spec/local-notifications.spec.ts`
-  (`@native-package com.lynxpo.localnotifications`), Class A, with
+  (`@native-package com.strata.localnotifications`), Class A, with
   Android-only `@permission POST_NOTIFICATIONS` on scheduling (frozen
   data; iOS has no plist key for notifications).
 - Core: `crates/strata-m-local-notifications` (serde_json + shared

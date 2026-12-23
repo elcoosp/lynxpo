@@ -76,4 +76,4 @@
 "@strata/web-browser": patch
 ---
 
-Regenerate every module with the pinned @lynx-js/autolink-codegen 0.6 bindings, fix invalid callback types in the apple-authentication, app-integrity, image-picker and local-authentication type sources, add the missing crypto digestString(Async), mail-composer composeAsync, image-manipulator manipulateAsync and sensors isAvailableAsync surfaces, and align the device lynx.lib.json with the canonical com.lynxpo.* manifest shape.
+Regenerate every module with the pinned @lynx-js/autolink-codegen 0.6 bindings, fix invalid callback types in the apple-authentication, app-integrity, image-picker and local-authentication type sources, add the missing crypto digestString(Async), mail-composer composeAsync, image-manipulator manipulateAsync and sensors isAvailableAsync surfaces, and align the device lynx.lib.json with the canonical com.strata.* manifest shape.

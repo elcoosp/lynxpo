@@ -1,10 +1,10 @@
 {
   "module": "calendar",
-  "package_name": "@lynxpo/mods-calendar",
+  "package_name": "@strata/mods-calendar",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "CalendarSpec",
-  "spec": "/**\n * @module calendar\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.calendar\n * @native Calendar\n *\n * Portable calendar core. The Rust core owns calendar/event record\n * parsing, ISO date-range validation and filtering, event-draft\n * validation, and permission snapshots (shared with contacts); native\n * shims only read EventKit / the Android calendar provider. Legacy\n * `any` list returns resolve to typed record arrays (the legacy facade\n * already typed them as arrays; the codemod's Record fallback is\n * corrected here).\n */\nexport interface CalendarSpec {\n  /** @thread js @sync */\n  getCalendars(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getEvents(startDate: string, endDate: string): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  requestPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  getPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  createEvent(title: string, startDate: string, endDate: string): string;\n}\n",
+  "spec": "/**\n * @module calendar\n * @platforms android,ios\n * @class A\n * @native-package com.strata.calendar\n * @native Calendar\n *\n * Portable calendar core. The Rust core owns calendar/event record\n * parsing, ISO date-range validation and filtering, event-draft\n * validation, and permission snapshots (shared with contacts); native\n * shims only read EventKit / the Android calendar provider. Legacy\n * `any` list returns resolve to typed record arrays (the legacy facade\n * already typed them as arrays; the codemod's Record fallback is\n * corrected here).\n */\nexport interface CalendarSpec {\n  /** @thread js @sync */\n  getCalendars(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getEvents(startDate: string, endDate: string): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  requestPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  getPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  createEvent(title: string, startDate: string, endDate: string): string;\n}\n",
   "source": {
     "types": "./packages/modules/calendar/types/index.d.ts",
     "manifest": "./packages/modules/calendar/lynx.lib.json",

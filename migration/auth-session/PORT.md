@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/auth-session/spec/auth-session.spec.ts` with
-  `@native-package com.lynxpo.authsession` and `@native AuthSession`;
+  `@native-package com.strata.authsession` and `@native AuthSession`;
   all `@sync` per facade evidence (codemod Promise lift corrected).
   No Rust core (Class B).
 - Package: `@strata/auth-session` dual-engine exports;

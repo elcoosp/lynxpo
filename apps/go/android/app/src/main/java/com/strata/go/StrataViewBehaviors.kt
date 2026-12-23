@@ -23,7 +23,7 @@ import com.strata.viewuibutton.StrataUIButtonView
 import com.strata.viewvideo.StrataVideoView
 import com.strata.viewwidgetcard.StrataWidgetCardView
 
-class StrataBlurViewBehavior : Behavior("lynxpo-blur") {
+class StrataBlurViewBehavior : Behavior("strata-blur") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataBlurViewUI(context)
 }
 
@@ -37,7 +37,7 @@ class StrataBlurViewUI(context: LynxContext) : LynxUI<StrataBlurView>(context) {
     fun setPropBorderRadius(value: Double) { view.borderRadius = value }
 }
 
-class StrataCameraViewBehavior : Behavior("lynxpo-camera") {
+class StrataCameraViewBehavior : Behavior("strata-camera") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataCameraViewUI(context)
 }
 
@@ -49,7 +49,7 @@ class StrataCameraViewUI(context: LynxContext) : LynxUI<StrataCameraView>(contex
     fun setPropFacing(value: String) { view.facing = value }
 }
 
-class StrataCheckboxViewBehavior : Behavior("lynxpo-checkbox") {
+class StrataCheckboxViewBehavior : Behavior("strata-checkbox") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataCheckboxViewUI(context)
 }
 
@@ -65,7 +65,7 @@ class StrataCheckboxViewUI(context: LynxContext) : LynxUI<StrataCheckboxView>(co
     fun setPropDisabled(value: Boolean) { view.disabled = value }
 }
 
-class StrataDomViewBehavior : Behavior("lynxpo-dom") {
+class StrataDomViewBehavior : Behavior("strata-dom") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataDomViewUI(context)
 }
 
@@ -77,7 +77,7 @@ class StrataDomViewUI(context: LynxContext) : LynxUI<StrataDomView>(context) {
     fun setPropSource(value: String) { view.source = value }
 }
 
-class StrataGlViewBehavior : Behavior("lynxpo-gl") {
+class StrataGlViewBehavior : Behavior("strata-gl") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataGlViewUI(context)
 }
 
@@ -87,7 +87,7 @@ class StrataGlViewUI(context: LynxContext) : LynxUI<StrataGlView>(context) {
     fun setPropClearColor(value: ReadableArray) { view.clearColor = (0 until value.size()).map { value.getDouble(it) } }
 }
 
-class StrataGlassEffectViewBehavior : Behavior("lynxpo-glass-effect") {
+class StrataGlassEffectViewBehavior : Behavior("strata-glass-effect") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataGlassEffectViewUI(context)
 }
 
@@ -103,7 +103,7 @@ class StrataGlassEffectViewUI(context: LynxContext) : LynxUI<StrataGlassEffectVi
     fun setPropInteractive(value: Boolean) { view.interactive = value }
 }
 
-class StrataImageViewBehavior : Behavior("lynxpo-image") {
+class StrataImageViewBehavior : Behavior("strata-image") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataImageViewUI(context)
 }
 
@@ -133,7 +133,7 @@ class StrataLinearGradientViewUI(context: LynxContext) : LynxUI<StrataLinearGrad
     fun setPropEnd(value: ReadableMap) { view.end = value.toString() }
 }
 
-class StrataMeshGradientViewBehavior : Behavior("lynxpo-mesh-gradient") {
+class StrataMeshGradientViewBehavior : Behavior("strata-mesh-gradient") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataMeshGradientViewUI(context)
 }
 
@@ -151,7 +151,7 @@ class StrataMeshGradientViewUI(context: LynxContext) : LynxUI<StrataMeshGradient
     fun setPropSmoothsColors(value: Boolean) { view.smoothsColors = value }
 }
 
-class StrataSymbolsViewBehavior : Behavior("lynxpo-symbols") {
+class StrataSymbolsViewBehavior : Behavior("strata-symbols") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataSymbolsViewUI(context)
 }
 
@@ -171,7 +171,7 @@ class StrataSymbolsViewUI(context: LynxContext) : LynxUI<StrataSymbolsView>(cont
     fun setPropPointSize(value: Double) { view.pointSize = value }
 }
 
-class StrataUIButtonViewBehavior : Behavior("lynxpo-ui-button") {
+class StrataUIButtonViewBehavior : Behavior("strata-ui-button") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataUIButtonViewUI(context)
 }
 
@@ -185,7 +185,7 @@ class StrataUIButtonViewUI(context: LynxContext) : LynxUI<StrataUIButtonView>(co
     fun setPropDisabled(value: Boolean) { view.disabled = value }
 }
 
-class StrataVideoViewBehavior : Behavior("lynxpo-video") {
+class StrataVideoViewBehavior : Behavior("strata-video") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataVideoViewUI(context)
 }
 
@@ -199,7 +199,7 @@ class StrataVideoViewUI(context: LynxContext) : LynxUI<StrataVideoView>(context)
     fun setPropLoop(value: Boolean) { view.loop = value }
 }
 
-class StrataWidgetCardViewBehavior : Behavior("lynxpo-widget-card") {
+class StrataWidgetCardViewBehavior : Behavior("strata-widget-card") {
     override fun createUI(context: LynxContext): LynxUI<*> = StrataWidgetCardViewUI(context)
 }
 

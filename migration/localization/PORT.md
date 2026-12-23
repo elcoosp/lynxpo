@@ -10,7 +10,7 @@
 ## Target
 
 - Spec: `packages/modules/localization/spec/localization.spec.ts` with
-  `@native-package com.lynxpo.localization`; returns resolve to
+  `@native-package com.strata.localization`; returns resolve to
   `Array<Record<string, unknown>>`. No Rust core (Class B).
 - Package: `@strata/localization` dual-engine exports; `src/generated/`
   kept for `check-codegen`; native integration and `com.strata.*`

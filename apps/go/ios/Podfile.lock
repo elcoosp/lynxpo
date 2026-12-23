@@ -17,156 +17,6 @@ PODS:
     - LynxServiceAPI/Core (= 4.2.0)
   - LynxLibraryRegistry (0.1.0):
     - Lynx
-  - LynxpoModsAgeRangeModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAppearance (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAppIntegrity (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAppleAuthentication (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsApplicationModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAsset (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAudio (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAudioRecorderModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsAuthSession (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBackgroundFetch (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBackgroundTask (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBarometerModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBatteryModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBlobModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsBrightnessModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsCalendar (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsCameraModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsCellularModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsClipboardModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsConstantsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsContactsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsCryptoModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsDevice (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsDeviceMotionModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsDocumentPicker (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsEnvInfoModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsFileSystemModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsFontModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsHapticsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsHealth (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsHingeModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsImage (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsImageManipulator (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsImagePickerModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsIntentLauncher (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsKeepAwakeModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLightSensorModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLinking (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLinkPreviewModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLivePhoto (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLocalAuthenticationModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLocalizationModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLocalNotificationsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsLocationModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsMagnetometerModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsMailComposerModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsMediaLibraryModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsMusicLibrary (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsNavigationBar (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsNetworkAddons (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsNetworkModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsNotificationsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsPedometerModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsPrint (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsQuickActionsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsReceiveSharingModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsScreenCapture (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsScreenOrientationModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSecureStoreModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSensorsModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSharing (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSms (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSpeechModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSplashScreenModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSqliteModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsStandardWebCrypto (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsStatusBar (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsStoreReviewModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsSystemUi (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsTaskManager (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsTrackingTransparency (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsUpdatesModule (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsVideo (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsVideoThumbnails (0.0.0):
-    - Lynx/Framework
-  - LynxpoModsWebBrowserModule (0.0.0):
-    - Lynx/Framework
   - LynxServiceAPI (4.2.0):
     - LynxServiceAPI/Core (= 4.2.0)
     - LynxServiceAPI/Native (= 4.2.0)
@@ -195,89 +45,239 @@ PODS:
     - PrimJS/quickjs
   - PrimJS/quickjs (4.2.1):
     - PrimJS/log
+  - StrataModsAgeRangeModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsAppearance (0.0.0):
+    - Lynx/Framework
+  - StrataModsAppIntegrity (0.0.0):
+    - Lynx/Framework
+  - StrataModsAppleAuthentication (0.0.0):
+    - Lynx/Framework
+  - StrataModsApplicationModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsAsset (0.0.0):
+    - Lynx/Framework
+  - StrataModsAudio (0.0.0):
+    - Lynx/Framework
+  - StrataModsAudioRecorderModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsAuthSession (0.0.0):
+    - Lynx/Framework
+  - StrataModsBackgroundFetch (0.0.0):
+    - Lynx/Framework
+  - StrataModsBackgroundTask (0.0.0):
+    - Lynx/Framework
+  - StrataModsBarometerModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsBatteryModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsBlobModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsBrightnessModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsCalendar (0.0.0):
+    - Lynx/Framework
+  - StrataModsCameraModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsCellularModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsClipboardModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsConstantsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsContactsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsCryptoModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsDevice (0.0.0):
+    - Lynx/Framework
+  - StrataModsDeviceMotionModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsDocumentPicker (0.0.0):
+    - Lynx/Framework
+  - StrataModsEnvInfoModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsFileSystemModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsFontModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsHapticsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsHealth (0.0.0):
+    - Lynx/Framework
+  - StrataModsHingeModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsImage (0.0.0):
+    - Lynx/Framework
+  - StrataModsImageManipulator (0.0.0):
+    - Lynx/Framework
+  - StrataModsImagePickerModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsIntentLauncher (0.0.0):
+    - Lynx/Framework
+  - StrataModsKeepAwakeModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLightSensorModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLinking (0.0.0):
+    - Lynx/Framework
+  - StrataModsLinkPreviewModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLivePhoto (0.0.0):
+    - Lynx/Framework
+  - StrataModsLocalAuthenticationModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLocalizationModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLocalNotificationsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsLocationModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsMagnetometerModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsMailComposerModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsMediaLibraryModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsMusicLibrary (0.0.0):
+    - Lynx/Framework
+  - StrataModsNavigationBar (0.0.0):
+    - Lynx/Framework
+  - StrataModsNetworkAddons (0.0.0):
+    - Lynx/Framework
+  - StrataModsNetworkModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsNotificationsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsPedometerModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsPrint (0.0.0):
+    - Lynx/Framework
+  - StrataModsQuickActionsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsReceiveSharingModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsScreenCapture (0.0.0):
+    - Lynx/Framework
+  - StrataModsScreenOrientationModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSecureStoreModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSensorsModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSharing (0.0.0):
+    - Lynx/Framework
+  - StrataModsSms (0.0.0):
+    - Lynx/Framework
+  - StrataModsSpeechModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSplashScreenModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSqliteModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsStandardWebCrypto (0.0.0):
+    - Lynx/Framework
+  - StrataModsStatusBar (0.0.0):
+    - Lynx/Framework
+  - StrataModsStoreReviewModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsSystemUi (0.0.0):
+    - Lynx/Framework
+  - StrataModsTaskManager (0.0.0):
+    - Lynx/Framework
+  - StrataModsTrackingTransparency (0.0.0):
+    - Lynx/Framework
+  - StrataModsUpdatesModule (0.0.0):
+    - Lynx/Framework
+  - StrataModsVideo (0.0.0):
+    - Lynx/Framework
+  - StrataModsVideoThumbnails (0.0.0):
+    - Lynx/Framework
+  - StrataModsWebBrowserModule (0.0.0):
+    - Lynx/Framework
 
 DEPENDENCIES:
   - Lynx/Framework (= 4.2.0)
   - LynxBase/Framework (= 4.2.0)
-  - LynxLibraryRegistry (from `/Users/adm/Documents/Repos/lynxpo/apps/go/ios/generated/lynx-library`)
-  - LynxpoModsAgeRangeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/age-range/ios`)
-  - LynxpoModsAppearance (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/appearance/ios`)
-  - LynxpoModsAppIntegrity (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/app-integrity/ios`)
-  - LynxpoModsAppleAuthentication (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/apple-authentication/ios`)
-  - LynxpoModsApplicationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/application/ios`)
-  - LynxpoModsAsset (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/asset/ios`)
-  - LynxpoModsAudio (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/audio/ios`)
-  - LynxpoModsAudioRecorderModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/audio-recorder/ios`)
-  - LynxpoModsAuthSession (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/auth-session/ios`)
-  - LynxpoModsBackgroundFetch (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/background-fetch/ios`)
-  - LynxpoModsBackgroundTask (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/background-task/ios`)
-  - LynxpoModsBarometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/barometer/ios`)
-  - LynxpoModsBatteryModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/battery/ios`)
-  - LynxpoModsBlobModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/blob/ios`)
-  - LynxpoModsBrightnessModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/brightness/ios`)
-  - LynxpoModsCalendar (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/calendar/ios`)
-  - LynxpoModsCameraModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/camera/ios`)
-  - LynxpoModsCellularModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/cellular/ios`)
-  - LynxpoModsClipboardModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/clipboard/ios`)
-  - LynxpoModsConstantsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/constants/ios`)
-  - LynxpoModsContactsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/contacts/ios`)
-  - LynxpoModsCryptoModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/crypto/ios`)
-  - LynxpoModsDevice (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/device/ios`)
-  - LynxpoModsDeviceMotionModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/device-motion/ios`)
-  - LynxpoModsDocumentPicker (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/document-picker/ios`)
-  - LynxpoModsEnvInfoModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/env-info/ios`)
-  - LynxpoModsFileSystemModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/file-system/ios`)
-  - LynxpoModsFontModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/font/ios`)
-  - LynxpoModsHapticsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/haptics/ios`)
-  - LynxpoModsHealth (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/health/ios`)
-  - LynxpoModsHingeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/hinge/ios`)
-  - LynxpoModsImage (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image/ios`)
-  - LynxpoModsImageManipulator (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image-manipulator/ios`)
-  - LynxpoModsImagePickerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/image-picker/ios`)
-  - LynxpoModsIntentLauncher (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/intent-launcher/ios`)
-  - LynxpoModsKeepAwakeModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/keep-awake/ios`)
-  - LynxpoModsLightSensorModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/light-sensor/ios`)
-  - LynxpoModsLinking (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/linking/ios`)
-  - LynxpoModsLinkPreviewModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/link-preview/ios`)
-  - LynxpoModsLivePhoto (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/live-photo/ios`)
-  - LynxpoModsLocalAuthenticationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/local-authentication/ios`)
-  - LynxpoModsLocalizationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/localization/ios`)
-  - LynxpoModsLocalNotificationsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/local-notifications/ios`)
-  - LynxpoModsLocationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/location/ios`)
-  - LynxpoModsMagnetometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/magnetometer/ios`)
-  - LynxpoModsMailComposerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/mail-composer/ios`)
-  - LynxpoModsMediaLibraryModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/media-library/ios`)
-  - LynxpoModsMusicLibrary (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/music-library/ios`)
-  - LynxpoModsNavigationBar (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/navigation-bar/ios`)
-  - LynxpoModsNetworkAddons (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/network-addons/ios`)
-  - LynxpoModsNetworkModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/network/ios`)
-  - LynxpoModsNotificationsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/notifications/ios`)
-  - LynxpoModsPedometerModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/pedometer/ios`)
-  - LynxpoModsPrint (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/print/ios`)
-  - LynxpoModsQuickActionsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/quick-actions/ios`)
-  - LynxpoModsReceiveSharingModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/receive-sharing/ios`)
-  - LynxpoModsScreenCapture (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/screen-capture/ios`)
-  - LynxpoModsScreenOrientationModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/screen-orientation/ios`)
-  - LynxpoModsSecureStoreModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/secure-store/ios`)
-  - LynxpoModsSensorsModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/sensors/ios`)
-  - LynxpoModsSharing (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/sharing/ios`)
-  - LynxpoModsSms (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/sms/ios`)
-  - LynxpoModsSpeechModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/speech/ios`)
-  - LynxpoModsSplashScreenModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/splash-screen/ios`)
-  - LynxpoModsSqliteModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/sqlite/ios`)
-  - LynxpoModsStandardWebCrypto (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/standard-web-crypto/ios`)
-  - LynxpoModsStatusBar (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/status-bar/ios`)
-  - LynxpoModsStoreReviewModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/store-review/ios`)
-  - LynxpoModsSystemUi (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/system-ui/ios`)
-  - LynxpoModsTaskManager (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/task-manager/ios`)
-  - LynxpoModsTrackingTransparency (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/tracking-transparency/ios`)
-  - LynxpoModsUpdatesModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/updates/ios`)
-  - LynxpoModsVideo (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/video/ios`)
-  - LynxpoModsVideoThumbnails (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/video-thumbnails/ios`)
-  - LynxpoModsWebBrowserModule (from `/Users/adm/Documents/Repos/lynxpo/packages/modules/web-browser/ios`)
+  - LynxLibraryRegistry (from `/Users/adm/Documents/Repos/strata/apps/go/ios/generated/lynx-library`)
   - LynxServiceAPI/Core (= 4.2.0)
   - PrimJS/napi (= 4.2.1)
   - PrimJS/quickjs (= 4.2.1)
+  - StrataModsAgeRangeModule (from `/Users/adm/Documents/Repos/strata/packages/modules/age-range/ios`)
+  - StrataModsAppearance (from `/Users/adm/Documents/Repos/strata/packages/modules/appearance/ios`)
+  - StrataModsAppIntegrity (from `/Users/adm/Documents/Repos/strata/packages/modules/app-integrity/ios`)
+  - StrataModsAppleAuthentication (from `/Users/adm/Documents/Repos/strata/packages/modules/apple-authentication/ios`)
+  - StrataModsApplicationModule (from `/Users/adm/Documents/Repos/strata/packages/modules/application/ios`)
+  - StrataModsAsset (from `/Users/adm/Documents/Repos/strata/packages/modules/asset/ios`)
+  - StrataModsAudio (from `/Users/adm/Documents/Repos/strata/packages/modules/audio/ios`)
+  - StrataModsAudioRecorderModule (from `/Users/adm/Documents/Repos/strata/packages/modules/audio-recorder/ios`)
+  - StrataModsAuthSession (from `/Users/adm/Documents/Repos/strata/packages/modules/auth-session/ios`)
+  - StrataModsBackgroundFetch (from `/Users/adm/Documents/Repos/strata/packages/modules/background-fetch/ios`)
+  - StrataModsBackgroundTask (from `/Users/adm/Documents/Repos/strata/packages/modules/background-task/ios`)
+  - StrataModsBarometerModule (from `/Users/adm/Documents/Repos/strata/packages/modules/barometer/ios`)
+  - StrataModsBatteryModule (from `/Users/adm/Documents/Repos/strata/packages/modules/battery/ios`)
+  - StrataModsBlobModule (from `/Users/adm/Documents/Repos/strata/packages/modules/blob/ios`)
+  - StrataModsBrightnessModule (from `/Users/adm/Documents/Repos/strata/packages/modules/brightness/ios`)
+  - StrataModsCalendar (from `/Users/adm/Documents/Repos/strata/packages/modules/calendar/ios`)
+  - StrataModsCameraModule (from `/Users/adm/Documents/Repos/strata/packages/modules/camera/ios`)
+  - StrataModsCellularModule (from `/Users/adm/Documents/Repos/strata/packages/modules/cellular/ios`)
+  - StrataModsClipboardModule (from `/Users/adm/Documents/Repos/strata/packages/modules/clipboard/ios`)
+  - StrataModsConstantsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/constants/ios`)
+  - StrataModsContactsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/contacts/ios`)
+  - StrataModsCryptoModule (from `/Users/adm/Documents/Repos/strata/packages/modules/crypto/ios`)
+  - StrataModsDevice (from `/Users/adm/Documents/Repos/strata/packages/modules/device/ios`)
+  - StrataModsDeviceMotionModule (from `/Users/adm/Documents/Repos/strata/packages/modules/device-motion/ios`)
+  - StrataModsDocumentPicker (from `/Users/adm/Documents/Repos/strata/packages/modules/document-picker/ios`)
+  - StrataModsEnvInfoModule (from `/Users/adm/Documents/Repos/strata/packages/modules/env-info/ios`)
+  - StrataModsFileSystemModule (from `/Users/adm/Documents/Repos/strata/packages/modules/file-system/ios`)
+  - StrataModsFontModule (from `/Users/adm/Documents/Repos/strata/packages/modules/font/ios`)
+  - StrataModsHapticsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/haptics/ios`)
+  - StrataModsHealth (from `/Users/adm/Documents/Repos/strata/packages/modules/health/ios`)
+  - StrataModsHingeModule (from `/Users/adm/Documents/Repos/strata/packages/modules/hinge/ios`)
+  - StrataModsImage (from `/Users/adm/Documents/Repos/strata/packages/modules/image/ios`)
+  - StrataModsImageManipulator (from `/Users/adm/Documents/Repos/strata/packages/modules/image-manipulator/ios`)
+  - StrataModsImagePickerModule (from `/Users/adm/Documents/Repos/strata/packages/modules/image-picker/ios`)
+  - StrataModsIntentLauncher (from `/Users/adm/Documents/Repos/strata/packages/modules/intent-launcher/ios`)
+  - StrataModsKeepAwakeModule (from `/Users/adm/Documents/Repos/strata/packages/modules/keep-awake/ios`)
+  - StrataModsLightSensorModule (from `/Users/adm/Documents/Repos/strata/packages/modules/light-sensor/ios`)
+  - StrataModsLinking (from `/Users/adm/Documents/Repos/strata/packages/modules/linking/ios`)
+  - StrataModsLinkPreviewModule (from `/Users/adm/Documents/Repos/strata/packages/modules/link-preview/ios`)
+  - StrataModsLivePhoto (from `/Users/adm/Documents/Repos/strata/packages/modules/live-photo/ios`)
+  - StrataModsLocalAuthenticationModule (from `/Users/adm/Documents/Repos/strata/packages/modules/local-authentication/ios`)
+  - StrataModsLocalizationModule (from `/Users/adm/Documents/Repos/strata/packages/modules/localization/ios`)
+  - StrataModsLocalNotificationsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/local-notifications/ios`)
+  - StrataModsLocationModule (from `/Users/adm/Documents/Repos/strata/packages/modules/location/ios`)
+  - StrataModsMagnetometerModule (from `/Users/adm/Documents/Repos/strata/packages/modules/magnetometer/ios`)
+  - StrataModsMailComposerModule (from `/Users/adm/Documents/Repos/strata/packages/modules/mail-composer/ios`)
+  - StrataModsMediaLibraryModule (from `/Users/adm/Documents/Repos/strata/packages/modules/media-library/ios`)
+  - StrataModsMusicLibrary (from `/Users/adm/Documents/Repos/strata/packages/modules/music-library/ios`)
+  - StrataModsNavigationBar (from `/Users/adm/Documents/Repos/strata/packages/modules/navigation-bar/ios`)
+  - StrataModsNetworkAddons (from `/Users/adm/Documents/Repos/strata/packages/modules/network-addons/ios`)
+  - StrataModsNetworkModule (from `/Users/adm/Documents/Repos/strata/packages/modules/network/ios`)
+  - StrataModsNotificationsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/notifications/ios`)
+  - StrataModsPedometerModule (from `/Users/adm/Documents/Repos/strata/packages/modules/pedometer/ios`)
+  - StrataModsPrint (from `/Users/adm/Documents/Repos/strata/packages/modules/print/ios`)
+  - StrataModsQuickActionsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/quick-actions/ios`)
+  - StrataModsReceiveSharingModule (from `/Users/adm/Documents/Repos/strata/packages/modules/receive-sharing/ios`)
+  - StrataModsScreenCapture (from `/Users/adm/Documents/Repos/strata/packages/modules/screen-capture/ios`)
+  - StrataModsScreenOrientationModule (from `/Users/adm/Documents/Repos/strata/packages/modules/screen-orientation/ios`)
+  - StrataModsSecureStoreModule (from `/Users/adm/Documents/Repos/strata/packages/modules/secure-store/ios`)
+  - StrataModsSensorsModule (from `/Users/adm/Documents/Repos/strata/packages/modules/sensors/ios`)
+  - StrataModsSharing (from `/Users/adm/Documents/Repos/strata/packages/modules/sharing/ios`)
+  - StrataModsSms (from `/Users/adm/Documents/Repos/strata/packages/modules/sms/ios`)
+  - StrataModsSpeechModule (from `/Users/adm/Documents/Repos/strata/packages/modules/speech/ios`)
+  - StrataModsSplashScreenModule (from `/Users/adm/Documents/Repos/strata/packages/modules/splash-screen/ios`)
+  - StrataModsSqliteModule (from `/Users/adm/Documents/Repos/strata/packages/modules/sqlite/ios`)
+  - StrataModsStandardWebCrypto (from `/Users/adm/Documents/Repos/strata/packages/modules/standard-web-crypto/ios`)
+  - StrataModsStatusBar (from `/Users/adm/Documents/Repos/strata/packages/modules/status-bar/ios`)
+  - StrataModsStoreReviewModule (from `/Users/adm/Documents/Repos/strata/packages/modules/store-review/ios`)
+  - StrataModsSystemUi (from `/Users/adm/Documents/Repos/strata/packages/modules/system-ui/ios`)
+  - StrataModsTaskManager (from `/Users/adm/Documents/Repos/strata/packages/modules/task-manager/ios`)
+  - StrataModsTrackingTransparency (from `/Users/adm/Documents/Repos/strata/packages/modules/tracking-transparency/ios`)
+  - StrataModsUpdatesModule (from `/Users/adm/Documents/Repos/strata/packages/modules/updates/ios`)
+  - StrataModsVideo (from `/Users/adm/Documents/Repos/strata/packages/modules/video/ios`)
+  - StrataModsVideoThumbnails (from `/Users/adm/Documents/Repos/strata/packages/modules/video-thumbnails/ios`)
+  - StrataModsWebBrowserModule (from `/Users/adm/Documents/Repos/strata/packages/modules/web-browser/ios`)
 
 SPEC REPOS:
   https://github.com/lynx-family/Specs.git:
@@ -289,240 +289,240 @@ SPEC REPOS:
 
 EXTERNAL SOURCES:
   LynxLibraryRegistry:
-    :path: "/Users/adm/Documents/Repos/lynxpo/apps/go/ios/generated/lynx-library"
-  LynxpoModsAgeRangeModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/age-range/ios"
-  LynxpoModsAppearance:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/appearance/ios"
-  LynxpoModsAppIntegrity:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/app-integrity/ios"
-  LynxpoModsAppleAuthentication:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/apple-authentication/ios"
-  LynxpoModsApplicationModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/application/ios"
-  LynxpoModsAsset:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/asset/ios"
-  LynxpoModsAudio:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/audio/ios"
-  LynxpoModsAudioRecorderModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/audio-recorder/ios"
-  LynxpoModsAuthSession:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/auth-session/ios"
-  LynxpoModsBackgroundFetch:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/background-fetch/ios"
-  LynxpoModsBackgroundTask:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/background-task/ios"
-  LynxpoModsBarometerModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/barometer/ios"
-  LynxpoModsBatteryModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/battery/ios"
-  LynxpoModsBlobModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/blob/ios"
-  LynxpoModsBrightnessModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/brightness/ios"
-  LynxpoModsCalendar:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/calendar/ios"
-  LynxpoModsCameraModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/camera/ios"
-  LynxpoModsCellularModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/cellular/ios"
-  LynxpoModsClipboardModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/clipboard/ios"
-  LynxpoModsConstantsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/constants/ios"
-  LynxpoModsContactsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/contacts/ios"
-  LynxpoModsCryptoModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/crypto/ios"
-  LynxpoModsDevice:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/device/ios"
-  LynxpoModsDeviceMotionModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/device-motion/ios"
-  LynxpoModsDocumentPicker:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/document-picker/ios"
-  LynxpoModsEnvInfoModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/env-info/ios"
-  LynxpoModsFileSystemModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/file-system/ios"
-  LynxpoModsFontModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/font/ios"
-  LynxpoModsHapticsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/haptics/ios"
-  LynxpoModsHealth:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/health/ios"
-  LynxpoModsHingeModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/hinge/ios"
-  LynxpoModsImage:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/image/ios"
-  LynxpoModsImageManipulator:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/image-manipulator/ios"
-  LynxpoModsImagePickerModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/image-picker/ios"
-  LynxpoModsIntentLauncher:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/intent-launcher/ios"
-  LynxpoModsKeepAwakeModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/keep-awake/ios"
-  LynxpoModsLightSensorModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/light-sensor/ios"
-  LynxpoModsLinking:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/linking/ios"
-  LynxpoModsLinkPreviewModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/link-preview/ios"
-  LynxpoModsLivePhoto:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/live-photo/ios"
-  LynxpoModsLocalAuthenticationModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/local-authentication/ios"
-  LynxpoModsLocalizationModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/localization/ios"
-  LynxpoModsLocalNotificationsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/local-notifications/ios"
-  LynxpoModsLocationModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/location/ios"
-  LynxpoModsMagnetometerModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/magnetometer/ios"
-  LynxpoModsMailComposerModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/mail-composer/ios"
-  LynxpoModsMediaLibraryModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/media-library/ios"
-  LynxpoModsMusicLibrary:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/music-library/ios"
-  LynxpoModsNavigationBar:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/navigation-bar/ios"
-  LynxpoModsNetworkAddons:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/network-addons/ios"
-  LynxpoModsNetworkModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/network/ios"
-  LynxpoModsNotificationsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/notifications/ios"
-  LynxpoModsPedometerModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/pedometer/ios"
-  LynxpoModsPrint:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/print/ios"
-  LynxpoModsQuickActionsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/quick-actions/ios"
-  LynxpoModsReceiveSharingModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/receive-sharing/ios"
-  LynxpoModsScreenCapture:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/screen-capture/ios"
-  LynxpoModsScreenOrientationModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/screen-orientation/ios"
-  LynxpoModsSecureStoreModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/secure-store/ios"
-  LynxpoModsSensorsModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/sensors/ios"
-  LynxpoModsSharing:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/sharing/ios"
-  LynxpoModsSms:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/sms/ios"
-  LynxpoModsSpeechModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/speech/ios"
-  LynxpoModsSplashScreenModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/splash-screen/ios"
-  LynxpoModsSqliteModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/sqlite/ios"
-  LynxpoModsStandardWebCrypto:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/standard-web-crypto/ios"
-  LynxpoModsStatusBar:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/status-bar/ios"
-  LynxpoModsStoreReviewModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/store-review/ios"
-  LynxpoModsSystemUi:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/system-ui/ios"
-  LynxpoModsTaskManager:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/task-manager/ios"
-  LynxpoModsTrackingTransparency:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/tracking-transparency/ios"
-  LynxpoModsUpdatesModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/updates/ios"
-  LynxpoModsVideo:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/video/ios"
-  LynxpoModsVideoThumbnails:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/video-thumbnails/ios"
-  LynxpoModsWebBrowserModule:
-    :path: "/Users/adm/Documents/Repos/lynxpo/packages/modules/web-browser/ios"
+    :path: "/Users/adm/Documents/Repos/strata/apps/go/ios/generated/lynx-library"
+  StrataModsAgeRangeModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/age-range/ios"
+  StrataModsAppearance:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/appearance/ios"
+  StrataModsAppIntegrity:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/app-integrity/ios"
+  StrataModsAppleAuthentication:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/apple-authentication/ios"
+  StrataModsApplicationModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/application/ios"
+  StrataModsAsset:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/asset/ios"
+  StrataModsAudio:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/audio/ios"
+  StrataModsAudioRecorderModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/audio-recorder/ios"
+  StrataModsAuthSession:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/auth-session/ios"
+  StrataModsBackgroundFetch:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/background-fetch/ios"
+  StrataModsBackgroundTask:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/background-task/ios"
+  StrataModsBarometerModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/barometer/ios"
+  StrataModsBatteryModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/battery/ios"
+  StrataModsBlobModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/blob/ios"
+  StrataModsBrightnessModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/brightness/ios"
+  StrataModsCalendar:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/calendar/ios"
+  StrataModsCameraModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/camera/ios"
+  StrataModsCellularModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/cellular/ios"
+  StrataModsClipboardModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/clipboard/ios"
+  StrataModsConstantsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/constants/ios"
+  StrataModsContactsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/contacts/ios"
+  StrataModsCryptoModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/crypto/ios"
+  StrataModsDevice:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/device/ios"
+  StrataModsDeviceMotionModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/device-motion/ios"
+  StrataModsDocumentPicker:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/document-picker/ios"
+  StrataModsEnvInfoModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/env-info/ios"
+  StrataModsFileSystemModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/file-system/ios"
+  StrataModsFontModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/font/ios"
+  StrataModsHapticsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/haptics/ios"
+  StrataModsHealth:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/health/ios"
+  StrataModsHingeModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/hinge/ios"
+  StrataModsImage:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/image/ios"
+  StrataModsImageManipulator:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/image-manipulator/ios"
+  StrataModsImagePickerModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/image-picker/ios"
+  StrataModsIntentLauncher:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/intent-launcher/ios"
+  StrataModsKeepAwakeModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/keep-awake/ios"
+  StrataModsLightSensorModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/light-sensor/ios"
+  StrataModsLinking:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/linking/ios"
+  StrataModsLinkPreviewModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/link-preview/ios"
+  StrataModsLivePhoto:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/live-photo/ios"
+  StrataModsLocalAuthenticationModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/local-authentication/ios"
+  StrataModsLocalizationModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/localization/ios"
+  StrataModsLocalNotificationsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/local-notifications/ios"
+  StrataModsLocationModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/location/ios"
+  StrataModsMagnetometerModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/magnetometer/ios"
+  StrataModsMailComposerModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/mail-composer/ios"
+  StrataModsMediaLibraryModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/media-library/ios"
+  StrataModsMusicLibrary:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/music-library/ios"
+  StrataModsNavigationBar:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/navigation-bar/ios"
+  StrataModsNetworkAddons:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/network-addons/ios"
+  StrataModsNetworkModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/network/ios"
+  StrataModsNotificationsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/notifications/ios"
+  StrataModsPedometerModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/pedometer/ios"
+  StrataModsPrint:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/print/ios"
+  StrataModsQuickActionsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/quick-actions/ios"
+  StrataModsReceiveSharingModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/receive-sharing/ios"
+  StrataModsScreenCapture:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/screen-capture/ios"
+  StrataModsScreenOrientationModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/screen-orientation/ios"
+  StrataModsSecureStoreModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/secure-store/ios"
+  StrataModsSensorsModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/sensors/ios"
+  StrataModsSharing:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/sharing/ios"
+  StrataModsSms:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/sms/ios"
+  StrataModsSpeechModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/speech/ios"
+  StrataModsSplashScreenModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/splash-screen/ios"
+  StrataModsSqliteModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/sqlite/ios"
+  StrataModsStandardWebCrypto:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/standard-web-crypto/ios"
+  StrataModsStatusBar:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/status-bar/ios"
+  StrataModsStoreReviewModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/store-review/ios"
+  StrataModsSystemUi:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/system-ui/ios"
+  StrataModsTaskManager:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/task-manager/ios"
+  StrataModsTrackingTransparency:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/tracking-transparency/ios"
+  StrataModsUpdatesModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/updates/ios"
+  StrataModsVideo:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/video/ios"
+  StrataModsVideoThumbnails:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/video-thumbnails/ios"
+  StrataModsWebBrowserModule:
+    :path: "/Users/adm/Documents/Repos/strata/packages/modules/web-browser/ios"
 
 SPEC CHECKSUMS:
   Lynx: 2030b19f7429c020b36048fd28acb0f8303165db
   LynxBase: 8b2e3c6ec695672b51cc593f0b72b13084d3561b
   LynxLibraryRegistry: 1bd2e8b0e1a180e41ad2d60aec1406d5bae14faa
-  LynxpoModsAgeRangeModule: 10718a5997dad872aeea5b4f8845718f20674918
-  LynxpoModsAppearance: aade62afa170a482db06f7b9687b2850828bd75b
-  LynxpoModsAppIntegrity: a260b1967785418b547e0a9e8629de3ad7fa8ced
-  LynxpoModsAppleAuthentication: 9a8294d2a6cf0fc0f96f3632d5d240003113c571
-  LynxpoModsApplicationModule: 31be913dfa2890bcb8cd795489fb5bbd709e89dd
-  LynxpoModsAsset: 8883b501a42aa9e81c0df32066f9c002ea2ee703
-  LynxpoModsAudio: d65196446982dbd0bbaba166513af8a12c0f87ac
-  LynxpoModsAudioRecorderModule: b955f80a6012d338734d85c63c9ee7989a250078
-  LynxpoModsAuthSession: 2c9d7ef69641a51bbed03f8427aa7d3aa0a2f3a2
-  LynxpoModsBackgroundFetch: 13b4b912c3f210b3310031b4c978721ef9c0bbab
-  LynxpoModsBackgroundTask: 24608899fbea12f4bded27a9baeddfb3a0f1876f
-  LynxpoModsBarometerModule: bd9575428e1a7df3da7e7e3e407ca5559d07d7e1
-  LynxpoModsBatteryModule: 4e7fd61100e0c9358f5b528e260daef723b93980
-  LynxpoModsBlobModule: 320ae23a46cd424f8495aa5a3a842fef14142d9f
-  LynxpoModsBrightnessModule: 15290bd96701f10e2bece0f08cdfcacbd009ff5b
-  LynxpoModsCalendar: a43a82a9a7b70edc6adc9ec343e48f121b740cff
-  LynxpoModsCameraModule: 2453e8c526483932c61a364929c2eca2c942bad3
-  LynxpoModsCellularModule: 50d2331b60a02c2c85cd687f94573a4fd4fdc1b2
-  LynxpoModsClipboardModule: bf8b762996b0f6f737ff0924cb429c906f358d19
-  LynxpoModsConstantsModule: 42c2ac938e180858833331f546e658614c6051ce
-  LynxpoModsContactsModule: 8895b94f2af5075d82965cfb5a7cfbf1ca9c5118
-  LynxpoModsCryptoModule: 276eaaf3cf92cc83a0a78deae9d2118b6cf78199
-  LynxpoModsDevice: 9fec4da7fc56657da7cc208dc8f0426c98c04c9e
-  LynxpoModsDeviceMotionModule: 156ee15c8ff77c536397020c1c0849d417593f7d
-  LynxpoModsDocumentPicker: fbdb888291200dd642af809fe4f64ea7a42b952d
-  LynxpoModsEnvInfoModule: 50ac1653e1745e2e087d3129f72fddaa6ef09c61
-  LynxpoModsFileSystemModule: 759de414714090e18903769a1873b846254d8c9c
-  LynxpoModsFontModule: 66348dc4c9dbec7dbbe4661f1fd45f0b5c8e015e
-  LynxpoModsHapticsModule: 9fb176a62ac64ecb7412b184934a09a5efdc6b38
-  LynxpoModsHealth: 7fdf5bf48887fcd4261b9e4b8afaee69c7a8a06d
-  LynxpoModsHingeModule: d1dfecf290dd15eeaa61e6fdc0225e2111781538
-  LynxpoModsImage: 8c2588571fc8225f9393920f28a2847440b031b1
-  LynxpoModsImageManipulator: 1cd8bba93180c3fa270da8e5f014c3a2bce5c70e
-  LynxpoModsImagePickerModule: 3dabaf84c96d46c518fb1efc371b14f2459d811b
-  LynxpoModsIntentLauncher: 1c8f82c30e5e67df3572d6adf0eee15f0f51e24a
-  LynxpoModsKeepAwakeModule: 174d75d22710742aab15b9c093bbb20cabd2b9bd
-  LynxpoModsLightSensorModule: 7d509a95f54d641f7e3088ea7cbadcd91c27b997
-  LynxpoModsLinking: 0891825a504910efb889b67ba5454999b0133a42
-  LynxpoModsLinkPreviewModule: 7bc98c011e5e131ef9d525fe974c30c1e1e435d5
-  LynxpoModsLivePhoto: be46447c816f6e3206a946249600fb29580e057d
-  LynxpoModsLocalAuthenticationModule: c757b894de42a46f3b5f5a577b47bae2ebfc70c4
-  LynxpoModsLocalizationModule: 7bdaa29a820cd3862c13343729c34f3a3b1dbdd2
-  LynxpoModsLocalNotificationsModule: c53cce772714f9b36931086357ab2ad22b5e1250
-  LynxpoModsLocationModule: 1dcd41612581067794d26c65e621a3f3ea4efee6
-  LynxpoModsMagnetometerModule: 1e01cd12e7ce319e6c8e130a1d5dc3cf6018328e
-  LynxpoModsMailComposerModule: 100e1571f7b2351bfd80a1b038aa51eb4925b50b
-  LynxpoModsMediaLibraryModule: f0f07fbafdc4a320edcf614bbba21e0b3a06d4cb
-  LynxpoModsMusicLibrary: b931df5eaf32a2c985677a6573d30c36652d669b
-  LynxpoModsNavigationBar: 4c8ea9638a2ace82cf886a721f0a64faac0b2d5b
-  LynxpoModsNetworkAddons: 6405434083d7a8c7cba1f9bea9d36dfcc5ec2761
-  LynxpoModsNetworkModule: 63b127d75995db492fffd8e384340c9bbb32d233
-  LynxpoModsNotificationsModule: 3b1bb1ab8fd3cfcd8bd29e82272fdb9340d5e166
-  LynxpoModsPedometerModule: dfcdfcf026be919fe3073cd1a28d37bff280c8f8
-  LynxpoModsPrint: 9985e37551cfa816e87318b9d59145afb2afc80d
-  LynxpoModsQuickActionsModule: 0017fb05c89d25e53922b5a5df872427fc933f24
-  LynxpoModsReceiveSharingModule: c62649b213bee169494669289f670ddb319b1ca8
-  LynxpoModsScreenCapture: e89adc8510d0b821e37750926a1dea85976f5eaa
-  LynxpoModsScreenOrientationModule: 873c3142e307f68d9ed38ef4d70a36d2150db862
-  LynxpoModsSecureStoreModule: 1206fd843f77032b47f21b20545f1d137c409984
-  LynxpoModsSensorsModule: 36cb38496ba42c323501000c022f131f2eaa991d
-  LynxpoModsSharing: 0c8173d688b96257391ed21021d32a10125ad061
-  LynxpoModsSms: f9132efaa947e61a248d2b15c66aeeacbde0b613
-  LynxpoModsSpeechModule: 6ca365cc8b94f3ce134b465c3830163fc93ed907
-  LynxpoModsSplashScreenModule: 22cc5e97829117a6a19d36c384633bf236312a4c
-  LynxpoModsSqliteModule: e96d0930eddf7d9301d47b370c51472505943e67
-  LynxpoModsStandardWebCrypto: 026eef224e18cafa89687720b6a0cbbe5d097329
-  LynxpoModsStatusBar: 48d9c8c0490034c5ecef93a39e03f7833998724c
-  LynxpoModsStoreReviewModule: cb0a9de7f5d1dd2486f6d72f72d91f958064bf4c
-  LynxpoModsSystemUi: acfeee3d5a69dcf0e7318368bc0b86942bacd19b
-  LynxpoModsTaskManager: cc241331a7b631930c3cf8f3e771b3bf66b82bd4
-  LynxpoModsTrackingTransparency: 99cd60ab788916d6095448190bac2dda5a88cf33
-  LynxpoModsUpdatesModule: a97cdc42b24f1c2813294b97b41174df68f77bb9
-  LynxpoModsVideo: b9ae5ac254c11298aa51c79b1a6b4f0c7f5cae6d
-  LynxpoModsVideoThumbnails: 261634e31ace69f0103291c3a1513cbf230251e9
-  LynxpoModsWebBrowserModule: d7bc9f87a16df6663a8766424e6cbb47a60cbdfc
   LynxServiceAPI: fe19635b35c684a4e0e3dbc2bcf6b32082dfb6f5
   PrimJS: cbfed621662115d69e3841af2c9083266546c3ce
+  StrataModsAgeRangeModule: be127500983cc49eeddb1a20e98da67669a68eab
+  StrataModsAppearance: 18cb495e802104302428f8ba63109b2a8176bbe4
+  StrataModsAppIntegrity: 8ebcc14710be34a92bf62725e98ad4487c512df6
+  StrataModsAppleAuthentication: cbe697cca380d1d1446ede081de4248480acbe7a
+  StrataModsApplicationModule: 7a14e682e70ea6283f8cb7cec01cd46de59d4980
+  StrataModsAsset: 9facdb09dfbbf704e241a09dd30a80ab7f33033c
+  StrataModsAudio: ebc3bfdd79ee7ff73812383398e52f12ad501bca
+  StrataModsAudioRecorderModule: bec702349f5cbc42fd30b0e4adfe33be592abed5
+  StrataModsAuthSession: abf901fdec2bb0d5c56464ab54cac6ad8bfd748b
+  StrataModsBackgroundFetch: 72ef86cad850f77b00c98c517785a738d4385649
+  StrataModsBackgroundTask: b33d845c7075ffc9032dae2f4132ebb429e72931
+  StrataModsBarometerModule: 44d438bf7c1f701ba507a0c89aff83bceb07382e
+  StrataModsBatteryModule: defc9241d1d4bcd63b94dde6a708f31ddd8172ef
+  StrataModsBlobModule: a952934b8a6573cf0b21ffe1be5c202429613cef
+  StrataModsBrightnessModule: 01e0b763ddeaaef506086cbfa845d87a86562c94
+  StrataModsCalendar: 65da135e0af3dafae987172ca6d0bc08c12ff233
+  StrataModsCameraModule: e34af2af6ff89c45d7770d721ce25d4dab967117
+  StrataModsCellularModule: acec5ce7368b13aab3bdb99ece35d3e0710a9cf3
+  StrataModsClipboardModule: 44f226aeb4fcba5bc0fed2dd69e8c4786481926f
+  StrataModsConstantsModule: 62aacb17cf2c985dd11aeeecca81f887a7dc45ae
+  StrataModsContactsModule: d841552c70b869d969ae5f19a37898d962d86d99
+  StrataModsCryptoModule: 92b9d9818833c44c3c3ebc331071de61fa2c862f
+  StrataModsDevice: 4e32aef9ebe33762c2afbc305f07d9d1f45347b8
+  StrataModsDeviceMotionModule: 689a3baca91f599b2ae7a1225b7a33283bf0457d
+  StrataModsDocumentPicker: b79006753bbc468d54c196b4268b73ac057bc7db
+  StrataModsEnvInfoModule: c1bccc00f5ad22042bd35c52d56c7d1477885cd2
+  StrataModsFileSystemModule: 16e8b9c6347ee78c802c35862457d5ec1725ce96
+  StrataModsFontModule: 72e5c5dc1fa241d28166120c0015f9d2510fb520
+  StrataModsHapticsModule: ed006bac101f88f94b9303aaa67c3743f64e6906
+  StrataModsHealth: 9e4c48ea2f948719896d746ef50f3b47ed08a092
+  StrataModsHingeModule: d2a05b86ca9b7088f97a45c8a189895bb87476ec
+  StrataModsImage: 8aeb01ec5d43b3c6ba4f601353201f7e419b7c88
+  StrataModsImageManipulator: 66625e55f176ab70b53cf73a126e430d04e996e5
+  StrataModsImagePickerModule: ffae3ce1f60144b70c01aecfd78fc9418ee3d9ca
+  StrataModsIntentLauncher: 071bdd4c386b532147b4f9c197ce73ec6ec9d596
+  StrataModsKeepAwakeModule: 5c186dbfae16c710aa17e335212554e889e5fc42
+  StrataModsLightSensorModule: 2107851c59b5d185f0cf31e937d64fd0f367accc
+  StrataModsLinking: 25982caa1151896546099aad7132b0d3ad633bf6
+  StrataModsLinkPreviewModule: 65dfa67a883b5abb08fc850439a08b254d81740f
+  StrataModsLivePhoto: b1c883bd7b5d3a79225a5d456bee1e3183d38325
+  StrataModsLocalAuthenticationModule: 8a4e9f4b68dfc311c8dfb73bf5ac2823ad72d551
+  StrataModsLocalizationModule: c0245717dbecec92acf59f65533e7bfe1d42f51e
+  StrataModsLocalNotificationsModule: 4186d2c089d2824cbf5241d00b35873b0e79cf7b
+  StrataModsLocationModule: 2a099dea1d83ee7b6029a89ca64d78d837f77ead
+  StrataModsMagnetometerModule: 1f4dfc8e5477c86abf01ef43736d3870777a418d
+  StrataModsMailComposerModule: 3577b5bb7507030c555166d5fa251aec3bf7a12a
+  StrataModsMediaLibraryModule: f7ab3cd7cec669f1a97ce0776b6e1baebddba98b
+  StrataModsMusicLibrary: fe1ecdc038638cd707a63fa59a4cbb2acf23f8df
+  StrataModsNavigationBar: e3aa8c949d12971f226120eb1d3babd5aa4ddeee
+  StrataModsNetworkAddons: 6653c97f2b59e1b1cd00ecb37a37e68f90348389
+  StrataModsNetworkModule: fed41662213ec487c2b9e1ab17e95640768581c2
+  StrataModsNotificationsModule: f0001b5d3a95b9cb725536252f3a7cb17d554436
+  StrataModsPedometerModule: 7ba65f46da6a32cb4776be15f74838166b95deb8
+  StrataModsPrint: 1df116ba351558ee357aecb1d08cc3496ae7208a
+  StrataModsQuickActionsModule: bf7adc6f421825d6667dd7edc23f91144f67ed79
+  StrataModsReceiveSharingModule: 75b46ce4475cdce8e26e03975d3267ae7fc9ee99
+  StrataModsScreenCapture: 580d1e5f0fab83a52c389d09239bee28edf0a083
+  StrataModsScreenOrientationModule: 926904a75fc8958e4827327daa05c3d478ddfae4
+  StrataModsSecureStoreModule: f6dedc2cb5f4bd75d1006c120c77e9fe6cad71db
+  StrataModsSensorsModule: 07726a3507bc6a1bc44edbc179cf4430b8c15ed3
+  StrataModsSharing: 662c1828849f5f151c67c597576a8f94e05f8a96
+  StrataModsSms: 3c4a20e65d7170ecd05ac8413e0b4538ee3697e3
+  StrataModsSpeechModule: 48813aa2d609d042e44216d9460a1703869073d0
+  StrataModsSplashScreenModule: 44b533d7884d11ef3ed12f40d0f429225d0e22cc
+  StrataModsSqliteModule: 2534f5051587d29d856f5d07b8fdd30d00ee832e
+  StrataModsStandardWebCrypto: 08928c536e6ebede3c8502accda61a0a81963a28
+  StrataModsStatusBar: c2c2b288cc98139056ed5cda07305140751a0204
+  StrataModsStoreReviewModule: 3c66ccb9f1af4c7340f4bec2afe16fc5db8662f2
+  StrataModsSystemUi: 674e0be403f0a94878d0dc02a12cbc9696f89146
+  StrataModsTaskManager: a7e577cd455465a877e9b21e9a7fa5850a6eaa77
+  StrataModsTrackingTransparency: ca6b197d9b413e2cad654557631ea431c167cf51
+  StrataModsUpdatesModule: 8aed309f310c7fe49d72781a71bd50722146fbf7
+  StrataModsVideo: 3fe31cba37332d19c1b5f4433fca9fdfe7e0f47b
+  StrataModsVideoThumbnails: 2185f4907d0d6cf4a13ae75a2bae5369662d816a
+  StrataModsWebBrowserModule: 752435ece78b45769810f9345e383d4d1dcb8438
 
-PODFILE CHECKSUM: 989af4eb6594c88e046bb131b5ce7cab1ef6b814
+PODFILE CHECKSUM: bdf7daf13bdc69a9248584ce1b163cf85a1fb597
 
 COCOAPODS: 1.17.0

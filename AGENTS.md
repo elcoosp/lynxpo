@@ -7,7 +7,7 @@ with this file, stop and record the conflict in `audit/DECISIONS.md`.
 ## Prime directives
 
 1. **Evolve in place.** Use `git mv`; never rewrite history. Keep Changesets,
-   Biome, Turbo, the test suite and the playground alive.
+   oxlint/oxfmt, Turbo, the test suite and the playground alive.
 2. **Zero hand-written C++/ObjC.** Shared logic is Rust. Swift/Kotlin is either
    generated glue or a thin OS-API shim. Nitrogen's generated C++ is a compiler
    artifact: committed, `@generated`-headered, never edited.
@@ -46,7 +46,7 @@ with this file, stop and record the conflict in `audit/DECISIONS.md`.
 spec/<module>.spec.ts            SSOT per module (authoring surface)
 packages/modules/<name>/         module package (generated twins + core.rs/shim)
 packages/playground/             playground + conformance registry
-apps/go/                         Strata Go dual-engine host (from LynxpoHost)
+apps/go/                         Strata Go dual-engine host (from StrataHost)
 crates/strata-codegen/           spec -> {lynx inputs, nitro specs, rust glue,
                                  swift/kt glue, facade, tests, demo}
 crates/strata-codemod/           legacy types/+lynx.lib.json+facades -> specs

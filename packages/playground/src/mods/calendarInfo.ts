@@ -75,7 +75,7 @@ export function useCalendarInfo(): ModuleInfo {
   actions.push({ label: 'Request permission', onPress: requestPermission });
   const actCreatesampleevent = useCallback(() => {
     try {
-      const id = calendar.createEvent('LynxPo', '2026-01-01', '2026-01-02');
+      const id = calendar.createEvent('Strata', '2026-01-01', '2026-01-02');
       setLastEventId(id && id.length > 0 ? id : 'event-created');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));

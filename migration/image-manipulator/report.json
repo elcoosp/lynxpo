@@ -1,10 +1,10 @@
 {
   "module": "image-manipulator",
-  "package_name": "@lynxpo/mods-image-manipulator",
+  "package_name": "@strata/mods-image-manipulator",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "ImageManipulatorSpec",
-  "spec": "/**\n * @module image-manipulator\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.imagemanipulator\n * @native ImageManipulator\n *\n * Portable image-manipulation planning core. The Rust core owns URI\n * availability rules and parsing/validation of the actions + save-options\n * JSON; native shims execute the validated plan with platform imaging\n * APIs. `manipulateAsync` is part of the intended surface (Android twin +\n * legacy hand-written facade) even though legacy `types/` omitted it and\n * the iOS twin never implemented it.\n */\nexport interface ImageManipulatorSpec {\n  /** @thread js @async */\n  manipulateAsync(\n    uri: string,\n    actions: string,\n    saveOptions: string,\n  ): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(uri: string): Promise<boolean>;\n}\n",
+  "spec": "/**\n * @module image-manipulator\n * @platforms android,ios\n * @class A\n * @native-package com.strata.imagemanipulator\n * @native ImageManipulator\n *\n * Portable image-manipulation planning core. The Rust core owns URI\n * availability rules and parsing/validation of the actions + save-options\n * JSON; native shims execute the validated plan with platform imaging\n * APIs. `manipulateAsync` is part of the intended surface (Android twin +\n * legacy hand-written facade) even though legacy `types/` omitted it and\n * the iOS twin never implemented it.\n */\nexport interface ImageManipulatorSpec {\n  /** @thread js @async */\n  manipulateAsync(\n    uri: string,\n    actions: string,\n    saveOptions: string,\n  ): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(uri: string): Promise<boolean>;\n}\n",
   "source": {
     "types": "./packages/modules/image-manipulator/types/index.d.ts",
     "manifest": "./packages/modules/image-manipulator/lynx.lib.json",

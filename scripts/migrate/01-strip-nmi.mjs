@@ -12,7 +12,7 @@ for (const name of readdirSync(modulesDir)) {
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
 
   delete pkg.scripts?.postinstall;
-  if (pkg.devDependencies) delete pkg.devDependencies['@lynxpo/tools-nmi'];
+  if (pkg.devDependencies) delete pkg.devDependencies['@strata/tools-nmi'];
 
   writeFileSync(pkgPath, `${JSON.stringify(pkg, null, 2)}\n`);
   touched++;

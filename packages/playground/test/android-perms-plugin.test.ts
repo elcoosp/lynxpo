@@ -30,7 +30,7 @@ let original: string;
 
 beforeEach(() => {
   original = process.cwd();
-  cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'lynxpo-perms-'));
+  cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'strata-perms-'));
   process.chdir(cwd);
 });
 
@@ -67,7 +67,7 @@ describe('androidPermissionsPlugin', () => {
     const output = fs.readFileSync(path.join(cwd, 'dist/AndroidManifest.xml'), {
       encoding: 'utf-8',
     });
-    expect(output).toContain('package="com.lynxpo.app"');
+    expect(output).toContain('package="com.strata.app"');
     expect(output).toContain(
       '<uses-permission android:name="android.permission.INTERNET" />',
     );

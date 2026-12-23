@@ -1,10 +1,10 @@
 {
   "module": "video",
-  "package_name": "@lynxpo/mods-video",
+  "package_name": "@strata/mods-video",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "VideoSpec",
-  "spec": "/**\n * @module video\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.video\n * @native Video\n *\n * OS-API shim module (AVPlayer / MediaPlayer video surface).\n * `getStatus` resolves to a record per the legacy facade typing.\n */\nexport interface VideoSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  play(): void;\n\n  /** @thread js @sync */\n  pause(): void;\n\n  /** @thread js @sync */\n  setVolume(volume: number): void;\n\n  /** @thread js @sync */\n  setMuted(muted: boolean): void;\n}\n",
+  "spec": "/**\n * @module video\n * @platforms android,ios\n * @class B\n * @native-package com.strata.video\n * @native Video\n *\n * OS-API shim module (AVPlayer / MediaPlayer video surface).\n * `getStatus` resolves to a record per the legacy facade typing.\n */\nexport interface VideoSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  play(): void;\n\n  /** @thread js @sync */\n  pause(): void;\n\n  /** @thread js @sync */\n  setVolume(volume: number): void;\n\n  /** @thread js @sync */\n  setMuted(muted: boolean): void;\n}\n",
   "source": {
     "types": "./packages/modules/video/types/index.d.ts",
     "manifest": "./packages/modules/video/lynx.lib.json",

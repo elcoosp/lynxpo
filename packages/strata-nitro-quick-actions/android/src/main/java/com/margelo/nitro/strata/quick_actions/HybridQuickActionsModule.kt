@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.quick_actions
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.quickactions.QuickActionsModule
+import com.strata.quickactions.QuickActionsModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -1,10 +1,10 @@
-package com.lynxpo.updates
+package com.strata.updates
 
 import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-updates`. The ktts plugin reads this
+ * Android source-of-truth for `@strata/mods-updates`. The ktts plugin reads this
  * file and generates `src/index.ts`. Method names mirror Expo's `expo-updates`
  * native module surface. Runtime twin lives in the Lynx Explorer.
  */

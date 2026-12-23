@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-secure-store",
+  "name": "@strata/strata-nitro-secure-store",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro secure-store spike module",

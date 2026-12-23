@@ -1,10 +1,10 @@
 {
   "module": "sensors",
-  "package_name": "@lynxpo/mods-sensors",
+  "package_name": "@strata/mods-sensors",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "SensorsModuleSpec",
-  "spec": "/**\n * @module sensors\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sensors\n *\n * OS-API shim module (CoreMotion / SensorManager). Readings are\n * `{x, y, z}` records (the legacy facade's `SensorReading`); sync\n * getters resolve to `null` when no reading is available (the\n * codemod dropped the nullable union \u2014 corrected here from the legacy\n * facade typings).\n */\nexport interface SensorsModuleSpec {\n  /** @thread js @sync */\n  getAccelerometer(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  getGyroscope(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @async */\n  getAccelerometerAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  getGyroscopeAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n}\n",
+  "spec": "/**\n * @module sensors\n * @platforms android,ios\n * @class B\n * @native-package com.strata.sensors\n *\n * OS-API shim module (CoreMotion / SensorManager). Readings are\n * `{x, y, z}` records (the legacy facade's `SensorReading`); sync\n * getters resolve to `null` when no reading is available (the\n * codemod dropped the nullable union \u2014 corrected here from the legacy\n * facade typings).\n */\nexport interface SensorsModuleSpec {\n  /** @thread js @sync */\n  getAccelerometer(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  getGyroscope(): Record<string, unknown> | null;\n\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @async */\n  getAccelerometerAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  getGyroscopeAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n}\n",
   "source": {
     "types": "./packages/modules/sensors/types/index.d.ts",
     "manifest": "./packages/modules/sensors/lynx.lib.json",

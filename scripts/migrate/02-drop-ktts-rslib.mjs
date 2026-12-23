@@ -14,7 +14,7 @@ for (const name of readdirSync(modulesDir)) {
 
   // Drop the import …
   src = src.replace(
-    /import \{ pluginKotlinToTS \} from '@lynxpo\/plugins-ktts';\n/,
+    /import \{ pluginKotlinToTS \} from '@strata\/plugins-ktts';\n/,
     '',
   );
   // … and the whole plugins: [ pluginKotlinToTS({ … }) ] block (balanced braces).

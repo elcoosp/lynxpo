@@ -18,7 +18,7 @@
 ## Target
 
 - Spec: `packages/modules/notifications/spec/notifications.spec.ts` with
-  `@native-package com.lynxpo.notifications`; `@permission` annotations
+  `@native-package com.strata.notifications`; `@permission` annotations
   from frozen `docs/permissions/` data — Android-only, because iOS has
   no Info.plist usage key for notifications (documented in the frozen
   id-map; no target invented). No Rust core (Class B).

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.contacts`
+- Native package: `com.strata.contacts`
 
 ## Methods
 

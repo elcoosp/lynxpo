@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.blob
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.blob.BlobModule
+import com.strata.blob.BlobModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -229,7 +229,7 @@ function auditModule(pkgDir: string): ModuleAudit {
 
   return {
     name,
-    packageName: pkg?.name ?? `@lynxpo/mods-${name}`,
+    packageName: pkg?.name ?? `@strata/mods-${name}`,
     classGuess: cls,
     classSignals: signals,
     platforms,
@@ -263,7 +263,7 @@ const modules = fs
 
 const audits = modules.map((m) => auditModule(path.join(modulesDir, m)));
 
-// Class-C views currently live in the host app, not in @lynxpo/mods-* packages.
+// Class-C views currently live in the host app, not in @strata/mods-* packages.
 const hostDir = path.join(root, 'packages/playground/src/host');
 const hostFiles = walk(hostDir, []).filter((f) =>
   /(\.m|\.mm|\.kt|\.java|\.swift)$/.test(f),
@@ -280,7 +280,7 @@ const hostViewLoc = hostFiles.reduce<Record<string, number>>((acc, f) => {
 
 // Permission surface is declared at the host level today: iOS in Info.plist,
 // Android via the android-permissions build plugin (literal call sites).
-const infoPlist = path.join(hostDir, 'LynxpoHost/Info.plist');
+const infoPlist = path.join(hostDir, 'StrataHost/Info.plist');
 const appTsx = path.join(root, 'packages/playground/src/App.tsx');
 const hostPermissionSource = [
   fs.existsSync(infoPlist) ? fs.readFileSync(infoPlist, 'utf8') : '',

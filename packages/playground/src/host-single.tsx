@@ -9,7 +9,7 @@ export function HostSingle() {
   const { info: device } = useDeviceInfo();
   const { info: env } = useEnvInfo();
   const txt =
-    'LynxPo host renders. ' +
+    'Strata host renders. ' +
     'Device: ' +
     s(device?.brand) +
     ' ' +

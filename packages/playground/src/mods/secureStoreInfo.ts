@@ -7,7 +7,7 @@ export interface ModuleInfo {
   error: Error | null;
 }
 
-const TEST_KEY = 'lynxpo_demo_key';
+const TEST_KEY = 'strata_demo_key';
 const TEST_VALUE = 's3cr3t-🛡️';
 
 /**

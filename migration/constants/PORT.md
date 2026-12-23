@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/constants/spec/constants.spec.ts` with
-  `@native-package com.lynxpo.constants`; `systemFonts()` resolves to
+  `@native-package com.strata.constants`; `systemFonts()` resolves to
   `string[]`. No Rust core (Class B).
 - Package: `@strata/constants` dual-engine exports; `src/generated/`
   kept for `check-codegen`; native integration and `com.strata.*`

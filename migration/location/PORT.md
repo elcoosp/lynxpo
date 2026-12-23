@@ -15,7 +15,7 @@
 ## Target
 
 - Spec: `packages/modules/location/spec/location.spec.ts` with
-  `@native-package com.lynxpo.location`; `@permission` annotations from
+  `@native-package com.strata.location`; `@permission` annotations from
   frozen `docs/permissions/` data (foreground: `ACCESS_FINE_LOCATION` /
   `NSLocationWhenInUseUsageDescription`). No Rust core (Class B).
 - Package: `@strata/location` dual-engine exports; `src/generated/`

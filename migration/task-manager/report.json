@@ -1,10 +1,10 @@
 {
   "module": "task-manager",
-  "package_name": "@lynxpo/mods-task-manager",
+  "package_name": "@strata/mods-task-manager",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "TaskManagerSpec",
-  "spec": "/**\n * @module task-manager\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.taskmanager\n * @native TaskManager\n *\n * OS-API shim module (background-task registry). All methods are\n * synchronous in the legacy facade despite the `Async` name on\n * `unregisterTaskAsync` (codemod Promise lift corrected here);\n * `getRegisteredTasks` resolves to a string array per facade typing.\n */\nexport interface TaskManagerSpec {\n  /** @thread js @sync */\n  isTaskRegistered(taskName: string): boolean;\n\n  /** @thread js @sync */\n  getRegisteredTasks(): string[];\n\n  /** @thread js @sync */\n  unregisterTaskAsync(taskName: string): void;\n}\n",
+  "spec": "/**\n * @module task-manager\n * @platforms android,ios\n * @class B\n * @native-package com.strata.taskmanager\n * @native TaskManager\n *\n * OS-API shim module (background-task registry). All methods are\n * synchronous in the legacy facade despite the `Async` name on\n * `unregisterTaskAsync` (codemod Promise lift corrected here);\n * `getRegisteredTasks` resolves to a string array per facade typing.\n */\nexport interface TaskManagerSpec {\n  /** @thread js @sync */\n  isTaskRegistered(taskName: string): boolean;\n\n  /** @thread js @sync */\n  getRegisteredTasks(): string[];\n\n  /** @thread js @sync */\n  unregisterTaskAsync(taskName: string): void;\n}\n",
   "source": {
     "types": "./packages/modules/task-manager/types/index.d.ts",
     "manifest": "./packages/modules/task-manager/lynx.lib.json",

@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-background-task",
+  "name": "@strata/strata-nitro-background-task",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro background-task module",

@@ -1,10 +1,10 @@
 {
   "module": "updates",
-  "package_name": "@lynxpo/mods-updates",
+  "package_name": "@strata/mods-updates",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "UpdatesModuleSpec",
-  "spec": "/**\n * @module updates\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.updates\n *\n * OS-API shim module (Expo Updates-style OTA surface). Async methods\n * resolve to records/booleans per the legacy types + facade\n * passthroughs. No playground showcase hook exists for this module.\n */\nexport interface UpdatesModuleSpec {\n  /** @thread js @async */\n  getNativeStateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  checkForUpdateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  fetchUpdateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isUpdateAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  reloadAsync(): Promise<void>;\n}\n",
+  "spec": "/**\n * @module updates\n * @platforms android,ios\n * @class B\n * @native-package com.strata.updates\n *\n * OS-API shim module (Expo Updates-style OTA surface). Async methods\n * resolve to records/booleans per the legacy types + facade\n * passthroughs. No playground showcase hook exists for this module.\n */\nexport interface UpdatesModuleSpec {\n  /** @thread js @async */\n  getNativeStateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  checkForUpdateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  fetchUpdateAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  isUpdateAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  reloadAsync(): Promise<void>;\n}\n",
   "source": {
     "types": "./packages/modules/updates/types/index.d.ts",
     "manifest": "./packages/modules/updates/lynx.lib.json",

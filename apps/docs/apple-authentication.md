@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.appleauthentication`
+- Native package: `com.strata.appleauthentication`
 - Native module name: `AppleAuthentication`
 
 ## Methods

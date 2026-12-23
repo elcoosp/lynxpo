@@ -1,10 +1,10 @@
-package com.lynxpo.linkpreview
+package com.strata.linkpreview
 
 import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-link-preview`. The ktts plugin reads
+ * Android source-of-truth for `@strata/mods-link-preview`. The ktts plugin reads
  * this file and generates `src/index.ts`. Method names mirror Expo's
  * `expo-link-preview` native module surface. Runtime twin lives in the Lynx
  * Explorer.

@@ -1,10 +1,10 @@
 {
   "module": "network-addons",
-  "package_name": "@lynxpo/mods-network-addons",
+  "package_name": "@strata/mods-network-addons",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "NetworkAddonsSpec",
-  "spec": "/**\n * @module network-addons\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.networkaddons\n * @native NetworkAddons\n *\n * OS-API shim module (TLS/network instrumentation add-ons). Despite\n * their `Async` names, all methods are synchronous in the legacy\n * facade and both native twins, so they stay `@sync` (codemod Promise\n * lifts corrected here from facade evidence).\n */\nexport interface NetworkAddonsSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  certificateInfoAsync(host: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  addInterceptorAsync(name: string): boolean;\n}\n",
+  "spec": "/**\n * @module network-addons\n * @platforms android,ios\n * @class B\n * @native-package com.strata.networkaddons\n * @native NetworkAddons\n *\n * OS-API shim module (TLS/network instrumentation add-ons). Despite\n * their `Async` names, all methods are synchronous in the legacy\n * facade and both native twins, so they stay `@sync` (codemod Promise\n * lifts corrected here from facade evidence).\n */\nexport interface NetworkAddonsSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  certificateInfoAsync(host: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  addInterceptorAsync(name: string): boolean;\n}\n",
   "source": {
     "types": "./packages/modules/network-addons/types/index.d.ts",
     "manifest": "./packages/modules/network-addons/lynx.lib.json",

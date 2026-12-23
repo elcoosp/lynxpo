@@ -384,13 +384,12 @@ pub fn merge_manifest(existing: Option<&str>, android: &BTreeSet<String>) -> Res
     loop {
         match reader.read_event_into(&mut buffer) {
             Ok(quick_xml::events::Event::Empty(event) | quick_xml::events::Event::Start(event))
-                if event.name().as_ref() == b"uses-permission" =>
+                if event.name().as_ref() == "uses-permission" =>
             {
                 for attribute in event.attributes() {
                     let attribute = attribute.map_err(|error| Error::Xml(error.to_string()))?;
-                    if attribute.key.as_ref() == b"android:name" {
-                        present
-                            .insert(String::from_utf8_lossy(attribute.value.as_ref()).into_owned());
+                    if attribute.key.as_ref() == "android:name" {
+                        present.insert(attribute.value.as_ref().to_owned());
                     }
                 }
             }

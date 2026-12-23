@@ -1,10 +1,10 @@
 {
   "module": "auth-session",
-  "package_name": "@lynxpo/mods-auth-session",
+  "package_name": "@strata/mods-auth-session",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "AuthSessionSpec",
-  "spec": "/**\n * @module auth-session\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.authsession\n * @native AuthSession\n *\n * OS-API shim module (Expo AuthSession-style redirect surface).\n * Despite their `Async` names all three methods are synchronous in\n * the legacy facade and both native twins, so the spec keeps them\n * `@sync` (the codemod's name-based Promise lift is corrected here\n * from facade evidence).\n */\nexport interface AuthSessionSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  redirectUriAsync(): string;\n\n  /** @thread js @sync */\n  providerInfoAsync(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module auth-session\n * @platforms android,ios\n * @class B\n * @native-package com.strata.authsession\n * @native AuthSession\n *\n * OS-API shim module (Expo AuthSession-style redirect surface).\n * Despite their `Async` names all three methods are synchronous in\n * the legacy facade and both native twins, so the spec keeps them\n * `@sync` (the codemod's name-based Promise lift is corrected here\n * from facade evidence).\n */\nexport interface AuthSessionSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  redirectUriAsync(): string;\n\n  /** @thread js @sync */\n  providerInfoAsync(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/auth-session/types/index.d.ts",
     "manifest": "./packages/modules/auth-session/lynx.lib.json",

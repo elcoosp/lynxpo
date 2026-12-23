@@ -59,7 +59,7 @@ export function useBackgroundTaskInfo(): ModuleInfo {
   const actRegistertask = useCallback(() => {
     try {
       backgroundTask.registerTaskAsync(
-        'LynxPoBgTask',
+        'StrataBgTask',
         JSON.stringify({ minimumInterval: 15 }),
       );
     } catch (err) {
@@ -71,7 +71,7 @@ export function useBackgroundTaskInfo(): ModuleInfo {
   actions.push({ label: 'Register task', onPress: actRegistertask });
   const actUnregistertask = useCallback(() => {
     try {
-      backgroundTask.unregisterTaskAsync('LynxPoBgTask');
+      backgroundTask.unregisterTaskAsync('StrataBgTask');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

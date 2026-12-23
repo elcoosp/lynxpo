@@ -8,7 +8,7 @@ export function HostSync() {
   // Synchronous native getters in the initial render — no re-render, so the
   // engine never re-applies struct props (frame/bounds) via the NSInvocation bridge.
   const txt =
-    'LynxPo host renders. ' +
+    'Strata host renders. ' +
     'Device: ' +
     s(device.brand()) +
     ' ' +

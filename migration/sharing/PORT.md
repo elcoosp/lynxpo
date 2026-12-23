@@ -10,7 +10,7 @@
 ## Target
 
 - Spec: `packages/modules/sharing/spec/sharing.spec.ts` with
-  `@native-package com.lynxpo.sharing` and `@native Sharing`;
+  `@native-package com.strata.sharing` and `@native Sharing`;
   `shareAsync` stays `@sync` (main thread) per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/sharing` dual-engine exports; `src/generated/`

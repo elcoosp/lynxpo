@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.sharing`
+- Native package: `com.strata.sharing`
 - Native module name: `Sharing`
 
 ## Methods

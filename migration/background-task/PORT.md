@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/background-task/spec/background-task.spec.ts`
-  with `@native-package com.lynxpo.backgroundtask` and
+  with `@native-package com.strata.backgroundtask` and
   `@native BackgroundTask`; all `@sync` per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/background-task` dual-engine exports;

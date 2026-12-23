@@ -1,4 +1,4 @@
-type LynxpoNativeElementProps = {
+type StrataNativeElementProps = {
   children?: unknown;
   className?: string;
   key?: string | number;
@@ -8,19 +8,19 @@ type LynxpoNativeElementProps = {
 declare module '@lynx-js/react/jsx-runtime' {
   namespace JSX {
     interface IntrinsicElements {
-      'linear-gradient': LynxpoNativeElementProps;
-      'lynxpo-blur': LynxpoNativeElementProps;
-      'lynxpo-camera': LynxpoNativeElementProps;
-      'lynxpo-checkbox': LynxpoNativeElementProps;
-      'lynxpo-dom': LynxpoNativeElementProps;
-      'lynxpo-gl': LynxpoNativeElementProps;
-      'lynxpo-glass-effect': LynxpoNativeElementProps;
-      'lynxpo-image': LynxpoNativeElementProps;
-      'lynxpo-mesh-gradient': LynxpoNativeElementProps;
-      'lynxpo-symbols': LynxpoNativeElementProps;
-      'lynxpo-ui-button': LynxpoNativeElementProps;
-      'lynxpo-video': LynxpoNativeElementProps;
-      'lynxpo-widget-card': LynxpoNativeElementProps;
+      'linear-gradient': StrataNativeElementProps;
+      'strata-blur': StrataNativeElementProps;
+      'strata-camera': StrataNativeElementProps;
+      'strata-checkbox': StrataNativeElementProps;
+      'strata-dom': StrataNativeElementProps;
+      'strata-gl': StrataNativeElementProps;
+      'strata-glass-effect': StrataNativeElementProps;
+      'strata-image': StrataNativeElementProps;
+      'strata-mesh-gradient': StrataNativeElementProps;
+      'strata-symbols': StrataNativeElementProps;
+      'strata-ui-button': StrataNativeElementProps;
+      'strata-video': StrataNativeElementProps;
+      'strata-widget-card': StrataNativeElementProps;
     }
   }
 }

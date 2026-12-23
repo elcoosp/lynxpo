@@ -4,7 +4,7 @@
  * @class C
  * @view StrataWidgetCardView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-widget-card>`
+ * Class-C shared view skeleton for the legacy `<strata-widget-card>`
  * host view (props: corner-radius, background-color).
  */
 export interface WidgetCardViewSpec {

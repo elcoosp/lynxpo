@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.backgroundtask`
+- Native package: `com.strata.backgroundtask`
 - Native module name: `BackgroundTask`
 
 ## Methods

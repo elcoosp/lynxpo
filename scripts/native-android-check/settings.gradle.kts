@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "lynxpo-native-android-check"
+rootProject.name = "strata-native-android-check"
 include(":lib")

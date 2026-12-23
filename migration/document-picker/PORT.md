@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/document-picker/spec/document-picker.spec.ts`
-  with `@native-package com.lynxpo.documentpicker` and
+  with `@native-package com.strata.documentpicker` and
   `@native DocumentPicker`; `documentAsync` is `@thread main @sync`
   per facade evidence. No Rust core (Class B), no `@permission`.
 - Package: `@strata/document-picker` dual-engine exports;

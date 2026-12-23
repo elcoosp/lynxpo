@@ -4,7 +4,7 @@
 
 - `packages/modules/music-library/types/index.d.ts`: `getAlbums(): any`,
   `getSongs(albumId): any`, `requestPermissions(): any`, `getPermissions(): any`.
-  (No upstream `expo-music-library` exists; this is a retained LynxPo
+  (No upstream `expo-music-library` exists; this is a retained Strata
   original — see the legacy facade header.)
 - iOS (`MusicLibrary.m`): `getAlbums`/`getSongs` return `[]`;
   permissions hardcoded `{undetermined, false}`.
@@ -17,7 +17,7 @@
 ## Target
 
 - Spec: `packages/modules/music-library/spec/music-library.spec.ts` with
-  `@native-package com.lynxpo.musiclibrary` and `@native MusicLibrary`;
+  `@native-package com.strata.musiclibrary` and `@native MusicLibrary`;
   returns resolve to typed arrays/records from facade + native evidence.
 - Core: `crates/strata-m-music-library` (std + shared
   `strata-m-contacts`). It owns album/song record parsing (missing

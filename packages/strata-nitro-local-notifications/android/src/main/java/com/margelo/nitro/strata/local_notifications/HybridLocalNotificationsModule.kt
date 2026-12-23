@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.local_notifications
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.localnotifications.LocalNotificationsModule
+import com.strata.localnotifications.LocalNotificationsModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -1,10 +1,10 @@
 {
   "module": "asset",
-  "package_name": "@lynxpo/mods-asset",
+  "package_name": "@strata/mods-asset",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "AssetSpec",
-  "spec": "/**\n * @module asset\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.asset\n * @native Asset\n *\n * OS-API shim module (Expo Asset-style uri resolution). Despite their\n * `Async` names, all three methods are synchronous in the legacy\n * facade and both native twins (boolean / record / string returns),\n * so the spec keeps them `@sync` \u2014 the codemod's name-based Promise\n * lift is corrected here from facade evidence.\n */\nexport interface AssetSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  assetInfoAsync(uri: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  localUriAsync(uri: string): string;\n}\n",
+  "spec": "/**\n * @module asset\n * @platforms android,ios\n * @class B\n * @native-package com.strata.asset\n * @native Asset\n *\n * OS-API shim module (Expo Asset-style uri resolution). Despite their\n * `Async` names, all three methods are synchronous in the legacy\n * facade and both native twins (boolean / record / string returns),\n * so the spec keeps them `@sync` \u2014 the codemod's name-based Promise\n * lift is corrected here from facade evidence.\n */\nexport interface AssetSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @sync */\n  assetInfoAsync(uri: string): Record<string, unknown>;\n\n  /** @thread js @sync */\n  localUriAsync(uri: string): string;\n}\n",
   "source": {
     "types": "./packages/modules/asset/types/index.d.ts",
     "manifest": "./packages/modules/asset/lynx.lib.json",

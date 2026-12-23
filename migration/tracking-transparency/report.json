@@ -1,10 +1,10 @@
 {
   "module": "tracking-transparency",
-  "package_name": "@lynxpo/mods-tracking-transparency",
+  "package_name": "@strata/mods-tracking-transparency",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "TrackingTransparencySpec",
-  "spec": "/**\n * @module tracking-transparency\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.trackingtransparency\n * @native TrackingTransparency\n *\n * OS-API shim module (App Tracking Transparency). Both methods are\n * synchronous string reads in the legacy facade; `requestAuthorization`\n * presents the ATT prompt and carries the frozen-data-backed\n * `@permission ios:NSUserTrackingUsageDescription` annotation (the\n * raw iOS permissions doc lists the key; Android has no ATT prompt).\n */\nexport interface TrackingTransparencySpec {\n  /** @thread js @sync */\n  getAuthorizationStatus(): string;\n\n  /** @thread js @sync @permission ios:NSUserTrackingUsageDescription */\n  requestAuthorization(): string;\n}\n",
+  "spec": "/**\n * @module tracking-transparency\n * @platforms android,ios\n * @class B\n * @native-package com.strata.trackingtransparency\n * @native TrackingTransparency\n *\n * OS-API shim module (App Tracking Transparency). Both methods are\n * synchronous string reads in the legacy facade; `requestAuthorization`\n * presents the ATT prompt and carries the frozen-data-backed\n * `@permission ios:NSUserTrackingUsageDescription` annotation (the\n * raw iOS permissions doc lists the key; Android has no ATT prompt).\n */\nexport interface TrackingTransparencySpec {\n  /** @thread js @sync */\n  getAuthorizationStatus(): string;\n\n  /** @thread js @sync @permission ios:NSUserTrackingUsageDescription */\n  requestAuthorization(): string;\n}\n",
   "source": {
     "types": "./packages/modules/tracking-transparency/types/index.d.ts",
     "manifest": "./packages/modules/tracking-transparency/lynx.lib.json",

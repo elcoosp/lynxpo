@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/cellular/spec/cellular.spec.ts` with
-  `@native-package com.lynxpo.cellular`; async returns per facade.
+  `@native-package com.strata.cellular`; async returns per facade.
   No Rust core (Class B), no permission annotations (carrier info reads
   need none beyond platform defaults in the legacy twins).
 - Package: `@strata/cellular` dual-engine exports; `src/generated/`

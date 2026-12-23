@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.sms`
+- Native package: `com.strata.sms`
 - Native module name: `Sms`
 
 ## Methods

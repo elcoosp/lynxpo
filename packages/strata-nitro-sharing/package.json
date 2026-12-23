@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-sharing",
+  "name": "@strata/strata-nitro-sharing",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro sharing module",

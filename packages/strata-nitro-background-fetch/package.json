@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-background-fetch",
+  "name": "@strata/strata-nitro-background-fetch",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro background-fetch module",

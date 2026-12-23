@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/asset/spec/asset.spec.ts` with
-  `@native-package com.lynxpo.asset` and `@native Asset`; all methods
+  `@native-package com.strata.asset` and `@native Asset`; all methods
   `@sync` per facade evidence (codemod Promise lift corrected).
   No Rust core (Class B).
 - Package: `@strata/asset` dual-engine exports; `src/generated/` kept

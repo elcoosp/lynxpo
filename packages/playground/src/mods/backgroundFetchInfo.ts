@@ -53,7 +53,7 @@ export function useBackgroundFetchInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actRegisterfetch = useCallback(() => {
     try {
-      backgroundFetch.registerTaskAsync('LynxPoFetch');
+      backgroundFetch.registerTaskAsync('StrataFetch');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {
@@ -63,7 +63,7 @@ export function useBackgroundFetchInfo(): ModuleInfo {
   actions.push({ label: 'Register fetch', onPress: actRegisterfetch });
   const actUnregister = useCallback(() => {
     try {
-      backgroundFetch.unregisterTaskAsync('LynxPoFetch');
+      backgroundFetch.unregisterTaskAsync('StrataFetch');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

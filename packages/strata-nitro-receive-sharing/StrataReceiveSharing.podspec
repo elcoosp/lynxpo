@@ -6,7 +6,7 @@ Pod::Spec.new do |s|
   s.name         = 'StrataReceiveSharing'
   s.version      = package['version']
   s.summary      = package['description']
-  s.homepage     = 'https://github.com/elcoosp/lynxpo'
+  s.homepage     = 'https://github.com/elcoosp/strata'
   s.license      = { :type => 'Apache-2.0' }
   s.authors      = 'Strata'
   s.source       = { :path => '.' }

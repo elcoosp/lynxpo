@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.image_picker
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.imagepicker.ImagePickerModule
+import com.strata.imagepicker.ImagePickerModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

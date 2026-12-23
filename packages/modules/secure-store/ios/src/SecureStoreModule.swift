@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -8,7 +8,7 @@ import Security
 /// Swift shim for the secure-store module (integration tranche,
 /// replacing the legacy ObjC twin). Keychain generic-password
 /// storage ported 1:1. The keychain service string deliberately
-/// stays `com.lynxpo.securestore` — renaming it would orphan items
+/// stays `com.strata.securestore` — renaming it would orphan items
 /// already stored under the legacy service. Registration name
 /// stays `SecureStoreModule` via `@objc`.
 // Autolink registration marker (cocoapods-lynx-library scans sources for this declaration):
@@ -35,7 +35,7 @@ public final class SecureStoreModule: NSObject, SecureStoreModuleSpec {
   @objc public required init(param: Any) {
     super.init()
   }
-  private static let service = "com.lynxpo.securestore"
+  private static let service = "com.strata.securestore"
 
   @objc public func isAvailable() -> Bool { true }
 

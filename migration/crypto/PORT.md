@@ -16,7 +16,7 @@
 ## Target
 
 - Spec: `packages/modules/crypto/spec/crypto.spec.ts` with
-  `@native-package com.lynxpo.crypto`; the two legacy `any` async returns
+  `@native-package com.strata.crypto`; the two legacy `any` async returns
   resolve to `Promise<string | null>` from the native evidence above.
 - Core: `crates/strata-m-crypto` on RustCrypto (`sha1`/`sha2`/`md-5` 0.10),
   `base64` 0.22, `rand` 0.8 (OsRng). `digest_string`, `random_bytes`,

@@ -4,7 +4,7 @@
  * @class C
  * @view StrataMeshGradientView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-mesh-gradient>`
+ * Class-C shared view skeleton for the legacy `<strata-mesh-gradient>`
  * host view (props: colors, points, columns, rows, smooths-colors).
  * `points` carries the flattened mesh geometry coordinates.
  */

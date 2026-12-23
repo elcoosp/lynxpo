@@ -1,10 +1,10 @@
 {
   "module": "mail-composer",
-  "package_name": "@lynxpo/mods-mail-composer",
+  "package_name": "@strata/mods-mail-composer",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "MailComposerModuleSpec",
-  "spec": "/**\n * @module mail-composer\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.mailcomposer\n *\n * OS-API shim module (MFMailComposeViewController / ACTION_SENDTO).\n * Client lists resolve to `string[]` per the legacy facade (codemod\n * Record fallbacks corrected here). `composeAsync` is part of the\n * intended surface (both native twins + legacy facade + playground)\n * even though legacy `types/` omitted it \u2014 same drift correction as\n * image-manipulator's `manipulateAsync`.\n */\nexport interface MailComposerModuleSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @sync */\n  getClients(): string[];\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  getClientsAsync(): Promise<string[]>;\n\n  /** @thread main @async */\n  composeAsync(\n    subject: string,\n    body: string,\n    recipients: string,\n  ): Promise<void>;\n}\n",
+  "spec": "/**\n * @module mail-composer\n * @platforms android,ios\n * @class B\n * @native-package com.strata.mailcomposer\n *\n * OS-API shim module (MFMailComposeViewController / ACTION_SENDTO).\n * Client lists resolve to `string[]` per the legacy facade (codemod\n * Record fallbacks corrected here). `composeAsync` is part of the\n * intended surface (both native twins + legacy facade + playground)\n * even though legacy `types/` omitted it \u2014 same drift correction as\n * image-manipulator's `manipulateAsync`.\n */\nexport interface MailComposerModuleSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread js @sync */\n  getClients(): string[];\n\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  getClientsAsync(): Promise<string[]>;\n\n  /** @thread main @async */\n  composeAsync(\n    subject: string,\n    body: string,\n    recipients: string,\n  ): Promise<void>;\n}\n",
   "source": {
     "types": "./packages/modules/mail-composer/types/index.d.ts",
     "manifest": "./packages/modules/mail-composer/lynx.lib.json",

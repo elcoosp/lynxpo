@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-document-picker",
+  "name": "@strata/strata-nitro-document-picker",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro document-picker module",

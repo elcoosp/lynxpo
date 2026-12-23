@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.receive_sharing
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.receivesharing.ReceiveSharingModule
+import com.strata.receivesharing.ReceiveSharingModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

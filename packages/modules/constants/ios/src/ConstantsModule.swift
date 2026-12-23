@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -37,7 +37,7 @@ public final class ConstantsModule: NSObject, ConstantsModuleSpec {
     super.init()
   }
   @objc public func appOwnership() -> String {
-    // Lynxpo runs as a bare app, mirroring Expo's bare workflow.
+    // Strata runs as a bare app, mirroring Expo's bare workflow.
     "bare"
   }
 

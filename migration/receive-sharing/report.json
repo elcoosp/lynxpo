@@ -1,10 +1,10 @@
 {
   "module": "receive-sharing",
-  "package_name": "@lynxpo/mods-receive-sharing",
+  "package_name": "@strata/mods-receive-sharing",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "ReceiveSharingModuleSpec",
-  "spec": "/**\n * @module receive-sharing\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.receivesharing\n *\n * OS-API shim module (shared-intent delivery). Shapes follow the\n * legacy facade: `getInitialIntentAsync`/`addListener` are\n * Promise-typed passthroughs, while `hasIntentAsync` is a synchronous\n * boolean in both twins (codemod name-based lifts corrected here).\n * No playground showcase hook exists for this module.\n */\nexport interface ReceiveSharingModuleSpec {\n  /** @thread js @async */\n  getInitialIntentAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  hasIntentAsync(): boolean;\n\n  /** @thread js @async */\n  addListener(event: string): Promise<void>;\n}\n",
+  "spec": "/**\n * @module receive-sharing\n * @platforms android,ios\n * @class B\n * @native-package com.strata.receivesharing\n *\n * OS-API shim module (shared-intent delivery). Shapes follow the\n * legacy facade: `getInitialIntentAsync`/`addListener` are\n * Promise-typed passthroughs, while `hasIntentAsync` is a synchronous\n * boolean in both twins (codemod name-based lifts corrected here).\n * No playground showcase hook exists for this module.\n */\nexport interface ReceiveSharingModuleSpec {\n  /** @thread js @async */\n  getInitialIntentAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  hasIntentAsync(): boolean;\n\n  /** @thread js @async */\n  addListener(event: string): Promise<void>;\n}\n",
   "source": {
     "types": "./packages/modules/receive-sharing/types/index.d.ts",
     "manifest": "./packages/modules/receive-sharing/lynx.lib.json",

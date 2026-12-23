@@ -16,7 +16,7 @@
 ## Target
 
 - Spec: `packages/modules/contacts/spec/contacts.spec.ts` with
-  `@native-package com.lynxpo.contacts`; the legacy `any` permission return
+  `@native-package com.strata.contacts`; the legacy `any` permission return
   resolves to `Promise<Record<string, unknown>>` from the native evidence
   above (`{status, granted}` on both platforms).
 - Core: `crates/strata-m-contacts` (no external crates). It owns

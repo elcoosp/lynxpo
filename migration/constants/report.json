@@ -1,10 +1,10 @@
 {
   "module": "constants",
-  "package_name": "@lynxpo/mods-constants",
+  "package_name": "@strata/mods-constants",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "ConstantsModuleSpec",
-  "spec": "/**\n * @module constants\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.constants\n *\n * OS-API shim module (Expo Constants-style environment surface).\n * `systemFonts` resolves to a string array per the legacy facade\n * typing (codemod Record fallback corrected here).\n */\nexport interface ConstantsModuleSpec {\n  /** @thread js @sync */\n  appOwnership(): string;\n\n  /** @thread js @sync */\n  platform(): string;\n\n  /** @thread js @sync */\n  executionEnvironment(): string;\n\n  /** @thread js @sync */\n  sessionId(): string;\n\n  /** @thread js @sync */\n  installationId(): string;\n\n  /** @thread js @sync */\n  isHeadless(): boolean;\n\n  /** @thread js @sync */\n  systemFonts(): string[];\n\n  /** @thread js @sync */\n  version(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module constants\n * @platforms android,ios\n * @class B\n * @native-package com.strata.constants\n *\n * OS-API shim module (Expo Constants-style environment surface).\n * `systemFonts` resolves to a string array per the legacy facade\n * typing (codemod Record fallback corrected here).\n */\nexport interface ConstantsModuleSpec {\n  /** @thread js @sync */\n  appOwnership(): string;\n\n  /** @thread js @sync */\n  platform(): string;\n\n  /** @thread js @sync */\n  executionEnvironment(): string;\n\n  /** @thread js @sync */\n  sessionId(): string;\n\n  /** @thread js @sync */\n  installationId(): string;\n\n  /** @thread js @sync */\n  isHeadless(): boolean;\n\n  /** @thread js @sync */\n  systemFonts(): string[];\n\n  /** @thread js @sync */\n  version(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/constants/types/index.d.ts",
     "manifest": "./packages/modules/constants/lynx.lib.json",

@@ -10,7 +10,7 @@ rate, orientation quaternion, and update interval.
 ## Target
 
 - Spec: `packages/modules/device-motion/spec/device-motion.spec.ts`
-  (`@native-package com.lynxpo.devicemotion`), Class A.
+  (`@native-package com.strata.devicemotion`), Class A.
 - Core: `crates/strata-m-device-motion` (std + shared contacts
   snapshot): component sanitization, Euclidean magnitudes, unit
   quaternion normalization with identity fallback, pitch/roll from

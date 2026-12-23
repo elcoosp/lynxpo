@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.speech
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.speech.SpeechModule
+import com.strata.speech.SpeechModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/image-manipulator/spec/image-manipulator.spec.ts`
-  with `@native-package com.lynxpo.imagemanipulator` and
+  with `@native-package com.strata.imagemanipulator` and
   `@native ImageManipulator`; full intended surface:
   `manipulateAsync(uri, actions, saveOptions): Promise<Record<...>>` and
   `isAvailableAsync(uri): Promise<boolean>`.

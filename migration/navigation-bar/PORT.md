@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/navigation-bar/spec/navigation-bar.spec.ts`
-  with `@native-package com.lynxpo.navigationbar` and
+  with `@native-package com.strata.navigationbar` and
   `@native NavigationBar`. No Rust core (Class B).
 - Package: `@strata/navigation-bar` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

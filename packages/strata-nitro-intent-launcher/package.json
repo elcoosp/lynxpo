@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-intent-launcher",
+  "name": "@strata/strata-nitro-intent-launcher",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro intent-launcher module",

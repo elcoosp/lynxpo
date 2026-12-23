@@ -39,7 +39,7 @@ export interface Options {
 }
 
 export const defaultOptions: Options = {
-  packageId: 'com.lynxpo.app',
+  packageId: 'com.strata.app',
   injectionRules: {
     autoAdd: {
       // `normal` permissions are granted at install time and safe to auto-inject.

@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.trackingtransparency`
+- Native package: `com.strata.trackingtransparency`
 - Native module name: `TrackingTransparency`
 
 ## Methods

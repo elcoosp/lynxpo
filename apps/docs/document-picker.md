@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.documentpicker`
+- Native package: `com.strata.documentpicker`
 - Native module name: `DocumentPicker`
 
 ## Methods

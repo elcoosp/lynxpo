@@ -1,5 +1,5 @@
 /**
- * Publish-readiness gate for every module package (legacy @lynxpo/mods-* or
+ * Publish-readiness gate for every module package (legacy module names or
  * migrated @strata/*).
  *
  * Every module is meant to ship to npm (publishConfig.access = public) and be
@@ -110,7 +110,7 @@ const strataPackages = new Set([
 const dualEnginePackages = new Set(strataPackages);
 
 const expectedPackageName = (name: string): string =>
-  strataPackages.has(name) ? `@strata/${name}` : `@lynxpo/mods-${name}`;
+  strataPackages.has(name) ? `@strata/${name}` : `@strata/mods-${name}`;
 
 const readJson = (file: string): Record<string, unknown> =>
   JSON.parse(fs.readFileSync(file, 'utf8')) as Record<string, unknown>;
@@ -193,12 +193,12 @@ describe('publish readiness', () => {
       it('points repository, bugs and homepage at this repo', () => {
         expect(pkg.repository).toEqual({
           type: 'git',
-          url: 'git+https://github.com/elcoosp/lynxpo.git',
+          url: 'git+https://github.com/elcoosp/strata.git',
           directory: `packages/modules/${name}`,
         });
-        expect(pkg.bugs?.url).toBe('https://github.com/elcoosp/lynxpo/issues');
+        expect(pkg.bugs?.url).toBe('https://github.com/elcoosp/strata/issues');
         expect(pkg.homepage).toBe(
-          `https://github.com/elcoosp/lynxpo/tree/main/packages/modules/${name}#readme`,
+          `https://github.com/elcoosp/strata/tree/main/packages/modules/${name}#readme`,
         );
       });
 
@@ -220,7 +220,7 @@ describe('publish readiness', () => {
           };
         };
         expect(lib.platforms?.android?.packageName).toMatch(
-          /^com\.(?:lynxpo|strata)\.[a-z0-9]+$/,
+          /^com\.(?:strata|strata)\.[a-z0-9]+$/,
         );
         expect(lib.platforms?.android?.sourceDir ?? 'android').toBe('android');
         expect(lib.platforms?.ios?.sourceDir ?? 'ios').toBe('ios');
@@ -277,7 +277,7 @@ describe('publish readiness', () => {
       engines: { node: string };
       packageManager: string;
     };
-    expect(root.name).toBe('@lynxpo/root');
+    expect(root.name).toBe('@strata/root');
     expect(root.private).toBe(true);
     expect(root.engines?.node).toBeTypeOf('string');
     expect(root.packageManager, 'packageManager pins pnpm').toMatch(

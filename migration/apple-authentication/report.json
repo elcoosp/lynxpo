@@ -1,10 +1,10 @@
 {
   "module": "apple-authentication",
-  "package_name": "@lynxpo/mods-apple-authentication",
+  "package_name": "@strata/mods-apple-authentication",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "AppleAuthenticationSpec",
-  "spec": "/**\n * @module apple-authentication\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.appleauthentication\n * @native AppleAuthentication\n *\n * OS-API shim module (Sign in with Apple / ASAuthorization). Despite\n * its `Async` name, `isAvailableAsync` is a synchronous boolean in\n * the legacy facade (codemod Promise lift corrected here); the two\n * callback forms resolve to Promises per the legacy facade typings.\n */\nexport interface AppleAuthenticationSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @async */\n  credentialAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  credentialStateAsync(user: string): Promise<string>;\n}\n",
+  "spec": "/**\n * @module apple-authentication\n * @platforms android,ios\n * @class B\n * @native-package com.strata.appleauthentication\n * @native AppleAuthentication\n *\n * OS-API shim module (Sign in with Apple / ASAuthorization). Despite\n * its `Async` name, `isAvailableAsync` is a synchronous boolean in\n * the legacy facade (codemod Promise lift corrected here); the two\n * callback forms resolve to Promises per the legacy facade typings.\n */\nexport interface AppleAuthenticationSpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @async */\n  credentialAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  credentialStateAsync(user: string): Promise<string>;\n}\n",
   "source": {
     "types": "./packages/modules/apple-authentication/types/index.d.ts",
     "manifest": "./packages/modules/apple-authentication/lynx.lib.json",

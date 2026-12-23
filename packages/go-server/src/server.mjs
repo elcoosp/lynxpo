@@ -4,7 +4,7 @@
  *
  * - Lynx: `GET /lynx` renders a QR encoding
  *   `http://<host>:<port>/bundles/<entry>.lynx.bundle?fullscreen=true&enable_napi_addon=true`
- *   (the semantics the LynxpoHost expects), plus the plain URL.
+ *   (the semantics the StrataHost expects), plus the plain URL.
  * - Nitro: `GET /nitro` renders a QR for the Metro dev URL of
  *   `apps/nitro-host` (NitroUI bundle URLs are Q-U3-gated; Metro is
  *   the documented flow until then).

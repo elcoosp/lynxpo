@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-file-system",
+  "name": "@strata/strata-nitro-file-system",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro file-system module",

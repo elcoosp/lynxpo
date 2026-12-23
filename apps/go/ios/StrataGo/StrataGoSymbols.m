@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -104,5 +104,5 @@ LYNX_PROP_SETTER("symbol-type", setSymbolType, NSString *) { ((StrataGoSymbolsVi
 LYNX_PROP_SETTER("tint-color", setTintColor, NSString *) { ((StrataGoSymbolsView *)self.view).tint = value; [((StrataGoSymbolsView *)self.view) reload]; }
 LYNX_PROP_SETTER("point-size", setPointSize, CGFloat) { ((StrataGoSymbolsView *)self.view).pointSize = value; [((StrataGoSymbolsView *)self.view) reload]; }
 
-LYNX_LAZY_REGISTER_UI("lynxpo-symbols")
+LYNX_LAZY_REGISTER_UI("strata-symbols")
 @end

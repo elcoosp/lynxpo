@@ -1,5 +1,5 @@
 /**
- * Facade contract tests for every @lynxpo/mods-* package.
+ * Facade contract tests for every @strata/mods-* package.
  *
  * The registry (src/mods-registry.ts) is the source of truth for each module's
  * native module name (`key`) and callable methods. Facades expose a native

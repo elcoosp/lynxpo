@@ -10,7 +10,7 @@ val nativeSources = modulesDir.listFiles()
     .orEmpty()
 
 android {
-    namespace = "lynxpo.nativecheck"
+    namespace = "strata.nativecheck"
     compileSdk = 37
 
     defaultConfig {

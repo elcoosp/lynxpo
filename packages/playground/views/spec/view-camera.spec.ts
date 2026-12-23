@@ -4,8 +4,8 @@
  * @class C
  * @view StrataCameraView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-camera>` host
- * view (LynxpoCamera.m props: active, facing).
+ * Class-C shared view skeleton for the legacy `<strata-camera>` host
+ * view (StrataCamera.m props: active, facing).
  */
 export interface CameraViewSpec {
   active: boolean;

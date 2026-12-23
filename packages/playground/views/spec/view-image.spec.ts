@@ -4,7 +4,7 @@
  * @class C
  * @view StrataImageView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-image>` host
+ * Class-C shared view skeleton for the legacy `<strata-image>` host
  * view (props: source, tint-color, content-fit).
  */
 export interface ImageViewSpec {

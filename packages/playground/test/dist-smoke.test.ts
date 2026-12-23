@@ -27,7 +27,7 @@ describe.skipIf(!hasDist)('built playground artifacts', () => {
     const manifestPath = path.join(distDir, 'AndroidManifest.xml');
     expect(fs.existsSync(manifestPath)).toBe(true);
     const manifest = fs.readFileSync(manifestPath, 'utf-8');
-    expect(manifest).toContain('package="com.lynxpo.app"');
+    expect(manifest).toContain('package="com.strata.app"');
     expect(manifest).toContain(
       '<uses-permission android:name="android.permission.ACCESS_BLOBS_ACROSS_USERS" />',
     );

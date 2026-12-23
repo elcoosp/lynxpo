@@ -19,7 +19,7 @@
 ## Target
 
 - Spec: `packages/modules/file-system/spec/file-system.spec.ts` with
-  `@native-package com.lynxpo.filesystem`; the five legacy `any` returns
+  `@native-package com.strata.filesystem`; the five legacy `any` returns
   resolve to `Promise<void>` / `Promise<string>` /
   `Promise<Record<string, unknown>>` / `Promise<boolean>` /
   `Promise<boolean | null>` from the native + legacy-facade evidence.

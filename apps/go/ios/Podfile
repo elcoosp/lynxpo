@@ -1,4 +1,4 @@
-# lynxpo host app — engine from published channels, no vendored lynx checkout.
+# strata host app — engine from published channels, no vendored lynx checkout.
 source 'https://cdn.cocoapods.org/'
 source 'https://github.com/lynx-family/Specs.git'
 

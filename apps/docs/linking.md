@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.linking`
+- Native package: `com.strata.linking`
 - Native module name: `Linking`
 
 ## Methods

@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -75,5 +75,5 @@ LYNX_PROP_SETTER("color", setColor, NSString *) { ((StrataGoCheckboxView *)self.
 LYNX_PROP_SETTER("style", setStyle, NSString *) { ((StrataGoCheckboxView *)self.view).style = value; [((StrataGoCheckboxView *)self.view) redraw]; }
 LYNX_PROP_SETTER("disabled", setDisabled, BOOL) { /* visual only: keep interactive */ }
 
-LYNX_LAZY_REGISTER_UI("lynxpo-checkbox")
+LYNX_LAZY_REGISTER_UI("strata-checkbox")
 @end

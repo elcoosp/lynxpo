@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -35,5 +35,5 @@ LYNX_PROP_SETTER("markup", setMarkup, NSString *) {
 LYNX_PROP_SETTER("source", setSource, NSString *) {
   if (value.length) [((StrataGoDOMView *)self.view).web loadHTMLString:value baseURL:nil];
 }
-LYNX_LAZY_REGISTER_UI("lynxpo-dom")
+LYNX_LAZY_REGISTER_UI("strata-dom")
 @end

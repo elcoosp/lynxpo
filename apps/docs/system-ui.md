@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.systemui`
+- Native package: `com.strata.systemui`
 - Native module name: `SystemUi`
 
 ## Methods

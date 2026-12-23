@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/brightness/spec/brightness.spec.ts` with
-  `@native-package com.lynxpo.brightness`. No Rust core (Class B).
+  `@native-package com.strata.brightness`. No Rust core (Class B).
 - Package: `@strata/brightness` dual-engine exports; `src/generated/`
   kept for `check-codegen`; native integration and `com.strata.*`
   namespace cutover deferred.

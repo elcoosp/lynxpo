@@ -3,8 +3,8 @@
 Minimal React Native 0.88.1 new-architecture host for the M1 spike. It links
 both Nitro modules from this workspace:
 
-- `@lynxpo/strata-nitro-haptics`
-- `@lynxpo/strata-nitro-secure-store` (Rust C-ABI core)
+- `@strata/strata-nitro-haptics`
+- `@strata/strata-nitro-secure-store` (Rust C-ABI core)
 
 The boot probe in `App.tsx` calls `supportsHaptics`, impacts, notifications,
 selection, and a secure-store `setItem`/`getItem`/`deleteItem` round trip. The

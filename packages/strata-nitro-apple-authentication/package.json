@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-apple-authentication",
+  "name": "@strata/strata-nitro-apple-authentication",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro apple-authentication module",

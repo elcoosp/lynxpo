@@ -1620,12 +1620,12 @@ mod tests {
 
     #[test]
     fn emits_native_package_manifest_override() {
-        let source = "/** @module matrix @platforms ios,android @class B @native-package com.lynxpo.matrix */\nexport interface MatrixSpec {\n  /** @thread js @sync */\n  foo(): void;\n}\n";
+        let source = "/** @module matrix @platforms ios,android @class B @native-package com.strata.matrix */\nexport interface MatrixSpec {\n  /** @thread js @sync */\n  foo(): void;\n}\n";
         let spec = compile(source).unwrap();
         let emitted = emit(&spec);
         let lib = emitted_file(&emitted, "lynx.lib.json");
-        assert!(lib.contains("\"name\": \"com.lynxpo.matrix\""));
-        assert!(lib.contains("\"packageName\": \"com.lynxpo.matrix\""));
+        assert!(lib.contains("\"name\": \"com.strata.matrix\""));
+        assert!(lib.contains("\"packageName\": \"com.strata.matrix\""));
     }
 
     #[test]

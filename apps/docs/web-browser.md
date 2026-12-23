@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.webbrowser`
+- Native package: `com.strata.webbrowser`
 
 ## Methods
 

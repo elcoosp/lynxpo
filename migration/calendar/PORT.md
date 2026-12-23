@@ -18,7 +18,7 @@
 ## Target
 
 - Spec: `packages/modules/calendar/spec/calendar.spec.ts` with
-  `@native-package com.lynxpo.calendar` and `@native Calendar`; list
+  `@native-package com.strata.calendar` and `@native Calendar`; list
   returns resolve to `Array<Record<string, unknown>>` (codemod Record
   fallback corrected), permissions to `Record<string, unknown>`.
 - Core: `crates/strata-m-calendar` (std + shared `strata-m-contacts`

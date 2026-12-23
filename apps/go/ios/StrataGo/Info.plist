@@ -74,7 +74,7 @@
 	<string>StrataGo uses the local network to exercise network native modules.</string>
 	<key>NSBonjourServices</key>
 	<array>
-		<string>_lynxpo._tcp</string>
+		<string>_strata._tcp</string>
 	</array>
 </dict>
 </plist>

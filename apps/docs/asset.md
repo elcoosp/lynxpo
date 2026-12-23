@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.asset`
+- Native package: `com.strata.asset`
 - Native module name: `Asset`
 
 ## Methods

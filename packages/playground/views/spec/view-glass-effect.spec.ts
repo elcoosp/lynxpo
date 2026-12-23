@@ -4,7 +4,7 @@
  * @class C
  * @view StrataGlassEffectView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-glass-effect>`
+ * Class-C shared view skeleton for the legacy `<strata-glass-effect>`
  * host view (props: border-radius, tint-color, style, interactive).
  */
 export interface GlassEffectViewSpec {

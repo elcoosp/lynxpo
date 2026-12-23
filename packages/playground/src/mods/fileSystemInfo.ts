@@ -7,7 +7,7 @@ export interface ModuleInfo {
   error: Error | null;
 }
 
-const TEST_PATH = 'lynxpo_demo/hello.txt';
+const TEST_PATH = 'strata_demo/hello.txt';
 const TEST_VALUE = 'hello filesystem 🗂️';
 
 /**

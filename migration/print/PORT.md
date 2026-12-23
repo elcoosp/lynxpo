@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/print/spec/print.spec.ts` with
-  `@native-package com.lynxpo.print` and `@native Print`;
+  `@native-package com.strata.print` and `@native Print`;
   `printAsync` `@thread main @sync` per facade evidence. No Rust core
   (Class B).
 - Package: `@strata/print` dual-engine exports; `src/generated/` kept

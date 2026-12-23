@@ -1,10 +1,10 @@
-package com.lynxpo.receivesharing
+package com.strata.receivesharing
 
 import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-receive-sharing`. The ktts plugin
+ * Android source-of-truth for `@strata/mods-receive-sharing`. The ktts plugin
  * reads this file and generates `src/index.ts`. Method names mirror Expo's
  * `expo-receive-sharing-intent` native module surface. Runtime twin lives in
  * the Lynx Explorer.

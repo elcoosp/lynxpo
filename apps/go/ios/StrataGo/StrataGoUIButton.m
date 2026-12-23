@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -68,5 +68,5 @@ LYNX_PROP_SETTER("disabled", setDisabled, BOOL) { ((StrataGoUIButtonView *)self.
   unsigned int rgba = 0; [[NSScanner scannerWithString:s] scanHexInt:&rgba];
   return [UIColor colorWithRed:((rgba & 0x00ff0000) >> 16)/255.0 green:((rgba & 0x0000ff00) >> 8)/255.0 blue:(rgba & 0x000000ff)/255.0 alpha:((rgba & 0xff000000) >> 24)/255.0];
 }
-LYNX_LAZY_REGISTER_UI("lynxpo-ui-button")
+LYNX_LAZY_REGISTER_UI("strata-ui-button")
 @end

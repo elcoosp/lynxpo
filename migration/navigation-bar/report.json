@@ -1,10 +1,10 @@
 {
   "module": "navigation-bar",
-  "package_name": "@lynxpo/mods-navigation-bar",
+  "package_name": "@strata/mods-navigation-bar",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "NavigationBarSpec",
-  "spec": "/**\n * @module navigation-bar\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.navigationbar\n * @native NavigationBar\n *\n * OS-API shim module (Android NavigationBar / iOS bar appearance).\n * `getVisibility` resolves to a record per the legacy facade typing.\n * Thread annotations follow the codemod lift (background-color on the\n * main thread).\n */\nexport interface NavigationBarSpec {\n  /** @thread main @sync */\n  setBackgroundColor(color: string): void;\n\n  /** @thread js @sync */\n  setButtonStyle(style: string): void;\n\n  /** @thread js @sync */\n  setVisibility(visible: boolean): void;\n\n  /** @thread js @sync */\n  getVisibility(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module navigation-bar\n * @platforms android,ios\n * @class B\n * @native-package com.strata.navigationbar\n * @native NavigationBar\n *\n * OS-API shim module (Android NavigationBar / iOS bar appearance).\n * `getVisibility` resolves to a record per the legacy facade typing.\n * Thread annotations follow the codemod lift (background-color on the\n * main thread).\n */\nexport interface NavigationBarSpec {\n  /** @thread main @sync */\n  setBackgroundColor(color: string): void;\n\n  /** @thread js @sync */\n  setButtonStyle(style: string): void;\n\n  /** @thread js @sync */\n  setVisibility(visible: boolean): void;\n\n  /** @thread js @sync */\n  getVisibility(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/navigation-bar/types/index.d.ts",
     "manifest": "./packages/modules/navigation-bar/lynx.lib.json",

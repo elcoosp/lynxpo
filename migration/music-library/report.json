@@ -1,10 +1,10 @@
 {
   "module": "music-library",
-  "package_name": "@lynxpo/mods-music-library",
+  "package_name": "@strata/mods-music-library",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "MusicLibrarySpec",
-  "spec": "/**\n * @module music-library\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.musiclibrary\n * @native MusicLibrary\n *\n * Portable music-library core. The Rust core owns album/song record\n * parsing, per-album song filtering, duration totals, and permission\n * snapshots (shared with contacts); native shims query the platform\n * media stores. Legacy `any` list returns resolve to typed record\n * arrays (the legacy facade already typed them as arrays; the codemod's\n * Record fallback is corrected here). Note: there is no upstream\n * `expo-music-library`; this LynxPo-original surface is retained as-is.\n */\nexport interface MusicLibrarySpec {\n  /** @thread js @sync */\n  getAlbums(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getSongs(albumId: string): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  requestPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  getPermissions(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module music-library\n * @platforms android,ios\n * @class A\n * @native-package com.strata.musiclibrary\n * @native MusicLibrary\n *\n * Portable music-library core. The Rust core owns album/song record\n * parsing, per-album song filtering, duration totals, and permission\n * snapshots (shared with contacts); native shims query the platform\n * media stores. Legacy `any` list returns resolve to typed record\n * arrays (the legacy facade already typed them as arrays; the codemod's\n * Record fallback is corrected here). Note: there is no upstream\n * `expo-music-library`; this Strata-original surface is retained as-is.\n */\nexport interface MusicLibrarySpec {\n  /** @thread js @sync */\n  getAlbums(): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  getSongs(albumId: string): Array<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  requestPermissions(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  getPermissions(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/music-library/types/index.d.ts",
     "manifest": "./packages/modules/music-library/lynx.lib.json",

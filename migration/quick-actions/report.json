@@ -1,10 +1,10 @@
 {
   "module": "quick-actions",
-  "package_name": "@lynxpo/mods-quick-actions",
+  "package_name": "@strata/mods-quick-actions",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "QuickActionsModuleSpec",
-  "spec": "/**\n * @module quick-actions\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.quickactions\n *\n * OS-API shim module (UIApplicationShortcutItem / ShortcutManager).\n * Shortcut lists resolve to typed record arrays (both twins return\n * arrays of shortcut maps; codemod Record fallbacks corrected here).\n * No playground showcase hook exists for this module.\n */\nexport interface QuickActionsModuleSpec {\n  /** @thread js @async */\n  getShortcutItemsAsync(): Promise<Array<Record<string, unknown>>>;\n\n  /** @thread js @async */\n  setShortcutItemsAsync(items: Array<Record<string, unknown>>): Promise<void>;\n\n  /** @thread js @async */\n  clearShortcutItemsAsync(): Promise<void>;\n\n  /** @thread js @async */\n  initialActionAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "spec": "/**\n * @module quick-actions\n * @platforms android,ios\n * @class B\n * @native-package com.strata.quickactions\n *\n * OS-API shim module (UIApplicationShortcutItem / ShortcutManager).\n * Shortcut lists resolve to typed record arrays (both twins return\n * arrays of shortcut maps; codemod Record fallbacks corrected here).\n * No playground showcase hook exists for this module.\n */\nexport interface QuickActionsModuleSpec {\n  /** @thread js @async */\n  getShortcutItemsAsync(): Promise<Array<Record<string, unknown>>>;\n\n  /** @thread js @async */\n  setShortcutItemsAsync(items: Array<Record<string, unknown>>): Promise<void>;\n\n  /** @thread js @async */\n  clearShortcutItemsAsync(): Promise<void>;\n\n  /** @thread js @async */\n  initialActionAsync(): Promise<Record<string, unknown>>;\n}\n",
   "source": {
     "types": "./packages/modules/quick-actions/types/index.d.ts",
     "manifest": "./packages/modules/quick-actions/lynx.lib.json",

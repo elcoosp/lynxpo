@@ -1,10 +1,10 @@
 {
   "module": "print",
-  "package_name": "@lynxpo/mods-print",
+  "package_name": "@strata/mods-print",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "PrintSpec",
-  "spec": "/**\n * @module print\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.print\n * @native Print\n *\n * OS-API shim module (UIPrintInteractionController / PrintManager).\n * `printAsync` is a synchronous void command in the legacy facade\n * despite its name (codemod Promise lift corrected here); presenting\n * the print UI runs on the main thread. `selectPrinter` resolves to\n * a record per the legacy facade typing.\n */\nexport interface PrintSpec {\n  /** @thread main @sync */\n  printAsync(uri: string): void;\n\n  /** @thread js @sync */\n  selectPrinter(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailable(): boolean;\n}\n",
+  "spec": "/**\n * @module print\n * @platforms android,ios\n * @class B\n * @native-package com.strata.print\n * @native Print\n *\n * OS-API shim module (UIPrintInteractionController / PrintManager).\n * `printAsync` is a synchronous void command in the legacy facade\n * despite its name (codemod Promise lift corrected here); presenting\n * the print UI runs on the main thread. `selectPrinter` resolves to\n * a record per the legacy facade typing.\n */\nexport interface PrintSpec {\n  /** @thread main @sync */\n  printAsync(uri: string): void;\n\n  /** @thread js @sync */\n  selectPrinter(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  isAvailable(): boolean;\n}\n",
   "source": {
     "types": "./packages/modules/print/types/index.d.ts",
     "manifest": "./packages/modules/print/lynx.lib.json",

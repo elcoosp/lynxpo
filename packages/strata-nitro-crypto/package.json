@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-crypto",
+  "name": "@strata/strata-nitro-crypto",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro crypto module",

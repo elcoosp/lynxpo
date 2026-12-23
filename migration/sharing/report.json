@@ -1,10 +1,10 @@
 {
   "module": "sharing",
-  "package_name": "@lynxpo/mods-sharing",
+  "package_name": "@strata/mods-sharing",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "SharingSpec",
-  "spec": "/**\n * @module sharing\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sharing\n * @native Sharing\n *\n * OS-API shim module (UIActivityViewController / ACTION_SEND intent).\n * `shareAsync` is a synchronous void command in the legacy facade\n * despite its name (codemod Promise lift corrected here); presenting\n * the share sheet runs on the main thread.\n */\nexport interface SharingSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync */\n  shareAsync(url: string): void;\n}\n",
+  "spec": "/**\n * @module sharing\n * @platforms android,ios\n * @class B\n * @native-package com.strata.sharing\n * @native Sharing\n *\n * OS-API shim module (UIActivityViewController / ACTION_SEND intent).\n * `shareAsync` is a synchronous void command in the legacy facade\n * despite its name (codemod Promise lift corrected here); presenting\n * the share sheet runs on the main thread.\n */\nexport interface SharingSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync */\n  shareAsync(url: string): void;\n}\n",
   "source": {
     "types": "./packages/modules/sharing/types/index.d.ts",
     "manifest": "./packages/modules/sharing/lynx.lib.json",

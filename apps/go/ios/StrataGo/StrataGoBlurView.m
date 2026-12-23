@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -116,6 +116,6 @@ LYNX_PROP_SETTER("border-radius", setBorderRadius, NSNumber *) {
   self.view.layer.masksToBounds = r > 0;
 }
 
-LYNX_LAZY_REGISTER_UI("lynxpo-blur")
+LYNX_LAZY_REGISTER_UI("strata-blur")
 
 @end

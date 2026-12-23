@@ -4,7 +4,7 @@
  * @class C
  * @view StrataSymbolsView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-symbols>` host
+ * Class-C shared view skeleton for the legacy `<strata-symbols>` host
  * view (props: name, weight, scale, symbol-type, tint-color,
  * point-size).
  */

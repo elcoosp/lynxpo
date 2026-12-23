@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.networkaddons`
+- Native package: `com.strata.networkaddons`
 - Native module name: `NetworkAddons`
 
 ## Methods

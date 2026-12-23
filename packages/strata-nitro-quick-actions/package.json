@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-quick-actions",
+  "name": "@strata/strata-nitro-quick-actions",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro quick-actions module",

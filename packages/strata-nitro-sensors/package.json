@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-sensors",
+  "name": "@strata/strata-nitro-sensors",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro sensors module",

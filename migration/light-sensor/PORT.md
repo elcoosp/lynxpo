@@ -9,7 +9,7 @@ measurements are lux readings.
 ## Target
 
 - Spec: `packages/modules/light-sensor/spec/light-sensor.spec.ts`
-  (`@native-package com.lynxpo.lightsensor`), Class A.
+  (`@native-package com.strata.lightsensor`), Class A.
 - Core: `crates/strata-m-light-sensor` (std + shared contacts
   snapshot): lux sanitization (negative/non-finite → 0) and documented
   brightness buckets (dark/dim/indoor/bright/direct-sunlight).

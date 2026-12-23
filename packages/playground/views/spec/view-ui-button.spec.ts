@@ -4,7 +4,7 @@
  * @class C
  * @view StrataUIButtonView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-ui-button>`
+ * Class-C shared view skeleton for the legacy `<strata-ui-button>`
  * host view (props: title, color, disabled).
  */
 export interface UIButtonViewSpec {

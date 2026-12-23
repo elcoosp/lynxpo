@@ -17,7 +17,7 @@
 ## Target
 
 - Spec: `packages/modules/standard-web-crypto/spec/standard-web-crypto.spec.ts`
-  with `@native-package com.lynxpo.standardwebcrypto` and
+  with `@native-package com.strata.standardwebcrypto` and
   `@native StandardWebCrypto`; all three methods `@async` per naming +
   legacy facade types.
 - Core: `crates/strata-m-standard-web-crypto` over the shared

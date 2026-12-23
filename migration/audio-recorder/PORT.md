@@ -11,7 +11,7 @@ at integration time; generated bindings exist now.
 ## Target
 
 - Spec: `packages/modules/audio-recorder/spec/audio-recorder.spec.ts`
-  (`@native-package com.lynxpo.audiorecorder`), Class A, with
+  (`@native-package com.strata.audiorecorder`), Class A, with
   `@permission` RECORD_AUDIO / NSMicrophoneUsageDescription from
   frozen `docs/permissions/` data on the permission + recording
   methods.

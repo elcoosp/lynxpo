@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/mail-composer/spec/mail-composer.spec.ts`
-  with `@native-package com.lynxpo.mailcomposer`; full intended
+  with `@native-package com.strata.mailcomposer`; full intended
   surface incl. `composeAsync` (`@thread main @async`). No Rust core
   (Class B).
 - Package: `@strata/mail-composer` dual-engine exports;

@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-device",
+  "name": "@strata/strata-nitro-device",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro device module",

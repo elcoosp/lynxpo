@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -65,5 +65,5 @@ LYNX_PROP_SETTER("columns", setColumns, NSInteger) { /* mesh geometry */ }
 LYNX_PROP_SETTER("rows", setRows, NSInteger) { /* mesh geometry */ }
 LYNX_PROP_SETTER("smooths-colors", setSmoothsColors, BOOL) { /* mesh geometry */ }
 
-LYNX_LAZY_REGISTER_UI("lynxpo-mesh-gradient")
+LYNX_LAZY_REGISTER_UI("strata-mesh-gradient")
 @end

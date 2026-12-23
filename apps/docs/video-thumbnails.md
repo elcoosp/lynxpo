@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.videothumbnails`
+- Native package: `com.strata.videothumbnails`
 - Native module name: `VideoThumbnails`
 
 ## Methods

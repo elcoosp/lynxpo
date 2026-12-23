@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/screen-orientation/spec/screen-orientation.spec.ts`
-  with `@native-package com.lynxpo.screenorientation`; async getter
+  with `@native-package com.strata.screenorientation`; async getter
   returns follow the legacy facade (`Promise<number>`/`Promise<boolean>`).
   No Rust core (Class B).
 - Package: `@strata/screen-orientation` dual-engine exports;

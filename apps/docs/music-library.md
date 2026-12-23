@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: A (portable Rust core)
-- Native package: `com.lynxpo.musiclibrary`
+- Native package: `com.strata.musiclibrary`
 - Native module name: `MusicLibrary`
 
 ## Methods

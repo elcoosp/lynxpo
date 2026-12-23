@@ -18,14 +18,14 @@ export function useCryptoInfo(): ModuleInfo {
 
   useEffect(() => {
     try {
-      const sample = 'LynxPo 🔐';
+      const sample = 'Strata 🔐';
       const sha256 = crypto.digestString('SHA256', sample, 'HEX') ?? '—';
       const md5 = crypto.digestString('MD5', sample, 'HEX') ?? '—';
       const random = crypto.getRandomBytes(16) ?? '—';
       const uuid = crypto.randomUUID() ?? '—';
       setRows([
-        { label: 'SHA-256("LynxPo 🔐")', value: sha256 },
-        { label: 'MD5("LynxPo 🔐")', value: md5 },
+        { label: 'SHA-256("Strata 🔐")', value: sha256 },
+        { label: 'MD5("Strata 🔐")', value: md5 },
         { label: 'Random 16 bytes (b64)', value: random },
         { label: 'UUID v4', value: uuid },
       ]);

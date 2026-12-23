@@ -18,7 +18,7 @@ pub mod ffi;
 #[cfg(target_os = "android")]
 pub mod jni_bridge;
 
-use aes_gcm::aead::{Aead, AeadCore, OsRng};
+use aes_gcm::aead::Aead;
 use aes_gcm::{Aes256Gcm, KeyInit, Nonce};
 
 /// Required AES-256 key length in bytes.
@@ -63,7 +63,9 @@ fn cipher(key: &[u8; KEY_LEN]) -> Aes256Gcm {
 /// Returns [`Error::Encrypt`] if the cipher cannot seal the input.
 pub fn seal(key: &[u8; KEY_LEN], plaintext: &[u8], aad: &[u8]) -> Result<Envelope, Error> {
     let cipher = cipher(key);
-    let nonce = Aes256Gcm::generate_nonce(&mut OsRng);
+    let mut nonce_bytes = [0_u8; NONCE_LEN];
+    getrandom::fill(&mut nonce_bytes).map_err(|_| Error::Encrypt)?;
+    let nonce = Nonce::from(nonce_bytes);
     let ciphertext = cipher
         .encrypt(
             &nonce,

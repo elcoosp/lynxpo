@@ -12,7 +12,7 @@ strings (no Date type in the spec grammar).
 ## Target
 
 - Spec: `packages/modules/pedometer/spec/pedometer.spec.ts`
-  (`@native-package com.lynxpo.pedometer`), Class A, with Android-only
+  (`@native-package com.strata.pedometer`), Class A, with Android-only
   `@permission android:android.permission.ACTIVITY_RECOGNITION`
   annotations from frozen `docs/permissions/` data.
 - Core: `crates/strata-m-pedometer` (std + shared calendar/contacts):

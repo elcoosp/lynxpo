@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/updates/spec/updates.spec.ts` with
-  `@native-package com.lynxpo.updates`; returns resolve to records /
+  `@native-package com.strata.updates`; returns resolve to records /
   boolean / void Promises per types + facade evidence. No Rust core
   (Class B).
 - Package: `@strata/updates` dual-engine exports; `src/generated/`

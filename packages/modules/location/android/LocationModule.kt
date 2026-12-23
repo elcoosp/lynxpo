@@ -4,7 +4,7 @@ import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-location`. The ktts plugin reads this file and
+ * Android source-of-truth for `@strata/mods-location`. The ktts plugin reads this file and
  * generates `src/index.ts`. Method names mirror Expo's `expo-location` (latest)
  * native module surface. The runtime twin lives in the Lynx Explorer as `LocationModule`
  * (registered via nmi).

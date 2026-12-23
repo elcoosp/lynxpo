@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Normalize every @lynxpo/mods-* package for npm publishing:
+ * Normalize every @strata/mods-* package for npm publishing:
  *  - strip nmi/ktts workspace devDeps + hooks (idempotent)
  *  - peer-out @lynx-js/react, dev-only @lynx-js/types
  *  - ship lynx.lib.json + native twins in files (official autolink layout)
@@ -15,7 +15,7 @@ import {
 } from 'node:fs';
 import { join } from 'node:path';
 
-const REPO_URL = 'git+https://github.com/elcoosp/lynxpo.git';
+const REPO_URL = 'git+https://github.com/elcoosp/strata.git';
 const modulesDir = join(process.cwd(), 'packages/modules');
 const rootLicense = join(process.cwd(), 'LICENSE');
 const report = [];
@@ -25,13 +25,13 @@ for (const name of readdirSync(modulesDir)) {
   const pkgPath = join(dir, 'package.json');
   if (!existsSync(pkgPath)) continue;
   const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
-  if (!pkg.name?.startsWith('@lynxpo/mods-')) continue;
+  if (!pkg.name?.startsWith('@strata/mods-')) continue;
 
   // --- idempotent relic strip (safe even if 01/02 were skipped)
   delete pkg.scripts?.postinstall;
   if (pkg.devDependencies) {
-    delete pkg.devDependencies['@lynxpo/tools-nmi'];
-    delete pkg.devDependencies['@lynxpo/plugins-ktts'];
+    delete pkg.devDependencies['@strata/tools-nmi'];
+    delete pkg.devDependencies['@strata/plugins-ktts'];
   }
 
   // --- runtime deps -> peer + dev (all 66 have exactly the two lynx deps)
@@ -63,8 +63,8 @@ for (const name of readdirSync(modulesDir)) {
     url: REPO_URL,
     directory: `packages/modules/${name}`,
   };
-  pkg.bugs = { url: 'https://github.com/elcoosp/lynxpo/issues' };
-  pkg.homepage = `https://github.com/elcoosp/lynxpo/tree/main/packages/modules/${name}#readme`;
+  pkg.bugs = { url: 'https://github.com/elcoosp/strata/issues' };
+  pkg.homepage = `https://github.com/elcoosp/strata/tree/main/packages/modules/${name}#readme`;
   pkg.keywords = [
     ...new Set(['lynx', 'lynxjs', 'react-lynx', 'autolink', 'expo', name]),
   ].sort();

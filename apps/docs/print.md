@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.print`
+- Native package: `com.strata.print`
 - Native module name: `Print`
 
 ## Methods

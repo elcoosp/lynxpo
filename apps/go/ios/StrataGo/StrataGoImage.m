@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -90,5 +90,5 @@
 LYNX_PROP_SETTER("source", setSource, NSString *) { ((StrataGoImageView *)self.view).source = value ?: @""; [((StrataGoImageView *)self.view) reload]; }
 LYNX_PROP_SETTER("tint-color", setTint, NSString *) { ((StrataGoImageView *)self.view).tint = value; [((StrataGoImageView *)self.view) reload]; }
 LYNX_PROP_SETTER("content-fit", setContentFit, NSString *) { ((StrataGoImageView *)self.view).contentFit = value ?: @"cover"; [((StrataGoImageView *)self.view) reload]; }
-LYNX_LAZY_REGISTER_UI("lynxpo-image")
+LYNX_LAZY_REGISTER_UI("strata-image")
 @end

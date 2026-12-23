@@ -2,10 +2,10 @@
   "strata-m-age-range": 456400,
   "strata-m-audio-recorder": 456408,
   "strata-m-barometer": 455944,
-  "strata-m-blob": 456896,
+  "strata-m-blob": 457104,
   "strata-m-calendar": 455968,
   "strata-m-contacts": 456240,
-  "strata-m-crypto": 456504,
+  "strata-m-crypto": 456720,
   "strata-m-device-motion": 455968,
   "strata-m-file-system": 455968,
   "strata-m-health": 456520,
@@ -18,7 +18,7 @@
   "strata-m-media-library": 455968,
   "strata-m-music-library": 455968,
   "strata-m-pedometer": 456088,
-  "strata-m-secure-store": 512920,
-  "strata-m-sqlite": 460272,
-  "strata-m-standard-web-crypto": 456640
+  "strata-m-secure-store": 736424,
+  "strata-m-sqlite": 456616,
+  "strata-m-standard-web-crypto": 456848
 }

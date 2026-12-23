@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.env_info
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.envinfo.EnvInfoModule
+import com.strata.envinfo.EnvInfoModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

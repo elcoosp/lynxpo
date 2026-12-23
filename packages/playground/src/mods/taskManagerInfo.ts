@@ -26,7 +26,7 @@ export function useTaskManagerInfo(): ModuleInfo {
     try {
       const v_getGetRegisteredTasks = taskManager.getRegisteredTasks();
       const v_getIsTaskRegistered =
-        taskManager.isTaskRegistered('lynxpo-demo-task');
+        taskManager.isTaskRegistered('strata-demo-task');
       const rows: { label: string; value: string }[] = [];
       rows.push({
         label: 'GetRegisteredTasks',
@@ -50,7 +50,7 @@ export function useTaskManagerInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actUnregister = useCallback(() => {
     try {
-      taskManager.unregisterTaskAsync('LynxPoTask');
+      taskManager.unregisterTaskAsync('StrataTask');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

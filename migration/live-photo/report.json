@@ -1,10 +1,10 @@
 {
   "module": "live-photo",
-  "package_name": "@lynxpo/mods-live-photo",
+  "package_name": "@strata/mods-live-photo",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "LivePhotoSpec",
-  "spec": "/**\n * @module live-photo\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.livephoto\n * @native LivePhoto\n *\n * OS-API shim module (PHLivePhoto / motion-photo surface). All three\n * methods are async booleans per the legacy types and facade typings.\n */\nexport interface LivePhotoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  isLivePhotoAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  saveLivePhotoAsync(video: string, photo: string): Promise<boolean>;\n}\n",
+  "spec": "/**\n * @module live-photo\n * @platforms android,ios\n * @class B\n * @native-package com.strata.livephoto\n * @native LivePhoto\n *\n * OS-API shim module (PHLivePhoto / motion-photo surface). All three\n * methods are async booleans per the legacy types and facade typings.\n */\nexport interface LivePhotoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  isLivePhotoAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  saveLivePhotoAsync(video: string, photo: string): Promise<boolean>;\n}\n",
   "source": {
     "types": "./packages/modules/live-photo/types/index.d.ts",
     "manifest": "./packages/modules/live-photo/lynx.lib.json",

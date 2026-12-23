@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/image/spec/image.spec.ts` with
-  `@native-package com.lynxpo.image` and `@native Image` (the legacy Lynx
+  `@native-package com.strata.image` and `@native Image` (the legacy Lynx
   registration name is `Image`, not `ImageModule`).
 - Core: `crates/strata-m-image` (std only). `ImageCache` owns prefetch
   state: `prefetch` starts a load for a non-empty, uncached, not-already-

@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.age_range
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.agerange.AgeRangeModule
+import com.strata.agerange.AgeRangeModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

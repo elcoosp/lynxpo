@@ -12,7 +12,7 @@
  * legacy facade types (records resolve to a Record; the codemod's
  * `void` fallback for `writeRecordsAsync` is corrected here, and the
  * iOS twin's bare-array/empty-map stubs are documented divergences).
- * Note: there is no upstream `expo-health`; this LynxPo-original
+ * Note: there is no upstream `expo-health`; this Strata-original
  * surface is retained as-is.
  */
 export interface HealthSpec {

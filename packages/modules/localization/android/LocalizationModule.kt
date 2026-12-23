@@ -14,7 +14,7 @@ import java.text.DecimalFormatSymbols
 import java.util.*
 
 /**
- * Android source-of-truth for the `@lynxpo/mods-localization` package. The ktts
+ * Android source-of-truth for the `@strata/mods-localization` package. The ktts
  * plugin reads this file and generates `src/index.ts` (the `getX`/`useX`
  * accessors). Method names mirror Expo's `expo-localization` (latest) native
  * module surface, reusing its implementation logic. The runtime twin of this

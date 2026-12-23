@@ -1,10 +1,10 @@
-package com.lynxpo.quickactions
+package com.strata.quickactions
 
 import com.lynx.jsbridge.LynxMethod
 import com.lynx.jsbridge.LynxModule
 
 /**
- * Android source-of-truth for `@lynxpo/mods-quick-actions`. The ktts plugin reads
+ * Android source-of-truth for `@strata/mods-quick-actions`. The ktts plugin reads
  * this file and generates `src/index.ts`. Method names mirror Expo's
  * `expo-quick-actions` native module surface. Runtime twin lives in the Lynx
  * Explorer.

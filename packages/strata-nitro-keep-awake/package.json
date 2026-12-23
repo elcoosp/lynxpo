@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-keep-awake",
+  "name": "@strata/strata-nitro-keep-awake",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro keep-awake module",

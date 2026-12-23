@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-audio-recorder",
+  "name": "@strata/strata-nitro-audio-recorder",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro audio-recorder module",

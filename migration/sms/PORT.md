@@ -11,7 +11,7 @@
 ## Target
 
 - Spec: `packages/modules/sms/spec/sms.spec.ts` with
-  `@native-package com.lynxpo.sms` and `@native Sms`; `sendSMS` is
+  `@native-package com.strata.sms` and `@native Sms`; `sendSMS` is
   `@thread main @sync` with the Android-only `@permission
   android:android.permission.SEND_SMS` annotation from frozen
   `docs/permissions/` data (iOS has no such key). No Rust core (Class B).

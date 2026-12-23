@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/video-thumbnails/spec/video-thumbnails.spec.ts`
-  with `@native-package com.lynxpo.videothumbnails` and
+  with `@native-package com.strata.videothumbnails` and
   `@native VideoThumbnails`; both `@sync` per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/video-thumbnails` dual-engine exports;

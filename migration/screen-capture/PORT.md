@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/screen-capture/spec/screen-capture.spec.ts`
-  with `@native-package com.lynxpo.screencapture` and
+  with `@native-package com.strata.screencapture` and
   `@native ScreenCapture`; all `@sync` per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/screen-capture` dual-engine exports;

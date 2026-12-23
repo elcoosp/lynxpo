@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -64,7 +64,7 @@ public final class QuickActionsModule: NSObject, QuickActionsModuleSpec {
   }
 
   @objc public func initialActionAsync() -> Any {
-    if let action = UserDefaults.standard.object(forKey: "lynxpo_qa_initial") as? [String: Any] {
+    if let action = UserDefaults.standard.object(forKey: "strata_qa_initial") as? [String: Any] {
       return action
     }
     return NSNull()

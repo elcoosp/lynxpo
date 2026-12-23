@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.receivesharing`
+- Native package: `com.strata.receivesharing`
 
 ## Methods
 

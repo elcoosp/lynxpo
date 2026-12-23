@@ -42,7 +42,7 @@ export function useSmsInfo(): ModuleInfo {
   const actions: ModuleAction[] = [];
   const actSendtestSMS = useCallback(() => {
     try {
-      sms.sendSMS(['+33000000000'], 'Hello from LynxPo');
+      sms.sendSMS(['+33000000000'], 'Hello from Strata');
     } catch (err) {
       setError(err instanceof Error ? err : new Error(String(err)));
     } finally {

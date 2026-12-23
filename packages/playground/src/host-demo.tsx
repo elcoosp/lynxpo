@@ -69,7 +69,7 @@ export function HostShowcase() {
 
   return (
     <view>
-      <text>LynxPo — Standalone Host ({n} modules verified)</text>
+      <text>Strata — Standalone Host ({n} modules verified)</text>
       <text>Device (expo-device)</text>
       {deviceError ? (
         <text>err: {deviceError.message}</text>

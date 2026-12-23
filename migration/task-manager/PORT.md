@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/task-manager/spec/task-manager.spec.ts` with
-  `@native-package com.lynxpo.taskmanager` and `@native TaskManager`;
+  `@native-package com.strata.taskmanager` and `@native TaskManager`;
   all `@sync` per facade evidence. No Rust core (Class B).
 - Package: `@strata/task-manager` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

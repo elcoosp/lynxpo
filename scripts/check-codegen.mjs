@@ -76,7 +76,7 @@ if (!fs.existsSync(cli)) {
   process.exit(1);
 }
 
-const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'lynxpo-codegen-'));
+const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'strata-codegen-'));
 const failures = [];
 const unsupported = [];
 

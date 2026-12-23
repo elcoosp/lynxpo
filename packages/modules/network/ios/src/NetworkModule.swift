@@ -1,4 +1,4 @@
-// Copyright 2026 The Lynxpo Authors. All rights reserved.
+// Copyright 2026 The Strata Authors. All rights reserved.
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
@@ -61,9 +61,8 @@ public final class NetworkModule: NSObject, NetworkModuleSpec {
   @objc public func getNetworkState() -> Any {
     var connected = false
     if let reachability = SCNetworkReachabilityCreateWithName(nil, "www.apple.com") {
-      var rawFlags: UInt32 = 0
-      if SCNetworkReachabilityGetFlags(reachability, &rawFlags) {
-        let flags = SCNetworkReachabilityFlags(rawValue: rawFlags)
+      var flags = SCNetworkReachabilityFlags()
+      if SCNetworkReachabilityGetFlags(reachability, &flags) {
         let reachable = flags.contains(.reachable)
         let connectionRequired = flags.contains(.connectionRequired)
         connected = reachable && !connectionRequired

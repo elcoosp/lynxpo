@@ -11,7 +11,7 @@
  * media stores. Legacy `any` list returns resolve to typed record
  * arrays (the legacy facade already typed them as arrays; the codemod's
  * Record fallback is corrected here). Note: there is no upstream
- * `expo-music-library`; this LynxPo-original surface is retained as-is.
+ * `expo-music-library`; this Strata-original surface is retained as-is.
  */
 export interface MusicLibrarySpec {
   /** @thread js @sync */

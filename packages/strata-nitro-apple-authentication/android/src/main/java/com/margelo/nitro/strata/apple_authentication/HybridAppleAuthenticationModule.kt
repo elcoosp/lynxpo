@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.apple_authentication
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.appleauthentication.AppleAuthentication
+import com.strata.appleauthentication.AppleAuthentication
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

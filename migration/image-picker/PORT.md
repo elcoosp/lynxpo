@@ -20,7 +20,7 @@
 ## Target
 
 - Spec: `packages/modules/image-picker/spec/image-picker.spec.ts` with
-  `@native-package com.lynxpo.imagepicker`; `@permission` annotations
+  `@native-package com.strata.imagepicker`; `@permission` annotations
   from frozen `docs/permissions/` data (CAMERA/`NSCameraUsageDescription`,
   READ_MEDIA_IMAGES/`NSPhotoLibraryUsageDescription`); launches are
   `@thread main @async`, reads `@thread js`. No Rust core (Class B).

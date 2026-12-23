@@ -45,7 +45,7 @@ export function useFontInfo(): ModuleInfo {
       label: 'Load sample',
       onPress: () => {
         try {
-          font.loadAsync('LynxPoSans');
+          font.loadAsync('StrataSans');
           refresh();
         } catch (err) {
           setError(err instanceof Error ? err : new Error(String(err)));

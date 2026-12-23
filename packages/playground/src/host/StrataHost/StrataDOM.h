@@ -1,0 +1,18 @@
+// Copyright 2026 The Strata Authors. All rights reserved.
+// Licensed under the Apache License Version 2.0 that can be found in the
+// LICENSE file in the root directory of this source tree.
+
+#import <Foundation/Foundation.h>
+#import <Lynx/LynxUI.h>
+#import <WebKit/WebKit.h>
+
+NS_ASSUME_NONNULL_BEGIN
+
+@interface StrataDOMView : UIView
+@property(nonatomic, strong) WKWebView *web;
+@end
+
+@interface StrataDOM : LynxUI
+@end
+
+NS_ASSUME_NONNULL_END

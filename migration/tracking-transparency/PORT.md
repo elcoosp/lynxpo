@@ -11,7 +11,7 @@
 ## Target
 
 - Spec: `packages/modules/tracking-transparency/spec/tracking-transparency.spec.ts`
-  with `@native-package com.lynxpo.trackingtransparency` and
+  with `@native-package com.strata.trackingtransparency` and
   `@native TrackingTransparency`; `requestAuthorization` carries the
   frozen-data `@permission ios:NSUserTrackingUsageDescription`
   annotation (raw iOS perms doc). No Rust core (Class B).

@@ -1,8 +1,8 @@
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.compose.compiler)
-    id("com.google.devtools.ksp") version "2.3.13"
-    kotlin("plugin.serialization") version "2.4.21"
+    id("com.google.devtools.ksp") version "2.3.14"
+    kotlin("plugin.serialization") version "2.5.0"
 
     `maven-publish`
 }
@@ -10,7 +10,7 @@ plugins {
 publishing {
     publications {
         register<MavenPublication>("release") {
-            groupId = "lynxpo.core"
+            groupId = "strata.core"
             artifactId = "core"
             version = "1.0.24"
 
@@ -60,7 +60,7 @@ dependencies {
     implementation(libs.animated.base)
     implementation(libs.okhttp)
 
-    // Lynxpo dependencies
+    // Strata dependencies
     implementation(libs.dagger.compiler)
     ksp(libs.dagger.compiler)
     implementation(libs.kotlinx.serialization.json)
@@ -70,8 +70,12 @@ dependencies {
 
 // Specify Java compatibility within the Android block
 android {
-    compileSdk = 37
-    namespace = "lynxpo.core"
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    namespace = "strata.core"
 
     // Add other necessary Android configuration
     defaultConfig {

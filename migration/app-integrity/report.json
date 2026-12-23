@@ -1,10 +1,10 @@
 {
   "module": "app-integrity",
-  "package_name": "@lynxpo/mods-app-integrity",
+  "package_name": "@strata/mods-app-integrity",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "AppIntegritySpec",
-  "spec": "/**\n * @module app-integrity\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.appintegrity\n * @native AppIntegrity\n *\n * OS-API shim module (Play Integrity / App Attest). Thread/return\n * shapes follow the legacy facade: `isAvailableAsync` and\n * `codeHashAsync` are synchronous despite their names, while the\n * callback-style `integrityTokenAsync(options, cb)` resolves to a\n * Promise (the codemod's name-based lifts are corrected here).\n */\nexport interface AppIntegritySpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @async */\n  integrityTokenAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  codeHashAsync(): Record<string, unknown>;\n}\n",
+  "spec": "/**\n * @module app-integrity\n * @platforms android,ios\n * @class B\n * @native-package com.strata.appintegrity\n * @native AppIntegrity\n *\n * OS-API shim module (Play Integrity / App Attest). Thread/return\n * shapes follow the legacy facade: `isAvailableAsync` and\n * `codeHashAsync` are synchronous despite their names, while the\n * callback-style `integrityTokenAsync(options, cb)` resolves to a\n * Promise (the codemod's name-based lifts are corrected here).\n */\nexport interface AppIntegritySpec {\n  /** @thread js @sync */\n  isAvailableAsync(): boolean;\n\n  /** @thread js @async */\n  integrityTokenAsync(options: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync */\n  codeHashAsync(): Record<string, unknown>;\n}\n",
   "source": {
     "types": "./packages/modules/app-integrity/types/index.d.ts",
     "manifest": "./packages/modules/app-integrity/lynx.lib.json",

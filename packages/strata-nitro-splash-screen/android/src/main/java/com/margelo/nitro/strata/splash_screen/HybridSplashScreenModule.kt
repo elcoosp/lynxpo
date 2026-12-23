@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.splash_screen
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.splashscreen.SplashScreenModule
+import com.strata.splashscreen.SplashScreenModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

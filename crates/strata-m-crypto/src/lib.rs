@@ -1,7 +1,7 @@
 //! `strata-m-crypto` — the portable core for the `crypto` module.
 //!
 //! The core owns digest and randomness semantics (RustCrypto digests, OS
-//! randomness via `rand`'s `OsRng`); native shims only forward calls.
+//! randomness via `rand`'s thread CSPRNG); native shims only forward calls.
 //!
 //! The module spec (`spec/crypto.spec.ts`) maps:
 //! - `getRandomBytes(byteCount)` → [`random_bytes_base64`],
@@ -19,7 +19,7 @@
 #![deny(unsafe_op_in_unsafe_fn)]
 
 use base64::{Engine as _, engine::general_purpose::STANDARD};
-use rand::RngCore as _;
+use rand::RngExt as _;
 
 /// Largest byte count the legacy surface accepts.
 pub const MAX_RANDOM_BYTES: usize = 1024;
@@ -136,7 +136,7 @@ pub fn random_bytes(byte_count: f64) -> Result<Vec<u8>, Error> {
         return Err(Error::InvalidByteCount(byte_count));
     }
     let mut bytes = vec![0_u8; count];
-    rand::rngs::OsRng.fill_bytes(&mut bytes);
+    rand::rng().fill(&mut bytes);
     Ok(bytes)
 }
 
@@ -149,12 +149,12 @@ pub fn random_bytes_base64(byte_count: f64) -> Result<String, Error> {
 }
 
 /// A random RFC 4122 version-4 UUID, lowercase (the
-/// Android `UUID.randomUUID()` shape). Infallible: `rand`'s `OsRng`
+/// Android `UUID.randomUUID()` shape). Infallible: `rand`'s thread CSPRNG
 /// has no fallible path.
 #[must_use]
 pub fn random_uuid_v4() -> String {
     let mut bytes = [0_u8; 16];
-    rand::rngs::OsRng.fill_bytes(&mut bytes);
+    rand::rng().fill(&mut bytes);
     bytes[6] = (bytes[6] & 0x0f) | 0x40;
     bytes[8] = (bytes[8] & 0x3f) | 0x80;
     let hex = hex(&bytes);

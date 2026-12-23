@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-constants",
+  "name": "@strata/strata-nitro-constants",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro constants module",

@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/receive-sharing/spec/receive-sharing.spec.ts`
-  with `@native-package com.lynxpo.receivesharing`; shapes per facade
+  with `@native-package com.strata.receivesharing`; shapes per facade
   evidence above. No Rust core (Class B).
 - Package: `@strata/receive-sharing` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

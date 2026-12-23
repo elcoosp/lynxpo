@@ -12,7 +12,7 @@
 ## Target
 
 - Spec: `packages/modules/speech/spec/speech.spec.ts` with
-  `@native-package com.lynxpo.speech`; `voices()` resolves to
+  `@native-package com.strata.speech`; `voices()` resolves to
   `Array<Record<string, unknown>>`. No `@permission` annotation:
   playback-only, no recording. No Rust core (Class B).
 - Package: `@strata/speech` dual-engine exports; `src/generated/` kept

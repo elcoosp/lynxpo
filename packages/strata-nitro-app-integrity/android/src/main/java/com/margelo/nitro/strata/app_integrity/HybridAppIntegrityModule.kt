@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.app_integrity
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.appintegrity.AppIntegrity
+import com.strata.appintegrity.AppIntegrity
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

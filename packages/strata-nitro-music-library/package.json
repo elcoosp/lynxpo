@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-music-library",
+  "name": "@strata/strata-nitro-music-library",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro music-library module",

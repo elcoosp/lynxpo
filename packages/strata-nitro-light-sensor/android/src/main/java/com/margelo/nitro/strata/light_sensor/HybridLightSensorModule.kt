@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.light_sensor
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.lightsensor.LightSensorModule
+import com.strata.lightsensor.LightSensorModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

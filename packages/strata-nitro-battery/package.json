@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-battery",
+  "name": "@strata/strata-nitro-battery",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro battery module",

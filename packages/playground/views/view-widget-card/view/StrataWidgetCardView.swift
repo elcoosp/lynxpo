@@ -37,7 +37,7 @@ public final class StrataWidgetCardView: UIView {
     titleLabel.frame = CGRect(x: 10, y: 38, width: 100, height: 18)
     titleLabel.font = .boldSystemFont(ofSize: 13)
     titleLabel.textColor = .white
-    titleLabel.text = "Lynxpo"
+    titleLabel.text = "Strata"
     addSubview(titleLabel)
 
     subLabel.frame = CGRect(x: 10, y: 56, width: 100, height: 14)

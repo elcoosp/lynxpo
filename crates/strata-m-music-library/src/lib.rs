@@ -110,7 +110,7 @@ mod tests {
         (
             Some(id.to_string()),
             Some(format!("Track {id}")),
-            Some("LynxPo".to_string()),
+            Some("Strata".to_string()),
             duration,
             Some(album.to_string()),
         )

@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-task-manager",
+  "name": "@strata/strata-nitro-task-manager",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro task-manager module",

@@ -19,7 +19,7 @@
 ## Target
 
 - Spec: `packages/modules/blob/spec/blob.spec.ts` with
-  `@native-package com.lynxpo.blob`; signatures unchanged from legacy
+  `@native-package com.strata.blob`; signatures unchanged from legacy
   `types/`.
 - Core: `crates/strata-m-blob` (`base64` 0.22 + shared
   `strata-m-crypto` UUID v4 ids). `BlobStore::{create, size, type, slice,

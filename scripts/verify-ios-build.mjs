@@ -8,8 +8,8 @@ const derived = path.join(
   root,
   'packages/playground/src/host/build/Build/Products/Debug-iphonesimulator',
 );
-const app = path.join(derived, 'LynxpoHost.app');
-const executable = path.join(app, 'LynxpoHost');
+const app = path.join(derived, 'StrataHost.app');
+const executable = path.join(app, 'StrataHost');
 const infoPlist = path.join(app, 'Info.plist');
 const embeddedBundle = path.join(app, 'host.lynx.bundle');
 const sourceBundle = path.join(
@@ -42,5 +42,5 @@ if (failures.length > 0) {
 
 const size = fs.statSync(embeddedBundle).size;
 console.log(
-  `verify-ios-build: LynxpoHost.app OK (host.lynx.bundle ${size} bytes)`,
+  `verify-ios-build: StrataHost.app OK (host.lynx.bundle ${size} bytes)`,
 );

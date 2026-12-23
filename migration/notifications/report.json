@@ -1,10 +1,10 @@
 {
   "module": "notifications",
-  "package_name": "@lynxpo/mods-notifications",
+  "package_name": "@strata/mods-notifications",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "NotificationsModuleSpec",
-  "spec": "/**\n * @module notifications\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.notifications\n *\n * OS-API shim module (UNUserNotifications / NotificationManager).\n * Permission requirements are declared via `@permission` from the\n * frozen `docs/permissions/` data: Android `POST_NOTIFICATIONS`\n * (API 33+); iOS has no Info.plist key (the system prompts\n * automatically), so no `ios:` target is invented. Legacy `any`\n * returns resolve to records per the legacy facade's typings.\n */\nexport interface NotificationsModuleSpec {\n  /** @thread js @async @permission android:android.permission.POST_NOTIFICATIONS */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.POST_NOTIFICATIONS */\n  requestPermission(): void;\n\n  /** @thread js @sync */\n  isDeviceRegisteredForRemoteMessages(): boolean;\n\n  /** @thread js @async */\n  badgeCountAsync(): Promise<number>;\n\n  /** @thread js @async */\n  devicePushTokenAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "spec": "/**\n * @module notifications\n * @platforms android,ios\n * @class B\n * @native-package com.strata.notifications\n *\n * OS-API shim module (UNUserNotifications / NotificationManager).\n * Permission requirements are declared via `@permission` from the\n * frozen `docs/permissions/` data: Android `POST_NOTIFICATIONS`\n * (API 33+); iOS has no Info.plist key (the system prompts\n * automatically), so no `ios:` target is invented. Legacy `any`\n * returns resolve to records per the legacy facade's typings.\n */\nexport interface NotificationsModuleSpec {\n  /** @thread js @async @permission android:android.permission.POST_NOTIFICATIONS */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.POST_NOTIFICATIONS */\n  requestPermission(): void;\n\n  /** @thread js @sync */\n  isDeviceRegisteredForRemoteMessages(): boolean;\n\n  /** @thread js @async */\n  badgeCountAsync(): Promise<number>;\n\n  /** @thread js @async */\n  devicePushTokenAsync(): Promise<Record<string, unknown>>;\n}\n",
   "source": {
     "types": "./packages/modules/notifications/types/index.d.ts",
     "manifest": "./packages/modules/notifications/lynx.lib.json",

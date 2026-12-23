@@ -6,9 +6,9 @@
 
 #![cfg(target_os = "android")]
 
-use jni::JNIEnv;
 use jni::objects::{JByteArray, JClass};
 use jni::sys::{JNI_FALSE, JNI_TRUE, jboolean, jbyteArray};
+use jni::{Env, EnvUnowned, Outcome};
 use strata_ffi::{StrataError, StrataStatus, guard};
 
 use crate::{KEY_LEN, KEY_LEN as KEY, NONCE_LEN, open, seal};
@@ -21,7 +21,7 @@ fn invalid(message: impl Into<String>) -> StrataError {
     StrataError::new(StrataStatus::InvalidArgument, message)
 }
 
-fn read(env: &mut JNIEnv, array: &JByteArray, what: &str) -> Result<Vec<u8>, StrataError> {
+fn read(env: &mut Env<'_>, array: &JByteArray, what: &str) -> Result<Vec<u8>, StrataError> {
     env.convert_byte_array(array)
         .map_err(|error| invalid(format!("{what}: {error}")))
 }
@@ -36,7 +36,7 @@ fn key_from(bytes: &[u8]) -> Result<[u8; KEY_LEN], StrataError> {
 }
 
 fn seal_wire(
-    env: &mut JNIEnv,
+    env: &mut Env<'_>,
     key: JByteArray,
     plaintext: JByteArray,
     aad: JByteArray,
@@ -52,7 +52,7 @@ fn seal_wire(
 }
 
 fn open_wire(
-    env: &mut JNIEnv,
+    env: &mut Env<'_>,
     key: JByteArray,
     wire: JByteArray,
     aad: JByteArray,
@@ -73,47 +73,59 @@ fn open_wire(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_strata_securestore_SecureStoreBridge_seal(
-    mut env: JNIEnv,
-    _class: JClass,
-    key: JByteArray,
-    plaintext: JByteArray,
-    aad: JByteArray,
+pub extern "system" fn Java_com_strata_securestore_SecureStoreBridge_seal<'caller>(
+    mut env: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    key: JByteArray<'caller>,
+    plaintext: JByteArray<'caller>,
+    aad: JByteArray<'caller>,
 ) -> jbyteArray {
     let result = guard(|| {
-        let wire = seal_wire(&mut env, key, plaintext, aad)?;
-        env.byte_array_from_slice(&wire)
-            .map_err(|error| failure(error.to_string()))
+        env.with_env_no_catch(|env| -> jni::errors::Result<jbyteArray> {
+            let wire = match seal_wire(env, key, plaintext, aad) {
+                Ok(wire) => wire,
+                Err(_) => return Ok(std::ptr::null_mut()),
+            };
+            let array = env.byte_array_from_slice(&wire)?;
+            Ok(array.into_raw())
+        })
+        .into_outcome()
     });
     match result {
-        Ok(Ok(array)) => **array,
-        Ok(Err(_)) | Err(_) => std::ptr::null_mut(),
+        Ok(Outcome::Ok(array)) => array,
+        Ok(Outcome::Err(_) | Outcome::Panic(_)) | Err(_) => std::ptr::null_mut(),
     }
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_strata_securestore_SecureStoreBridge_open(
-    mut env: JNIEnv,
-    _class: JClass,
-    key: JByteArray,
-    envelope: JByteArray,
-    aad: JByteArray,
+pub extern "system" fn Java_com_strata_securestore_SecureStoreBridge_open<'caller>(
+    mut env: EnvUnowned<'caller>,
+    _class: JClass<'caller>,
+    key: JByteArray<'caller>,
+    envelope: JByteArray<'caller>,
+    aad: JByteArray<'caller>,
 ) -> jbyteArray {
     let result = guard(|| {
-        let plaintext = open_wire(&mut env, key, envelope, aad)?;
-        env.byte_array_from_slice(&plaintext)
-            .map_err(|error| failure(error.to_string()))
+        env.with_env_no_catch(|env| -> jni::errors::Result<jbyteArray> {
+            let plaintext = match open_wire(env, key, envelope, aad) {
+                Ok(plaintext) => plaintext,
+                Err(_) => return Ok(std::ptr::null_mut()),
+            };
+            let array = env.byte_array_from_slice(&plaintext)?;
+            Ok(array.into_raw())
+        })
+        .into_outcome()
     });
     match result {
-        Ok(Ok(array)) => **array,
-        Ok(Err(_)) | Err(_) => std::ptr::null_mut(),
+        Ok(Outcome::Ok(array)) => array,
+        Ok(Outcome::Err(_) | Outcome::Panic(_)) | Err(_) => std::ptr::null_mut(),
     }
 }
 
 #[unsafe(no_mangle)]
 pub extern "system" fn Java_com_strata_securestore_SecureStoreBridge_selfTest(
-    _env: JNIEnv,
-    _class: JClass,
+    _env: EnvUnowned<'_>,
+    _class: JClass<'_>,
 ) -> jboolean {
     let result = guard(|| -> Result<bool, StrataError> {
         let key = [9_u8; KEY_LEN];

@@ -4,8 +4,8 @@
  * @class C
  * @view StrataCheckboxView
  *
- * Class-C shared view skeleton for the legacy `<lynxpo-checkbox>` host
- * view (LynxpoCheckbox.m props: checked, color, style, disabled).
+ * Class-C shared view skeleton for the legacy `<strata-checkbox>` host
+ * view (StrataCheckbox.m props: checked, color, style, disabled).
  */
 export interface CheckboxViewSpec {
   checked: boolean;

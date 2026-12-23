@@ -15,5 +15,5 @@ crate-type = ["rlib", "staticlib", "cdylib"]
 workspace = true
 
 [dependencies]
-base64 = "0.22"
+base64 = "0.23"
 strata-m-crypto = { path = "../strata-m-crypto" }

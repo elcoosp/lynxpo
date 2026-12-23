@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/quick-actions/spec/quick-actions.spec.ts`
-  with `@native-package com.lynxpo.quickactions`; arrays resolve to
+  with `@native-package com.strata.quickactions`; arrays resolve to
   `Array<Record<string, unknown>>`. No Rust core (Class B).
 - Package: `@strata/quick-actions` dual-engine exports;
   `src/generated/` kept for `check-codegen`; native integration and

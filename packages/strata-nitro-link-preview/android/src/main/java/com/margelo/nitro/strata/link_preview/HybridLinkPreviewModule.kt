@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.link_preview
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.linkpreview.LinkPreviewModule
+import com.strata.linkpreview.LinkPreviewModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-haptics",
+  "name": "@strata/strata-nitro-haptics",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro haptics spike module",

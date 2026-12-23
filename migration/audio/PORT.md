@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/audio/spec/audio.spec.ts` with
-  `@native-package com.lynxpo.audio` and `@native Audio`. No Rust core
+  `@native-package com.strata.audio` and `@native Audio`. No Rust core
   (Class B), no `@permission` annotation (playback only).
 - Package: `@strata/audio` dual-engine exports; `src/generated/` kept
   for `check-codegen`; native integration and `com.strata.*` namespace

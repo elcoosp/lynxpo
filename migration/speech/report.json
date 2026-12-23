@@ -1,10 +1,10 @@
 {
   "module": "speech",
-  "package_name": "@lynxpo/mods-speech",
+  "package_name": "@strata/mods-speech",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "SpeechModuleSpec",
-  "spec": "/**\n * @module speech\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.speech\n *\n * OS-API shim module (AVSpeechSynthesizer / TextToSpeech). This is a\n * playback-only surface (no recording), so no `@permission` annotation\n * applies. The legacy `any` voices return resolves to a typed record\n * array (the legacy facade already typed it as an array; the codemod's\n * Record fallback is corrected here).\n */\nexport interface SpeechModuleSpec {\n  /** @thread js @sync */\n  isSpeaking(): boolean;\n\n  /** @thread js @sync */\n  supported(): boolean;\n\n  /** @thread js @sync */\n  voices(): Array<Record<string, unknown>>;\n}\n",
+  "spec": "/**\n * @module speech\n * @platforms android,ios\n * @class B\n * @native-package com.strata.speech\n *\n * OS-API shim module (AVSpeechSynthesizer / TextToSpeech). This is a\n * playback-only surface (no recording), so no `@permission` annotation\n * applies. The legacy `any` voices return resolves to a typed record\n * array (the legacy facade already typed it as an array; the codemod's\n * Record fallback is corrected here).\n */\nexport interface SpeechModuleSpec {\n  /** @thread js @sync */\n  isSpeaking(): boolean;\n\n  /** @thread js @sync */\n  supported(): boolean;\n\n  /** @thread js @sync */\n  voices(): Array<Record<string, unknown>>;\n}\n",
   "source": {
     "types": "./packages/modules/speech/types/index.d.ts",
     "manifest": "./packages/modules/speech/lynx.lib.json",

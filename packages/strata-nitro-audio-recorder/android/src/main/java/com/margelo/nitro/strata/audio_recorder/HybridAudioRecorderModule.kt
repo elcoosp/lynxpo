@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.audio_recorder
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.audiorecorder.AudioRecorderModule
+import com.strata.audiorecorder.AudioRecorderModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

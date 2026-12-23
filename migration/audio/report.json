@@ -1,10 +1,10 @@
 {
   "module": "audio",
-  "package_name": "@lynxpo/mods-audio",
+  "package_name": "@strata/mods-audio",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "AudioSpec",
-  "spec": "/**\n * @module audio\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.audio\n * @native Audio\n *\n * OS-API shim module (AVPlayer / MediaPlayer). Playback-only surface\n * (no recording), so no `@permission` annotation applies. `getStatus`\n * resolves to a record per the legacy facade typing.\n */\nexport interface AudioSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  play(): void;\n\n  /** @thread js @sync */\n  pause(): void;\n\n  /** @thread js @sync */\n  setVolume(volume: number): void;\n\n  /** @thread js @sync */\n  setIsLooping(looping: boolean): void;\n}\n",
+  "spec": "/**\n * @module audio\n * @platforms android,ios\n * @class B\n * @native-package com.strata.audio\n * @native Audio\n *\n * OS-API shim module (AVPlayer / MediaPlayer). Playback-only surface\n * (no recording), so no `@permission` annotation applies. `getStatus`\n * resolves to a record per the legacy facade typing.\n */\nexport interface AudioSpec {\n  /** @thread js @sync */\n  getStatus(): Record<string, unknown>;\n\n  /** @thread js @sync */\n  play(): void;\n\n  /** @thread js @sync */\n  pause(): void;\n\n  /** @thread js @sync */\n  setVolume(volume: number): void;\n\n  /** @thread js @sync */\n  setIsLooping(looping: boolean): void;\n}\n",
   "source": {
     "types": "./packages/modules/audio/types/index.d.ts",
     "manifest": "./packages/modules/audio/lynx.lib.json",

@@ -13,7 +13,7 @@
 ## Target
 
 - Spec: `packages/modules/apple-authentication/spec/apple-authentication.spec.ts`
-  with `@native-package com.lynxpo.appleauthentication` and
+  with `@native-package com.strata.appleauthentication` and
   `@native AppleAuthentication`; shapes per facade evidence.
   No Rust core (Class B).
 - Package: `@strata/apple-authentication` dual-engine exports;

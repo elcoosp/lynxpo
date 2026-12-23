@@ -1,5 +1,5 @@
 {
-  "name": "@lynxpo/strata-nitro-location",
+  "name": "@strata/strata-nitro-location",
   "version": "0.0.0",
   "private": true,
   "description": "Strata Nitro location module",

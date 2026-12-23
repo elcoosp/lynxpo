@@ -14,7 +14,7 @@
 ## Target
 
 - Spec: `packages/modules/sensors/spec/sensors.spec.ts` with
-  `@native-package com.lynxpo.sensors`; sync getters
+  `@native-package com.strata.sensors`; sync getters
   `Record<string, unknown> | null` (codemod-dropped nullable union
   restored), async getters `Promise<Record<string, unknown>>`.
   No Rust core (Class B), no permission annotations (motion sensors

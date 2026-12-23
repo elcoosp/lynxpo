@@ -20,7 +20,7 @@
 ## Target
 
 - Spec: `packages/modules/local-authentication/spec/local-authentication.spec.ts`
-  with `@native-package com.lynxpo.localauthentication`;
+  with `@native-package com.strata.localauthentication`;
   `authenticateAsync` is `@thread main @async` with the biometrics
   `@permission` annotation from frozen `docs/permissions/` data
   (`USE_BIOMETRIC` / `NSFaceIDUsageDescription`). No Rust core (Class B).

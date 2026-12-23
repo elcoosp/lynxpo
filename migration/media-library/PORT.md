@@ -17,7 +17,7 @@
 ## Target
 
 - Spec: `packages/modules/media-library/spec/media-library.spec.ts` with
-  `@native-package com.lynxpo.medialibrary`; returns resolve to
+  `@native-package com.strata.medialibrary`; returns resolve to
   `Promise<Record<...>>` / `Promise<Array<Record<...>>>` from the
   native + facade evidence.
 - Core: `crates/strata-m-media-library` (std + shared

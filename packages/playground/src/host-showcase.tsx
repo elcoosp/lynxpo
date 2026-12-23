@@ -188,7 +188,7 @@ export function HostShowcase() {
     <view className="Showcase">
       <scroll-view className="Page" scroll-orientation="vertical">
         <view className="Header">
-          <text className="Header__Title">LynxPo Modules</text>
+          <text className="Header__Title">Strata Modules</text>
           <text className="Header__Sub">
             Standalone host · {MODULE_COUNT} native modules · {METHOD_COUNT}{' '}
             methods
@@ -225,12 +225,12 @@ export function HostShowcase() {
         <view className="NativeUI">
           <text className="NativeUI__Title">Native UI · blur-view</text>
           <view className="BlurDemo">
-            <lynxpo-blur
+            <strata-blur
               className="BlurDemo__Blur"
               tint="light"
               intensity={55}
               border-radius={12}
-            ></lynxpo-blur>
+            ></strata-blur>
             <view className="BlurDemo__Label">
               <text className="BlurDemo__Text">Blurred photo</text>
             </view>
@@ -244,18 +244,18 @@ export function HostShowcase() {
         <view className="NativeUI">
           <text className="NativeUI__Title">Native UI · image + gl-view</text>
           <view className="UIThumbRow">
-            <lynxpo-image
+            <strata-image
               className="UIThumb"
               source="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAoAAAAKCAYAAACNMs+9AAAAOklEQVR4nGNkYGD4z4AGmBgYGBgYGP4zMDEwMDAwMDD8Z2BiYGBgYGD4n4GJgYGBgYHhPwMTAwMDgwMQAgDpJgME2tQ3WwAAAABJRU5ErkJggg=="
               content-fit="contain"
             />
-            <lynxpo-gl className="UIThumb" clear-color={[0.1, 0.6, 0.9, 1]} />
+            <strata-gl className="UIThumb" clear-color={[0.1, 0.6, 0.9, 1]} />
           </view>
         </view>
 
         <view className="NativeUI">
           <text className="NativeUI__Title">Native UI · dom (expo-dom)</text>
-          <lynxpo-dom
+          <strata-dom
             className="DomBox"
             markup={
               '<html><body style="margin:0;font-family:system-ui;color:#0ff;background:#0a0a12;padding:12px"><b>expo-dom</b><p>This is a live WKWebView DOM surface.</p></body></html>'
@@ -268,24 +268,24 @@ export function HostShowcase() {
             Native UI · symbols + checkbox
           </text>
           <view className="UIThumbRow">
-            <lynxpo-symbols
+            <strata-symbols
               className="UIThumb"
               name="star.fill"
               tint-color="#ffcf5c"
               point-size={44}
             />
-            <lynxpo-symbols
+            <strata-symbols
               className="UIThumb"
               name="heart.fill"
               tint-color="#ff2d55"
               point-size={44}
             />
-            <lynxpo-checkbox
+            <strata-checkbox
               className="UIThumb"
               checked={true}
               color="#12e5e5"
             />
-            <lynxpo-checkbox
+            <strata-checkbox
               className="UIThumb"
               checked={false}
               color="#ef9bff"
@@ -298,7 +298,7 @@ export function HostShowcase() {
             Native UI · mesh-gradient + glass
           </text>
           <view className="UIThumbRow">
-            <lynxpo-mesh-gradient
+            <strata-mesh-gradient
               className="UIThumb"
               colors={['#ff0080', '#7928ca', '#00ebeb']}
             />
@@ -310,7 +310,7 @@ export function HostShowcase() {
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 1 }}
               />
-              <lynxpo-glass-effect
+              <strata-glass-effect
                 className="GlassDemo__Glass"
                 border-radius={16}
               />
@@ -323,15 +323,15 @@ export function HostShowcase() {
             Native UI · video + camera + widgets
           </text>
           <view className="UIThumbRow">
-            <lynxpo-video
+            <strata-video
               className="UIThumb"
               source="sample.mp4"
               muted={true}
               loop={true}
             />
-            <lynxpo-camera className="UIThumb" active={false} facing="back" />
+            <strata-camera className="UIThumb" active={false} facing="back" />
             <view bindtap={onWidgetTap}>
-              <lynxpo-widget-card
+              <strata-widget-card
                 className="UIThumb"
                 corner-radius={16}
                 background-color="#1a1a2e"
@@ -339,7 +339,7 @@ export function HostShowcase() {
             </view>
           </view>
           <view className="DemoRow" bindtap={onButtonTap}>
-            <lynxpo-ui-button
+            <strata-ui-button
               className="UIBtn"
               title="Press me"
               color="#12e5e5"

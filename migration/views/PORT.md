@@ -2,25 +2,25 @@
 
 ## Legacy surface
 
-The 13 host views live in `packages/playground/src/host/LynxpoHost/`
+The 13 host views live in `packages/playground/src/host/StrataHost/`
 (ObjC `LynxUI` subclasses + inner `UIView`s), registered via
 `LYNX_LAZY_REGISTER_UI` with `LYNX_PROP_SETTER` prop macros:
 
 | Legacy tag             | Module (`view-*`)      | Element                    | Props (legacy → spec camelCase)                       |
 | ---------------------- | ---------------------- | -------------------------- | ----------------------------------------------------- |
-| `lynxpo-blur`          | `view-blur`            | `StrataBlurView`           | tint, intensity, borderRadius                         |
-| `lynxpo-camera`        | `view-camera`          | `StrataCameraView`         | active, facing                                        |
-| `lynxpo-checkbox`      | `view-checkbox`        | `StrataCheckboxView`       | checked, color, style, disabled                       |
-| `lynxpo-dom`           | `view-dom`             | `StrataDomView`            | markup, source                                        |
-| `lynxpo-gl`            | `view-gl`              | `StrataGlView`             | clearColor                                            |
-| `lynxpo-glass-effect`  | `view-glass-effect`    | `StrataGlassEffectView`    | borderRadius, tintColor, style, interactive           |
-| `lynxpo-image`         | `view-image`           | `StrataImageView`          | source, tintColor, contentFit                         |
+| `strata-blur`          | `view-blur`            | `StrataBlurView`           | tint, intensity, borderRadius                         |
+| `strata-camera`        | `view-camera`          | `StrataCameraView`         | active, facing                                        |
+| `strata-checkbox`      | `view-checkbox`        | `StrataCheckboxView`       | checked, color, style, disabled                       |
+| `strata-dom`           | `view-dom`             | `StrataDomView`            | markup, source                                        |
+| `strata-gl`            | `view-gl`              | `StrataGlView`             | clearColor                                            |
+| `strata-glass-effect`  | `view-glass-effect`    | `StrataGlassEffectView`    | borderRadius, tintColor, style, interactive           |
+| `strata-image`         | `view-image`           | `StrataImageView`          | source, tintColor, contentFit                         |
 | `linear-gradient`      | `view-linear-gradient` | `StrataLinearGradientView` | colors, locations, start, end                         |
-| `lynxpo-mesh-gradient` | `view-mesh-gradient`   | `StrataMeshGradientView`   | colors, points, columns, rows, smoothsColors          |
-| `lynxpo-symbols`       | `view-symbols`         | `StrataSymbolsView`        | name, weight, scale, symbolType, tintColor, pointSize |
-| `lynxpo-ui-button`     | `view-ui-button`       | `StrataUIButtonView`       | title, color, disabled                                |
-| `lynxpo-video`         | `view-video`           | `StrataVideoView`          | source, muted, loop                                   |
-| `lynxpo-widget-card`   | `view-widget-card`     | `StrataWidgetCardView`     | cornerRadius, backgroundColor                         |
+| `strata-mesh-gradient` | `view-mesh-gradient`   | `StrataMeshGradientView`   | colors, points, columns, rows, smoothsColors          |
+| `strata-symbols`       | `view-symbols`         | `StrataSymbolsView`        | name, weight, scale, symbolType, tintColor, pointSize |
+| `strata-ui-button`     | `view-ui-button`       | `StrataUIButtonView`       | title, color, disabled                                |
+| `strata-video`         | `view-video`           | `StrataVideoView`          | source, muted, loop                                   |
+| `strata-widget-card`   | `view-widget-card`     | `StrataWidgetCardView`     | cornerRadius, backgroundColor                         |
 
 Prop types come from the `LYNX_PROP_SETTER` signatures (`NSString*` →
 string, `NSNumber*`/`CGFloat`/`NSInteger` → number, `BOOL` → boolean,

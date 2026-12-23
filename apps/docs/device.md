@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.device`
+- Native package: `com.strata.device`
 
 ## Methods
 

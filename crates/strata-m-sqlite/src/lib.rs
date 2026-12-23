@@ -171,7 +171,7 @@ mod tests {
         db.exec("CREATE TABLE kv (id INTEGER PRIMARY KEY, value TEXT)")
             .unwrap();
         assert!(
-            db.exec("INSERT INTO kv (id, value) VALUES (1, 'lynxpo')")
+            db.exec("INSERT INTO kv (id, value) VALUES (1, 'strata')")
                 .unwrap()
                 .is_empty()
         );
@@ -180,7 +180,7 @@ mod tests {
             rows,
             vec![vec![
                 ("id".to_string(), Value::Integer(1)),
-                ("value".to_string(), Value::Text("lynxpo".to_string())),
+                ("value".to_string(), Value::Text("strata".to_string())),
             ]]
         );
     }

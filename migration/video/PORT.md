@@ -11,7 +11,7 @@
 ## Target
 
 - Spec: `packages/modules/video/spec/video.spec.ts` with
-  `@native-package com.lynxpo.video` and `@native Video`. No Rust core
+  `@native-package com.strata.video` and `@native Video`. No Rust core
   (Class B).
 - Package: `@strata/video` dual-engine exports; `src/generated/` kept
   for `check-codegen`; native integration and `com.strata.*` namespace

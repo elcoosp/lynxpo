@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.location`
+- Native package: `com.strata.location`
 
 ## Methods
 

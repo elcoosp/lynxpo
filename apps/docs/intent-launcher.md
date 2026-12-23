@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.intentlauncher`
+- Native package: `com.strata.intentlauncher`
 - Native module name: `IntentLauncher`
 
 ## Methods

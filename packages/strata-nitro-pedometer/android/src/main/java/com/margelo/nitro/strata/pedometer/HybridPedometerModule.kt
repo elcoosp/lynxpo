@@ -4,7 +4,7 @@ package com.margelo.nitro.strata.pedometer
 import com.margelo.nitro.NitroModules
 import com.margelo.nitro.core.NullType
 import com.margelo.nitro.core.Promise
-import com.lynxpo.pedometer.PedometerModule
+import com.strata.pedometer.PedometerModule
 
 
 private fun nitroBool(v: Any?): Boolean = when (v) {

@@ -10,7 +10,7 @@ get/request, listener registration; measurements
 ## Target
 
 - Spec: `packages/modules/barometer/spec/barometer.spec.ts`
-  (`@native-package com.lynxpo.barometer`), Class A.
+  (`@native-package com.strata.barometer`), Class A.
 - Core: `crates/strata-m-barometer` (std + shared contacts snapshot):
   iOS kPa→hPa normalization, hypsometric relative-altitude estimate,
   NaN sanitization. Native shims (CMAltimeter/TYPE_PRESSURE) are

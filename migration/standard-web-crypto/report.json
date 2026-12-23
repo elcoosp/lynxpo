@@ -1,10 +1,10 @@
 {
   "module": "standard-web-crypto",
-  "package_name": "@lynxpo/mods-standard-web-crypto",
+  "package_name": "@strata/mods-standard-web-crypto",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "StandardWebCryptoSpec",
-  "spec": "/**\n * @module standard-web-crypto\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.standardwebcrypto\n * @native StandardWebCrypto\n *\n * Portable WebCrypto-subset core. The Rust core (over the shared\n * `strata-m-crypto` digests/randomness) owns algorithm-name resolution\n * (contains-match, SHA-256 default), hex encoding, and the legacy\n * string-length parsing for random bytes.\n */\nexport interface StandardWebCryptoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  randomBytesAsync(length: string): Promise<string>;\n\n  /** @thread js @async */\n  digestAsync(algorithm: string, data: string): Promise<string>;\n}\n",
+  "spec": "/**\n * @module standard-web-crypto\n * @platforms android,ios\n * @class A\n * @native-package com.strata.standardwebcrypto\n * @native StandardWebCrypto\n *\n * Portable WebCrypto-subset core. The Rust core (over the shared\n * `strata-m-crypto` digests/randomness) owns algorithm-name resolution\n * (contains-match, SHA-256 default), hex encoding, and the legacy\n * string-length parsing for random bytes.\n */\nexport interface StandardWebCryptoSpec {\n  /** @thread js @async */\n  isAvailableAsync(): Promise<boolean>;\n\n  /** @thread js @async */\n  randomBytesAsync(length: string): Promise<string>;\n\n  /** @thread js @async */\n  digestAsync(algorithm: string, data: string): Promise<string>;\n}\n",
   "source": {
     "types": "./packages/modules/standard-web-crypto/types/index.d.ts",
     "manifest": "./packages/modules/standard-web-crypto/lynx.lib.json",

@@ -1,10 +1,10 @@
 {
   "module": "font",
-  "package_name": "@lynxpo/mods-font",
+  "package_name": "@strata/mods-font",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "FontModuleSpec",
-  "spec": "/**\n * @module font\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.font\n *\n * OS-API shim module (CTFontManager / Typeface). `loadedFonts`\n * resolves to a string array per the legacy facade typing (codemod\n * Record fallback corrected here); `loadAsync` is a synchronous void\n * command in the legacy facade despite its name, so it stays `@sync`.\n */\nexport interface FontModuleSpec {\n  /** @thread js @sync */\n  isLoaded(fontFamily: string): boolean;\n\n  /** @thread js @sync */\n  loadedFonts(): string[];\n\n  /** @thread js @sync */\n  processFontFamily(fontFamily: string): string;\n\n  /** @thread js @sync */\n  loadAsync(fontFamily: string): void;\n}\n",
+  "spec": "/**\n * @module font\n * @platforms android,ios\n * @class B\n * @native-package com.strata.font\n *\n * OS-API shim module (CTFontManager / Typeface). `loadedFonts`\n * resolves to a string array per the legacy facade typing (codemod\n * Record fallback corrected here); `loadAsync` is a synchronous void\n * command in the legacy facade despite its name, so it stays `@sync`.\n */\nexport interface FontModuleSpec {\n  /** @thread js @sync */\n  isLoaded(fontFamily: string): boolean;\n\n  /** @thread js @sync */\n  loadedFonts(): string[];\n\n  /** @thread js @sync */\n  processFontFamily(fontFamily: string): string;\n\n  /** @thread js @sync */\n  loadAsync(fontFamily: string): void;\n}\n",
   "source": {
     "types": "./packages/modules/font/types/index.d.ts",
     "manifest": "./packages/modules/font/lynx.lib.json",

@@ -1,10 +1,10 @@
 {
   "module": "file-system",
-  "package_name": "@lynxpo/mods-file-system",
+  "package_name": "@strata/mods-file-system",
   "class": "A",
   "platforms": ["android", "ios"],
   "interface_name": "FileSystemModuleSpec",
-  "spec": "/**\n * @module file-system\n * @platforms android,ios\n * @class A\n * @native-package com.lynxpo.filesystem\n *\n * Portable file-system core. The Rust core owns sandbox path resolution\n * (one leading `/` stripped, any `..` rejected) and UTF-8 file IO under a\n * shim-supplied root directory (iOS Documents, Android files dir).\n */\nexport interface FileSystemModuleSpec {\n  /** @thread js @async */\n  writeAsStringAsync(path: string, contents: string): Promise<void>;\n\n  /** @thread js @async */\n  readAsStringAsync(path: string): Promise<string>;\n\n  /** @thread js @async */\n  getInfoAsync(path: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  makeDirectoryAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  deleteAsync(path: string): Promise<boolean | null>;\n}\n",
+  "spec": "/**\n * @module file-system\n * @platforms android,ios\n * @class A\n * @native-package com.strata.filesystem\n *\n * Portable file-system core. The Rust core owns sandbox path resolution\n * (one leading `/` stripped, any `..` rejected) and UTF-8 file IO under a\n * shim-supplied root directory (iOS Documents, Android files dir).\n */\nexport interface FileSystemModuleSpec {\n  /** @thread js @async */\n  writeAsStringAsync(path: string, contents: string): Promise<void>;\n\n  /** @thread js @async */\n  readAsStringAsync(path: string): Promise<string>;\n\n  /** @thread js @async */\n  getInfoAsync(path: string): Promise<Record<string, unknown>>;\n\n  /** @thread js @async */\n  makeDirectoryAsync(path: string): Promise<boolean>;\n\n  /** @thread js @async */\n  deleteAsync(path: string): Promise<boolean | null>;\n}\n",
   "source": {
     "types": "./packages/modules/file-system/types/index.d.ts",
     "manifest": "./packages/modules/file-system/lynx.lib.json",

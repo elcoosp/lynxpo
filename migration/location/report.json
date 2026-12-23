@@ -1,10 +1,10 @@
 {
   "module": "location",
-  "package_name": "@lynxpo/mods-location",
+  "package_name": "@strata/mods-location",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "LocationModuleSpec",
-  "spec": "/**\n * @module location\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.location\n *\n * OS-API shim module (CLLocationManager / LocationManager). Permission\n * requirements are declared per-method via `@permission` from the frozen\n * `docs/permissions/` data (foreground location). Legacy `any` returns\n * resolve to records, per the legacy facade's own typings.\n */\nexport interface LocationModuleSpec {\n  /** @thread js @sync */\n  providerStatus(): Record<string, unknown>;\n\n  /** @thread js @async @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  requestPermission(): void;\n\n  /** @thread js @async @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  currentPositionAsync(): Promise<Record<string, unknown>>;\n}\n",
+  "spec": "/**\n * @module location\n * @platforms android,ios\n * @class B\n * @native-package com.strata.location\n *\n * OS-API shim module (CLLocationManager / LocationManager). Permission\n * requirements are declared per-method via `@permission` from the frozen\n * `docs/permissions/` data (foreground location). Legacy `any` returns\n * resolve to records, per the legacy facade's own typings.\n */\nexport interface LocationModuleSpec {\n  /** @thread js @sync */\n  providerStatus(): Record<string, unknown>;\n\n  /** @thread js @async @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  permissionsAsync(): Promise<Record<string, unknown>>;\n\n  /** @thread js @sync @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  requestPermission(): void;\n\n  /** @thread js @async @permission android:android.permission.ACCESS_FINE_LOCATION ios:NSLocationWhenInUseUsageDescription */\n  currentPositionAsync(): Promise<Record<string, unknown>>;\n}\n",
   "source": {
     "types": "./packages/modules/location/types/index.d.ts",
     "manifest": "./packages/modules/location/lynx.lib.json",

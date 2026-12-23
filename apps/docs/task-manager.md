@@ -4,7 +4,7 @@
 
 - Platforms: android, ios
 - Class: B (OS-API shim)
-- Native package: `com.lynxpo.taskmanager`
+- Native package: `com.strata.taskmanager`
 - Native module name: `TaskManager`
 
 ## Methods

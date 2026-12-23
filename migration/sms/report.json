@@ -1,10 +1,10 @@
 {
   "module": "sms",
-  "package_name": "@lynxpo/mods-sms",
+  "package_name": "@strata/mods-sms",
   "class": "B",
   "platforms": ["android", "ios"],
   "interface_name": "SmsSpec",
-  "spec": "/**\n * @module sms\n * @platforms android,ios\n * @class B\n * @native-package com.lynxpo.sms\n * @native Sms\n *\n * OS-API shim module (MFMessageComposeViewController / ACTION_SENDTO).\n * `sendSMS` carries the Android-only `@permission\n * android:android.permission.SEND_SMS` annotation from the frozen\n * `docs/permissions/` data (iOS cannot send programmatically without\n * user interaction and has no such permission key).\n */\nexport interface SmsSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync @permission android:android.permission.SEND_SMS */\n  sendSMS(addresses: string[], message: string): void;\n}\n",
+  "spec": "/**\n * @module sms\n * @platforms android,ios\n * @class B\n * @native-package com.strata.sms\n * @native Sms\n *\n * OS-API shim module (MFMessageComposeViewController / ACTION_SENDTO).\n * `sendSMS` carries the Android-only `@permission\n * android:android.permission.SEND_SMS` annotation from the frozen\n * `docs/permissions/` data (iOS cannot send programmatically without\n * user interaction and has no such permission key).\n */\nexport interface SmsSpec {\n  /** @thread js @sync */\n  isAvailable(): boolean;\n\n  /** @thread main @sync @permission android:android.permission.SEND_SMS */\n  sendSMS(addresses: string[], message: string): void;\n}\n",
   "source": {
     "types": "./packages/modules/sms/types/index.d.ts",
     "manifest": "./packages/modules/sms/lynx.lib.json",
