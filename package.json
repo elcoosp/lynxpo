@@ -51,7 +51,7 @@
     "@lynx-js/autolink-codegen": "0.6.0",
     "@lynx-js/rspeedy": "^0.19.5",
     "@rsbuild/core": "^2.3.10",
-    "@rslib/core": "^1.1.3",
+    "@rslib/core": "^1.1.4",
     "@vitest/coverage-v8": "^5.1.2",
     "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
@@ -63,5 +63,5 @@
   "engines": {
     "node": ">=20.11"
   },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.30.1"
 }

@@ -89,7 +89,7 @@
     "@strata/video": "workspace:*",
     "@strata/video-thumbnails": "workspace:*",
     "@strata/web-browser": "workspace:*",
-    "glob": "^15.0.9",
+    "glob": "^15.0.10",
     "unplugin-ast": "^0.20.0"
   },
   "devDependencies": {
