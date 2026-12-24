@@ -99,7 +99,7 @@
     "@lynx-js/rspeedy": "0.19.5",
     "@lynx-js/types": "4.5.0",
     "@types/react": "^19.3.4",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.0"
   },
   "engines": {
     "node": ">=20.19"
