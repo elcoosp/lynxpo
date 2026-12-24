@@ -49,7 +49,7 @@ android {
 
 dependencies {
     implementation("org.lynxsdk.lynx:lynx:4.3.0")
-    implementation("androidx.core:core:1.19.1")
+    implementation("androidx.core:core:1.20.0")
     implementation("androidx.appcompat:appcompat:1.8.0")
     implementation(project(":modules:age-range"))
     implementation(project(":modules:app-integrity"))
