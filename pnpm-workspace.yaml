@@ -12,6 +12,7 @@ overrides:
   source-map-js: '>=1.2.2'
 
 allowBuilds:
+  '@parcel/watcher': true
   core-js: false
   esbuild: true
   protobufjs: false
@@ -26,5 +27,6 @@ minimumReleaseAgeExclude:
   - rsbuild-plugin-dts@1.0.6 || 1.1.4
 
 onlyBuiltDependencies:
+  - '@parcel/watcher'
   - '@swc/core'
   - esbuild
