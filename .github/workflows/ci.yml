@@ -95,7 +95,7 @@ jobs:
           cache: pnpm
       - uses: ruby/setup-ruby@v1.349.0
         with:
-          ruby-version: '4.0'
+          ruby-version: '4.1'
       - run: gem install cocoapods --no-document
       - run: gem install cocoapods-lynx-library -v 4.3.0 --no-document
       - run: pnpm install --frozen-lockfile

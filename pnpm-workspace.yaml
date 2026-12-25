@@ -25,6 +25,9 @@ minimumReleaseAgeExclude:
   - vitest@5.1.0
   - '@rslib/core@1.0.6 || 1.1.4'
   - rsbuild-plugin-dts@1.0.6 || 1.1.4
+  - '@isaacs/nonrecursive-glob-match@1.1.11'
+  - glob@15.0.12
+  - minimatch@11.0.23
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
