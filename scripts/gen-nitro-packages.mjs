@@ -1019,7 +1019,7 @@ ${bodies.join('\n')}
   if (!gradle.includes('yearclass')) {
     gradle = gradle.replace(
       'implementation project(":react-native-nitro-modules")',
-      'implementation project(":react-native-nitro-modules")\n  implementation "androidx.annotation:annotation:1.11.0"\n  implementation "androidx.core:core:1.19.1"\n  implementation "androidx.appcompat:appcompat:1.8.0"\n  implementation "com.facebook.device.yearclass:yearclass:2.1.0"',
+      'implementation project(":react-native-nitro-modules")\n  implementation "androidx.annotation:annotation:1.11.0"\n  implementation "androidx.core:core:1.20.0"\n  implementation "androidx.appcompat:appcompat:1.8.0"\n  implementation "com.facebook.device.yearclass:yearclass:2.1.0"',
     );
   }
   write(`packages/${info.pkgName}/android/build.gradle`, gradle);
