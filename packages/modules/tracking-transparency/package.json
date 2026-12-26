@@ -1,6 +1,6 @@
 {
   "name": "@strata/tracking-transparency",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-tracking-transparency native module for Lynx (ports expo-tracking-transparency)",
   "keywords": [
     "autolink",

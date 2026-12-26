@@ -1,6 +1,6 @@
 {
   "name": "@strata/web-browser",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Web Browser native module for Lynx (ports expo-web-browser)",
   "keywords": [
     "autolink",

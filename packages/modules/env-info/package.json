@@ -1,6 +1,6 @@
 {
   "name": "@strata/env-info",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Environment info native module for Lynx (Expo env-info port)",
   "keywords": [
     "autolink",

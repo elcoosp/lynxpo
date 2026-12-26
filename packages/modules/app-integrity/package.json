@@ -1,6 +1,6 @@
 {
   "name": "@strata/app-integrity",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-app-integrity native module for Lynx (ports expo-app-integrity)",
   "keywords": [
     "app-integrity",

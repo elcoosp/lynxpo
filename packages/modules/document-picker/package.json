@@ -1,6 +1,6 @@
 {
   "name": "@strata/document-picker",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-document-picker native module for Lynx (ports expo-document-picker)",
   "keywords": [
     "autolink",

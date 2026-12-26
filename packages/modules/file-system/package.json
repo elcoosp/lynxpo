@@ -1,6 +1,6 @@
 {
   "name": "@strata/file-system",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "File system native module for Lynx (ports expo-file-system core)",
   "keywords": [
     "autolink",

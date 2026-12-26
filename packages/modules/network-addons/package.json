@@ -1,6 +1,6 @@
 {
   "name": "@strata/network-addons",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-network-addons native module for Lynx (ports expo-network-addons)",
   "keywords": [
     "autolink",

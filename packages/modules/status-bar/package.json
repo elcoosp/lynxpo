@@ -1,6 +1,6 @@
 {
   "name": "@strata/status-bar",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-status-bar native module for Lynx (ports expo-status-bar)",
   "keywords": [
     "autolink",

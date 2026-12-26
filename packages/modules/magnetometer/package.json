@@ -1,6 +1,6 @@
 {
   "name": "@strata/magnetometer",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Magnetometer native module for Lynx (ports expo-sensors Magnetometer)",
   "keywords": [
     "autolink",

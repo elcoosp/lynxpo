@@ -1,6 +1,6 @@
 {
   "name": "@strata/barometer",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Barometer native module for Lynx (ports expo-sensors Barometer)",
   "keywords": [
     "autolink",

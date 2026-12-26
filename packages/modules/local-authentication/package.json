@@ -1,6 +1,6 @@
 {
   "name": "@strata/local-authentication",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Local authentication native module for Lynx (ports expo-local-authentication)",
   "keywords": [
     "autolink",

@@ -1,6 +1,6 @@
 {
   "name": "@strata/sqlite",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "SQLite native module for Lynx (ports expo-sqlite)",
   "keywords": [
     "autolink",

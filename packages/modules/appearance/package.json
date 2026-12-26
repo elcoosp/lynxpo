@@ -1,6 +1,6 @@
 {
   "name": "@strata/appearance",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-appearance native module for Lynx (ports expo-appearance)",
   "keywords": [
     "appearance",

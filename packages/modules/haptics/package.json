@@ -1,6 +1,6 @@
 {
   "name": "@strata/haptics",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Haptics native module for Lynx (ports expo-haptics)",
   "keywords": [
     "autolink",

@@ -1,6 +1,6 @@
 {
   "name": "@strata/live-photo",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-live-photo native module for Lynx (ports expo-live-photo)",
   "keywords": [
     "autolink",
