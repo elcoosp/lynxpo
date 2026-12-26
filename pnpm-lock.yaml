@@ -780,7 +780,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -801,7 +801,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -822,7 +822,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -843,7 +843,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -864,7 +864,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -885,7 +885,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -906,7 +906,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -927,7 +927,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -948,7 +948,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -969,7 +969,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -990,7 +990,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1011,7 +1011,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1032,7 +1032,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1053,7 +1053,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1074,7 +1074,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1095,7 +1095,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1116,7 +1116,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1137,7 +1137,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1158,7 +1158,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1179,7 +1179,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1200,7 +1200,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1221,7 +1221,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1242,7 +1242,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1263,7 +1263,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1284,7 +1284,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1305,7 +1305,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1326,7 +1326,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1347,7 +1347,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1368,7 +1368,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1389,7 +1389,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1410,7 +1410,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1431,7 +1431,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1452,7 +1452,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1473,7 +1473,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1494,7 +1494,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1515,7 +1515,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1536,7 +1536,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1557,7 +1557,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1578,7 +1578,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1599,7 +1599,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1620,7 +1620,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1641,7 +1641,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1662,7 +1662,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1683,7 +1683,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1704,7 +1704,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1725,7 +1725,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1746,7 +1746,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1767,7 +1767,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1788,7 +1788,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1809,7 +1809,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1830,7 +1830,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1851,7 +1851,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1872,7 +1872,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1893,7 +1893,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1914,7 +1914,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1935,7 +1935,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1956,7 +1956,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1977,7 +1977,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -1998,7 +1998,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2019,7 +2019,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2040,7 +2040,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2061,7 +2061,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2082,7 +2082,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2103,7 +2103,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2124,7 +2124,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2145,7 +2145,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2166,7 +2166,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2187,7 +2187,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2208,7 +2208,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2229,7 +2229,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2250,7 +2250,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2271,7 +2271,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2292,7 +2292,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2313,7 +2313,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2334,7 +2334,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -2617,7 +2617,7 @@ importers:
         version: 2.1.0(typescript@6.0.3)
       '@lynx-js/react':
         specifier: ^0.130.1
-        version: 0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)
+        version: 0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)
       '@lynx-js/types':
         specifier: ^4.5.0
         version: 4.5.0
@@ -4690,6 +4690,10 @@ packages:
     resolution: {integrity: sha512-BKhOn3bdvcJiFmn+fk/ps9ATnzpm0a8ye7dSNo95qattTaIrzC1WR5Pg+SIQg2AdUYm1paNJSTOQ/LSij1Og8g==}
     engines: {node: '>=18'}
 
+  '@lynx-js/lynx-runtime@0.0.5':
+    resolution: {integrity: sha512-qbtYQhiEzSG9UECFCEAXL9mSsD4H9PZGndvJstz3qbsOQqcSNx0ydPtPYT9QZJ6an0GGxT0gskPpUjuJkD10jg==}
+    engines: {node: '>=18'}
+
   '@lynx-js/lynx-xml@0.4.0':
     resolution: {integrity: sha512-fbU6oV0qw+B/t29RC2NFdNds72H8mzIsy0T18PK2fKTUo5fVnogtx8qKVXdQDZ2F97cMeSOtdTw5h7Zszk1RRw==}
     engines: {node: '>=20.19.0'}
@@ -4755,6 +4759,15 @@ packages:
 
   '@lynx-js/react@0.130.1':
     resolution: {integrity: sha512-t8UCyRFWdWlNQazkzHSlq3xJIDK8rz9UjDSfFM/alINmcYVD0k36gi5ay+Ny72NzltPkHffcJ9UhivwyL+9plg==}
+    peerDependencies:
+      '@lynx-js/types': '*'
+      '@types/react': ^18 || ^19.0.0
+    peerDependenciesMeta:
+      '@lynx-js/types':
+        optional: true
+
+  '@lynx-js/react@0.130.2':
+    resolution: {integrity: sha512-ky9iMxrtEC6B8UUN/4UEcqWhNJ7jcUEhcfx9pSeErkqnQErmn7p5JZDP3ZPfFHwwQodYhHmGGPvAOGvYVwsXgg==}
     peerDependencies:
       '@lynx-js/types': '*'
       '@types/react': ^18 || ^19.0.0
@@ -11249,6 +11262,8 @@ snapshots:
 
   '@lynx-js/lynx-runtime@0.0.4': {}
 
+  '@lynx-js/lynx-runtime@0.0.5': {}
+
   '@lynx-js/lynx-xml@0.4.0':
     dependencies:
       entities: 8.1.0
@@ -11310,6 +11325,16 @@ snapshots:
   '@lynx-js/react@0.130.1(@lynx-js/types@4.5.0)(@types/react@19.3.4)':
     dependencies:
       '@lynx-js/lynx-runtime': 0.0.4
+      '@types/react': 19.3.4
+      preact: '@lynx-js/internal-preact@11.0.0-rc.1-20261204064228-0223bd3'
+    optionalDependencies:
+      '@lynx-js/types': 4.5.0
+    transitivePeerDependencies:
+      - preact-render-to-string
+
+  '@lynx-js/react@0.130.2(@lynx-js/types@4.5.0)(@types/react@19.3.4)':
+    dependencies:
+      '@lynx-js/lynx-runtime': 0.0.5
       '@types/react': 19.3.4
       preact: '@lynx-js/internal-preact@11.0.0-rc.1-20261204064228-0223bd3'
     optionalDependencies:
