@@ -1,6 +1,6 @@
 {
   "name": "@strata/pedometer",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Pedometer native module for Lynx (ports expo-sensors Pedometer)",
   "keywords": [
     "autolink",

@@ -1,6 +1,6 @@
 {
   "name": "@strata/sharing",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-sharing native module for Lynx (ports expo-sharing)",
   "keywords": [
     "autolink",

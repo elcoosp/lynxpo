@@ -1,6 +1,6 @@
 {
   "name": "@strata/secure-store",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Secure store native module for Lynx (ports expo-secure-store)",
   "keywords": [
     "autolink",

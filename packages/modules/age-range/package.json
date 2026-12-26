@@ -1,6 +1,6 @@
 {
   "name": "@strata/age-range",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "AgeRange native module for Lynx (ports expo-age-range)",
   "keywords": [
     "autolink",

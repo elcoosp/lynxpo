@@ -1,6 +1,6 @@
 {
   "name": "@strata/screen-orientation",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "ScreenOrientation native module for Lynx (ports expo-screen-orientation)",
   "keywords": [
     "autolink",

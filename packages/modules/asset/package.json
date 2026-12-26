@@ -1,6 +1,6 @@
 {
   "name": "@strata/asset",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-asset native module for Lynx (ports expo-asset)",
   "keywords": [
     "asset",

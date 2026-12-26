@@ -1,6 +1,6 @@
 {
   "name": "@strata/image-manipulator",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-image-manipulator native module for Lynx (ports expo-image-manipulator)",
   "keywords": [
     "autolink",

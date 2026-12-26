@@ -1,6 +1,6 @@
 {
   "name": "@strata/local-notifications",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Local notifications native module for Lynx (ports expo-notifications scheduling)",
   "keywords": [
     "autolink",

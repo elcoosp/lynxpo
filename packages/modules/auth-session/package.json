@@ -1,6 +1,6 @@
 {
   "name": "@strata/auth-session",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "expo-auth-session native module for Lynx (ports expo-auth-session)",
   "keywords": [
     "auth-session",

@@ -1,6 +1,6 @@
 {
   "name": "@strata/splash-screen",
-  "version": "0.1.0",
+  "version": "1.0.1",
   "description": "Splash screen native module for Lynx (Expo splash-screen port)",
   "keywords": [
     "autolink",
