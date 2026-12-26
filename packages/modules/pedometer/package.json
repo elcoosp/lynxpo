@@ -66,7 +66,7 @@
   },
   "devDependencies": {
     "@elcoosp-configs/rslib": "~2.1.0",
-    "@lynx-js/react": "^0.130.1",
+    "@lynx-js/react": "^0.130.2",
     "@lynx-js/types": "^4.5.0",
     "@rslib/core": "^1.1.4",
     "@strata/react": "workspace:*",

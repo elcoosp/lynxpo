@@ -25,9 +25,23 @@ minimumReleaseAgeExclude:
   - vitest@5.1.0
   - '@rslib/core@1.0.6 || 1.1.4'
   - rsbuild-plugin-dts@1.0.6 || 1.1.4
-  - '@isaacs/nonrecursive-glob-match@1.1.11'
-  - glob@15.0.12
-  - minimatch@11.0.23
+  - '@isaacs/nonrecursive-glob-match@1.1.11 || 1.1.13'
+  - glob@15.0.12 || 15.0.15
+  - minimatch@11.0.23 || 11.0.27
+  - '@lynx-js/debug-metadata-rsbuild-plugin@0.2.6'
+  - '@lynx-js/lynx-runtime@0.0.5'
+  - '@lynx-js/lynx-xml@0.5.0'
+  - '@lynx-js/react-alias-rsbuild-plugin@0.22.10'
+  - '@lynx-js/react-rsbuild-plugin@0.22.10'
+  - '@lynx-js/react@0.130.2'
+  - '@lynx-js/rsbuild-plugin@0.4.0'
+  - '@lynx-js/rspeedy@0.19.6'
+  - '@lynx-js/template-webpack-plugin@0.17.1'
+  - '@lynx-js/web-core@0.32.0'
+  - '@lynx-js/web-elements@0.12.23'
+  - '@lynx-js/web-rsbuild-server-middleware@0.32.0'
+  - '@lynx-js/web-worker-rpc@0.32.0'
+  - path-scurry@4.1.6
 
 onlyBuiltDependencies:
   - '@parcel/watcher'
