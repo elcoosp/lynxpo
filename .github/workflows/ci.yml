@@ -86,6 +86,8 @@ jobs:
   native-ios:
     runs-on: macos-latest
     timeout-minutes: 120
+    env:
+      TOOLCHAINS: com.apple.dt.toolchain.XcodeDefault
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: pnpm/action-setup@v6.1.1
